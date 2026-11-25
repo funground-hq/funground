@@ -3689,7 +3689,7 @@ f.save(path: 'str', *, text: 'CONSTANTS.SAVE_TEXT' = 'live', bleed: 'float' = 0,
 
 Save this frame to a picture or document file.
 
-The file is written when the frame is complete, and it holds everything that frame drew, including what comes after the call. In a script, it writes at once. A .png holds pixels. A .pdf or .svg holds a true vector drawing. A .gif or .mp4 records an animation (see save_gif and save_movie). Any other extension is an error that names the choices. In a document of several pages, a PDF holds every page.
+The file is written when the frame is complete, and it holds everything that frame drew, including what comes after the call. In a script, it writes at once. A .png holds pixels. A .pdf or .svg holds a true vector drawing. A .dxf holds only the lines, in millimetres, for a laser cutter. A .gif or .mp4 records an animation (see save_gif and save_movie). Any other extension is an error that names the choices. In a document of several pages, a PDF holds every page.
 
 A PNG is written at the screen's real resolution, so on a 2x display a 640 by 400 window gives a 1280 by 800 file. To choose the resolution for printing, give dpi. The page is then drawn again at that many dots per inch (a point is 1/72 inch, so the scale is dpi / 72), not stretched from the screen picture. A4 at dpi=300 is 2479 by 3508 pixels. The file says "300 dpi", so print software sizes it right. A page of more than 120 million pixels is refused; save a PDF instead. In an animated sketch, a PNG with dpi holds what this frame drew, as a PDF does, and not what earlier frames left on the canvas.
 
@@ -3699,9 +3699,11 @@ One unit is a pixel on screen and a point (1/72 inch) in a PDF. So when the real
 
 A PDF holds colours made by cmyk() as exact CMYK inks. Every other colour is RGB, tagged as sRGB.
 
+A DXF is for a laser cutter or a cutting machine. It holds lines, not colours: every stroked shape is one line in millimetres on a layer named after its stroke colour ("RED", "BLUE", or a hex such as "1F5FBF"), so the cutter's program can cut one colour and engrave another. The stroke's width is not kept, because a laser cuts along the middle. A dashed stroke is written as its dashes. A shape with a fill and no stroke, such as text, is written as its outline on its fill colour's layer. The same line drawn twice is written once. Backgrounds, pictures, gradients and see-through colours are left out. Draw with f.mm() so the sizes are true.
+
 | Argument | Meaning |
 |---|---|
-| `path` | the file name. Its ending decides the kind: ".png", ".pdf" or ".svg". |
+| `path` | the file name. Its ending decides the kind: ".png", ".pdf", ".svg" or ".dxf". |
 | `text` | for a PDF or SVG only. "live" (the default) keeps text real and editable. "shapes" draws every letter as a shape, so the file looks right without the font. A PNG ignores it. |
 | `bleed` | for a PDF only. How far to extend the page on each side, in points. Use mm() to say it in millimetres: bleed=f.mm(3). The start is 0. |
 | `marks` | for a PDF only. True adds crop marks outside the bleed. The start is False. |
@@ -3717,6 +3719,7 @@ if f.key_down("s"):
     f.save("my_sketch.png")
 f.save("poster.pdf", bleed=f.mm(3), marks=True)
 f.save("poster.png", dpi=300)
+f.save("box.dxf")
 ```
 
 See also: [`save_frames`](#fn-save_frames), [`save_gif`](#fn-save_gif), [`save_movie`](#fn-save_movie), [`new_page`](#fn-new_page), [`mm`](#fn-mm).
@@ -7319,11 +7322,13 @@ Write the picture to a file straight away.
 The file type comes from the name. A PNG file gets the picture's pixels. A PDF or SVG file replays the
 drawing as shapes when it can. It cannot when the picture drew more than 10 000 things since its last
 opaque background or clear, or when its pixels were changed directly. Then the pixels are put in the
-file as an image instead, so saving never fails for being too big.
+file as an image instead, so saving never fails for being too big. A DXF file holds only the lines, in
+millimetres, for a laser cutter (as f.save() says); it has no pixels to fall back on, so then it is an
+error.
 
 | Argument | Meaning |
 |---|---|
-| `path` | the file name, such as "art.png", "art.pdf" or "art.svg". |
+| `path` | the file name, such as "art.png", "art.pdf", "art.svg" or "box.dxf". |
 | `text` | for PDF and SVG files only. "live" keeps text as text. "shapes" draws every letter as a shape. It is "live" at first. |
 
 ```py
@@ -10931,7 +10936,7 @@ For `f.page_size(name)`, in points (1/72 inch). Any capitals are accepted.
 
 | Function | Formats |
 |---|---|
-| `f.save(path)` | `.png`, `.pdf`, `.svg` |
+| `f.save(path)` | `.png`, `.pdf`, `.svg`, `.dxf` |
 | `f.save_gif`, `f.save_movie` | `.gif`, `.mp4` |
 
 ### Notes, sargam and chords

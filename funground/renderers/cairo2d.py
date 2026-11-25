@@ -86,9 +86,12 @@ class CairoRenderer:
         self._surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
         self._ctx = self.context_for(self._surface, scale)
 
-    def context_for(self, surface, scale: float = 1.0) -> cairo.Context:
-        """A context with funground's stroke defaults and the HiDPI base transform."""
-        ctx = cairo.Context(surface)
+    def context_for(self, surface, scale: float = 1.0, context_type: type = cairo.Context) -> cairo.Context:
+        """A context with funground's stroke defaults and the HiDPI base transform.
+
+        *context_type* is a `cairo.Context` subclass when an exporter needs to see the drawing (the DXF
+        exporter's `LineCollector`)."""
+        ctx = context_type(surface)
         ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         ctx.set_antialias(cairo.ANTIALIAS_DEFAULT)

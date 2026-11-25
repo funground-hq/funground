@@ -1061,10 +1061,11 @@ class Sketch:
     # ------------------------------------------------------------ export
     def save(self, path: str, *, text: str = "live", bleed: float = 0, marks: bool = False,
              dpi: float | None = None) -> None:
-        """Write this frame to a .png, .pdf or .svg file when the frame is complete.
+        """Write this frame to a .png, .pdf, .svg or .dxf file when the frame is complete.
 
         *text* is "live" or "shapes" (contract T20): how a PDF or SVG holds its letters. *bleed* and
-        *marks* make a PDF print-ready (contract D2). *dpi* sets a PNG's resolution (contract D3)."""
+        *marks* make a PDF print-ready (contract D2). *dpi* sets a PNG's resolution (contract D3). A .dxf holds the lines
+        only, for a laser cutter (contract D6)."""
         import os
 
         from .export import check_dpi, check_png_size, check_text_mode, format_of
@@ -1077,7 +1078,7 @@ class Sketch:
             raise ValueError(f"f.save({path!r}): bleed and marks are for a PDF, which has a trim size to cut to. "
                              "Save a .pdf for the printer. For a PNG, dpi= sets the resolution.")
         if dpi is not None and kind != ".png":
-            raise ValueError(f"f.save({path!r}): dpi is for a PNG. A PDF or SVG is vector: it has no resolution "
+            raise ValueError(f"f.save({path!r}): dpi is for a PNG. A PDF, SVG or DXF is vector: it has no resolution "
                              "and prints sharp at any size. Save a .png to choose a resolution.")
         from .export.motion import MOTION_FORMATS
 
