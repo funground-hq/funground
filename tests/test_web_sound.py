@@ -259,10 +259,25 @@ def _largest_difference(path: str) -> int:
 def test_a_file_at_another_rate_gives_the_desktops_samples(tmp_path, rate, channels, count):
     """The desktop is the reference (W1). If an update of pygame-ce changes SDL's filter, this says so, and
     analysis.resample_file follows it."""
+    path = _wav(tmp_path / "file.wav", rate, channels, _sweep(count, channels))
     if count * RATE < rate:
-        pytest.skip("SDL 2.32 (pygame-ce 2.5.8) frees memory twice when a file shorter than one frame at the mixer's "
-                    "rate is resampled; on Linux this aborts Python")
-    assert _largest_difference(_wav(tmp_path / "file.wav", rate, channels, _sweep(count, channels))) <= 1
+        # Less than one sample at the mixer's rate: SDL 2.32 (pygame-ce 2.5.8) frees memory twice resampling it and
+        # Python aborts on Linux, so sound.load() refuses it before SDL sees it (S-353).
+        with pytest.raises(ValueError, match="too short to play"):
+            sound.load(path)
+        return
+    assert _largest_difference(path) <= 1
+
+
+def test_an_empty_wav_is_too_short_to_play(tmp_path):
+    with pytest.raises(ValueError, match="too short to play"):
+        sound.load(_wav(tmp_path / "empty.wav", 16000, 1, []))
+
+
+def test_a_page_refuses_a_too_short_sound_as_the_desktop_does(host, tmp_path):
+    with pytest.raises(ValueError, match="too short to play"):
+        sound.load(_wav(tmp_path / "tiny.wav", 96000, 1, [100]))
+    assert not host.loaded()
 
 
 def test_the_recording_that_found_the_difference_loads_the_same():
