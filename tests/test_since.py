@@ -83,7 +83,7 @@ def test_the_later_option_word_exists():
 
 
 def test_the_api_reference_and_llms_say_so():
-    api = read(ROOT / "docs" / "reference" / "API.md")
+    api = "\n".join(read(page) for page in sorted((ROOT / "docs" / "reference" / "api").glob("*.md")))
     for anchor in ("cls-Camera", "cls-Picture-remove_color"):
         section = api.split(f'<a id="{anchor}"></a>')[1].split("<a id=")[0]
         assert since.api_badge("0.2") in section.split("```")[0]          # the badge, before the signature
