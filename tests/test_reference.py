@@ -7,7 +7,9 @@ from them by tools/make_reference_images.py.
 """
 from __future__ import annotations
 
+import ast
 import importlib.util
+import inspect
 import re
 import struct
 from pathlib import Path
@@ -50,6 +52,54 @@ def test_every_public_name_is_documented(reference_text):
     assert not missing, f"names in funground._PUBLIC_NAMES absent from the Quick Reference: {missing}"
     # The reference must state the version it documents (follows S-070 / releases).
     assert funground.__version__ in reference_text and "f.__version__" in reference_text
+
+
+def test_every_version_string_is_the_current_one(reference_text):
+    """A release changes the version in one place; a version written elsewhere goes stale (S-352: rc1 shipped a
+    sentence saying ``"0.1.0"``). Only the history table at the end may name older versions."""
+    current = reference_text.split("## What changed since", 1)[0]
+    versions = set(re.findall(r"\b\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?\b", current))
+    assert versions == {funground.__version__}, f"stale versions in the Quick Reference: {versions - {funground.__version__}}"
+
+
+def _row_calls(reference_text):
+    """Every ``f.name(...)`` call in the code cells of the reference's table rows, as (line, call)."""
+    for number, line in enumerate(reference_text.splitlines(), 1):
+        if not line.startswith("| `"):
+            continue
+        for code in re.findall(r"`([^`]+)`", line):
+            try:
+                tree = ast.parse(code)
+            except SyntaxError:
+                continue  # prose in back-quotes, or a fragment such as `f.size(...,`
+            for node in ast.walk(tree):
+                if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                        and isinstance(node.func.value, ast.Name) and node.func.value.id == "f"):
+                    yield number, node
+
+
+def test_every_call_in_a_row_matches_its_function(reference_text):
+    """The Quick Reference is written by hand (spike 32 Q4), so its rows can drift from the API: a name renamed or
+    removed, a keyword that no longer exists, too many arguments (S-352)."""
+    problems, checked = [], 0
+    for number, call in _row_calls(reference_text):
+        name = call.func.attr
+        target = getattr(funground, name, None)
+        if target is None:
+            problems.append(f"line {number}: f.{name} does not exist")
+            continue
+        try:
+            signature = inspect.signature(target)
+        except (TypeError, ValueError):
+            continue
+        keywords = {k.arg: None for k in call.keywords if k.arg is not None}
+        try:
+            signature.bind_partial(*[None] * len(call.args), **keywords)
+        except TypeError as error:
+            problems.append(f"line {number}: f.{name}(...): {error}")
+        checked += 1
+    assert checked > 200, f"only {checked} calls checked: has the table format changed?"
+    assert not problems, "\n".join(problems)
 
 
 @pytest.mark.parametrize("sketch", SKETCHES, ids=lambda s: s.name)
