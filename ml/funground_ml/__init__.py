@@ -70,9 +70,23 @@ def pose(source) -> Body | None:
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
-        body = ml.pose(cam)
-        if body:
-            f.line(body.left_wrist.x, body.left_wrist.y, body.right_wrist.x, body.right_wrist.y)
+        import funground as f
+        from funground import camera, ml
+
+        f.size(400, 300)
+        cam = camera.open()
+        cam.start()
+
+        def draw():
+            f.background("black")
+            f.fill("white")
+            body = ml.pose(cam)
+            if body:
+                f.line(body.left_wrist.x, body.left_wrist.y, body.right_wrist.x, body.right_wrist.y)
+            else:
+                f.text("No body seen yet", 20, 40)
+
+        f.run()
 
     Blocks:
         plain: Find a body: head, arms, legs.
@@ -110,9 +124,23 @@ def hand(source) -> Hand | None:
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
-        palm = ml.hand(cam)
-        if palm:
-            f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+        import funground as f
+        from funground import camera, ml
+
+        f.size(400, 300)
+        cam = camera.open()
+        cam.start()
+
+        def draw():
+            f.background("black")
+            f.fill("white")
+            palm = ml.hand(cam)
+            if palm:
+                f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+            else:
+                f.text("No hand seen yet", 20, 40)
+
+        f.run()
 
     Blocks:
         plain: Find a hand and its fingers.
@@ -147,8 +175,23 @@ def person(source):
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
-        f.background("navy")
-        f.image(ml.person(cam), 0, 0)
+        import funground as f
+        from funground import camera, ml
+
+        f.size(400, 300)
+        cam = camera.open()
+        cam.start()
+
+        def draw():
+            f.background("navy")
+            f.fill("white")
+            cutout = ml.person(cam)
+            if cutout:
+                f.image(cutout, 0, 0)
+            else:
+                f.text("No person seen yet", 20, 40)
+
+        f.run()
 
     Blocks:
         plain: Cut the person out of the picture.
@@ -190,11 +233,20 @@ def words(source) -> Words | None:
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
+        import funground as f
+        from funground import ml, sound
+
+        f.size(400, 300)
         mic = sound.microphone()
         mic.start()
-        heard = ml.words(mic)
-        if heard:
-            f.text(heard.text, 20, 100)
+
+        def draw():
+            f.background("white")
+            f.fill("black")
+            heard = ml.words(mic)
+            f.text(heard.text if heard else "Listening...", 20, 100)
+
+        f.run()
 
     Blocks:
         plain: Turn speech from the microphone into words.
@@ -238,11 +290,20 @@ def sound(source) -> Heard | None:
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
+        import funground as f
+        from funground import ml, sound
+
+        f.size(400, 300)
         mic = sound.microphone()
         mic.start()
-        heard = ml.sound(mic)
-        if heard:
-            f.text(heard.name, 20, 100)
+
+        def draw():
+            f.background("white")
+            f.fill("black")
+            heard = ml.sound(mic)
+            f.text(heard.name if heard else "Listening...", 20, 100)
+
+        f.run()
 
     Blocks:
         plain: Say what sound the microphone hears.
@@ -290,8 +351,21 @@ def teach(name, source=None, model=None):
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
-        if f.key_down("u"):
-            ml.teach("thumbs up", cam)
+        import funground as f
+        from funground import camera, ml
+
+        f.size(400, 300)
+        cam = camera.open()
+        cam.start()
+
+        def draw():
+            f.background("white")
+            f.fill("black")
+            f.text("Hold the u key to teach thumbs up", 20, 40)
+            if f.key_down("u") and cam.is_ready():
+                ml.teach("thumbs up", cam)
+
+        f.run()
 
     Blocks:
         plain: Show the computer a picture and give it a name.
@@ -336,9 +410,20 @@ def guess(source, k=1) -> Guess | None:
         ConnectionError: if the model has to be downloaded and there is no connection.
 
     Example:
-        answer = ml.guess(cam)
-        if answer:
-            f.text(answer.name, 20, 100)
+        import funground as f
+        from funground import camera, ml
+
+        f.size(400, 300)
+        cam = camera.open()
+        cam.start()
+
+        def draw():
+            f.background("white")
+            f.fill("black")
+            answer = ml.guess(cam)
+            f.text(answer.name if answer else "Teach me something first", 20, 100)
+
+        f.run()
 
     Blocks:
         plain: Say what the camera or picture shows, using what you taught.

@@ -211,9 +211,22 @@ class Camera:
     nothing and is never ready.
 
     Example:
+        import funground as f
+        from funground import camera
+
+        f.size(400, 300)
         cam = camera.open()
         cam.start()
-        f.image(cam, 0, 0)
+
+        def draw():
+            f.background("black")
+            if cam.is_ready():
+                f.image(cam, 0, 0)
+            else:
+                f.fill("white")
+                f.text("Waiting for the camera", 20, 40)
+
+        f.run()
 
     See also: open, names, Clip, image
     """
@@ -243,6 +256,10 @@ class Camera:
         """The width of every frame, in pixels: the size asked in start(), or 640 before that.
 
         Example:
+            from funground import camera
+
+            cam = camera.open()
+            cam.start()
             print(cam.width, cam.height)
 
         See also: height, start
@@ -254,6 +271,10 @@ class Camera:
         """The height of every frame, in pixels: the size asked in start(), or 480 before that.
 
         Example:
+            from funground import camera
+
+            cam = camera.open()
+            cam.start()
             print(cam.width, cam.height)
 
         See also: width, start
@@ -278,8 +299,11 @@ class Camera:
             RuntimeError: if the camera is busy, or the computer will not let funground use it.
 
         Example:
+            from funground import camera
+
             cam = camera.open()
-            cam.start(320, 240)
+            cam.start(320, 240)    # ask for a size
+            print(cam.is_ready())
 
         See also: stop, is_ready, picture
         """
@@ -304,7 +328,12 @@ class Camera:
         f.image(cam) draws nothing, until you call start() again. funground calls it when a sketch ends.
 
         Example:
-            cam.stop()
+            from funground import camera
+
+            cam = camera.open()
+            cam.start()
+            cam.stop()    # the light goes off
+            print(cam.is_ready())
 
         See also: start, record
         """
@@ -328,8 +357,20 @@ class Camera:
             refuse permission, and always with FUNGROUND_HEADLESS=1.
 
         Example:
-            if not cam.is_ready():
-                f.text("Waiting for the camera", 20, 40)
+            import funground as f
+            from funground import camera
+
+            f.size(400, 300)
+            cam = camera.open()
+            cam.start()
+
+            def draw():
+                f.background("white")
+                f.fill("black")
+                if not cam.is_ready():
+                    f.text("Waiting for the camera", 20, 40)
+
+            f.run()
 
         See also: start, picture
         """
@@ -378,8 +419,17 @@ class Camera:
             a new Picture, as wide and high as the camera's frames.
 
         Example:
-            shot = cam.picture()
-            colour = shot.get(100, 100)
+            import funground as f
+            from funground import camera
+
+            f.size(400, 300)
+            f.background("white")
+            cam = camera.open()
+            cam.start()
+            if cam.is_ready():
+                shot = cam.picture()    # a still copy
+                f.fill(shot.get(100, 100))    # the colour of one pixel
+            f.circle(200, 150, 160)
 
         See also: save, is_ready, image
         """
@@ -400,7 +450,16 @@ class Camera:
             RuntimeError: for a .jpg, if Pillow is not installed.
 
         Example:
-            cam.save("me.png")
+            import funground as f
+            from funground import camera
+
+            f.size(400, 300)
+            f.background("white")
+            cam = camera.open()
+            cam.start()
+            f.circle(200, 150, 160)
+            if cam.is_ready():
+                cam.save("me.png")    # writes a photo
 
         See also: picture, record
         """
@@ -439,9 +498,24 @@ class Camera:
             RuntimeError: if the camera is not started.
 
         Example:
-            clip = cam.record(3)
-            # later, when clip.done is True:
-            clip.save("me.gif")
+            import funground as f
+            from funground import camera
+
+            f.size(400, 300)
+            cam = camera.open()
+            cam.start()
+            clip = cam.record(3)    # keep three seconds
+
+            def draw():
+                f.background("white")
+                f.fill("black")
+                if clip.done:
+                    clip.save("me.gif")
+                    f.text("Saved me.gif", 20, 40)
+                else:
+                    f.text("Recording...", 20, 40)
+
+            f.run()
 
         See also: Clip, stop, save
         """
@@ -488,9 +562,19 @@ class Clip:
     an animated GIF (or an MP4 on a computer with the video extra). Nothing is written to a file until you save.
 
     Example:
-        clip = cam.record(2)
-        if clip.done:
-            clip.save("me.gif")
+        import funground as f
+        from funground import camera
+
+        f.size(400, 300)
+        clip = camera.load_clip("take.gif")    # a file next to your sketch
+
+        def draw():
+            f.background("white")
+            f.image(clip.frame(f.frame_count % len(clip)), 0, 0)
+            if clip.done:
+                clip.save("copy.gif")
+
+        f.run()
 
     See also: Camera, record
     """
@@ -510,7 +594,10 @@ class Clip:
         """How many frames a second the clip plays: the sketch's frame rate when it was recorded.
 
         Example:
-            print(clip.fps)
+            from funground import camera
+
+            clip = camera.load_clip("take.gif")
+            print(clip.fps)    # frames a second
 
         See also: done
         """
@@ -524,8 +611,15 @@ class Clip:
         len(clip) to see how many frames it holds.
 
         Example:
+            import funground as f
+            from funground import camera
+
+            f.size(400, 300)
+            f.background("white")
+            clip = camera.load_clip("take.gif")
+            f.circle(200, 150, 160)
             if clip.done:
-                clip.save("me.gif")
+                clip.save("copy.gif")
 
         See also: save
         """
@@ -541,10 +635,12 @@ class Clip:
         you press again to stop: record the longest clip you allow, and stop it when the button is pressed.
 
         Example:
-            clip = cam.record(10)
-            # later, when the button is pressed again:
-            clip.stop()
-            clip.save("take.gif")
+            from funground import camera
+
+            clip = camera.load_clip("take.gif")
+            clip.stop()    # no more frames are added
+            clip.save("take_copy.gif")
+            print(len(clip))
 
         See also: done, save, record
         """
@@ -557,7 +653,11 @@ class Clip:
         clip that is done does nothing.
 
         Example:
+            from funground import camera
+
+            clip = camera.load_clip("take.gif")
             clip.pause()
+            print(clip.is_paused())    # True
 
         See also: resume, is_paused, stop
         """
@@ -567,7 +667,12 @@ class Clip:
         """Go on recording after pause().
 
         Example:
+            from funground import camera
+
+            clip = camera.load_clip("take.gif")
+            clip.pause()
             clip.resume()
+            print(clip.is_paused())    # False
 
         See also: pause, is_paused
         """
@@ -580,7 +685,11 @@ class Clip:
             True after pause() until resume(), otherwise False.
 
         Example:
+            from funground import camera
+
+            clip = camera.load_clip("take.gif")
             label = "Resume" if clip.is_paused() else "Pause"
+            print(label)
 
         See also: pause, resume, done
         """
@@ -603,8 +712,15 @@ class Clip:
             IndexError: if there is no frame i.
 
         Example:
+            import funground as f
+            from funground import camera
+
+            f.size(400, 300)
+            clip = camera.load_clip("take.gif")
             first = clip.frame(0)
-            last = clip.frame(-1)
+            last = clip.frame(-1)    # -1 is the last one
+            f.image(first, 0, 0, 200, 150)
+            f.image(last, 200, 150, 200, 150)
 
         See also: save, done
         """
@@ -634,7 +750,11 @@ class Clip:
             RuntimeError: if the computer has nothing to write that type with.
 
         Example:
-            clip.save("me.gif")
+            from funground import camera
+
+            clip = camera.load_clip("take.gif")
+            clip.save("copy.gif")    # writes a new file
+            print(len(clip))
 
         See also: frame, done
         """

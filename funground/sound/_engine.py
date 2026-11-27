@@ -201,9 +201,18 @@ class _Analysis:
             a number from 0 to 1.
 
         Example:
-            snd = sound.load("song.wav")   # your own file
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
+            snd = sound.melody("C4 E4 G4 C5", tempo=120)
             snd.loop()
-            f.circle(200, 200, 50 + 300 * snd.level())
+
+            def draw():
+                f.background("white")
+                f.circle(200, 150, 60 + 200 * snd.level())    # bigger when it is louder
+
+            f.run()
 
         See also: spectrum, pitch, is_onset
         """
@@ -233,10 +242,20 @@ class _Analysis:
             ValueError: if bands is not a whole number from 1 to 256.
 
         Example:
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
             snd = sound.tone(220, 2)
             snd.play()
-            for i, strength in enumerate(snd.spectrum(16)):
-                f.rect(20 + i * 24, 380, 20, -300 * strength)
+
+            def draw():
+                f.background("white")
+                f.fill("black")
+                for i, strength in enumerate(snd.spectrum(16)):
+                    f.rect(20 + i * 24, 280, 20, -3 - 250 * strength)    # one bar for each band
+
+            f.run()
 
         See also: level, pitch, chroma
         """
@@ -294,11 +313,20 @@ class _Analysis:
             the frequency in hertz, or None.
 
         Example:
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
             mic = sound.microphone()
             mic.start()
-            hz = mic.pitch()
-            if hz:
-                f.text(sound.frequency_to_note(hz), 20, 40)
+
+            def draw():
+                f.background("white")
+                f.fill("black")
+                hz = mic.pitch()    # the pitch heard now, or None
+                f.text(sound.frequency_to_note(hz) if hz else "-", 20, 40)
+
+            f.run()
 
         See also: chroma, chord, level
         """
@@ -320,8 +348,22 @@ class _Analysis:
             True in the frame where a new note or hit begins, otherwise False.
 
         Example:
-            if song.is_onset():
-                f.background("white")
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
+            song = sound.melody("C4 E4 G4 C5", tempo=120)
+            song.play()
+
+            def draw():
+                f.background("black")
+                f.fill("white")
+                if song.is_onset():    # a new note has just started
+                    f.background("white")
+                    f.fill("black")
+                f.circle(200, 150, 100)
+
+            f.run()
 
         See also: onsets, level
         """
@@ -358,9 +400,21 @@ class _Analysis:
             a list of 12 numbers from 0 to 1.
 
         Example:
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
+            song = sound.melody("C4 E4 G4 C5", tempo=120)
+            song.play()
             notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-            for i, strength in enumerate(song.chroma()):
-                f.text(notes[i], 20 + i * 30, 380 - 200 * strength)
+
+            def draw():
+                f.background("white")
+                f.fill("black")
+                for i, strength in enumerate(song.chroma()):
+                    f.text(notes[i], 20 + i * 30, 250 - 150 * strength)    # higher when stronger
+
+            f.run()
 
         See also: chord, pitch, key
         """
@@ -384,7 +438,19 @@ class _Analysis:
             the chord name, or None when no chord stands out.
 
         Example:
-            f.text(song.chord() or "-", 150, 100)
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
+            song = sound.mix(sound.note("C4", 3), sound.note("E4", 3), sound.note("G4", 3))
+            song.play()
+
+            def draw():
+                f.background("white")
+                f.fill("black")
+                f.text(song.chord() or "-", 150, 100)    # the chord now sounding
+
+            f.run()
 
         See also: chroma, key, chord_notes
         """
@@ -415,7 +481,10 @@ class _Analysis:
             the frequency of Sa in hertz, or None when too little had a clear pitch.
 
         Example:
-            sa = recording.tonic()
+            from funground import sound
+
+            song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+            sa = song.tonic()    # a guess at the starting note, in hertz
             if sa:
                 print(sound.frequency_to_note(sa))
 
@@ -439,7 +508,10 @@ class _Analysis:
             a list of 12 numbers, the first for S and the last for N.
 
         Example:
-            hist = recording.swara_histogram("D4")
+            from funground import sangeet, sound
+
+            song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+            hist = song.swara_histogram("D4")    # how much of the song is on each swara
             print(sangeet.match_ragas(hist)[0])
 
         See also: tonic, match_ragas
@@ -466,9 +538,18 @@ class Sound(_Analysis):
     Methods that make something new (reverb) give you a new sound and leave this one alone.
 
     Example:
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
         beep = sound.tone(440, 1)
         beep.play()
-        f.circle(200, 200, 50 + 300 * beep.level())
+
+        def draw():
+            f.background("white")
+            f.circle(200, 150, 60 + 200 * beep.level())    # bigger when it is louder
+
+        f.run()
 
     See also: load_sound, create_sound, tone, mix, Microphone
     """
@@ -533,9 +614,12 @@ class Sound(_Analysis):
             ValueError: if position is not a number from -1 to 1.
 
         Example:
+            from funground import sound
+
             snd = sound.tone(440, 1)
-            snd.pan(-1)     # left speaker only
+            snd.pan(-1)    # left speaker only
             snd.play()
+            print(snd.duration())
 
         See also: set_volume, play
         """
@@ -566,8 +650,11 @@ class Sound(_Analysis):
         looping stops by itself at the end.
 
         Example:
+            from funground import sound
+
             beep = sound.tone(440, 1)
             beep.play()
+            print(beep.is_playing())
 
         See also: loop, pause, stop, is_playing
         """
@@ -577,8 +664,11 @@ class Sound(_Analysis):
         """Play the sound over and over, until you call stop() or pause().
 
         Example:
+            from funground import sound
+
             drone = sound.drone("D3", 8)
-            drone.loop()
+            drone.loop()    # plays again and again
+            print(drone.is_playing())
 
         See also: play, stop, pause
         """
@@ -588,9 +678,12 @@ class Sound(_Analysis):
         """Stop the sound and go back to its start.
 
         Example:
+            from funground import sound
+
             snd = sound.tone(440, 5)
             snd.play()
             snd.stop()
+            print(snd.is_playing())    # False
 
         See also: pause, play
         """
@@ -605,10 +698,14 @@ class Sound(_Analysis):
         Nothing happens if the sound is not playing.
 
         Example:
+            from funground import sound
+
             snd = sound.tone(440, 5)
             snd.play()
             snd.pause()
-            snd.play()     # carries on
+            print(snd.is_playing())    # False
+            snd.play()    # carries on from where it paused
+            print(snd.is_playing())    # True
 
         See also: play, stop, current_time
         """
@@ -633,9 +730,12 @@ class Sound(_Analysis):
             ValueError: if volume is not a number from 0 to 1.
 
         Example:
+            from funground import sound
+
             snd = sound.tone(440, 1)
-            snd.set_volume(0.3)
+            snd.set_volume(0.3)    # 0 is silent, 1 is full
             snd.play()
+            print(snd.get_volume())
 
         See also: get_volume, pan
         """
@@ -652,9 +752,11 @@ class Sound(_Analysis):
             a number from 0 to 1. It is 1 until you change it.
 
         Example:
+            from funground import sound
+
             snd = sound.tone(440, 1)
             snd.set_volume(0.5)
-            print(snd.get_volume())
+            print(snd.get_volume())    # 0.5
 
         See also: set_volume
         """
@@ -669,8 +771,19 @@ class Sound(_Analysis):
             True while the sound is playing, otherwise False.
 
         Example:
-            if not song.is_playing():
-                song.play()
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
+            song = sound.tone(440, 1)
+
+            def draw():
+                f.background("white")
+                if not song.is_playing():
+                    song.play()    # start it again when it ends
+                f.circle(200, 150, 100)
+
+            f.run()
 
         See also: play, pause, stop
         """
@@ -684,8 +797,10 @@ class Sound(_Analysis):
             the length in seconds.
 
         Example:
+            from funground import sound
+
             snd = sound.tone(440, 2)
-            print(snd.duration())     # 2.0 or a little more
+            print(snd.duration())    # 2.0 or a little more
 
         See also: current_time
         """
@@ -700,9 +815,18 @@ class Sound(_Analysis):
             the time in seconds from the start of the sound.
 
         Example:
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
             snd = sound.melody("C4 E4 G4")
             snd.loop()
-            f.rect(0, 190, 400 * snd.current_time() / snd.duration(), 20)
+
+            def draw():
+                f.background("white")
+                f.rect(0, 140, 400 * snd.current_time() / snd.duration(), 20)    # a bar that grows
+
+            f.run()
 
         See also: duration, pause
         """
@@ -756,8 +880,10 @@ class Sound(_Analysis):
             a list of times in seconds from the start, earliest first.
 
         Example:
+            from funground import sound
+
             song = sound.melody("C4 E4 G4 C5")
-            print(song.onsets())
+            print(song.onsets())    # the time each note starts
 
         See also: is_onset, tempo, beats
         """
@@ -772,8 +898,10 @@ class Sound(_Analysis):
             the speed in beats a minute, from 60 to 200, or None when there is no clear pulse.
 
         Example:
+            from funground import sound
+
             song = sound.melody("C4 E4 G4 E4 A3 C4 E4 C4", tempo=100, wave="triangle")
-            print(song.tempo())
+            print(song.tempo())    # beats a minute, near 100
 
         See also: beats, onsets
         """
@@ -788,9 +916,10 @@ class Sound(_Analysis):
             a list of times in seconds from the start, or an empty list when there is no clear pulse.
 
         Example:
+            from funground import sound
+
             song = sound.melody("C4 E4 G4 E4 A3 C4 E4 C4", tempo=100, wave="triangle")
-            beats = song.beats()
-            song.play()
+            print(song.beats())    # the time of each beat, in seconds
 
         See also: tempo, onsets, is_onset
         """
@@ -805,6 +934,8 @@ class Sound(_Analysis):
             a name like "G major" or "E minor", or None when no key stands out.
 
         Example:
+            from funground import sound
+
             song = sound.melody("C4 E4 G4 C5 G4 E4 C4")
             print(song.key())
 
@@ -870,9 +1001,14 @@ class Sound(_Analysis):
             a list of numbers from -1 to 1.
 
         Example:
+            import funground as f
+            from funground import sound
+
+            f.size(400, 300)
+            f.background("white")
             wave = sound.tone(220, 1).samples()
             for x in range(399):
-                f.line(x, 100 - 80 * wave[x * 4], x + 1, 100 - 80 * wave[x * 4 + 4])
+                f.line(x, 150 - 80 * wave[x * 4], x + 1, 150 - 80 * wave[x * 4 + 4])
 
         See also: create_sound, save
         """
@@ -913,9 +1049,12 @@ class Sound(_Analysis):
             ValueError: if amount is not a number from 0 to 1.
 
         Example:
+            from funground import sound
+
             dry = sound.pluck("G3", 1.5)
-            wet = dry.reverb(0.5)
+            wet = dry.reverb(0.5)    # a copy with an echo
             wet.play()
+            print(dry.duration(), wet.duration())
 
         See also: mix, sequence
         """
@@ -936,7 +1075,11 @@ class Sound(_Analysis):
             ValueError: if path is empty or not text, or the file cannot be written.
 
         Example:
-            sound.melody("C4 E4 G4").save("tune.wav")    # writes a new file
+            from funground import sound
+
+            tune = sound.melody("C4 E4 G4")
+            tune.save("tune.wav")    # writes a new file
+            print(tune.duration())
 
         See also: samples, create_sound
         """

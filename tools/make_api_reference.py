@@ -1188,10 +1188,43 @@ def colors_class_text() -> str:
              '    Write whichever you like: ``f.fill(f.COLORS.TOMATO)`` and ``f.fill("tomato")`` do the same. After',
              "    ``from funground import *`` write ``COLORS.TOMATO``. The list is fixed: you cannot add to it or change",
              "    it. Every name is written in capitals, so the colour ``antiquewhite1`` is ``ANTIQUEWHITE1``.",
-             "", "    Example:", "        f.fill(f.COLORS.TOMATO)", "", "    See also: fill, background, stroke, CONSTANTS",
+             "", "    Example:", "        import funground as f", "", "        f.size(400, 300)",
+             "        f.background(\"white\")", "        f.fill(f.COLORS.TOMATO)", "        f.circle(200, 150, 160)", "",
+             "    See also: fill, background, stroke, CONSTANTS",
              '    """', ""]
     lines += [f'    {name.upper()}: Final = "{name}"' for name in sorted(_colornames.NAMED_COLORS)]
     return "\n".join(lines) + "\n"
+
+
+def reference_examples() -> list[tuple[str, str, str]]:
+    """Every Example of the reference, as (owner, section, code), in the order the page shows them (S-349).
+
+    tests/test_reference_examples.py runs each one. The owner is the name a learner looks up: "f.circle", "sound.load",
+    "Vector.add". A name without a docstring Example is left out."""
+    out: list[tuple[str, str, str]] = []
+
+    def add(owner: str, section: str, doc) -> None:
+        code = parse_doc(doc)["Example"]
+        if code:
+            out.append((owner, section, code))
+
+    for title, names in GROUPS.items():
+        for name in names:
+            obj = getattr(f, name)
+            if name in NAMESPACE_NAMES or not inspect.isclass(obj):
+                add(f"f.{name}", title, obj.__doc__)      # a class here is shown under "Classes in detail"
+    for lib, info in LIBRARIES.items():
+        for name in info["names"]:
+            add(f"{lib}.{name}", f"library: {lib}", getattr(info["module"], name).__doc__)
+    live_docs = getattr(_api, "LIVE_DOCS", {})
+    for name in sorted(_api.LIVE_NAMES):
+        add(f"f.{name}", "live values", live_docs.get(name))
+    for name, cls in all_classes():
+        add(name, "classes", cls.__doc__)
+        for mname, member in public_members(cls):
+            doc = member.fget.__doc__ if isinstance(member, property) else member.__doc__
+            add(f"{name}.{mname}", "classes", doc)
+    return out
 
 
 def outputs() -> dict[Path, str]:

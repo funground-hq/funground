@@ -26,6 +26,8 @@ class Run:
     field that is None was not given, so it follows the drawing state when the text is drawn.
 
     Example:
+        import funground as f
+
         line = f.FormattedString().append("Hello ", size=40).append("world", style="bold")
         for run in line.runs:
             print(run.text, run.size)
@@ -101,6 +103,11 @@ class FormattedString:
     strings (or a formatted string and an ordinary string) into a new one.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
         line = f.FormattedString()
         line.append("big ", size=60, color="tomato")
         line.append("and small", size=20)
@@ -147,8 +154,14 @@ class FormattedString:
             ValueError: if size is 0 or less, or style is not one of the four.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.fill("black")
             line = f.FormattedString()
             line.append("Hello ", size=40).append("world", style="bold", color="navy")
+            f.text(line, 20, 100)
 
         See also: runs, text
         """
@@ -222,6 +235,8 @@ class FormattedString:
             a tuple of Run objects.
 
         Example:
+            import funground as f
+
             line = f.FormattedString().append("a").append("b", size=30)
             print(len(line.runs))    # 2
 

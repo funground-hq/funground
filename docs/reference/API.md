@@ -66,7 +66,12 @@ Call it once, at the start of setup(). In an animated sketch it opens the window
 - `ValueError`: the width, height or fps is 0 or less, a page name has a height, the name is unknown, a margin is negative, or the margins leave no room.
 
 ```py
-f.size("A4", margin=f.mm(15))
+import funground as f
+
+f.size("A4", margin=f.mm(15))    # a sheet of paper with a 15 mm margin
+f.background("white")
+c = f.ground.content
+f.rect(c.left, c.top, c.width, c.height)
 ```
 
 See also: [`ground`](#fn-ground), [`grid`](#fn-grid), [`run`](#fn-run), [`resize_canvas`](#fn-resize_canvas), [`full_screen`](#fn-full_screen), [`page_size`](#fn-page_size).
@@ -87,7 +92,17 @@ f.width and f.height follow the new size.
 | `width`, `height` | the new size in pixels. |
 
 ```py
-f.resize_canvas(800, 600)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    if f.frame_count == 3:
+        f.resize_canvas(200, 150)    # f.width and f.height follow
+    f.circle(f.width / 2, f.height / 2, f.height * 0.8)
+
+f.run()
 ```
 
 See also: [`size`](#fn-size), [`full_screen`](#fn-full_screen).
@@ -104,8 +119,17 @@ Fill the whole screen with the canvas.
 Use it instead of size(), in setup(). f.width and f.height become the screen's size. Escape still ends the sketch. In a script it makes the canvas the screen's size, and show() then shows it full screen.
 
 ```py
+import funground as f
+
 def setup():
-    f.full_screen()
+    f.full_screen()    # used instead of f.size()
+
+def draw():
+    f.background("navy")
+    f.fill("gold")
+    f.circle(f.width / 2, f.height / 2, f.height / 2)
+
+f.run()
 ```
 
 See also: [`size`](#fn-size), [`resize_canvas`](#fn-resize_canvas).
@@ -131,7 +155,18 @@ Put it as the last line of your file. It finds the functions called setup() and 
 - `RuntimeError`: f.run() cannot find the file that called it, or the file mixes the script style with run().
 
 ```py
-f.run(max_frames=300)
+import funground as f
+
+f.size(400, 300)
+x = 0
+
+def draw():
+    global x
+    f.background("white")
+    f.circle(x, 150, 40)
+    x = (x + 4) % f.width
+
+f.run(max_frames=300)    # stops by itself after 300 frames
 ```
 
 See also: [`size`](#fn-size), [`stop`](#fn-stop), [`no_loop`](#fn-no_loop).
@@ -159,7 +194,16 @@ Stop calling draw() every frame. The window stays open.
 draw() still runs once at the start, and after redraw(). Use loop() to start again.
 
 ```py
-f.no_loop()
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 100)
+    f.no_loop()    # draw() runs once and then waits
+
+f.run()
 ```
 
 See also: [`loop`](#fn-loop), [`redraw`](#fn-redraw), [`is_looping`](#fn-is_looping).
@@ -176,8 +220,25 @@ Call draw() once more.
 Use it, for example, after a key press when the sketch is not looping.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+count = 1
+
+def setup():
+    f.no_loop()    # draw only when asked
+
+def draw():
+    f.background("white")
+    for i in range(count):
+        f.circle(40 + i * 50, 150, 20)
+
 def key_pressed():
-    f.redraw()
+    global count
+    count += 1
+    f.redraw()    # draw once more now
+
+f.run()
 ```
 
 See also: [`no_loop`](#fn-no_loop), [`loop`](#fn-loop).
@@ -207,7 +268,17 @@ End the sketch after this frame.
 It is the same as stop(). It shadows Python's own exit() only inside funground.
 
 ```py
-f.exit()
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 20, 150, 30)
+    if f.frame_count == 5:
+        f.exit()    # the window closes after this frame
+
+f.run()
 ```
 
 See also: [`stop`](#fn-stop).
@@ -224,8 +295,17 @@ Ask the sketch to stop.
 The sketch ends after the current frame. It is the same as exit().
 
 ```py
-if f.frame_count > 600:
-    f.stop()
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.rect(10, 10, f.frame_count * 3, 40)
+    if f.frame_count > 6:
+        f.stop()    # the sketch ends after this frame
+
+f.run()
 ```
 
 See also: [`exit`](#fn-exit), [`run`](#fn-run), [`no_loop`](#fn-no_loop).
@@ -244,7 +324,16 @@ The number is smoothed over a few frames. It is 0.0 until the second frame.
 **Returns.** A number of frames a second.
 
 ```py
-f.text(round(f.frame_rate()), 10, 10)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text(round(f.frame_rate()), 20, 40)    # frames per second now
+
+f.run()
 ```
 
 See also: [`size`](#fn-size), [`millis`](#fn-millis).
@@ -261,9 +350,12 @@ Open a window on what a script has drawn, and wait until it is closed.
 This is for the script style (a file with no draw()). Call size() first. The window also closes with the Escape key. With a document of several pages, the arrow keys turn the pages. With no window (FUNGROUND_HEADLESS=1) it returns at once.
 
 ```py
+import funground as f
+
 f.size(400, 300)
+f.background("white")
 f.circle(200, 150, 100)
-f.show()
+f.show()    # opens a window on the drawing
 ```
 
 See also: [`size`](#fn-size), [`new_page`](#fn-new_page), [`save`](#fn-save).
@@ -293,7 +385,12 @@ Draw hard, pixel-sharp edges from now on.
 There is no anti-aliasing, which suits pixel art. It is a setting of the sketch, so pop() does not undo it. Use smooth() to go back.
 
 ```py
-f.no_smooth()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_smooth()    # hard edges, no softening
+f.circle(200, 150, 100)
 ```
 
 See also: [`smooth`](#fn-smooth).
@@ -317,8 +414,12 @@ The dot has the stroke colour and is about stroke_width pixels across.
 | `x`, `y` | the position, in pixels. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.stroke_width(6)
-f.point(400, 100)
+f.point(200, 150)
 ```
 
 See also: [`line`](#fn-line), [`stroke`](#fn-stroke), [`stroke_width`](#fn-stroke_width).
@@ -340,7 +441,12 @@ A line uses the stroke only. The fill does not matter.
 | `x2`, `y2` | where the line ends. |
 
 ```py
-f.line(220, 160, 340, 220)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(3)
+f.line(60, 60, 340, 240)
 ```
 
 See also: [`stroke`](#fn-stroke), [`stroke_width`](#fn-stroke_width), [`point`](#fn-point).
@@ -364,8 +470,12 @@ It uses the current fill and stroke. By default (x, y) is the top-left corner. r
 | `radii` | optional corner rounding. Give one number to round all four corners, or four numbers (top-left, top-right, bottom-right, bottom-left). |
 
 ```py
-f.rect(40, 160, 120, 60)
-f.rect(40, 240, 120, 60, 12)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.rect(40, 40, 120, 60)         # square corners
+f.rect(40, 160, 120, 60, 12)    # corners rounded by 12
 ```
 
 See also: [`square`](#fn-square), [`rect_mode`](#fn-rect_mode), [`fill`](#fn-fill), [`stroke`](#fn-stroke).
@@ -388,7 +498,12 @@ It is placed like rect(): by its top-left corner, unless rect_mode() says otherw
 | `radii` | optional corner rounding, as for rect(): one number, or four. |
 
 ```py
-f.square(40, 40, 60, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.square(40, 40, 80)
+f.square(180, 40, 80, 20)    # rounded corners
 ```
 
 See also: [`rect`](#fn-rect), [`rect_mode`](#fn-rect_mode).
@@ -411,7 +526,11 @@ It uses the current fill and stroke. By default (x, y) is the centre. ellipse_mo
 | `height` | the height, in pixels. |
 
 ```py
-f.ellipse(220, 80, 100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.ellipse(200, 150, 200, 100)
 ```
 
 See also: [`circle`](#fn-circle), [`ellipse_mode`](#fn-ellipse_mode), [`arc`](#fn-arc).
@@ -433,7 +552,11 @@ The circle uses the current fill and stroke. By default (x, y) is the centre. el
 | `diameter` | the width across, in pixels. |
 
 ```py
-f.circle(200, 150, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 160)    # the third number is the width across
 ```
 
 See also: [`ellipse`](#fn-ellipse), [`ellipse_mode`](#fn-ellipse_mode), [`fill`](#fn-fill), [`stroke`](#fn-stroke).
@@ -456,7 +579,11 @@ It uses the current fill and stroke.
 | `x3`, `y3` | the third corner. |
 
 ```py
-f.triangle(10, 90, 90, 90, 50, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.triangle(60, 250, 340, 250, 200, 40)
 ```
 
 See also: [`quad`](#fn-quad), [`polygon`](#fn-polygon).
@@ -480,7 +607,11 @@ The corners are joined in the order you give them. It uses the current fill and 
 | `x4`, `y4` | the fourth corner. |
 
 ```py
-f.quad(20, 20, 80, 20, 80, 80, 20, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.quad(60, 60, 340, 90, 300, 240, 100, 260)
 ```
 
 See also: [`triangle`](#fn-triangle), [`polygon`](#fn-polygon).
@@ -505,7 +636,11 @@ It uses the current fill and stroke. The last point is joined back to the first.
 - `ValueError`: an item is not an (x, y) pair, or there are fewer than two points.
 
 ```py
-f.polygon([(0, 0), (50, 20), (20, 60)])
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.polygon([(60, 250), (200, 40), (340, 250), (200, 180)])
 ```
 
 See also: [`triangle`](#fn-triangle), [`quad`](#fn-quad), [`begin_shape`](#fn-begin_shape).
@@ -533,7 +668,12 @@ Angles are in degrees and go clockwise, starting from the right (3 o'clock). If 
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.arc(100, 100, 80, 80, 0, 270, "pie")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("seagreen")
+f.arc(200, 150, 240, 240, 20, 160, "pie")    # a slice, from 20 to 160 degrees
 ```
 
 See also: [`ellipse`](#fn-ellipse), [`ellipse_mode`](#fn-ellipse_mode).
@@ -558,8 +698,12 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.rect_mode("center")
-f.rect(200, 150, 80, 40)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.rect_mode("center")    # x and y now name the middle
+f.rect(200, 150, 160, 80)
 ```
 
 See also: [`rect`](#fn-rect), [`square`](#fn-square), [`ellipse_mode`](#fn-ellipse_mode), [`image_mode`](#fn-image_mode).
@@ -584,8 +728,12 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.ellipse_mode("corner")
-f.ellipse(20, 20, 100, 60)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.ellipse_mode("corner")    # x and y now name the top left corner
+f.ellipse(40, 40, 200, 120)
 ```
 
 See also: [`ellipse`](#fn-ellipse), [`circle`](#fn-circle), [`arc`](#fn-arc), [`rect_mode`](#fn-rect_mode).
@@ -612,7 +760,12 @@ Two control points pull the curve. It is stroked only, never filled.
 | `x2`, `y2` | where the curve ends. |
 
 ```py
-f.bezier(20, 80, 20, 0, 180, 0, 180, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.bezier(40, 240, 40, 40, 360, 40, 360, 240)
 ```
 
 See also: [`curve`](#fn-curve), [`bezier_vertex`](#fn-bezier_vertex), [`bezier_point`](#fn-bezier_point).
@@ -639,8 +792,11 @@ Call it once for x and once for y.
 **Returns.** The coordinate at t.
 
 ```py
-x = f.bezier_point(20, 20, 180, 180, 0.5)
+import funground as f
+
+x = f.bezier_point(20, 20, 180, 180, 0.5)    # halfway along the curve
 y = f.bezier_point(80, 0, 0, 80, 0.5)
+print(x, y)
 ```
 
 See also: [`bezier`](#fn-bezier), [`bezier_tangent`](#fn-bezier_tangent).
@@ -687,7 +843,12 @@ Points 1 and 4 only steer it. It is stroked only, never filled. curve_tightness(
 | `x4`, `y4` | the last steering point. |
 
 ```py
-f.curve(0, 100, 40, 40, 160, 40, 200, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.curve(0, 250, 80, 80, 320, 80, 400, 250)
 ```
 
 See also: [`bezier`](#fn-bezier), [`curve_vertex`](#fn-curve_vertex), [`curve_tightness`](#fn-curve_tightness).
@@ -744,7 +905,13 @@ Set how tight curve_vertex() and curve() curves are.
 | `tightness` | 0 is smooth (the default). 1 gives straight lines. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
 f.curve_tightness(0.5)
+f.curve(0, 250, 80, 80, 320, 80, 400, 250)
 ```
 
 See also: [`curve_vertex`](#fn-curve_vertex), [`curve`](#fn-curve).
@@ -765,10 +932,14 @@ Call vertex() for each corner, then end_shape(). Calling it twice without end_sh
 - `RuntimeError`: a shape is already being built.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.begin_shape()
-f.vertex(100, 20)
-f.vertex(180, 80)
-f.vertex(60, 90)
+f.vertex(200, 40)
+f.vertex(340, 240)
+f.vertex(60, 260)
 f.end_shape(close=True)
 ```
 
@@ -794,7 +965,15 @@ It uses the current fill and stroke. An open shape is only stroked, never filled
 - `RuntimeError`: there is no begin_shape() before it.
 
 ```py
-f.end_shape(close=True)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.begin_shape()
+f.vertex(60, 60)
+f.vertex(340, 80)
+f.vertex(200, 250)
+f.end_shape(close=True)    # joins the last point back to the first
 ```
 
 See also: [`begin_shape`](#fn-begin_shape), [`vertex`](#fn-vertex).
@@ -840,9 +1019,13 @@ It goes from the last point to (x, y). It needs a vertex() before it.
 - `RuntimeError`: there is no begin_shape() or no earlier vertex().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.begin_shape()
-f.vertex(20, 80)
-f.bezier_vertex(20, 0, 180, 0, 180, 80)
+f.vertex(40, 240)
+f.bezier_vertex(40, 40, 360, 40, 360, 240)
 f.end_shape()
 ```
 
@@ -869,7 +1052,14 @@ It goes from the last point to (x, y), pulled by one control point.
 - `RuntimeError`: there is no begin_shape() or no earlier vertex().
 
 ```py
-f.quadratic_vertex(100, 0, 180, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.begin_shape()
+f.vertex(40, 240)
+f.quadratic_vertex(200, 20, 360, 240)
+f.end_shape()
 ```
 
 See also: [`bezier_vertex`](#fn-bezier_vertex), [`curve_vertex`](#fn-curve_vertex).
@@ -890,11 +1080,14 @@ Give at least four in a row. The first and last only steer the curve. curve_tigh
 | `x`, `y` | the point, in pixels. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
 f.begin_shape()
-f.curve_vertex(0, 100)
-f.curve_vertex(40, 40)
-f.curve_vertex(160, 40)
-f.curve_vertex(200, 100)
+for x, y in [(0, 250), (80, 80), (320, 80), (400, 250)]:
+    f.curve_vertex(x, y)
 f.end_shape()
 ```
 
@@ -948,8 +1141,12 @@ It ignores the fill, the stroke, the transform and any clip. Call it near the st
 - `ValueError`: the colour is not understood, or numbers follow a name or gradient.
 
 ```py
-f.background("white")
-f.background(30, 30, 60)
+import funground as f
+
+f.size(400, 300)
+f.background(30, 30, 60)    # red, green, blue
+f.fill("white")
+f.circle(200, 150, 100)
 ```
 
 See also: [`clear`](#fn-clear), [`fill`](#fn-fill), [`color_mode`](#fn-color_mode).
@@ -989,6 +1186,8 @@ You can pass it to fill(), stroke(), background() and so on. It has these parts:
 - `ValueError`: there are no values, or more than four, or the colour is not understood.
 
 ```py
+import funground as f
+
 c = f.color("tomato")
 print(c.red, c.hue)
 ```
@@ -1019,8 +1218,13 @@ It affects colours given as numbers. Names, hex strings and colour objects are n
 - `ValueError`: the mode is unknown, a range is not a number above 0, or exactly two ranges are given.
 
 ```py
-f.color_mode("hsb", 360, 100, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.color_mode("hsb", 360, 100, 100)    # hue, saturation, brightness
 f.fill(200, 80, 90)
+f.circle(200, 150, 160)
 ```
 
 See also: [`color`](#fn-color), [`hsb`](#fn-hsb), [`hsl`](#fn-hsl), [`fill`](#fn-fill).
@@ -1046,7 +1250,12 @@ The ranges are always these, whatever the colour mode is.
 **Returns.** A colour, as from color().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.hsb(200, 80, 90))
+f.circle(200, 150, 160)
 ```
 
 See also: [`hsl`](#fn-hsl), [`color`](#fn-color), [`color_mode`](#fn-color_mode).
@@ -1072,7 +1281,12 @@ The ranges are always these, whatever the colour mode is.
 **Returns.** A colour, as from color().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.hsl(30, 90, 60))
+f.circle(200, 150, 160)
 ```
 
 See also: [`hsb`](#fn-hsb), [`color`](#fn-color), [`color_mode`](#fn-color_mode).
@@ -1103,7 +1317,12 @@ Use it where you want an exact print colour. A PDF you save holds exactly these 
 - `ValueError`: an ink is not a number from 0 to 100, or the alpha is not from 0 to 255.
 
 ```py
-f.fill(f.cmyk(0, 80, 100, 0))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill(f.cmyk(0, 80, 100, 0))    # for print: cyan, magenta, yellow, black
+f.circle(200, 150, 160)
 f.save("poster.pdf")
 ```
 
@@ -1129,7 +1348,12 @@ It mixes red, green, blue and alpha.
 **Returns.** A colour, as from color().
 
 ```py
-f.fill(f.lerp_color("red", "blue", 0.5))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill(f.lerp_color("red", "blue", 0.5))    # halfway between
+f.circle(200, 150, 160)
 ```
 
 See also: [`color`](#fn-color), [`lerp`](#fn-lerp), [`linear_gradient`](#fn-linear_gradient).
@@ -1155,8 +1379,12 @@ Use it like a colour in fill(), stroke() or background().
 **Returns.** A gradient. Give it to fill(), stroke() or background().
 
 ```py
-f.fill(f.linear_gradient(0, 0, 200, 0, ["red", "blue"]))
-f.rect(0, 0, 200, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill(f.linear_gradient(100, 0, 300, 0, ["red", "blue"]))
+f.rect(100, 60, 200, 180)
 ```
 
 See also: [`radial_gradient`](#fn-radial_gradient), [`fill`](#fn-fill), [`lerp_color`](#fn-lerp_color).
@@ -1182,7 +1410,10 @@ The first colour is at the centre. Use it like a colour in fill(), stroke() or b
 **Returns.** A gradient. Give it to fill(), stroke() or background().
 
 ```py
-f.background(f.radial_gradient(320, 200, 300, ["white", "navy"]))
+import funground as f
+
+f.size(400, 300)
+f.background(f.radial_gradient(200, 150, 250, ["white", "navy"]))
 ```
 
 See also: [`linear_gradient`](#fn-linear_gradient), [`fill`](#fn-fill).
@@ -1211,8 +1442,14 @@ It applies to the shapes you draw after the call. The start is white. The choice
 - `ValueError`: the colour is not understood, or numbers follow a name or gradient.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill("gold")
-f.fill(255, 99, 71, 128)
+f.circle(120, 150, 140)
+f.fill(255, 99, 71, 128)    # red, green, blue and see-through
+f.circle(220, 150, 140)
 ```
 
 See also: [`no_fill`](#fn-no_fill), [`stroke`](#fn-stroke), [`color_mode`](#fn-color_mode), [`linear_gradient`](#fn-linear_gradient).
@@ -1229,8 +1466,12 @@ Do not fill shapes drawn after this.
 Only their outlines are drawn. Use fill() to start filling again.
 
 ```py
-f.no_fill()
-f.circle(100, 100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()    # only the outline
+f.circle(200, 150, 160)
 ```
 
 See also: [`fill`](#fn-fill), [`no_stroke`](#fn-no_stroke).
@@ -1256,7 +1497,13 @@ It applies to what you draw after the call. The start is black. The choice is sa
 - `ValueError`: the colour is not understood, or numbers follow a name or gradient.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.stroke("navy")
+f.stroke_width(6)
+f.circle(200, 150, 160)
 ```
 
 See also: [`no_stroke`](#fn-no_stroke), [`stroke_width`](#fn-stroke_width), [`fill`](#fn-fill).
@@ -1273,8 +1520,13 @@ Do not draw outlines or lines after this.
 Use stroke() to start again.
 
 ```py
-f.no_stroke()
-f.circle(100, 100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("tomato")
+f.no_stroke()    # no outline
+f.circle(200, 150, 160)
 ```
 
 See also: [`stroke`](#fn-stroke), [`no_fill`](#fn-no_fill).
@@ -1299,7 +1551,14 @@ The stroke is centred on the edge of the shape: half of it lies outside and half
 - `ValueError`: pixels is less than 1.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(12)
+f.line(60, 100, 340, 100)
 f.stroke_width(3)
+f.line(60, 200, 340, 200)
 ```
 
 See also: [`stroke`](#fn-stroke), [`stroke_cap`](#fn-stroke_cap), [`stroke_join`](#fn-stroke_join), [`stroke_dash`](#fn-stroke_dash).
@@ -1330,7 +1589,13 @@ Choose how the ends of lines look.
 - `ValueError`: the cap is not one of those words.
 
 ```py
-f.stroke_cap("butt")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(30)
+f.stroke_cap("butt")    # flat ends; try "round" or "square"
+f.line(100, 150, 300, 150)
 ```
 
 See also: [`stroke_join`](#fn-stroke_join), [`stroke_width`](#fn-stroke_width).
@@ -1361,7 +1626,14 @@ Choose how corners of outlines look.
 - `ValueError`: the join is not one of those words.
 
 ```py
-f.stroke_join("miter")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(20)
+f.stroke_join("miter")    # sharp corners; try "round" or "bevel"
+f.no_fill()
+f.triangle(80, 240, 320, 240, 200, 50)
 ```
 
 See also: [`miter_limit`](#fn-miter_limit), [`stroke_cap`](#fn-stroke_cap), [`stroke_width`](#fn-stroke_width).
@@ -1386,7 +1658,14 @@ Past that limit the corner is cut off (bevelled). It matters only when stroke_jo
 - `ValueError`: limit is less than 1.
 
 ```py
-f.miter_limit(4)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(14)
+f.miter_limit(4)    # very sharp corners are cut off
+f.no_fill()
+f.triangle(80, 240, 320, 240, 200, 50)
 ```
 
 See also: [`stroke_join`](#fn-stroke_join).
@@ -1412,8 +1691,13 @@ Use no_dash() for solid lines again.
 - `ValueError`: the pattern is empty, has a negative length, or is all zeros.
 
 ```py
-f.stroke_dash([12, 4])
-f.line(20, 50, 300, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(4)
+f.stroke_dash([12, 4])    # 12 pixels drawn, 4 left out
+f.line(40, 150, 360, 150)
 ```
 
 See also: [`no_dash`](#fn-no_dash), [`stroke_width`](#fn-stroke_width).
@@ -1451,7 +1735,13 @@ Stop it with no_shadow(). The choice is saved by push() and brought back by pop(
 - `ValueError`: blur is negative.
 
 ```py
-f.shadow(4, 6, blur=8)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.shadow(4, 6, blur=8)    # across, down, softness
+f.fill("tomato")
+f.circle(200, 150, 140)
 ```
 
 See also: [`no_shadow`](#fn-no_shadow), [`opacity`](#fn-opacity).
@@ -1487,7 +1777,14 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: amount is not a number from 0 to 255.
 
 ```py
-f.opacity(128)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("navy")
+f.circle(150, 150, 140)
+f.opacity(128)    # from here on, half see-through
+f.circle(250, 150, 140)
 ```
 
 See also: [`blend_mode`](#fn-blend_mode), [`fill`](#fn-fill), [`tint`](#fn-tint).
@@ -1534,7 +1831,15 @@ Choose how what you draw next mixes with what is already there.
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.blend_mode("multiply")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("cyan")
+f.circle(150, 150, 140)
+f.blend_mode("multiply")    # overlaps get darker
+f.fill("yellow")
+f.circle(250, 150, 140)
 ```
 
 See also: [`opacity`](#fn-opacity), [`tint`](#fn-tint), [`erase`](#fn-erase).
@@ -1560,8 +1865,12 @@ Colours, gradients, tint, blend mode, opacity and shadow are ignored. Use it to 
 - `ValueError`: a strength is not a number from 0 to 255.
 
 ```py
-f.erase()
-f.circle(50, 50, 40)
+import funground as f
+
+f.size(400, 300)
+f.background("tomato")
+f.erase()    # drawing now rubs out
+f.circle(200, 150, 140)
 f.no_erase()
 ```
 
@@ -1595,7 +1904,11 @@ Red, green and blue of each pixel are multiplied by the tint's, and the alpha is
 | `more` | extra numbers, as for fill(). tint(255, 128) draws pictures half see-through. |
 
 ```py
-f.tint("gold")
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")
+f.tint("gold")    # colours the picture
 f.image(photo, 0, 0)
 ```
 
@@ -1633,9 +1946,13 @@ By default (x, y) is the top-left corner of the text; text_align() can change th
 | `color` | a colour for this text only, in any form that fill() takes. The default None uses the fill. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill("black")
-f.text("Hello", 30, 40)
-f.text(f.frame_count, 30, 80, color="navy")
+f.text("Hello", 30, 60)
+f.text(f.frame_count, 30, 120, color="navy")
 ```
 
 See also: [`text_size`](#fn-text_size), [`text_align`](#fn-text_align), [`text_width`](#fn-text_width), [`text_box`](#fn-text_box), [`text_font`](#fn-text_font), [`FormattedString`](#cls-FormattedString).
@@ -1681,6 +1998,11 @@ The default is left and top. The choice is saved by push() and brought back by p
 - `ValueError`: a word is not one of those.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 f.text_align("center", "center")
 f.text("Middle", f.width / 2, f.height / 2)
 ```
@@ -1733,7 +2055,13 @@ It matters when a message has several lines, and in text_box().
 - `ValueError`: leading is negative.
 
 ```py
-f.text_leading(30)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_leading(40)    # 40 pixels from one line to the next
+f.text("one\ntwo\nthree", 40, 60)
 ```
 
 See also: [`text_size`](#fn-text_size), [`text`](#fn-text), [`text_box`](#fn-text_box).
@@ -1766,7 +2094,13 @@ With f.text_align("justify") each line is stretched to the width of the box, exc
 - `ValueError`: the width is not above 0, or the height is negative.
 
 ```py
-rest = f.text_box("A long story that wraps inside a box.", 20, 60, 280, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+rest = f.text_box("A long story that wraps inside a box.", 40, 60, 200, 100)
+print(repr(rest))    # the words that did not fit, if any
 ```
 
 See also: [`text`](#fn-text), [`text_align`](#fn-text_align), [`text_width`](#fn-text_width), [`text_leading`](#fn-text_leading), [`FormattedString`](#cls-FormattedString).
@@ -1790,7 +2124,13 @@ It is set with the current font, style, size, alignment and leading, just like t
 **Returns.** A path (like f.path()). Draw it with draw_path(), or use union(), intersection(), expand_stroke() and so on.
 
 ```py
-f.draw_path(f.text_path("Hi", 20, 20))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("navy")
+f.text_size(120)
+f.draw_path(f.text_path("Hi", 60, 180))
 ```
 
 See also: [`text`](#fn-text), [`text_to_points`](#fn-text_to_points), [`draw_path`](#fn-draw_path), [`clip`](#fn-clip).
@@ -1820,8 +2160,14 @@ It draws nothing. Each outline starts at its first point, and curves are measure
 - `TypeError`: spacing is not a number.
 
 ```py
-for x, y in f.text_to_points("hi", 20, 20, 6):
-    f.circle(x, y, 3)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("tomato")
+f.text_size(120)
+for x, y in f.text_to_points("hi", 60, 180, 8):
+    f.circle(x, y, 5)
 ```
 
 See also: [`text_path`](#fn-text_path), [`text`](#fn-text).
@@ -1840,7 +2186,9 @@ It works for the built-in font too.
 **Returns.** A Font. Ask it font.family(), font.style(), font.variations() (axis tag to (minimum, default, maximum); empty if the font is not variable), font.features() (a sorted list of OpenType tags) and font.contains(text) (True when every character has a glyph).
 
 ```py
-print(f.current_font().contains("e"))
+import funground as f
+
+print(f.current_font().contains("e"))    # True when the font has an "e"
 ```
 
 See also: [`text_font`](#fn-text_font), [`load_font`](#fn-load_font), [`system_font`](#fn-system_font).
@@ -1866,7 +2214,13 @@ The size is an em of that many pixels, as in CSS. Capital letters come out about
 - `TypeError`: size is not a number.
 
 ```py
-f.text_size(28)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text("Big", 40, 100)
 ```
 
 See also: [`text`](#fn-text), [`text_width`](#fn-text_width), [`text_font`](#fn-text_font), [`text_leading`](#fn-text_leading).
@@ -1900,7 +2254,14 @@ It is ignored once you have chosen a font with text_font(), but remembered for w
 - `ValueError`: the style is not one of those words.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
 f.text_style("bold")
+f.text("Bold", 40, 100)
 ```
 
 See also: [`text_font`](#fn-text_font), [`text_size`](#fn-text_size).
@@ -1921,7 +2282,14 @@ The space is added after the last letter too. It changes text_width(), alignment
 | `pixels` | the extra space in pixels. A negative number tightens the text. |
 
 ```py
-f.text_tracking(4)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text_tracking(10)    # extra space between letters
+f.text("Spaced", 40, 100)
 ```
 
 See also: [`text_width`](#fn-text_width), [`text_size`](#fn-text_size).
@@ -1942,7 +2310,14 @@ They are tried before funground's built-in fallbacks (emoji, symbols and Devanag
 | `fonts` | fonts from load_font() or system_font(). Give none to use only the built-in fallbacks. Give None on its own to turn fallback off, so a missing letter is an empty box. |
 
 ```py
-f.text_fallback(f.system_font("Arial"))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text_fallback(f.system_font("Arial"))    # used for letters the main font lacks
+f.text("Hello", 40, 100)
 ```
 
 See also: [`system_font`](#fn-system_font), [`load_font`](#fn-load_font), [`text_font`](#fn-text_font).
@@ -1969,7 +2344,14 @@ A sketch that uses it can look different on another computer. Font collections (
 - `FileNotFoundError`: no installed font has that name.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
 f.text_font(f.system_font("Arial"))
+f.text("Hello", 40, 100)
 ```
 
 See also: [`load_font`](#fn-load_font), [`text_font`](#fn-text_font), [`text_fallback`](#fn-text_fallback).
@@ -1994,7 +2376,14 @@ Calls add to each other. With no arguments it goes back to the font's defaults.
 - `TypeError`: a value is not True or False.
 
 ```py
-f.text_features(liga=False)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text_features(liga=False)    # no joined letters such as "fi"
+f.text("fine office", 40, 100)
 ```
 
 See also: [`font_variations`](#fn-font_variations), [`current_font`](#fn-current_font).
@@ -2019,7 +2408,14 @@ An axis that the font does not have is ignored, so it is harmless with an ordina
 - `TypeError`: a value is not a number.
 
 ```py
-f.font_variations(wght=700)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.font_variations(wght=700)    # needs a font that can vary its weight
+f.text("Weight", 40, 100)
 ```
 
 See also: [`text_features`](#fn-text_features), [`current_font`](#fn-current_font).
@@ -2042,8 +2438,13 @@ It is measured at the current text size and font, and it is the exact distance t
 **Returns.** The width in pixels.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 msg = "Hello"
-f.text(msg, (f.width - f.text_width(msg)) / 2, 100)
+f.text(msg, (f.width - f.text_width(msg)) / 2, 100)    # centred by hand
 ```
 
 See also: [`text`](#fn-text), [`text_size`](#fn-text_size), [`text_align`](#fn-text_align).
@@ -2073,9 +2474,14 @@ It sets the message in the current font, style, features, variations and trackin
 - `TypeError`: the message is a FormattedString, or the width or height is not a number.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 headline = "SPRING FAIR"
 f.text_size(f.fit_text_size(headline, f.width - 80))
-f.text(headline, 40, 60)
+f.text(headline, 40, 100)
 ```
 
 See also: [`text_width`](#fn-text_width), [`text_size`](#fn-text_size), [`text_tracking`](#fn-text_tracking), [`text_leading`](#fn-text_leading).
@@ -2109,6 +2515,12 @@ A closed path, such as a circle, carries on past its end, so text can start anyw
 - `TypeError`: path is not a path, the message is a FormattedString, or the offset is not a number.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(24)
 f.text_align("center", "baseline")
 wave = f.path().move_to(40, 200).curve_to(140, 100, 240, 300, 340, 200)
 f.text_on_path("Follow the wave", wave)
@@ -2137,8 +2549,14 @@ The choice is saved by push() and brought back by pop(). A path or a web address
 - `TypeError`: font is not a Font, a path, an address or None.
 
 ```py
-f.text_font(f.load_font("fonts/MyFont.ttf"), 24)
-f.text_font(None)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_font(f.load_font("DejaVuSans.ttf"), 40)    # a font file next to your sketch
+f.text("Hello", 40, 100)
+f.text_font(None)    # back to the standard font
 ```
 
 See also: [`load_font`](#fn-load_font), [`system_font`](#fn-system_font), [`text_size`](#fn-text_size), [`text_style`](#fn-text_style).
@@ -2172,9 +2590,14 @@ Pass the result to text_font(), text_fallback() and so on. A relative path is lo
 - `TypeError`: weight or italic was given without a provider.
 
 ```py
-mono = f.load_font("fonts/DejaVuSansMono.ttf")
-f.text_font(mono)
-serif = f.load_font("Lora", provider=f.CONSTANTS.PROVIDERS.GOOGLE_FONTS, weight=700)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+mono = f.load_font("DejaVuSans.ttf")    # a font file next to your sketch
+f.text_font(mono, 40)
+f.text("Hello", 40, 100)
 ```
 
 See also: [`text_font`](#fn-text_font), [`system_font`](#fn-system_font), [`current_font`](#fn-current_font), [`font_variations`](#fn-font_variations).
@@ -2199,7 +2622,12 @@ Everything drawn after this is shifted by (dx, dy). Transforms add up, and they 
 | `dy` | how far to move down, in pixels. |
 
 ```py
-f.translate(f.width / 2, f.height / 2)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.translate(f.width / 2, f.height / 2)    # (0, 0) is now the middle
+f.circle(0, 0, 100)
 ```
 
 See also: [`rotate`](#fn-rotate), [`scale`](#fn-scale), [`push`](#fn-push), [`pop`](#fn-pop).
@@ -2220,9 +2648,13 @@ Degrees are used. 90 is a quarter turn clockwise on the screen. Each call adds t
 | `degrees` | the angle, in degrees. Use radians() or degrees() to convert if you work in radians. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.translate(200, 150)
 f.rotate(45)
-f.rect(-40, -25, 80, 50)
+f.rect(-80, -50, 160, 100)
 ```
 
 See also: [`translate`](#fn-translate), [`scale`](#fn-scale), [`radians`](#fn-radians), [`push`](#fn-push).
@@ -2248,8 +2680,14 @@ Each call multiplies the scale already in force.
 - `ValueError`: a factor is 0.
 
 ```py
-f.scale(2)
-f.scale(2, 1)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.scale(2)    # everything after this is twice as big
+f.rect(20, 20, 60, 40)
+f.scale(1, 0.5)    # then half as tall again
+f.rect(20, 80, 60, 40)
 ```
 
 See also: [`translate`](#fn-translate), [`rotate`](#fn-rotate), [`push`](#fn-push).
@@ -2270,7 +2708,12 @@ Each point moves along x by tan(degrees) times its y.
 | `degrees` | the slant, in degrees. |
 
 ```py
-f.shear_x(20)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.shear_x(20)    # slants the drawing by 20 degrees
+f.rect(100, 60, 120, 160)
 ```
 
 See also: [`shear_y`](#fn-shear_y), [`apply_matrix`](#fn-apply_matrix).
@@ -2309,7 +2752,12 @@ A point (x, y) goes to x' = a*x + c*y + e and y' = b*x + d*y + f.
 | `e`, `f` | how far to move along x and y, in pixels. |
 
 ```py
-f.apply_matrix(1, 0, 0.5, 1, 0, 0)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.apply_matrix(1, 0, 0.5, 1, 0, 0)    # a slant, written as six numbers
+f.rect(100, 60, 120, 160)
 ```
 
 See also: [`translate`](#fn-translate), [`rotate`](#fn-rotate), [`scale`](#fn-scale), [`shear_x`](#fn-shear_x), [`reset_matrix`](#fn-reset_matrix).
@@ -2339,10 +2787,16 @@ Save the current transform and style.
 pop() brings them back. The style includes fill, stroke, stroke width, text settings, modes and clip. If you forget a pop(), funground pops for you at the end of draw() and prints a warning.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.push()
+f.translate(200, 150)
 f.rotate(30)
-f.rect(0, 0, 80, 40)
-f.pop()
+f.rect(-80, -40, 160, 80)
+f.pop()    # the turn is undone
+f.rect(20, 20, 60, 40)
 ```
 
 See also: [`pop`](#fn-pop), [`saved_state`](#fn-saved_state).
@@ -2374,9 +2828,15 @@ It does push() on entry and pop() on exit, even if the block raises an error.
 **Returns.** A context manager. Use it as ``with f.saved_state():``.
 
 ```py
-with f.saved_state():
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.saved_state():    # the turn is undone at the end of the block
+    f.translate(200, 150)
     f.rotate(30)
-    f.rect(0, 0, 80, 40)
+    f.rect(-80, -40, 160, 80)
+f.rect(20, 20, 60, 40)
 ```
 
 See also: [`push`](#fn-push), [`pop`](#fn-pop).
@@ -2398,7 +2858,12 @@ Chain its methods, each of which returns the builder: move_to(x, y), line_to(x, 
 **Returns.** A path builder. It also has union(), intersection(), difference(), xor(), expand_stroke(), bounds(), contains(), translate(), scale(), rotate() and copy().
 
 ```py
-tri = f.path().move_to(0, 0).line_to(40, 0).line_to(20, -30).close()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+tri = f.path().move_to(0, 0).line_to(120, 0).line_to(60, -90).close()
+f.translate(140, 200)
 f.draw_path(tri)
 ```
 
@@ -2420,7 +2885,11 @@ It is filled (if it is closed) and then stroked, with the current style and tran
 | `path` | the path to draw. |
 
 ```py
-f.draw_path(f.path().circle(50, 50, 40))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().circle(200, 150, 160))
 ```
 
 See also: [`path`](#fn-path), [`clip`](#fn-clip), [`text_path`](#fn-text_path).
@@ -2441,9 +2910,14 @@ The path is treated as closed and follows the current transform. The clip lasts 
 | `path` | a path made with path() or text_path(). |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 with f.saved_state():
-    f.clip(f.path().circle(100, 100, 80))
-    f.background("gold")
+    f.clip(f.path().circle(200, 150, 200))    # draw only inside the circle
+    f.fill("gold")
+    f.rect(0, 0, f.width, f.height)
 ```
 
 See also: [`no_clip`](#fn-no_clip), [`path`](#fn-path), [`saved_state`](#fn-saved_state).
@@ -2497,12 +2971,15 @@ A mark stays sharp at any size, and stays real shapes and text in a saved PDF or
 - `FileNotFoundError`: the SVG file is not there.
 
 ```py
-leaf = f.mark(f.path().ellipse(0, 0, 40, 16), fill="olive", stroke=None)
-badge = f.mark("badge.svg")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 with f.mark() as flower:
     f.fill("gold")
-    f.circle(0, 0, 24)
-flower.place(100, 100)
+    f.circle(0, 0, 48)
+flower.place(100, 150)
+flower.place(260, 150, scale=1.5)
 ```
 
 See also: [`path`](#fn-path), [`load_svg`](#fn-load_svg), [`saved_state`](#fn-saved_state), [`layer`](#fn-layer).
@@ -2541,11 +3018,16 @@ It works in a script, in setup(), and in draw(), where it draws the sheet again 
 - `ValueError`: there is no parameter, more than two, a list is empty, columns is 0 or less or given with two parameters, or the cells do not fit in the canvas.
 
 ```py
-def study(gap):
-    for i in range(12):
-        f.circle(f.ground.content.left + i * gap, f.ground.content.cy, 20)
+import funground as f
 
-f.variations(study, gap=[10, 20, 35, 60])
+f.size(400, 300)
+
+def study(gap):
+    f.background("white")
+    for i in range(6):
+        f.circle(60 + i * gap, 150, 20)
+
+f.variations(study, gap=[10, 20, 35, 60])    # one picture for each gap
 ```
 
 See also: [`keep`](#fn-keep), [`mark`](#fn-mark), [`random_seed`](#fn-random_seed).
@@ -2579,8 +3061,12 @@ The seeds make funground's random() and noise() repeatable: f.random_seed(n) and
 - `TypeError`: the note is not text.
 
 ```py
-f.keep("gap 35 reads as a rhythm", gap=35)
-f.keep("for printing", pdf=True)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 100)
+f.keep("a plain circle", size=100)    # notes what you tried
 ```
 
 See also: [`variations`](#fn-variations), [`save`](#fn-save), [`random_seed`](#fn-random_seed).
@@ -2606,10 +3092,14 @@ It starts transparent. It has the same drawing commands as f (fill, circle, text
 **Returns.** A Picture, with width and height, the drawing commands, get(), set(), copy(), resize(w, h), mask(other), filter(), load_pixels(), pixels, update_pixels() and save(path).
 
 ```py
-g = f.create_graphics(200, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+g = f.create_graphics(200, 100)    # a picture of its own
 g.fill("tomato")
 g.circle(100, 50, 80)
-f.image(g, 20, 20)
+f.image(g, 100, 100)
 ```
 
 See also: [`image`](#fn-image), [`layer`](#fn-layer), [`load_image`](#fn-load_image).
@@ -2637,8 +3127,14 @@ A layer is a see-through picture the size of the canvas. Use it with ``with``: e
 - `ValueError`: the name is empty.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 with f.layer("sky"):
     f.background("skyblue")
+with f.layer("sun"):    # layers lie over the canvas, in the order they were made
+    f.fill("gold")
+    f.circle(200, 150, 100)
 ```
 
 See also: [`hide_layer`](#fn-hide_layer), [`show_layer`](#fn-show_layer), [`create_graphics`](#fn-create_graphics).
@@ -2709,8 +3205,12 @@ It is drawn as it is at this moment: later drawing on the picture does not chang
 - `ValueError`: only some of sx, sy, sw and sh were given, or sw or sh is not above 0.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")
 f.image(photo, 0, 0)
-f.image(photo, 0, 0, 200, 150, 40, 30, 100, 75)
+f.image(photo, 200, 150, 100, 75, 40, 30, 50, 40)    # a piece of it, drawn bigger or smaller
 ```
 
 See also: [`load_image`](#fn-load_image), [`create_graphics`](#fn-create_graphics), [`image_mode`](#fn-image_mode), [`tint`](#fn-tint).
@@ -2735,7 +3235,12 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.image_mode("center")
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")
+f.image_mode("center")    # x and y now name the middle
+f.image(photo, 200, 150)
 ```
 
 See also: [`image`](#fn-image), [`rect_mode`](#fn-rect_mode).
@@ -2763,7 +3268,10 @@ Draw it with image(). A relative path is looked for next to your sketch file fir
 - `ValueError`: the file is not an image.
 
 ```py
-photo = f.load_image("photo.jpg")
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")    # a file next to your sketch
 f.image(photo, 0, 0)
 ```
 
@@ -2792,7 +3300,11 @@ It stays sharp at any size, and stays vector in a saved PDF or SVG. The size is 
 - `ValueError`: the file is not an SVG.
 
 ```py
-badge = f.load_svg("badge.svg")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+badge = f.load_svg("badge.svg")    # a file next to your sketch
 f.image(badge, 20, 20)
 ```
 
@@ -2821,7 +3333,11 @@ There is one path for each shape, in the file's own coordinates. Use them for bo
 - `ValueError`: the file is not an SVG.
 
 ```py
-shapes = f.svg_paths("badge.svg")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+shapes = f.svg_paths("badge.svg")    # a file next to your sketch
 f.draw_path(shapes[0])
 ```
 
@@ -2849,8 +3365,13 @@ It sees what has been drawn so far, this frame included. Outside the canvas is t
 **Returns.** With no w and h: a colour with .red, .green, .blue and .alpha. With w and h: a new Picture copied from that region.
 
 ```py
-c = f.get(10, 20)
-part = f.get(0, 0, 50, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("tomato")
+c = f.get(10, 20)    # the colour of one pixel
+part = f.get(0, 0, 50, 50)    # a piece, as a picture
+print(c.red, part.width)
 ```
 
 See also: [`set`](#fn-set), [`load_pixels`](#fn-load_pixels), [`image`](#fn-image).
@@ -2873,7 +3394,13 @@ Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outsid
 | `more` | extra numbers, as for fill(). |
 
 ```py
-f.set(10, 20, "red")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.set(10, 20, "red")    # one pixel
+f.set(11, 20, "red")
+f.set(12, 20, "red")
 ```
 
 See also: [`get`](#fn-get), [`update_pixels`](#fn-update_pixels).
@@ -2896,7 +3423,12 @@ This name also works after from funground import *, where set is Python's own se
 | `more` | extra numbers, as for fill(). |
 
 ```py
-f.set_pixel(10, 20, "red")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+for x in range(10, 60):
+    f.set_pixel(x, 20, "red")
 ```
 
 See also: [`set`](#fn-set), [`get`](#fn-get), [`update_pixels`](#fn-update_pixels).
@@ -2913,8 +3445,13 @@ Copy the canvas into f.pixels.
 f.pixels is then a bytearray with red, green, blue and alpha (0 to 255, not premultiplied) for every pixel, row by row from the top left. The pixel at (x, y) starts at index (y * f.width + x) * 4. Change the numbers in place, then call update_pixels(). A Python loop over a whole 640 by 400 canvas takes seconds.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.load_pixels()
-f.pixels[(10 * f.width + 20) * 4] = 255
+for x in range(100):
+    f.pixels[(20 * f.width + x) * 4 + 1] = 0    # no green in 100 pixels: they turn pink
 f.update_pixels()
 ```
 
@@ -2972,6 +3509,11 @@ Alpha is kept, except by "opaque". "posterize", "erode" and "dilate" are faster 
 - `ValueError`: the kind is unknown, or the value is out of range.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 140)
 f.filter("blur", 3)
 ```
 
@@ -3012,6 +3554,11 @@ This name also works after from funground import *, where filter is Python's own
 - `ValueError`: the kind is unknown, or the value is out of range.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 140)
 f.apply_filter("blur", 3)
 ```
 
@@ -3039,8 +3586,11 @@ random(10) gives a number from 0 up to 10. random(5, 10) gives a number from 5 u
 **Returns.** A floating-point number.
 
 ```py
-x = f.random(f.width)
-d = f.random(10, 40)
+import funground as f
+
+x = f.random(400)    # from 0 up to 400
+d = f.random(10, 40)    # from 10 up to 40
+print(round(x), round(d))
 ```
 
 See also: [`random_seed`](#fn-random_seed), [`random_choice`](#fn-random_choice), [`random_gaussian`](#fn-random_gaussian), [`noise`](#fn-noise).
@@ -3064,7 +3614,9 @@ This name also works after from funground import *, where random is Python's ran
 **Returns.** A floating-point number.
 
 ```py
-x = f.random_number(f.width)
+import funground as f
+
+print(f.random_number(400))    # a whole number from 0 up to 400
 ```
 
 See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed), [`random_choice`](#fn-random_choice), [`random_gaussian`](#fn-random_gaussian).
@@ -3091,8 +3643,12 @@ It can be repeated with random_seed().
 - `ValueError`: there are no items.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.random_choice(["red", "gold", "skyblue"]))
-f.fill(f.random_choice(f.COLORS))
+f.circle(200, 150, 160)
 ```
 
 See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed).
@@ -3120,7 +3676,9 @@ Most values are near the mean. About two thirds are within one sd of it.
 - `ValueError`: sd is negative.
 
 ```py
-f.random_gaussian(200, 30)
+import funground as f
+
+print(f.random_gaussian(200, 30))    # most often near 200
 ```
 
 See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed).
@@ -3143,7 +3701,10 @@ When you do not call random_seed(), funground picks a seed at the start of the r
 | `seed` | a whole number. The default None starts from a different, unpredictable place each time, and records where. |
 
 ```py
-f.random_seed(7)
+import funground as f
+
+f.random_seed(7)    # the same numbers every time
+print(f.random(100), f.random(100))
 ```
 
 See also: [`random`](#fn-random), [`noise_seed`](#fn-noise_seed).
@@ -3168,7 +3729,16 @@ Nearby inputs give nearby outputs, so it makes gentle wandering. Take small step
 **Returns.** A number from 0 to 1.
 
 ```py
-y = f.height * f.noise(f.frame_count * 0.01)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    y = f.height * f.noise(f.frame_count * 0.01)    # a smooth wander
+    f.circle(200, y, 40)
+
+f.run()
 ```
 
 See also: [`noise_seed`](#fn-noise_seed), [`noise_detail`](#fn-noise_detail), [`random`](#fn-random).
@@ -3192,7 +3762,10 @@ Choose how much detail noise() has.
 - `ValueError`: octaves is less than 1, or falloff is not between 0 and 1.
 
 ```py
-f.noise_detail(2)
+import funground as f
+
+f.noise_detail(2)    # fewer layers of detail: smoother
+print(f.noise(0.5))
 ```
 
 See also: [`noise`](#fn-noise), [`noise_seed`](#fn-noise_seed).
@@ -3213,7 +3786,10 @@ The same seed gives the same values as p5.js's noiseSeed. Any whole number works
 | `seed` | a whole number. |
 
 ```py
-f.noise_seed(1)
+import funground as f
+
+f.noise_seed(1)    # the same noise every time
+print(f.noise(0.5))
 ```
 
 See also: [`noise`](#fn-noise), [`random_seed`](#fn-random_seed).
@@ -3239,7 +3815,10 @@ Keep a number inside a minimum and a maximum.
 **Returns.** low if value is below it, high if value is above it, otherwise value.
 
 ```py
-x = f.constrain(x, 20, f.width - 20)
+import funground as f
+
+x = f.constrain(500, 20, 380)    # no less than 20, no more than 380
+print(x)
 ```
 
 See also: [`map_range`](#fn-map_range), [`lerp`](#fn-lerp).
@@ -3261,7 +3840,9 @@ Return the straight-line distance between two points.
 **Returns.** The distance, in the same units as the points.
 
 ```py
-d = f.distance(x, y, f.mouse_x, f.mouse_y)
+import funground as f
+
+print(f.distance(0, 0, 30, 40))    # 50.0
 ```
 
 See also: [`mag`](#fn-mag), [`constrain`](#fn-constrain).
@@ -3284,7 +3865,9 @@ Return the number that is part of the way from start to stop.
 **Returns.** start + (stop - start) * amount.
 
 ```py
-print(f.lerp(0, 100, 0.25))
+import funground as f
+
+print(f.lerp(0, 100, 0.25))    # a quarter of the way: 25.0
 ```
 
 See also: [`norm`](#fn-norm), [`map_range`](#fn-map_range), [`lerp_color`](#fn-lerp_color).
@@ -3312,7 +3895,10 @@ Re-scale a number from one range to another.
 - `ValueError`: start1 and stop1 are the same.
 
 ```py
-grey = f.map_range(f.mouse_x, 0, f.width, 0, 255)
+import funground as f
+
+grey = f.map_range(150, 0, 300, 0, 255)    # 150 of 300 becomes about 127 of 255
+print(grey)
 ```
 
 See also: [`lerp`](#fn-lerp), [`norm`](#fn-norm), [`constrain`](#fn-constrain).
@@ -3335,7 +3921,9 @@ That is the distance from (0, 0).
 **Returns.** The length. mag(3, 4) is 5.
 
 ```py
-print(f.mag(3, 4))
+import funground as f
+
+print(f.mag(3, 4))    # 5.0
 ```
 
 See also: [`distance`](#fn-distance).
@@ -3362,7 +3950,9 @@ Return where a number sits between two others, as 0 to 1.
 - `ValueError`: start and stop are the same.
 
 ```py
-print(f.norm(25, 0, 100))
+import funground as f
+
+print(f.norm(25, 0, 100))    # 0.25
 ```
 
 See also: [`lerp`](#fn-lerp), [`map_range`](#fn-map_range).
@@ -3386,7 +3976,9 @@ Use it, for example, to give rotate() an angle from math.atan2.
 
 ```py
 import math
-f.rotate(f.degrees(math.atan2(1, 1)))
+import funground as f
+
+print(f.degrees(math.atan2(1, 1)))    # 45.0
 ```
 
 See also: [`radians`](#fn-radians), [`rotate`](#fn-rotate).
@@ -3410,7 +4002,9 @@ Use it with math.sin and math.cos. rotate() itself takes degrees.
 
 ```py
 import math
-y = math.sin(f.radians(45))
+import funground as f
+
+print(math.sin(f.radians(30)))    # about 0.5
 ```
 
 See also: [`degrees`](#fn-degrees), [`rotate`](#fn-rotate).
@@ -3461,6 +4055,8 @@ f.hour() -> 'int'
 Return the clock's hour, from 0 to 23.
 
 ```py
+import funground as f
+
 print(f.hour(), f.minute(), f.second())
 ```
 
@@ -3500,7 +4096,9 @@ Return the milliseconds since the sketch started running.
 **Returns.** A whole number of thousandths of a second.
 
 ```py
-seconds = f.millis() / 1000
+import funground as f
+
+print(f.millis() / 1000, "seconds since the sketch started")
 ```
 
 See also: [`frame_rate`](#fn-frame_rate).
@@ -3542,8 +4140,19 @@ Escape also closes the sketch. With no window, no key is ever down.
 - `ValueError`: the name is not one of those.
 
 ```py
-if f.key_down("left"):
-    x -= 3
+import funground as f
+
+f.size(400, 300)
+x = 200
+
+def draw():
+    global x
+    f.background("white")
+    if f.key_down("left"):
+        x -= 3
+    f.circle(x, 150, 60)
+
+f.run()
 ```
 
 See also: `is_key_pressed`, `key`, `key_code`.
@@ -3577,7 +4186,12 @@ Choose the shape of the mouse pointer over the canvas.
 - `ValueError`: the kind is not one of those names.
 
 ```py
-f.cursor("hand")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.rect(100, 100, 200, 100)
+f.cursor("hand")    # the pointer becomes a hand
 ```
 
 See also: [`no_cursor`](#fn-no_cursor).
@@ -3613,9 +4227,17 @@ Make it in setup(), and read it in draw().
 **Returns.** A Button. button.clicked() is True once for each click since it was last asked.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 reset = f.create_button("reset")
-if reset.clicked():
-    f.background("white")
+
+def draw():
+    if f.frame_count == 1 or reset.clicked():
+        f.background("white")
+    f.circle(f.mouse_x, f.mouse_y, 20)
+
+f.run()
 ```
 
 See also: [`create_slider`](#fn-create_slider), [`create_checkbox`](#fn-create_checkbox).
@@ -3639,9 +4261,18 @@ Make it in setup(), and read it in draw().
 **Returns.** A Checkbox. box.checked() reads it. box.checked(True) sets it.
 
 ```py
-grid = f.create_checkbox("grid")
-if grid.checked():
-    f.line(0, 0, f.width, f.height)
+import funground as f
+
+f.size(400, 300)
+grid = f.create_checkbox("grid", True)
+
+def draw():
+    f.background("white")
+    if grid.checked():
+        f.line(0, 0, f.width, f.height)
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 See also: [`create_slider`](#fn-create_slider), [`create_button`](#fn-create_button).
@@ -3671,8 +4302,16 @@ Make it in setup() (or at the top of the file) and keep it in a variable. Read i
 - `ValueError`: low is not below high, or step is 0 or less.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 40, step=5, label="size")
-f.circle(200, 150, size.value())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, size.value())
+
+f.run()
 ```
 
 See also: [`create_checkbox`](#fn-create_checkbox), [`create_button`](#fn-create_button).
@@ -3713,10 +4352,13 @@ A PDF holds colours made by cmyk() as exact CMYK inks. Every other colour is RGB
 - `TypeError`: the bleed or dpi is not a number, or marks is not True or False.
 
 ```py
-if f.key_down("s"):
-    f.save("my_sketch.png")
-f.save("poster.pdf", bleed=f.mm(3), marks=True)
-f.save("poster.png", dpi=300)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 160)
+f.save("my_sketch.png")    # writes a file next to your sketch
+f.save("poster.png", dpi=300)    # sharper, for print
 ```
 
 See also: [`save_frames`](#fn-save_frames), [`save_gif`](#fn-save_gif), [`save_movie`](#fn-save_movie), [`new_page`](#fn-new_page), [`mm`](#fn-mm).
@@ -3736,7 +4378,16 @@ Save this frame and the next ones as numbered picture files.
 | `count` | how many frames to save in all, this one included. |
 
 ```py
-f.save_frames("frames/####.png", 60)
+import funground as f
+
+def setup():
+    f.size(200, 150)
+    f.save_frames("frames/####.png", 4)    # four numbered pictures
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 10, 75, 40)
+f.run(max_frames=4)
 ```
 
 See also: [`save`](#fn-save), [`save_gif`](#fn-save_gif), [`save_movie`](#fn-save_movie).
@@ -3758,7 +4409,16 @@ The GIF loops for ever. Each frame lasts 1 divided by the frame rate. It needs P
 | `seconds` | how long to record, starting from the next frame. |
 
 ```py
-f.save_gif("spin.gif", 2)
+import funground as f
+
+def setup():
+    f.size(200, 150)
+    f.save_gif("spin.gif", 0.2)    # the first 0.2 seconds
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 10, 75, 40)
+f.run(max_frames=10)
 ```
 
 See also: [`save_movie`](#fn-save_movie), [`save_frames`](#fn-save_frames), [`frame_duration`](#fn-frame_duration).
@@ -3780,7 +4440,16 @@ It needs ffmpeg on your PATH. A canvas with an odd width or height is padded by 
 | `seconds` | how long to record, starting from the next frame. |
 
 ```py
-f.save_movie("spin.mp4", 2)
+import funground as f
+
+def setup():
+    f.size(200, 150)
+    f.save_movie("spin.mp4", 0.2)    # the first 0.2 seconds
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 10, 75, 40)
+f.run(max_frames=10)
 ```
 
 See also: [`save_gif`](#fn-save_gif), [`save_frames`](#fn-save_frames), [`frame_duration`](#fn-frame_duration).
@@ -3814,6 +4483,10 @@ An area has left, top, right, bottom, width, height, cx and cy (its centre). ins
 - `ValueError`: w or h is negative, or a value is nan or infinity.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 panel = f.area(40, 40, 320, 200)
 f.rect(panel.left, panel.top, panel.width, panel.height)
 for cell in panel.inset(10).grid(4, 2, gutter=6):
@@ -3850,10 +4523,14 @@ The grid also has g.cell(col, row), g.span(col, row, cols, rows) for one area ov
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(3, 2, gutter=10)
 for cell in g:
     f.circle(cell.cx, cell.cy, cell.width * 0.8)
-g.show()
+g.show()    # draws the guide lines
 ```
 
 See also: [`area`](#fn-area), [`ground`](#fn-ground), [`size`](#fn-size), [`mm`](#fn-mm).
@@ -3876,7 +4553,10 @@ One unit is one point, as in a PDF: 72 to the inch, so 1 mm is about 2.83 units.
 **Returns.** The length in funground units, as a float.
 
 ```py
-f.size("A4", margin=f.mm(15))
+import funground as f
+
+f.size("A4", margin=f.mm(15))    # 15 millimetres
+print(f.mm(15))    # the same length in pixels
 ```
 
 See also: [`inch`](#fn-inch), [`size`](#fn-size), [`grid`](#fn-grid).
@@ -3899,7 +4579,11 @@ One unit is one point, as in a PDF: 72 to the inch. It is a plain conversion. It
 **Returns.** The length in funground units, as a float. inch(1) is 72.0.
 
 ```py
-f.size(f.inch(6), f.inch(4))
+import funground as f
+
+f.size(f.inch(6), f.inch(4))    # six inches by four
+f.background("white")
+f.circle(f.width / 2, f.height / 2, f.height / 2)
 ```
 
 See also: [`mm`](#fn-mm), [`size`](#fn-size), [`grid`](#fn-grid).
@@ -3916,9 +4600,11 @@ The canvas as an area, with its margins.
 f.ground is the whole canvas and f.ground.content is the part inside the margins. Both are areas, so they have left, top, right, bottom, width, height, cx and cy, and inset() and grid(). f.ground is made fresh each time you read it, so it always matches the canvas. You do not make a Ground yourself: set the margins with f.size(..., margin=...).
 
 ```py
+import funground as f
+
 f.size("A5", margin=f.mm(12))
 f.background("linen")
-c = f.ground.content
+c = f.ground.content    # the page inside its margin
 f.rect(c.left, c.top, c.width, c.height)
 ```
 
@@ -3947,7 +4633,12 @@ This is for scripts. It applies to this page and the pages after it, until you c
 - `ValueError`: seconds is 0 or less.
 
 ```py
-f.frame_duration(0.2)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.frame_duration(0.2)    # this page shows for 0.2 seconds
+f.circle(200, 150, 100)
 ```
 
 See also: [`new_page`](#fn-new_page), [`save`](#fn-save), [`save_gif`](#fn-save_gif).
@@ -3974,7 +4665,14 @@ This is for scripts (a file with no draw()). Colours, text settings and other st
 - `ValueError`: a page name was given together with a height, or the name is unknown.
 
 ```py
-f.new_page("A5")
+import funground as f
+
+f.size("A5")
+f.background("white")
+f.circle(200, 200, 100)
+f.new_page("A5")    # a second page
+f.background("gold")
+f.circle(200, 200, 100)
 ```
 
 See also: [`page_count`](#fn-page_count), [`page_size`](#fn-page_size), [`save`](#fn-save).
@@ -4002,7 +4700,11 @@ Add "Landscape" to the name, or give landscape=True, to turn the page on its sid
 - `ValueError`: the name is not one of the page names.
 
 ```py
-f.size(*f.page_size("A4"))
+import funground as f
+
+f.size(*f.page_size("A4"))    # the width and height of an A4 page
+f.background("white")
+f.circle(f.width / 2, f.height / 2, 200)
 ```
 
 See also: [`new_page`](#fn-new_page), [`size`](#fn-size).
@@ -4019,7 +4721,11 @@ Return how many pages the document has so far.
 **Returns.** A whole number, 1 or more.
 
 ```py
-print(f.page_count())
+import funground as f
+
+f.size("A5")
+f.new_page("A5")
+print(f.page_count())    # 2
 ```
 
 See also: [`new_page`](#fn-new_page).
@@ -4052,7 +4758,12 @@ it. Every name is written in capitals, so the colour ``antiquewhite1`` is ``ANTI
 There is one name for each of the 665 named colours. The name is the colour in capitals and its value is the colour name, so `f.COLORS.TOMATO == "tomato"`. The [named colours table](#named-colours) lists every colour with its hex value; write its name in capitals. Iterate it for all the names: `list(f.COLORS)`.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.COLORS.TOMATO)
+f.circle(200, 150, 160)
 ```
 
 See also: [`fill`](#fn-fill), [`background`](#fn-background), [`stroke`](#fn-stroke), [`CONSTANTS`](#const-CONSTANTS).
@@ -4329,7 +5040,13 @@ The page sizes for size(), new_page() and page_size(). Used by: `size`, `new_pag
 | `TABLOID` | `"Tabloid"` |  |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 f.text_align(f.CONSTANTS.ALIGN.CENTER)
+f.text("Middle", 200, 150)
 f.blend_mode(f.CONSTANTS.BLEND.MULTIPLY)
 ```
 
@@ -4372,8 +5089,11 @@ A relative path is looked for next to your sketch file first, then in the curren
 - `ValueError`: the file is not sound.
 
 ```py
-beep = sound.load("beep.wav")
+from funground import sound
+
+beep = sound.load("beep.wav")    # a file next to your sketch
 beep.play()
+print(beep.duration())
 ```
 
 See also: [`create`](#fn-sound-create), [`tone`](#fn-sound-tone), [`note`](#fn-sound-note), [`draw_wave`](#fn-sound-draw_wave).
@@ -4402,8 +5122,11 @@ It is an ordinary sound. Its samples() method gives the numbers back.
 
 ```py
 import math
-s = sound.create([math.sin(i / 9) for i in range(44100)])
+from funground import sound
+
+s = sound.create([math.sin(i / 9) for i in range(44100)])    # one second of numbers
 s.play()
+print(s.duration())
 ```
 
 See also: [`tone`](#fn-sound-tone), [`load`](#fn-sound-load), [`mix`](#fn-sound-mix).
@@ -4444,7 +5167,11 @@ The loudness follows an envelope. It rises to full over the attack, falls to the
 **Returns.** A Sound: play(), loop(), stop(), level() and so on.
 
 ```py
-sound.tone(440, 1, "square").play()
+from funground import sound
+
+tone = sound.tone(440, 1, "square")    # 440 hertz, one second
+tone.play()
+print(tone.duration())
 ```
 
 See also: [`note`](#fn-sound-note), [`pluck`](#fn-sound-pluck), [`melody`](#fn-sound-melody), [`create`](#fn-sound-create).
@@ -4489,7 +5216,11 @@ It takes the same options as tone().
 - `ValueError`: the note name is not understood.
 
 ```py
-sound.note("C4", 2, attack=0.5, sustain=1).play()
+from funground import sound
+
+middle = sound.note("C4", 2, attack=0.5, sustain=1)
+middle.play()
+print(middle.duration())
 ```
 
 See also: [`tone`](#fn-sound-tone), [`melody`](#fn-sound-melody), [`note_to_frequency`](#fn-sound-note_to_frequency).
@@ -4514,7 +5245,11 @@ It dies away by itself. It repeats after random_seed().
 **Returns.** A Sound: play(), loop(), stop(), reverb() and so on.
 
 ```py
-sound.pluck("E3", 2).play()
+from funground import sound
+
+string = sound.pluck("E3", 2)
+string.play()
+print(string.duration())
 ```
 
 See also: [`tone`](#fn-sound-tone), [`note`](#fn-sound-note), [`drone`](#fn-sound-drone).
@@ -4557,7 +5292,11 @@ Separate the tokens with spaces. A token is a note name, "-" for a rest, or "[C4
 - `ValueError`: a token cannot be read. The message names it.
 
 ```py
-sound.melody("C4 E4 G4:2 -", tempo=100).play()
+from funground import sound
+
+tune = sound.melody("C4 E4 G4:2 -", tempo=100)    # ":2" holds a note, "-" is a rest
+tune.play()
+print(tune.duration())
 ```
 
 See also: [`note`](#fn-sound-note), [`sequence`](#fn-sound-sequence), [`mix`](#fn-sound-mix), [`sangeet.raga`](#fn-sangeet-raga).
@@ -4578,7 +5317,11 @@ Make a new sound that plays the given sounds one after another.
 **Returns.** A Sound that lasts as long as all of them together.
 
 ```py
-sound.sequence(sound.note("C4", 1), sound.note("E4", 1)).play()
+from funground import sound
+
+both = sound.sequence(sound.note("C4", 1), sound.note("E4", 1))    # one after the other
+both.play()
+print(both.duration())
 ```
 
 See also: [`mix`](#fn-sound-mix), [`melody`](#fn-sound-melody).
@@ -4601,7 +5344,11 @@ A soft limiter keeps the loudest moments at or below 0.9, so the sum never clips
 **Returns.** A Sound as long as the longest of them.
 
 ```py
-sound.mix(sound.note("C4", 2), sound.note("E4", 2), sound.note("G4", 2)).play()
+from funground import sound
+
+chord = sound.mix(sound.note("C4", 2), sound.note("E4", 2), sound.note("G4", 2))    # all at once
+chord.play()
+print(chord.duration())
 ```
 
 See also: [`sequence`](#fn-sound-sequence), [`chord_notes`](#fn-sound-chord_notes).
@@ -4627,7 +5374,11 @@ It is plucked strings that ring on, played in turn over and over. It loops smoot
 **Returns.** A Sound: loop(), play(), reverb() and so on.
 
 ```py
-sound.drone("D3", 8).loop()
+from funground import sound
+
+drone = sound.drone("D3", 8)
+drone.loop()    # plays again and again
+print(drone.duration())
 ```
 
 See also: [`pluck`](#fn-sound-pluck), [`sangeet.tala`](#fn-sangeet-tala), [`sangeet.raga`](#fn-sangeet-raga).
@@ -4653,7 +5404,9 @@ Return the frequency of a note, in hertz.
 - `ValueError`: the name is not understood.
 
 ```py
-print(sound.note_to_frequency("A4"))
+from funground import sound
+
+print(sound.note_to_frequency("A4"))    # 440.0
 ```
 
 See also: [`frequency_to_note`](#fn-sound-frequency_to_note), [`note`](#fn-sound-note), [`tone`](#fn-sound-tone).
@@ -4677,7 +5430,9 @@ Sharps are used, such as "C#5".
 **Returns.** A note name, such as "A4".
 
 ```py
-print(sound.frequency_to_note(440))
+from funground import sound
+
+print(sound.frequency_to_note(440))    # A4
 ```
 
 See also: [`note_to_frequency`](#fn-sound-note_to_frequency).
@@ -4702,6 +5457,8 @@ Return the note names in a chord.
 - `ValueError`: the chord name is not understood.
 
 ```py
+from funground import sound
+
 print(sound.chord_notes("Am"))
 ```
 
@@ -4729,8 +5486,18 @@ Call mic.start() to listen. While it listens, mic.level(), mic.spectrum(bands) a
 - `RuntimeError`: there is no microphone, or access is refused.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 40 + 200 * mic.level())    # bigger when it is louder
+
+f.run()
 ```
 
 See also: [`microphones`](#fn-sound-microphones), [`draw_wave`](#fn-sound-draw_wave), [`draw_spectrum`](#fn-sound-draw_spectrum), [`draw_pitch_line`](#fn-sound-draw_pitch_line).
@@ -4747,7 +5514,9 @@ Return the names of the computer's microphones (inputs).
 **Returns.** A list of names. Give part of one to microphone().
 
 ```py
-print(sound.microphones())
+from funground import sound
+
+print(sound.microphones())    # the names of the microphones
 ```
 
 See also: [`microphone`](#fn-sound-microphone).
@@ -4770,7 +5539,14 @@ It is drawn inside a box, with the current fill, stroke and transform. For a sou
 | `w`, `h` | the width and height of the box, in pixels. |
 
 ```py
-sound.draw_wave(song, 20, 20, 400, 80)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+f.background("white")
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
+sound.draw_wave(song, 20, 100, 360, 100)
 ```
 
 See also: [`draw_spectrum`](#fn-sound-draw_spectrum), [`spectrogram`](#fn-sound-spectrogram), [`draw_pitch_line`](#fn-sound-draw_pitch_line).
@@ -4794,7 +5570,18 @@ The bars stand on the bottom of a box, in the current style.
 | `bands` | how many bars. The default is 32. |
 
 ```py
-sound.draw_spectrum(mic, 20, 120, 400, 80)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+mic = sound.microphone()
+mic.start()
+
+def draw():
+    f.background("white")
+    sound.draw_spectrum(mic, 20, 100, 360, 100)
+
+f.run()
 ```
 
 See also: [`draw_wave`](#fn-sound-draw_wave), [`spectrogram`](#fn-sound-spectrogram).
@@ -4818,7 +5605,13 @@ Time goes across. Pitch goes up (about 40 hertz to 16 kilohertz, spaced like not
 **Returns.** A Picture. Draw it with image(), or save it.
 
 ```py
-pic = sound.spectrogram(song, 400, 200)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+f.background("white")
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+pic = sound.spectrogram(song, 360, 200)
 f.image(pic, 20, 20)
 ```
 
@@ -4846,7 +5639,18 @@ Call it once in every frame, because it reads source.pitch() each time. The line
 | `sa` | a note name such as "C4". With it the guide lines are swaras. The default None uses note names. |
 
 ```py
-sound.draw_pitch_line(mic, 20, 20, 400, 150)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+mic = sound.microphone()
+mic.start()
+
+def draw():
+    f.background("white")
+    sound.draw_pitch_line(mic, 20, 20, 360, 150)
+
+f.run()
 ```
 
 See also: [`draw_wave`](#fn-sound-draw_wave), [`microphone`](#fn-sound-microphone), [`frequency_to_note`](#fn-sound-frequency_to_note).
@@ -4897,7 +5701,12 @@ Return one raga from the built-in table.
 - `ValueError`: the name is not in the table. The message lists the table.
 
 ```py
-sound.melody(sangeet.raga("Yaman").aroha, sa="D4").play()
+from funground import sangeet, sound
+
+yaman = sangeet.raga("Yaman")
+tune = sound.melody(yaman.aroha, sa="D4")    # the notes going up, from Sa on D4
+tune.play()
+print(yaman.aroha)
 ```
 
 See also: [`ragas`](#fn-sangeet-ragas), [`sound.melody`](#fn-sound-melody), [`match_ragas`](#fn-sangeet-match_ragas).
@@ -4937,7 +5746,9 @@ Return one tala from the built-in table.
 - `ValueError`: the name is not in the table.
 
 ```py
-print(sangeet.tala_info("Rupak").khali)
+from funground import sangeet
+
+print(sangeet.tala_info("Rupak").khali)    # the beat with no clap
 ```
 
 See also: [`talas`](#fn-sangeet-talas), [`tala`](#fn-sangeet-tala).
@@ -4966,7 +5777,11 @@ The sam is accented, and the khali part is softer. The sound is exactly beats * 
 - `ValueError`: the name is not in the table.
 
 ```py
-sangeet.tala("Teentaal", tempo=100).loop()
+from funground import sangeet
+
+beat = sangeet.tala("Teentaal", tempo=100)
+beat.loop()
+print(beat.duration())
 ```
 
 See also: [`talas`](#fn-sangeet-talas), [`tala_info`](#fn-sangeet-tala_info), [`sound.drone`](#fn-sound-drone).
@@ -4989,8 +5804,11 @@ It compares note sets only, so ragas with the same swaras score almost the same 
 **Returns.** A list of (name, score) pairs, best first, with scores from 0 to 1.
 
 ```py
-h = song.swara_histogram("C#4")
-print(sangeet.match_ragas(h)[0])
+from funground import sangeet, sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+h = song.swara_histogram("D4")    # how much of the song is on each swara
+print(sangeet.match_ragas(h)[0])    # the closest raga
 ```
 
 See also: [`ragas`](#fn-sangeet-ragas), [`raga`](#fn-sangeet-raga).
@@ -5027,9 +5845,22 @@ Nothing opens, and no light comes on, until you call cam.start(). Then use it li
 - `RuntimeError`: there is no camera, no camera has that name, or this is a Mac desktop.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
 cam = camera.open()
 cam.start()
-f.image(cam, 0, 0)
+
+def draw():
+    f.background("black")
+    if cam.is_ready():
+        f.image(cam, 0, 0)
+    else:
+        f.fill("white")
+        f.text("Waiting for the camera", 20, 40)
+
+f.run()
 ```
 
 See also: [`names`](#fn-camera-names), [`load_clip`](#fn-camera-load_clip), [`image`](#fn-image), [`load_image`](#fn-load_image).
@@ -5048,7 +5879,9 @@ The list is empty in the browser, where the browser chooses the camera, and on a
 **Returns.** A list of names. Give part of one to open().
 
 ```py
-print(camera.names())
+from funground import camera
+
+print(camera.names())    # the names of the cameras
 ```
 
 See also: [`open`](#fn-camera-open).
@@ -5080,8 +5913,16 @@ one is used.
 - `ValueError`: the file is not a picture funground can read, or it is an SVG file.
 
 ```py
-take = camera.load_clip("take.gif")
-f.image(take.frame(f.frame_count % len(take)), 0, 0)
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+take = camera.load_clip("take.gif")    # a file next to your sketch
+
+def draw():
+    f.image(take.frame(f.frame_count % len(take)), 0, 0)
+
+f.run()
 ```
 
 See also: [`open`](#fn-camera-open), [`load_image`](#fn-load_image).
@@ -5134,9 +5975,23 @@ the learner's own left wrist, wherever it shows on the screen.
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-body = ml.pose(cam)
-if body:
-    f.line(body.left_wrist.x, body.left_wrist.y, body.right_wrist.x, body.right_wrist.y)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    body = ml.pose(cam)
+    if body:
+        f.line(body.left_wrist.x, body.left_wrist.y, body.right_wrist.x, body.right_wrist.y)
+    else:
+        f.text("No body seen yet", 20, 40)
+
+f.run()
 ```
 
 See also: [`hand`](#fn-ml-hand).
@@ -5175,9 +6030,23 @@ version.
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-palm = ml.hand(cam)
-if palm:
-    f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    palm = ml.hand(cam)
+    if palm:
+        f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+    else:
+        f.text("No hand seen yet", 20, 40)
+
+f.run()
 ```
 
 See also: [`pose`](#fn-ml-pose).
@@ -5213,8 +6082,23 @@ does. In Play the browser keeps the copy, and the picture can be one frame behin
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-f.background("navy")
-f.image(ml.person(cam), 0, 0)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("navy")
+    f.fill("white")
+    cutout = ml.person(cam)
+    if cutout:
+        f.image(cutout, 0, 0)
+    else:
+        f.text("No person seen yet", 20, 40)
+
+f.run()
 ```
 
 See also: [`pose`](#fn-ml-pose), [`hand`](#fn-ml-hand), [`image`](#fn-image).
@@ -5257,11 +6141,20 @@ when it does. The sound never leaves your computer.
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
+import funground as f
+from funground import ml, sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-heard = ml.words(mic)
-if heard:
-    f.text(heard.text, 20, 100)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    heard = ml.words(mic)
+    f.text(heard.text if heard else "Listening...", 20, 100)
+
+f.run()
 ```
 
 See also: [`pose`](#fn-ml-pose), [`sound.microphone`](#fn-sound-microphone).
@@ -5306,11 +6199,20 @@ and the model is YAMNet by Google LLC (Apache 2.0).
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
+import funground as f
+from funground import ml, sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-heard = ml.sound(mic)
-if heard:
-    f.text(heard.name, 20, 100)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    heard = ml.sound(mic)
+    f.text(heard.name if heard else "Listening...", 20, 100)
+
+f.run()
 ```
 
 See also: [`words`](#fn-ml-words), [`sound.microphone`](#fn-sound-microphone).
@@ -5358,8 +6260,21 @@ MobileNetV4 is by Google, and its weights are by timm (Apache 2.0). DINOv2 is by
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-if f.key_down("u"):
-    ml.teach("thumbs up", cam)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text("Hold the u key to teach thumbs up", 20, 40)
+    if f.key_down("u") and cam.is_ready():
+        ml.teach("thumbs up", cam)
+
+f.run()
 ```
 
 See also: [`guess`](#fn-ml-guess).
@@ -5405,9 +6320,20 @@ newest one. You get None if nothing is taught yet, or no taught picture is ready
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-answer = ml.guess(cam)
-if answer:
-    f.text(answer.name, 20, 100)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    answer = ml.guess(cam)
+    f.text(answer.name if answer else "Teach me something first", 20, 100)
+
+f.run()
 ```
 
 See also: [`teach`](#fn-ml-teach).
@@ -5425,7 +6351,18 @@ The seconds that the previous frame took.
 It is a number, such as 0.016 at 60 frames a second. It is 0.0 in the first frame. It is updated once a frame. Use it to move at the same speed on any computer.
 
 ```py
-x += 120 * f.delta_time
+import funground as f
+
+f.size(400, 300)
+x = 0
+
+def draw():
+    global x
+    f.background("white")
+    x = (x + 120 * f.delta_time) % f.width    # 120 pixels a second, on any computer
+    f.circle(x + 40, 150, 60)
+
+f.run()
 ```
 
 <a id="live-frame_count"></a>
@@ -5436,7 +6373,17 @@ How many frames have been completed since the sketch started.
 It is a whole number. It is 0 during the first draw(), 1 during the second, and so on. It goes up by one after each draw().
 
 ```py
-f.rotate(f.frame_count * 3)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.translate(200, 150)
+    f.rotate(f.frame_count * 3)    # three more degrees each frame
+    f.rect(-80, -20, 160, 40)
+
+f.run()
 ```
 
 <a id="live-ground"></a>
@@ -5447,8 +6394,12 @@ The canvas as an area, with its margins.
 It is a read-only value, always up to date, like width. It is an Area, so it has left, top, right, bottom, width, height, cx and cy (the centre), and inset() and grid(). It also has margin, a tuple (top, right, bottom, left) from size(). It starts at (0, 0), so left and top are 0, and right and bottom are the canvas width and height. Its content is the area inside the margins: a value of the same kind, whose own margin is (0, 0, 0, 0) and whose own content is itself. With no margin, ground.content is ground. It follows size(), resize_canvas() and new_page(). The margin stays when the canvas changes size. Margins are a guide: drawing outside them is allowed. Inside a ``with f.layer(...)`` block it is still the canvas.
 
 ```py
+import funground as f
+
 f.size(400, 300, margin=20)
-f.rect(f.ground.content.left, f.ground.content.top, f.ground.content.width, f.ground.content.height)
+f.background("white")
+c = f.ground.content    # the canvas inside its margin
+f.rect(c.left, c.top, c.width, c.height)
 ```
 
 <a id="live-height"></a>
@@ -5459,7 +6410,11 @@ The height of the canvas, in pixels.
 It is a whole number, exactly what you gave to size(). It is 480 until you call size(). It changes with resize_canvas() and full_screen().
 
 ```py
-f.line(0, f.height, f.width, 0)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.line(0, f.height, f.width, 0)    # from the bottom left to the top right
 ```
 
 <a id="live-is_key_pressed"></a>
@@ -5470,8 +6425,17 @@ Whether any key is held down now.
 It is True or False. It is updated before every call to draw(). It is always False with no window.
 
 ```py
-if f.is_key_pressed:
-    f.fill("gold")
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    if f.is_key_pressed:
+        f.fill("gold")
+    f.circle(200, 150, 160)
+
+f.run()
 ```
 
 <a id="live-is_mouse_pressed"></a>
@@ -5482,8 +6446,17 @@ Whether a mouse button is held down now.
 It is True or False. It is True while any of the first three mouse buttons is held. It is updated before every call to draw(). To act once when a click starts, define a mouse_pressed() function instead.
 
 ```py
-if f.is_mouse_pressed:
-    f.fill("tomato")
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    if f.is_mouse_pressed:
+        f.fill("tomato")
+    f.circle(200, 150, 160)
+
+f.run()
 ```
 
 <a id="live-key"></a>
@@ -5494,8 +6467,19 @@ The last key that was pressed or released.
 It is a one-character string such as "a" or " ", or a name such as "left", "right", "up", "down", "enter" or "escape". It is None before any key has been used. It changes when a key goes down or up, and it stays after the key is let go. To ask whether a key is held right now, use key_down().
 
 ```py
-if f.key == "r":
-    f.background("white")
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("gold")
+    f.circle(200, 150, 100)
+
+def key_pressed():
+    if f.key == "r":    # the r key was pressed
+        f.background("white")
+
+f.run()
 ```
 
 <a id="live-key_code"></a>
@@ -5506,7 +6490,18 @@ The code of the last key that was pressed or released.
 It is a whole number, or None before any key has been used. It changes at the same time as key. Most programs use key instead, which is easier to read.
 
 ```py
-print(f.key_code)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 100)
+
+def key_pressed():
+    print(f.key_code)    # the name of the key that was pressed
+
+f.run()
 ```
 
 <a id="live-mouse_button"></a>
@@ -5517,8 +6512,17 @@ The last mouse button that was pressed or released.
 It is the word "left", "center" or "right", or None before any button has been used. It changes when a button goes down or up, and it stays after the button is let go.
 
 ```py
-if f.mouse_button == "right":
-    f.background("white")
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("gold")
+    f.circle(200, 150, 100)
+    if f.mouse_button == "right":
+        f.background("white")
+
+f.run()
 ```
 
 <a id="live-mouse_x"></a>
@@ -5529,7 +6533,15 @@ The mouse's x position over the canvas, in pixels from the left edge.
 It is a number. It is updated before every call to draw(). It is 0 with no window.
 
 ```py
-f.circle(f.mouse_x, f.mouse_y, 30)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(f.mouse_x, f.mouse_y, 60)    # follows the mouse
+
+f.run()
 ```
 
 <a id="live-mouse_y"></a>
@@ -5540,7 +6552,15 @@ The mouse's y position over the canvas, in pixels from the top edge.
 It is a number. It is updated before every call to draw(). It is 0 with no window. The panel of controls below the canvas is not counted.
 
 ```py
-f.circle(f.mouse_x, f.mouse_y, 30)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(f.mouse_x, f.mouse_y, 60)    # follows the mouse
+
+f.run()
 ```
 
 <a id="live-pixels"></a>
@@ -5551,8 +6571,13 @@ The canvas pixels, after load_pixels().
 It is a bytearray with red, green, blue and alpha (0 to 255, not premultiplied) for every pixel, row by row from the top left. The pixel at (x, y) starts at index (y * f.width + x) * 4. It is None until you call load_pixels(). Change the numbers in place, then call update_pixels(). Inside a ``with f.layer(...)`` block it holds the layer's pixels.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.load_pixels()
-f.pixels[0] = 255
+for x in range(100):
+    f.pixels[x * 4 + 1] = 0    # no green in the first row: red pixels
 f.update_pixels()
 ```
 
@@ -5564,7 +6589,17 @@ Where the mouse's x was in the previous frame, in pixels.
 It is a number. It is updated before every call to draw(), together with mouse_x. Use it with mouse_x to draw a line that follows the mouse.
 
 ```py
-f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+import funground as f
+
+def setup():
+    f.size(400, 300)
+    f.background("white")
+
+def draw():
+    f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)    # draws where the mouse moved
+    f.circle(f.width / 2, f.height / 2, 20)
+
+f.run()
 ```
 
 <a id="live-pmouse_y"></a>
@@ -5575,7 +6610,17 @@ Where the mouse's y was in the previous frame, in pixels.
 It is a number. It is updated before every call to draw(), together with mouse_y.
 
 ```py
-f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+import funground as f
+
+def setup():
+    f.size(400, 300)
+    f.background("white")
+
+def draw():
+    f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)    # draws where the mouse moved
+    f.circle(f.width / 2, f.height / 2, 20)
+
+f.run()
 ```
 
 <a id="live-width"></a>
@@ -5586,7 +6631,11 @@ The width of the canvas, in pixels.
 It is a whole number, exactly what you gave to size(). It is 640 until you call size(). It changes with resize_canvas() and full_screen(). On a high-resolution screen it is still the number you asked for.
 
 ```py
-f.circle(f.width / 2, f.height / 2, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(f.width / 2, f.height / 2, 160)    # in the middle
 ```
 
 <a id="classes-in-detail"></a>
@@ -5614,9 +6663,18 @@ Methods that change a sound's state (play, loop, stop, pause, set_volume, pan) c
 Methods that make something new (reverb) give you a new sound and leave this one alone.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 beep = sound.tone(440, 1)
 beep.play()
-f.circle(200, 200, 50 + 300 * beep.level())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 60 + 200 * beep.level())    # bigger when it is louder
+
+f.run()
 ```
 
 <a id="cls-Sound-beats"></a>
@@ -5633,9 +6691,10 @@ They are lined up with the onsets. It looks at the whole sound.
 **Returns.** a list of times in seconds from the start, or an empty list when there is no clear pulse.
 
 ```py
+from funground import sound
+
 song = sound.melody("C4 E4 G4 E4 A3 C4 E4 C4", tempo=100, wave="triangle")
-beats = song.beats()
-song.play()
+print(song.beats())    # the time of each beat, in seconds
 ```
 
 See also: [`tempo`](#cls-Sound-tempo), [`onsets`](#cls-Sound-onsets), [`is_onset`](#cls-Sound-is_onset).
@@ -5656,7 +6715,19 @@ guitar or a synth, not for a busy band.
 **Returns.** the chord name, or None when no chord stands out.
 
 ```py
-f.text(song.chord() or "-", 150, 100)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.mix(sound.note("C4", 3), sound.note("E4", 3), sound.note("G4", 3))
+song.play()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text(song.chord() or "-", 150, 100)    # the chord now sounding
+
+f.run()
 ```
 
 See also: [`chroma`](#cls-Sound-chroma), [`key`](#cls-Sound-key), [`sound.chord_notes`](#fn-sound-chord_notes).
@@ -5676,9 +6747,21 @@ All of them are 0 when nothing is playing or listening, or when it is quiet.
 **Returns.** a list of 12 numbers from 0 to 1.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
 notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-for i, strength in enumerate(song.chroma()):
-    f.text(notes[i], 20 + i * 30, 380 - 200 * strength)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    for i, strength in enumerate(song.chroma()):
+        f.text(notes[i], 20 + i * 30, 250 - 150 * strength)    # higher when stronger
+
+f.run()
 ```
 
 See also: [`chord`](#cls-Sound-chord), [`pitch`](#cls-Sound-pitch), [`key`](#cls-Sound-key).
@@ -5697,9 +6780,18 @@ A sound that is stopped is at 0. A paused sound stays where it stopped.
 **Returns.** the time in seconds from the start of the sound.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 snd = sound.melody("C4 E4 G4")
 snd.loop()
-f.rect(0, 190, 400 * snd.current_time() / snd.duration(), 20)
+
+def draw():
+    f.background("white")
+    f.rect(0, 140, 400 * snd.current_time() / snd.duration(), 20)    # a bar that grows
+
+f.run()
 ```
 
 See also: [`duration`](#cls-Sound-duration), [`pause`](#cls-Sound-pause).
@@ -5716,8 +6808,10 @@ The length of the sound.
 **Returns.** the length in seconds.
 
 ```py
+from funground import sound
+
 snd = sound.tone(440, 2)
-print(snd.duration())     # 2.0 or a little more
+print(snd.duration())    # 2.0 or a little more
 ```
 
 See also: [`current_time`](#cls-Sound-current_time).
@@ -5734,9 +6828,11 @@ The loudness set by set_volume().
 **Returns.** a number from 0 to 1. It is 1 until you change it.
 
 ```py
+from funground import sound
+
 snd = sound.tone(440, 1)
 snd.set_volume(0.5)
-print(snd.get_volume())
+print(snd.get_volume())    # 0.5
 ```
 
 See also: [`set_volume`](#cls-Sound-set_volume).
@@ -5756,8 +6852,22 @@ when nothing is playing or listening.
 **Returns.** True in the frame where a new note or hit begins, otherwise False.
 
 ```py
-if song.is_onset():
-    f.background("white")
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    if song.is_onset():    # a new note has just started
+        f.background("white")
+        f.fill("black")
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 See also: [`onsets`](#cls-Sound-onsets), [`level`](#cls-Sound-level).
@@ -5776,8 +6886,19 @@ A paused sound is not playing. A sound that has reached its end is not playing.
 **Returns.** True while the sound is playing, otherwise False.
 
 ```py
-if not song.is_playing():
-    song.play()
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.tone(440, 1)
+
+def draw():
+    f.background("white")
+    if not song.is_playing():
+        song.play()    # start it again when it ends
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 See also: [`play`](#cls-Sound-play), [`pause`](#cls-Sound-pause), [`stop`](#cls-Sound-stop).
@@ -5796,6 +6917,8 @@ It adds up the chroma over the whole sound and says which key fits best. It is w
 **Returns.** a name like "G major" or "E minor", or None when no key stands out.
 
 ```py
+from funground import sound
+
 song = sound.melody("C4 E4 G4 C5 G4 E4 C4")
 print(song.key())
 ```
@@ -5817,9 +6940,18 @@ sound is not playing, or the microphone is not listening.
 **Returns.** a number from 0 to 1.
 
 ```py
-snd = sound.load("song.wav")   # your own file
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+snd = sound.melody("C4 E4 G4 C5", tempo=120)
 snd.loop()
-f.circle(200, 200, 50 + 300 * snd.level())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 60 + 200 * snd.level())    # bigger when it is louder
+
+f.run()
 ```
 
 See also: [`spectrum`](#cls-Sound-spectrum), [`pitch`](#cls-Sound-pitch), [`is_onset`](#cls-Sound-is_onset).
@@ -5834,8 +6966,11 @@ Sound.loop() -> 'None'
 Play the sound over and over, until you call stop() or pause().
 
 ```py
+from funground import sound
+
 drone = sound.drone("D3", 8)
-drone.loop()
+drone.loop()    # plays again and again
+print(drone.is_playing())
 ```
 
 See also: [`play`](#cls-Sound-play), [`stop`](#cls-Sound-stop), [`pause`](#cls-Sound-pause).
@@ -5855,8 +6990,10 @@ seconds the first time. A microphone has no whole sound, so use mic.capture(seco
 **Returns.** a list of times in seconds from the start, earliest first.
 
 ```py
+from funground import sound
+
 song = sound.melody("C4 E4 G4 C5")
-print(song.onsets())
+print(song.onsets())    # the time each note starts
 ```
 
 See also: [`is_onset`](#cls-Sound-is_onset), [`tempo`](#cls-Sound-tempo), [`beats`](#cls-Sound-beats).
@@ -5881,9 +7018,12 @@ It works on any sound. level() and spectrum() do not change with pan. save() kee
 - `ValueError`: if position is not a number from -1 to 1.
 
 ```py
+from funground import sound
+
 snd = sound.tone(440, 1)
-snd.pan(-1)     # left speaker only
+snd.pan(-1)    # left speaker only
 snd.play()
+print(snd.duration())
 ```
 
 See also: [`set_volume`](#cls-Sound-set_volume), [`play`](#cls-Sound-play).
@@ -5900,10 +7040,14 @@ Stop the sound and keep the place, so that play() carries on from there.
 Nothing happens if the sound is not playing.
 
 ```py
+from funground import sound
+
 snd = sound.tone(440, 5)
 snd.play()
 snd.pause()
-snd.play()     # carries on
+print(snd.is_playing())    # False
+snd.play()    # carries on from where it paused
+print(snd.is_playing())    # True
 ```
 
 See also: [`play`](#cls-Sound-play), [`stop`](#cls-Sound-stop), [`current_time`](#cls-Sound-current_time).
@@ -5924,11 +7068,20 @@ has none), or when nothing is playing or listening.
 **Returns.** the frequency in hertz, or None.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-hz = mic.pitch()
-if hz:
-    f.text(sound.frequency_to_note(hz), 20, 40)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    hz = mic.pitch()    # the pitch heard now, or None
+    f.text(sound.frequency_to_note(hz) if hz else "-", 20, 40)
+
+f.run()
 ```
 
 See also: [`chroma`](#cls-Sound-chroma), [`chord`](#cls-Sound-chord), [`level`](#cls-Sound-level).
@@ -5946,8 +7099,11 @@ Playing a sound that is already playing starts it again from the start. A sound 
 looping stops by itself at the end.
 
 ```py
+from funground import sound
+
 beep = sound.tone(440, 1)
 beep.play()
+print(beep.is_playing())
 ```
 
 See also: [`loop`](#cls-Sound-loop), [`pause`](#cls-Sound-pause), [`stop`](#cls-Sound-stop), [`is_playing`](#cls-Sound-is_playing).
@@ -5978,9 +7134,12 @@ sound once, at the start, not in draw().
 - `ValueError`: if amount is not a number from 0 to 1.
 
 ```py
+from funground import sound
+
 dry = sound.pluck("G3", 1.5)
-wet = dry.reverb(0.5)
+wet = dry.reverb(0.5)    # a copy with an echo
 wet.play()
+print(dry.duration(), wet.duration())
 ```
 
 See also: [`sound.mix`](#fn-sound-mix), [`sound.sequence`](#fn-sound-sequence).
@@ -6001,9 +7160,14 @@ The pan and the volume are not in the numbers.
 **Returns.** a list of numbers from -1 to 1.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+f.background("white")
 wave = sound.tone(220, 1).samples()
 for x in range(399):
-    f.line(x, 100 - 80 * wave[x * 4], x + 1, 100 - 80 * wave[x * 4 + 4])
+    f.line(x, 150 - 80 * wave[x * 4], x + 1, 150 - 80 * wave[x * 4 + 4])
 ```
 
 See also: `create_sound`, [`save`](#cls-Sound-save).
@@ -6028,7 +7192,11 @@ The pan is kept in the file. The volume is not.
 - `ValueError`: if path is empty or not text, or the file cannot be written.
 
 ```py
-sound.melody("C4 E4 G4").save("tune.wav")    # writes a new file
+from funground import sound
+
+tune = sound.melody("C4 E4 G4")
+tune.save("tune.wav")    # writes a new file
+print(tune.duration())
 ```
 
 See also: [`samples`](#cls-Sound-samples), `create_sound`.
@@ -6053,9 +7221,12 @@ It does not change the numbers inside the sound, so level() and samples() are no
 - `ValueError`: if volume is not a number from 0 to 1.
 
 ```py
+from funground import sound
+
 snd = sound.tone(440, 1)
-snd.set_volume(0.3)
+snd.set_volume(0.3)    # 0 is silent, 1 is full
 snd.play()
+print(snd.get_volume())
 ```
 
 See also: [`get_volume`](#cls-Sound-get_volume), [`pan`](#cls-Sound-pan).
@@ -6084,10 +7255,20 @@ a list of zeros when the sound is not playing, or the microphone is not listenin
 - `ValueError`: if bands is not a whole number from 1 to 256.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 snd = sound.tone(220, 2)
 snd.play()
-for i, strength in enumerate(snd.spectrum(16)):
-    f.rect(20 + i * 24, 380, 20, -300 * strength)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    for i, strength in enumerate(snd.spectrum(16)):
+        f.rect(20 + i * 24, 280, 20, -3 - 250 * strength)    # one bar for each band
+
+f.run()
 ```
 
 See also: [`level`](#cls-Sound-level), [`pitch`](#cls-Sound-pitch), [`chroma`](#cls-Sound-chroma).
@@ -6102,9 +7283,12 @@ Sound.stop() -> 'None'
 Stop the sound and go back to its start.
 
 ```py
+from funground import sound
+
 snd = sound.tone(440, 5)
 snd.play()
 snd.stop()
+print(snd.is_playing())    # False
 ```
 
 See also: [`pause`](#cls-Sound-pause), [`play`](#cls-Sound-play).
@@ -6129,7 +7313,10 @@ n and N. The numbers add up to 1, or are all 0 if nothing had a pitch.
 **Returns.** a list of 12 numbers, the first for S and the last for N.
 
 ```py
-hist = recording.swara_histogram("D4")
+from funground import sangeet, sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+hist = song.swara_histogram("D4")    # how much of the song is on each swara
 print(sangeet.match_ragas(hist)[0])
 ```
 
@@ -6149,8 +7336,10 @@ It looks at the whole sound, and is worked out once. A sound with no clear pulse
 **Returns.** the speed in beats a minute, from 60 to 200, or None when there is no clear pulse.
 
 ```py
+from funground import sound
+
 song = sound.melody("C4 E4 G4 E4 A3 C4 E4 C4", tempo=100, wave="triangle")
-print(song.tempo())
+print(song.tempo())    # beats a minute, near 100
 ```
 
 See also: [`beats`](#cls-Sound-beats), [`onsets`](#cls-Sound-onsets).
@@ -6171,7 +7360,10 @@ explains a strong Sa and Pa. It is a rough guide, not an answer. For a microphon
 **Returns.** the frequency of Sa in hertz, or None when too little had a clear pitch.
 
 ```py
-sa = recording.tonic()
+from funground import sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+sa = song.tonic()    # a guess at the starting note, in hertz
 if sa:
     print(sound.frequency_to_note(sa))
 ```
@@ -6199,9 +7391,18 @@ The microphone is never played back, so there is no squeal from the speakers. No
 file unless you call save() on a capture. With FUNGROUND_HEADLESS=1 it is silent and hears nothing.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-f.circle(200, 200, 20 + 400 * mic.level())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 40 + 200 * mic.level())    # bigger when it is louder
+
+f.run()
 ```
 
 <a id="cls-Microphone-beats"></a>
@@ -6244,10 +7445,13 @@ It is an ordinary Sound: play it, save it, or draw its wave with samples().
 - `ValueError`: if seconds is not more than 0 and at most 10.
 
 ```py
+from funground import sound
+
 mic = sound.microphone()
 mic.start()
-recording = mic.capture(1)   # use it after about a second
-recording.save("heard.wav")  # writes a new file
+recording = mic.capture(1)    # the last second heard
+recording.save("heard.wav")    # writes a new file
+print(recording.duration())
 ```
 
 See also: [`start`](#cls-Microphone-start), [`stop`](#cls-Microphone-stop).
@@ -6268,7 +7472,19 @@ guitar or a synth, not for a busy band.
 **Returns.** the chord name, or None when no chord stands out.
 
 ```py
-f.text(song.chord() or "-", 150, 100)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.mix(sound.note("C4", 3), sound.note("E4", 3), sound.note("G4", 3))
+song.play()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text(song.chord() or "-", 150, 100)    # the chord now sounding
+
+f.run()
 ```
 
 See also: [`chroma`](#cls-Microphone-chroma), [`key`](#cls-Microphone-key), [`sound.chord_notes`](#fn-sound-chord_notes).
@@ -6288,9 +7504,21 @@ All of them are 0 when nothing is playing or listening, or when it is quiet.
 **Returns.** a list of 12 numbers from 0 to 1.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
 notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-for i, strength in enumerate(song.chroma()):
-    f.text(notes[i], 20 + i * 30, 380 - 200 * strength)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    for i, strength in enumerate(song.chroma()):
+        f.text(notes[i], 20 + i * 30, 250 - 150 * strength)    # higher when stronger
+
+f.run()
 ```
 
 See also: [`chord`](#cls-Microphone-chord), [`pitch`](#cls-Microphone-pitch), [`key`](#cls-Microphone-key).
@@ -6307,7 +7535,12 @@ Stop listening and let go of the microphone.
 funground calls it when a sketch ends, so you do not need to.
 
 ```py
-mic.close()
+from funground import sound
+
+mic = sound.microphone()
+mic.start()
+mic.close()    # let go of the microphone for good
+print(mic.is_listening())
 ```
 
 See also: [`stop`](#cls-Microphone-stop).
@@ -6324,8 +7557,12 @@ Whether the microphone is listening.
 **Returns.** True between start() and stop(), otherwise False.
 
 ```py
+from funground import sound
+
+mic = sound.microphone()
 if not mic.is_listening():
     mic.start()
+print(mic.is_listening())
 ```
 
 See also: [`start`](#cls-Microphone-start), [`stop`](#cls-Microphone-stop).
@@ -6345,8 +7582,22 @@ when nothing is playing or listening.
 **Returns.** True in the frame where a new note or hit begins, otherwise False.
 
 ```py
-if song.is_onset():
-    f.background("white")
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    if song.is_onset():    # a new note has just started
+        f.background("white")
+        f.fill("black")
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 See also: [`onsets`](#cls-Microphone-onsets), [`level`](#cls-Microphone-level).
@@ -6383,9 +7634,18 @@ sound is not playing, or the microphone is not listening.
 **Returns.** a number from 0 to 1.
 
 ```py
-snd = sound.load("song.wav")   # your own file
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+snd = sound.melody("C4 E4 G4 C5", tempo=120)
 snd.loop()
-f.circle(200, 200, 50 + 300 * snd.level())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 60 + 200 * snd.level())    # bigger when it is louder
+
+f.run()
 ```
 
 See also: [`spectrum`](#cls-Microphone-spectrum), [`pitch`](#cls-Microphone-pitch), [`is_onset`](#cls-Microphone-is_onset).
@@ -6423,11 +7683,20 @@ has none), or when nothing is playing or listening.
 **Returns.** the frequency in hertz, or None.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-hz = mic.pitch()
-if hz:
-    f.text(sound.frequency_to_note(hz), 20, 40)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    hz = mic.pitch()    # the pitch heard now, or None
+    f.text(sound.frequency_to_note(hz) if hz else "-", 20, 40)
+
+f.run()
 ```
 
 See also: [`chroma`](#cls-Microphone-chroma), [`chord`](#cls-Microphone-chord), [`level`](#cls-Microphone-level).
@@ -6456,10 +7725,20 @@ a list of zeros when the sound is not playing, or the microphone is not listenin
 - `ValueError`: if bands is not a whole number from 1 to 256.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 snd = sound.tone(220, 2)
 snd.play()
-for i, strength in enumerate(snd.spectrum(16)):
-    f.rect(20 + i * 24, 380, 20, -300 * strength)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    for i, strength in enumerate(snd.spectrum(16)):
+        f.rect(20 + i * 24, 280, 20, -3 - 250 * strength)    # one bar for each band
+
+f.run()
 ```
 
 See also: [`level`](#cls-Microphone-level), [`pitch`](#cls-Microphone-pitch), [`chroma`](#cls-Microphone-chroma).
@@ -6480,8 +7759,11 @@ It forgets what it heard before. Calling it when it is already listening does no
 - `RuntimeError`: if there is no microphone, or the computer will not let funground use it.
 
 ```py
+from funground import sound
+
 mic = sound.microphone()
-mic.start()
+mic.start()    # it begins to listen
+print(mic.is_listening())
 ```
 
 See also: [`stop`](#cls-Microphone-stop), [`is_listening`](#cls-Microphone-is_listening), [`capture`](#cls-Microphone-capture).
@@ -6496,8 +7778,13 @@ Microphone.stop() -> 'None'
 Stop listening, but keep what was heard, so that capture() still works.
 
 ```py
+from funground import sound
+
+mic = sound.microphone()
+mic.start()
 recording = mic.capture(2)
-mic.stop()
+mic.stop()    # it stops listening, and can start again
+print(mic.is_listening())
 ```
 
 See also: [`start`](#cls-Microphone-start), [`capture`](#cls-Microphone-capture).
@@ -6522,7 +7809,10 @@ n and N. The numbers add up to 1, or are all 0 if nothing had a pitch.
 **Returns.** a list of 12 numbers, the first for S and the last for N.
 
 ```py
-hist = recording.swara_histogram("D4")
+from funground import sangeet, sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+hist = song.swara_histogram("D4")    # how much of the song is on each swara
 print(sangeet.match_ragas(hist)[0])
 ```
 
@@ -6561,7 +7851,10 @@ explains a strong Sa and Pa. It is a rough guide, not an answer. For a microphon
 **Returns.** the frequency of Sa in hertz, or None when too little had a clear pitch.
 
 ```py
-sa = recording.tonic()
+from funground import sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+sa = song.tonic()    # a guess at the starting note, in hertz
 if sa:
     print(sound.frequency_to_note(sa))
 ```
@@ -6595,9 +7888,22 @@ Frames stay on your computer: funground never sends them anywhere. With FUNGROUN
 nothing and is never ready.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
 cam = camera.open()
 cam.start()
-f.image(cam, 0, 0)
+
+def draw():
+    f.background("black")
+    if cam.is_ready():
+        f.image(cam, 0, 0)
+    else:
+        f.fill("white")
+        f.text("Waiting for the camera", 20, 40)
+
+f.run()
 ```
 
 <a id="cls-Camera-height"></a>
@@ -6612,6 +7918,10 @@ Camera.height  # property
 The height of every frame, in pixels: the size asked in start(), or 480 before that.
 
 ```py
+from funground import camera
+
+cam = camera.open()
+cam.start()
 print(cam.width, cam.height)
 ```
 
@@ -6631,8 +7941,20 @@ Whether a frame has arrived.
 **Returns.** True once the camera is started and its first frame has come, otherwise False. It stays False if you refuse permission, and always with FUNGROUND_HEADLESS=1.
 
 ```py
-if not cam.is_ready():
-    f.text("Waiting for the camera", 20, 40)
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    if not cam.is_ready():
+        f.text("Waiting for the camera", 20, 40)
+
+f.run()
 ```
 
 See also: [`start`](#cls-Camera-start), [`picture`](#cls-Camera-picture).
@@ -6654,8 +7976,17 @@ get(x, y), change them, filter it, or draw on it. Before the first frame it is b
 **Returns.** a new Picture, as wide and high as the camera's frames.
 
 ```py
-shot = cam.picture()
-colour = shot.get(100, 100)
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+f.background("white")
+cam = camera.open()
+cam.start()
+if cam.is_ready():
+    shot = cam.picture()    # a still copy
+    f.fill(shot.get(100, 100))    # the colour of one pixel
+f.circle(200, 150, 160)
 ```
 
 See also: [`save`](#cls-Camera-save), [`is_ready`](#cls-Camera-is_ready), [`image`](#fn-image).
@@ -6687,9 +8018,24 @@ in memory, so it is limited to 10 seconds. Nothing is written until you call cli
 - `RuntimeError`: if the camera is not started.
 
 ```py
-clip = cam.record(3)
-# later, when clip.done is True:
-clip.save("me.gif")
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+clip = cam.record(3)    # keep three seconds
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    if clip.done:
+        clip.save("me.gif")
+        f.text("Saved me.gif", 20, 40)
+    else:
+        f.text("Recording...", 20, 40)
+
+f.run()
 ```
 
 See also: `Clip`, [`stop`](#cls-Camera-stop), [`save`](#cls-Camera-save).
@@ -6718,7 +8064,16 @@ writes a new file. Before the first frame the photo is black.
 - `RuntimeError`: for a .jpg, if Pillow is not installed.
 
 ```py
-cam.save("me.png")
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+f.background("white")
+cam = camera.open()
+cam.start()
+f.circle(200, 150, 160)
+if cam.is_ready():
+    cam.save("me.png")    # writes a photo
 ```
 
 See also: [`picture`](#cls-Camera-picture), [`record`](#cls-Camera-record).
@@ -6750,8 +8105,11 @@ the sketch ends.
 - `RuntimeError`: if the camera is busy, or the computer will not let funground use it.
 
 ```py
+from funground import camera
+
 cam = camera.open()
-cam.start(320, 240)
+cam.start(320, 240)    # ask for a size
+print(cam.is_ready())
 ```
 
 See also: [`stop`](#cls-Camera-stop), [`is_ready`](#cls-Camera-is_ready), [`picture`](#cls-Camera-picture).
@@ -6771,7 +8129,12 @@ A recording that is still going ends early, and what it kept stays. After stop()
 f.image(cam) draws nothing, until you call start() again. funground calls it when a sketch ends.
 
 ```py
-cam.stop()
+from funground import camera
+
+cam = camera.open()
+cam.start()
+cam.stop()    # the light goes off
+print(cam.is_ready())
 ```
 
 See also: [`start`](#cls-Camera-start), [`record`](#cls-Camera-record).
@@ -6788,6 +8151,10 @@ Camera.width  # property
 The width of every frame, in pixels: the size asked in start(), or 640 before that.
 
 ```py
+from funground import camera
+
+cam = camera.open()
+cam.start()
 print(cam.width, cam.height)
 ```
 
@@ -6809,9 +8176,19 @@ is how many frames it holds, clip.frame(i) is one of them as a picture, and clip
 an animated GIF (or an MP4 on a computer with the video extra). Nothing is written to a file until you save.
 
 ```py
-clip = cam.record(2)
-if clip.done:
-    clip.save("me.gif")
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+clip = camera.load_clip("take.gif")    # a file next to your sketch
+
+def draw():
+    f.background("white")
+    f.image(clip.frame(f.frame_count % len(clip)), 0, 0)
+    if clip.done:
+        clip.save("copy.gif")
+
+f.run()
 ```
 
 <a id="cls-Clip-done"></a>
@@ -6829,8 +8206,15 @@ It is True when the clip is full, or when clip.stop() or cam.stop() ended the re
 len(clip) to see how many frames it holds.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+f.background("white")
+clip = camera.load_clip("take.gif")
+f.circle(200, 150, 160)
 if clip.done:
-    clip.save("me.gif")
+    clip.save("copy.gif")
 ```
 
 See also: [`save`](#cls-Clip-save).
@@ -6847,7 +8231,10 @@ Clip.fps  # property
 How many frames a second the clip plays: the sketch's frame rate when it was recorded.
 
 ```py
-print(clip.fps)
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+print(clip.fps)    # frames a second
 ```
 
 See also: [`done`](#cls-Clip-done).
@@ -6874,8 +8261,15 @@ Make a picture from one frame of the clip.
 - `IndexError`: if there is no frame i.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+clip = camera.load_clip("take.gif")
 first = clip.frame(0)
-last = clip.frame(-1)
+last = clip.frame(-1)    # -1 is the last one
+f.image(first, 0, 0, 200, 150)
+f.image(last, 200, 150, 200, 150)
 ```
 
 See also: [`save`](#cls-Clip-save), [`done`](#cls-Clip-done).
@@ -6894,7 +8288,11 @@ Whether the recording is paused.
 **Returns.** True after pause() until resume(), otherwise False.
 
 ```py
+from funground import camera
+
+clip = camera.load_clip("take.gif")
 label = "Resume" if clip.is_paused() else "Pause"
+print(label)
 ```
 
 See also: [`pause`](#cls-Clip-pause), [`resume`](#cls-Clip-resume), [`done`](#cls-Clip-done).
@@ -6914,7 +8312,11 @@ The time a clip can hold only counts the frames it keeps, so a paused clip waits
 clip that is done does nothing.
 
 ```py
+from funground import camera
+
+clip = camera.load_clip("take.gif")
 clip.pause()
+print(clip.is_paused())    # True
 ```
 
 See also: [`resume`](#cls-Clip-resume), [`is_paused`](#cls-Clip-is_paused), [`stop`](#cls-Clip-stop).
@@ -6931,7 +8333,12 @@ Clip.resume() -> 'None'
 Go on recording after pause().
 
 ```py
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+clip.pause()
 clip.resume()
+print(clip.is_paused())    # False
 ```
 
 See also: [`pause`](#cls-Clip-pause), [`is_paused`](#cls-Clip-is_paused).
@@ -6961,7 +8368,11 @@ new file.
 - `RuntimeError`: if the computer has nothing to write that type with.
 
 ```py
-clip.save("me.gif")
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+clip.save("copy.gif")    # writes a new file
+print(len(clip))
 ```
 
 See also: [`frame`](#cls-Clip-frame), [`done`](#cls-Clip-done).
@@ -6981,10 +8392,12 @@ The frames kept so far stay, and clip.done becomes True. The camera stays on. Us
 you press again to stop: record the longest clip you allow, and stop it when the button is pressed.
 
 ```py
-clip = cam.record(10)
-# later, when the button is pressed again:
-clip.stop()
-clip.save("take.gif")
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+clip.stop()    # no more frames are added
+clip.save("take_copy.gif")
+print(len(clip))
 ```
 
 See also: [`done`](#cls-Clip-done), [`save`](#cls-Clip-save), `record`.
@@ -7014,11 +8427,15 @@ A layer made by f.layer() is a picture too. Use it with with: everything drawn i
 the layer.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
 g.fill("tomato")
 g.circle(50, 50, 80)
 f.image(g, 10, 10)
-f.image(g, 120, 10, 50, 50)    # the same picture, smaller
+f.image(g, 140, 10, 50, 50)    # the same picture, smaller
 ```
 
 <a id="cls-Picture-copy"></a>
@@ -7036,10 +8453,17 @@ transform, like any new picture.
 **Returns.** a new Picture.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
+g.fill("tomato")
 g.circle(50, 50, 80)
 h = g.copy()
 h.background("black")    # g is not changed
+f.image(g, 20, 20)
+f.image(h, 140, 20)
 ```
 
 See also: [`resize`](#cls-Picture-resize), [`mask`](#cls-Picture-mask).
@@ -7094,11 +8518,16 @@ transform, clip, blend mode and opacity.
 - `ValueError`: if picture is this picture, if only some of sx, sy, sw and sh are given, or if sw or sh is 0 or less.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 g = f.create_graphics(200, 200)
-stamp = f.create_graphics(20, 20)
+g.background("white")
+stamp = f.create_graphics(40, 40)
 stamp.fill("gold")
-stamp.circle(10, 10, 18)
-g.image(stamp, 50, 50)
+stamp.circle(20, 20, 36)
+g.image(stamp, 50, 50)    # a small picture drawn on a bigger one
+f.image(g, 100, 50)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`save`](#cls-Picture-save).
@@ -7124,10 +8553,15 @@ size first. Only how see-through the mask is matters, not its colours. Draw a sh
 - `TypeError`: if other is not a Picture.
 
 ```py
-photo = f.load_image("photo.png")           # your own file
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+photo = f.load_image("photo.jpg")    # a file next to your sketch
 stencil = f.create_graphics(photo.width, photo.height)
-stencil.circle(photo.width / 2, photo.height / 2, photo.width)
-photo.mask(stencil)                         # now it is a circle
+stencil.circle(photo.width / 2, photo.height / 2, photo.height)
+photo.mask(stencil)    # now it is a circle
+f.image(photo, 100, 50)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`image`](#cls-Picture-image).
@@ -7160,11 +8594,16 @@ an empty list. The picture is not changed.
 - `ValueError`: if points is not a whole number of 3 or more.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
 g.fill("tomato")
 g.circle(50, 50, 60)
-shape = g.outline(points=12)        # 12 points round the circle
-edge = f.path().polygon(shape)
+shape = g.outline(points=12)    # 12 points round the circle
+f.translate(150, 100)
+f.draw_path(f.path().polygon(shape))
 ```
 
 See also: [`remove_background`](#cls-Picture-remove_background), [`remove_color`](#cls-Picture-remove_color), [`mask`](#cls-Picture-mask).
@@ -7184,11 +8623,16 @@ from the top left. Change the numbers, then call update_pixels() to put them bac
 **Returns.** the numbers, or None before g.load_pixels() has been called.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(10, 10)
 g.background("white")
 g.load_pixels()
-g.pixels[0] = 0       # no red in the first pixel
+g.pixels[0] = 0    # no red in the first pixel
 g.update_pixels()
+f.image(g, 100, 100, 100, 100)    # drawn bigger
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`mask`](#cls-Picture-mask).
@@ -7228,12 +8672,17 @@ own colours. With at=(x, y), a point on you, the part that contains that point i
 - `ValueError`: if the tolerance is not a whole number from 0 to 255, if empty has a different size, or if at is not a point, is outside the picture, or is on a pixel that is see-through after the removal.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 empty = f.create_graphics(100, 100)
 empty.background("navy")
 now = empty.copy()
 now.fill("gold")
 now.circle(50, 50, 40)
 now.remove_background(empty)    # only the gold circle is left
+f.image(now, 150, 100)
 ```
 
 See also: [`remove_color`](#cls-Picture-remove_color), [`mask`](#cls-Picture-mask), [`filter`](#fn-filter).
@@ -7273,12 +8722,16 @@ with the picture's own colours. With at=(x, y) the part that contains that point
 - `ValueError`: if the tolerance is not a whole number from 0 to 255, or if at is not a point, is outside the picture, or is on a pixel that is see-through after the removal.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
 g.background("lime")
 g.fill("tomato")
 g.circle(50, 50, 60)
 g.remove_color("lime", tolerance=60)    # only the red circle is left
-f.image(g, 0, 0)
+f.image(g, 150, 100)
 ```
 
 See also: [`remove_background`](#cls-Picture-remove_background), [`mask`](#cls-Picture-mask), [`filter`](#fn-filter).
@@ -7304,8 +8757,12 @@ the clip and any open push() start again.
 - `ValueError`: if a side is not a whole number, is negative, or both are 0.
 
 ```py
-photo = f.load_image("photo.png")    # your own file
-photo.resize(200, 0)                 # 200 wide, with the height to match
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")    # a file next to your sketch
+photo.resize(200, 0)    # 200 wide, with the height to match
+f.image(photo, 0, 0)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`mask`](#cls-Picture-mask).
@@ -7330,9 +8787,15 @@ file as an image instead, so saving never fails for being too big.
 | `text` | for PDF and SVG files only. "live" keeps text as text. "shapes" draws every letter as a shape. It is "live" at first. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(200, 200)
+g.fill("tomato")
 g.circle(100, 100, 150)
 g.save("circle.png")    # writes a new file
+f.image(g, 100, 50)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`image`](#cls-Picture-image).
@@ -7361,10 +8824,13 @@ so it cannot be a dictionary key.
 | `x`, `y` | the two parts of the vector. Both are 0 at first. |
 
 ```py
+import funground as f
+
 v = f.Vector(3, 4)
-print(v.mag())            # 5.0
-v.add(1, 1).mult(2)       # now (8, 10)
+print(v.mag())    # 5.0
+v.add(1, 1).mult(2)    # now (8, 10)
 w = v + f.Vector(1, 0)    # a new vector, v is not changed
+print(v, w)
 ```
 
 <a id="cls-Vector-add"></a>
@@ -7387,9 +8853,18 @@ Add to the vector, in place.
 - `TypeError`: if the values are not numbers, a Vector or an (x, y) pair.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 position = f.Vector(100, 100)
 velocity = f.Vector(2, 1)
-position.add(velocity)
+
+def draw():
+    f.background("white")
+    position.add(velocity)    # move one step
+    f.circle(position.x, position.y, 40)
+
+f.run()
 ```
 
 See also: [`sub`](#cls-Vector-sub), [`mult`](#cls-Vector-mult).
@@ -7414,6 +8889,8 @@ The angle that turns this vector's direction onto another's.
 - `ValueError`: if either vector is zero.
 
 ```py
+import funground as f
+
 print(f.Vector(1, 0).angle_between(f.Vector(0, 1)))    # 90.0
 ```
 
@@ -7433,9 +8910,12 @@ Changing the copy does not change the original.
 **Returns.** a new Vector.
 
 ```py
+import funground as f
+
 a = f.Vector(1, 2)
 b = a.copy()
-b.add(5, 5)       # a is still (1, 2)
+b.add(5, 5)    # a is still (1, 2)
+print(a, b)
 ```
 
 See also: [`set`](#cls-Vector-set).
@@ -7458,6 +8938,8 @@ It is positive when the other vector is clockwise from this one on the screen.
 **Returns.** a number.
 
 ```py
+import funground as f
+
 print(f.Vector(1, 0).cross(f.Vector(0, 1)))    # 1.0
 ```
 
@@ -7479,6 +8961,10 @@ The distance from this point to another.
 **Returns.** the distance, as a number that is 0 or more.
 
 ```py
+import funground as f
+
+position = f.Vector(10, 10)
+target = f.Vector(12, 11)
 if position.dist(target) < 5:
     print("arrived")
 ```
@@ -7505,7 +8991,10 @@ Divide both parts by a number, in place.
 - `ZeroDivisionError`: if n is 0.
 
 ```py
-v = f.Vector(10, 20).div(2)    # (5, 10)
+import funground as f
+
+v = f.Vector(10, 20).div(2)
+print(v)    # (5, 10)
 ```
 
 See also: [`mult`](#cls-Vector-mult).
@@ -7528,6 +9017,8 @@ It is x * other.x + y * other.y. It is 0 when the two are at right angles.
 **Returns.** a number.
 
 ```py
+import funground as f
+
 print(f.Vector(1, 0).dot(f.Vector(0, 1)))    # 0.0
 ```
 
@@ -7552,7 +9043,10 @@ Make a vector that points at an angle.
 **Returns.** a new Vector.
 
 ```py
-v = f.Vector.from_angle(90, 10)    # (0, 10): ten pixels down
+import funground as f
+
+v = f.Vector.from_angle(90, 10)    # ten pixels long, pointing down
+print(v)
 ```
 
 See also: [`heading`](#cls-Vector-heading), [`random_2d`](#cls-Vector-random_2d).
@@ -7569,6 +9063,8 @@ The direction the vector points in.
 **Returns.** the angle in degrees, from -180 to 180. 0 is right and 90 is down.
 
 ```py
+import funground as f
+
 print(f.Vector(0, 1).heading())    # 90.0
 ```
 
@@ -7591,7 +9087,17 @@ Move part of the way towards another vector, in place.
 **Returns.** this vector, changed.
 
 ```py
-position.lerp(f.Vector(f.mouse_x, f.mouse_y), 0.1)    # follow the mouse
+import funground as f
+
+f.size(400, 300)
+position = f.Vector(0, 0)
+
+def draw():
+    f.background("white")
+    position.lerp(f.Vector(f.mouse_x, f.mouse_y), 0.1)    # follow the mouse
+    f.circle(position.x + 20, position.y + 20, 40)
+
+f.run()
 ```
 
 See also: [`add`](#cls-Vector-add), [`dist`](#cls-Vector-dist).
@@ -7614,7 +9120,12 @@ A vector that is already short enough is not changed.
 **Returns.** this vector, changed.
 
 ```py
-velocity.add(acceleration).limit(8)
+import funground as f
+
+velocity = f.Vector(6, 0)
+acceleration = f.Vector(5, 5)
+velocity.add(acceleration).limit(8)    # never longer than 8
+print(velocity.mag())    # 8.0
 ```
 
 See also: [`set_mag`](#cls-Vector-set_mag), [`normalize`](#cls-Vector-normalize).
@@ -7631,6 +9142,8 @@ The length of the vector.
 **Returns.** the length, as a number that is 0 or more.
 
 ```py
+import funground as f
+
 print(f.Vector(3, 4).mag())    # 5.0
 ```
 
@@ -7650,6 +9163,8 @@ It is quicker than mag(), because it needs no square root. Use it to compare len
 **Returns.** x * x + y * y.
 
 ```py
+import funground as f
+
 print(f.Vector(3, 4).mag_sq())    # 25.0
 ```
 
@@ -7671,7 +9186,11 @@ Multiply both parts by a number, in place.
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
+velocity = f.Vector(10, 0)
 velocity.mult(0.99)    # slow down a little
+print(velocity)
 ```
 
 See also: [`div`](#cls-Vector-div), [`set_mag`](#cls-Vector-set_mag), [`limit`](#cls-Vector-limit).
@@ -7690,7 +9209,10 @@ A zero vector stays zero.
 **Returns.** this vector, changed.
 
 ```py
-direction = f.Vector(3, 4).normalize()    # (0.6, 0.8)
+import funground as f
+
+direction = f.Vector(3, 4).normalize()    # length 1
+print(direction)    # (0.6, 0.8)
 ```
 
 See also: [`set_mag`](#cls-Vector-set_mag), [`limit`](#cls-Vector-limit), [`mag`](#cls-Vector-mag).
@@ -7709,7 +9231,10 @@ f.random_seed() makes the choice repeatable.
 **Returns.** a new Vector of length 1.
 
 ```py
-push = f.Vector.random_2d().mult(5)
+import funground as f
+
+push = f.Vector.random_2d().mult(5)    # 5 pixels long, in a random direction
+print(push.mag())
 ```
 
 See also: [`from_angle`](#cls-Vector-from_angle), [`set_mag`](#cls-Vector-set_mag).
@@ -7732,7 +9257,10 @@ A positive angle turns clockwise on the screen, like f.rotate().
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
 v = f.Vector(1, 0).rotate(90)    # about (0, 1)
+print(v)
 ```
 
 See also: [`set_heading`](#cls-Vector-set_heading), [`heading`](#cls-Vector-heading).
@@ -7757,9 +9285,12 @@ Give the vector new x and y values, in place.
 - `TypeError`: if the values are not numbers, a Vector or an (x, y) pair.
 
 ```py
+import funground as f
+
 v = f.Vector(1, 2)
 v.set(10, 20)
 v.set((3, 4))
+print(v)
 ```
 
 See also: [`copy`](#cls-Vector-copy), [`add`](#cls-Vector-add).
@@ -7780,7 +9311,10 @@ Turn the vector to point at an angle, in place, keeping its length.
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
 v = f.Vector(5, 0).set_heading(90)    # about (0, 5)
+print(v)
 ```
 
 See also: [`heading`](#cls-Vector-heading), [`rotate`](#cls-Vector-rotate).
@@ -7803,7 +9337,10 @@ A zero vector stays zero, because it has no direction.
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
 v = f.Vector(3, 4).set_mag(10)    # (6, 8)
+print(v)
 ```
 
 See also: [`mag`](#cls-Vector-mag), [`normalize`](#cls-Vector-normalize), [`limit`](#cls-Vector-limit).
@@ -7828,7 +9365,18 @@ Take away from the vector, in place.
 - `TypeError`: if the values are not numbers, a Vector or an (x, y) pair.
 
 ```py
-to_mouse = f.Vector(f.mouse_x, f.mouse_y).sub(position)
+import funground as f
+
+f.size(400, 300)
+position = f.Vector(200, 150)
+
+def draw():
+    f.background("white")
+    to_mouse = f.Vector(f.mouse_x, f.mouse_y).sub(position)    # from position to the mouse
+    f.line(position.x, position.y, position.x + to_mouse.x, position.y + to_mouse.y)
+    f.circle(position.x, position.y, 20)
+
+f.run()
 ```
 
 See also: [`add`](#cls-Vector-add), [`dist`](#cls-Vector-dist).
@@ -7853,6 +9401,11 @@ str(line) is the plain text, len(line) is the number of characters, and a + b jo
 strings (or a formatted string and an ordinary string) into a new one.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 line = f.FormattedString()
 line.append("big ", size=60, color="tomato")
 line.append("and small", size=20)
@@ -7899,8 +9452,14 @@ the text is drawn. Numbers for the colour are read in the colour mode of the mom
 - `ValueError`: if size is 0 or less, or style is not one of the four.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 line = f.FormattedString()
 line.append("Hello ", size=40).append("world", style="bold", color="navy")
+f.text(line, 20, 100)
 ```
 
 See also: [`runs`](#cls-FormattedString-runs), [`text`](#fn-text).
@@ -7932,6 +9491,8 @@ The runs, in order.
 **Returns.** a tuple of Run objects.
 
 ```py
+import funground as f
+
 line = f.FormattedString().append("a").append("b", size=30)
 print(len(line.runs))    # 2
 ```
@@ -7975,6 +9536,8 @@ text, font (the name of the font, or None), size, style, color, tracking, featur
 field that is None was not given, so it follows the drawing state when the text is drawn.
 
 ```py
+import funground as f
+
 line = f.FormattedString().append("Hello ", size=40).append("world", style="bold")
 for run in line.runs:
     print(run.text, run.size)
@@ -8041,8 +9604,13 @@ difference, and a ^ b is xor.
 Only closed paths are filled. An open path is stroked.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 star = f.path().polygon([(0, -50), (15, -15), (50, -10), (22, 10), (30, 45), (0, 25), (-30, 45), (-22, 10), (-50, -10), (-15, -15)])
-f.translate(200, 200)
+f.translate(200, 150)
+f.scale(2)
 f.draw_path(star)
 ```
 
@@ -8058,7 +9626,10 @@ The box that exactly holds the path.
 **Returns.** (x, y, w, h), the top left corner and the size, or None when the path has no lines or curves.
 
 ```py
-x, y, w, h = f.path().circle(50, 50, 60).bounds()
+import funground as f
+
+x, y, w, h = f.path().circle(50, 50, 60).bounds()    # the smallest box round it
+print(x, y, w, h)
 ```
 
 See also: [`contains`](#cls-PathBuilder-contains).
@@ -8080,7 +9651,11 @@ Add a circle as a closed part of the path.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().circle(50, 50, 60)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().circle(200, 150, 160))
 ```
 
 See also: [`ellipse`](#cls-PathBuilder-ellipse), [`rect`](#cls-PathBuilder-rect).
@@ -8103,7 +9678,12 @@ Only closed paths are filled.
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 10).line_to(90, 10).line_to(50, 80).close()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().move_to(60, 60).line_to(340, 60).line_to(200, 250).close()
+f.draw_path(p)
 ```
 
 See also: [`move_to`](#cls-PathBuilder-move_to), [`line_to`](#cls-PathBuilder-line_to), [`is_closed`](#cls-PathBuilder-is_closed).
@@ -8124,9 +9704,18 @@ Whether a point is inside the shape that the path fills.
 **Returns.** True when the point is inside what is filled, otherwise False.
 
 ```py
-button = f.path().rect(10, 10, 80, 30)
-if button.contains(f.mouse_x, f.mouse_y):
-    f.fill("gold")
+import funground as f
+
+f.size(400, 300)
+button = f.path().rect(100, 100, 200, 100)
+
+def draw():
+    f.background("white")
+    if button.contains(f.mouse_x, f.mouse_y):    # is the mouse inside?
+        f.fill("gold")
+    f.draw_path(button)
+
+f.run()
 ```
 
 See also: [`bounds`](#cls-PathBuilder-bounds).
@@ -8145,8 +9734,14 @@ Building on the copy does not change the original.
 **Returns.** a new PathBuilder.
 
 ```py
-a = f.path().move_to(0, 0).line_to(50, 0)
-b = a.copy().line_to(50, 50)    # a is not changed
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+a = f.path().move_to(60, 60).line_to(200, 60)
+b = a.copy().line_to(200, 200)    # a is not changed
+f.no_fill()
+f.draw_path(b)
 ```
 
 See also: [`translate`](#cls-PathBuilder-translate).
@@ -8175,7 +9770,12 @@ The two control points pull the curve towards them.
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 90).curve_to(10, 10, 90, 10, 90, 90)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.draw_path(f.path().move_to(40, 240).curve_to(40, 40, 360, 40, 360, 240))
 ```
 
 See also: [`quad_to`](#cls-PathBuilder-quad_to), [`line_to`](#cls-PathBuilder-line_to).
@@ -8200,7 +9800,12 @@ Make a new path of what this path covers, minus what another path covers.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-ring = f.path().circle(50, 50, 80).difference(f.path().circle(50, 50, 40))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+ring = f.path().circle(200, 150, 240).difference(f.path().circle(200, 150, 120))    # a hole in the middle
+f.draw_path(ring)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`intersection`](#cls-PathBuilder-intersection), [`xor`](#cls-PathBuilder-xor).
@@ -8222,7 +9827,11 @@ Add an ellipse as a closed part of the path.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().ellipse(50, 50, 80, 40)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().ellipse(200, 150, 240, 120))
 ```
 
 See also: [`circle`](#cls-PathBuilder-circle), [`rect`](#cls-PathBuilder-rect).
@@ -8269,8 +9878,13 @@ Open parts of the path are included. Overlaps are removed.
 - `ValueError`: if width, cap, join, miter_limit or dash is not allowed.
 
 ```py
-line = f.path().move_to(10, 50).line_to(90, 50)
-outline = line.expand_stroke(8, cap="butt", dash=[10, 5])
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+line = f.path().move_to(40, 150).line_to(360, 150)
+outline = line.expand_stroke(24, cap="butt", dash=[30, 15])    # the shape a thick dashed line covers
+f.draw_path(outline)
 ```
 
 See also: [`remove_overlap`](#cls-PathBuilder-remove_overlap), [`contains`](#cls-PathBuilder-contains).
@@ -8310,7 +9924,12 @@ Make a new path of only what both paths cover.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-lens = f.path().circle(40, 50, 60).intersection(f.path().circle(70, 50, 60))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+lens = f.path().circle(160, 150, 200).intersection(f.path().circle(240, 150, 200))    # only the overlap
+f.draw_path(lens)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`difference`](#cls-PathBuilder-difference), [`xor`](#cls-PathBuilder-xor).
@@ -8329,6 +9948,8 @@ Only closed paths are filled. Open ones are stroked.
 **Returns.** True when the path is closed, otherwise False. An empty path is not closed.
 
 ```py
+import funground as f
+
 print(f.path().circle(50, 50, 60).is_closed)    # True
 ```
 
@@ -8346,6 +9967,8 @@ Whether nothing has been added to the path.
 **Returns.** True when the path has no parts, otherwise False.
 
 ```py
+import funground as f
+
 print(f.path().is_empty)    # True
 ```
 
@@ -8371,7 +9994,12 @@ Add a straight line from the current point to a new point.
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 10).line_to(90, 10).line_to(50, 80).close()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().move_to(60, 60).line_to(340, 60).line_to(200, 250).close()
+f.draw_path(p)
 ```
 
 See also: [`move_to`](#cls-PathBuilder-move_to), [`curve_to`](#cls-PathBuilder-curve_to), [`close`](#cls-PathBuilder-close).
@@ -8392,7 +10020,13 @@ Start a new part of the path at a point, without drawing.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().move_to(10, 10).line_to(90, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().move_to(60, 60).line_to(340, 60)    # start at (60, 60), then go across
+f.stroke_width(4)
+f.draw_path(p)
 ```
 
 See also: [`line_to`](#cls-PathBuilder-line_to), [`close`](#cls-PathBuilder-close).
@@ -8417,7 +10051,11 @@ Add a closed shape through a list of corners.
 - `ValueError`: if there are fewer than 3 points.
 
 ```py
-p = f.path().polygon([(50, 10), (90, 80), (10, 80)])
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().polygon([(200, 40), (340, 250), (60, 250)]))
 ```
 
 See also: [`rect`](#cls-PathBuilder-rect), [`line_to`](#cls-PathBuilder-line_to).
@@ -8445,7 +10083,11 @@ The corners are joined in the order you give them.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().quad(20, 20, 80, 20, 90, 80, 10, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().quad(60, 60, 340, 80, 360, 240, 40, 260))
 ```
 
 See also: [`triangle`](#cls-PathBuilder-triangle), [`polygon`](#cls-PathBuilder-polygon).
@@ -8471,7 +10113,12 @@ Add a curve from the current point to a new point, pulled towards one control po
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 90).quad_to(50, 10, 90, 90)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.draw_path(f.path().move_to(40, 240).quad_to(200, 20, 360, 240))
 ```
 
 See also: [`curve_to`](#cls-PathBuilder-curve_to), [`line_to`](#cls-PathBuilder-line_to).
@@ -8498,7 +10145,11 @@ Add a rectangle as a closed part of the path.
 - `ValueError`: if the number of radii is not 0, 1 or 4, or a radius is negative.
 
 ```py
-p = f.path().rect(10, 10, 80, 50, 8)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().rect(60, 60, 280, 180, 24))    # corners rounded by 24
 ```
 
 See also: [`ellipse`](#cls-PathBuilder-ellipse), [`circle`](#cls-PathBuilder-circle), [`polygon`](#cls-PathBuilder-polygon).
@@ -8515,7 +10166,12 @@ Make a new path that fills the same area, drawn as one clean outline with no ove
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-clean = f.path().circle(40, 50, 60).circle(70, 50, 60).remove_overlap()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+clean = f.path().circle(160, 150, 200).circle(240, 150, 200).remove_overlap()    # one shape, no overlap
+f.draw_path(clean)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`expand_stroke`](#cls-PathBuilder-expand_stroke).
@@ -8537,7 +10193,12 @@ Make a new path that is this path turned about a point.
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-bar = f.path().rect(-40, -5, 80, 10).rotate(45)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+bar = f.path().rect(-120, -15, 240, 30).rotate(45).translate(200, 150)
+f.draw_path(bar)
 ```
 
 See also: [`translate`](#cls-PathBuilder-translate), [`scale`](#cls-PathBuilder-scale).
@@ -8559,7 +10220,12 @@ Make a new path that is this path scaled about the point (0, 0).
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-big = f.path().circle(0, 0, 40).scale(2)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+big = f.path().circle(0, 0, 40).scale(3).translate(200, 150)    # three times as big
+f.draw_path(big)
 ```
 
 See also: [`translate`](#cls-PathBuilder-translate), [`rotate`](#cls-PathBuilder-rotate).
@@ -8588,7 +10254,11 @@ Add a square as a closed part of the path.
 - `ValueError`: if the number of radii is not 0, 1 or 4, or a radius is negative.
 
 ```py
-p = f.path().square(10, 10, 60, 8)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().square(100, 50, 200, 24))
 ```
 
 See also: [`rect`](#cls-PathBuilder-rect), [`circle`](#cls-PathBuilder-circle).
@@ -8609,7 +10279,12 @@ Make a new path that is this path moved.
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-moved = f.path().circle(0, 0, 40).translate(100, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+moved = f.path().circle(0, 0, 80).translate(200, 150)    # slide it across and down
+f.draw_path(moved)
 ```
 
 See also: [`scale`](#cls-PathBuilder-scale), [`rotate`](#cls-PathBuilder-rotate).
@@ -8634,7 +10309,11 @@ Add a triangle through three corners as a closed part of the path.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().triangle(10, 90, 90, 90, 50, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().triangle(60, 250, 340, 250, 200, 40))
 ```
 
 See also: [`quad`](#cls-PathBuilder-quad), [`polygon`](#cls-PathBuilder-polygon).
@@ -8659,7 +10338,12 @@ Make a new path of everything that either path covers.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-both = f.path().circle(40, 50, 60).union(f.path().circle(70, 50, 60))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+both = f.path().circle(160, 150, 200).union(f.path().circle(240, 150, 200))    # joined into one
+f.draw_path(both)
 ```
 
 See also: [`intersection`](#cls-PathBuilder-intersection), [`difference`](#cls-PathBuilder-difference), [`xor`](#cls-PathBuilder-xor).
@@ -8684,7 +10368,12 @@ Make a new path of what exactly one of the two paths covers.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-p = f.path().circle(40, 50, 60).xor(f.path().circle(70, 50, 60))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().circle(160, 150, 200).xor(f.path().circle(240, 150, 200))    # everything but the overlap
+f.draw_path(p)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`intersection`](#cls-PathBuilder-intersection), [`difference`](#cls-PathBuilder-difference).
@@ -8712,6 +10401,10 @@ When the block ends, the transform, style and clip are exactly as before it, eve
 raised an error. Inside the block you cannot open a layer, make controls, save files or read pixels.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 with f.mark() as flower:
     for a in range(0, 360, 60):
         with f.saved_state():
@@ -8720,8 +10413,8 @@ with f.mark() as flower:
             f.ellipse(0, -30, 18, 40)
     f.fill("gold")
     f.circle(0, 0, 24)
-flower.place(150, 200)
-flower.place(400, 200, scale=0.5, rotate=15, opacity=0.6)
+flower.place(100, 150)
+flower.place(280, 150, scale=0.5, rotate=15, opacity=0.6)
 ```
 
 <a id="cls-Mark-bounds"></a>
@@ -8744,7 +10437,13 @@ and y are often negative.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
-x, y, w, h = flower.bounds()
+import funground as f
+
+f.size(400, 300)
+with f.mark() as flower:
+    f.circle(0, 0, 48)
+x, y, w, h = flower.bounds()    # the box round the mark
+print(x, y, w, h)
 ```
 
 See also: [`width`](#cls-Mark-width), [`height`](#cls-Mark-height), [`is_empty`](#cls-Mark-is_empty), [`place`](#cls-Mark-place).
@@ -8763,7 +10462,13 @@ The height of the area the mark covers, from bounds(); 0 for an empty mark.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
-f.size(400, int(flower.height) + 20)
+import funground as f
+
+with f.mark() as flower:
+    f.circle(0, 0, 48)
+f.size(400, int(flower.height) + 20)    # a canvas just tall enough
+f.background("white")
+flower.place(200, f.height / 2)
 ```
 
 See also: [`width`](#cls-Mark-width), [`bounds`](#cls-Mark-bounds).
@@ -8784,6 +10489,12 @@ Whether the mark paints nothing.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.mark() as flower:
+    f.circle(0, 0, 48)
 if not flower.is_empty:
     flower.place(100, 100)
 ```
@@ -8839,11 +10550,18 @@ style="own" (the default) draws every part with the style it was recorded with. 
 - `TypeError`: a number is not a number.
 
 ```py
-flower.place(150, 200)
-flower.place(400, 200, scale=0.5, rotate=15, opacity=0.6)
-flower.place(200, 150, anchor="center", width=80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.mark() as flower:
+    f.fill("gold")
+    f.circle(0, 0, 48)
+flower.place(80, 80)
+flower.place(280, 80, scale=0.5, rotate=15, opacity=0.6)
+flower.place(80, 200, anchor="center", width=80)
 f.fill("black")
-flower.place(300, 200, style="current")
+flower.place(280, 200, style="current")    # drawn in the colour now set
 ```
 
 See also: [`mark`](#fn-mark), [`bounds`](#cls-Mark-bounds), [`saved_state`](#fn-saved_state).
@@ -8862,7 +10580,15 @@ The width of the area the mark covers, from bounds(); 0 for an empty mark.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
-gap = flower.width + 10
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.mark() as flower:
+    f.circle(0, 0, 48)
+gap = flower.width + 10    # space the marks out by their width
+for i in range(3):
+    flower.place(60 + i * gap, 150)
 ```
 
 See also: [`height`](#cls-Mark-height), [`bounds`](#cls-Mark-bounds).
@@ -8881,6 +10607,10 @@ An area has a left edge, a top edge, a width and a height, in canvas units. It a
 An area never changes. inset() and grid() give new values. An area may be 0 wide or 0 high, but never less.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 panel = f.area(40, 40, 300, 200)
 f.rect(panel.left, panel.top, panel.width, panel.height)
 f.circle(panel.cx, panel.cy, 20)
@@ -8938,6 +10668,10 @@ It is the same as f.grid(cols, rows, gutter=gutter, area=this_area). A cell is a
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 for cell in f.ground.content.grid(4, 3, gutter=8):
     f.circle(cell.cx, cell.cy, cell.width * 0.5)
 ```
@@ -8980,8 +10714,14 @@ One number moves every edge in by that much. top=, right=, bottom= and left= mov
 - `ValueError`: the insets are more than the width or the height, which would leave a negative size.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 page = f.ground.inset(20)
-header = page.inset(bottom=page.height - 60)
+header = page.inset(bottom=page.height - 60)    # the top 60 pixels of the page
+f.rect(page.left, page.top, page.width, page.height)
+f.rect(header.left, header.top, header.width, header.height)
 ```
 
 See also: [`grid`](#cls-Area-grid), [`area`](#fn-area).
@@ -9034,9 +10774,11 @@ The canvas as an area, with its margins.
 f.ground is the whole canvas and f.ground.content is the part inside the margins. Both are areas, so they have left, top, right, bottom, width, height, cx and cy, and inset() and grid(). f.ground is made fresh each time you read it, so it always matches the canvas. You do not make a Ground yourself: set the margins with f.size(..., margin=...).
 
 ```py
+import funground as f
+
 f.size("A5", margin=f.mm(12))
 f.background("linen")
-c = f.ground.content
+c = f.ground.content    # the page inside its margin
 f.rect(c.left, c.top, c.width, c.height)
 ```
 
@@ -9101,6 +10843,10 @@ It is the same as f.grid(cols, rows, gutter=gutter, area=this_area). A cell is a
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 for cell in f.ground.content.grid(4, 3, gutter=8):
     f.circle(cell.cx, cell.cy, cell.width * 0.5)
 ```
@@ -9143,8 +10889,14 @@ One number moves every edge in by that much. top=, right=, bottom= and left= mov
 - `ValueError`: the insets are more than the width or the height, which would leave a negative size.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 page = f.ground.inset(20)
-header = page.inset(bottom=page.height - 60)
+header = page.inset(bottom=page.height - 60)    # the top 60 pixels of the page
+f.rect(page.left, page.top, page.width, page.height)
+f.rect(header.left, header.top, header.width, header.height)
 ```
 
 See also: [`grid`](#cls-Ground-grid), [`area`](#fn-area).
@@ -9206,8 +10958,12 @@ One cell of a grid: an area that knows its column, row and place in the grid.
 A cell has everything an area has (left, top, width, height, cx, cy and so on), plus col, row and index, all counted from 0. A cell can be the area of another grid, so grids nest.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 for cell in f.grid(3, 2, gutter=10):
-    if cell.row == 0:
+    if cell.row == 0:    # only the top row
         f.circle(cell.cx, cell.cy, cell.width * 0.5)
 ```
 
@@ -9272,6 +11028,10 @@ It is the same as f.grid(cols, rows, gutter=gutter, area=this_area). A cell is a
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 for cell in f.ground.content.grid(4, 3, gutter=8):
     f.circle(cell.cx, cell.cy, cell.width * 0.5)
 ```
@@ -9323,8 +11083,14 @@ One number moves every edge in by that much. top=, right=, bottom= and left= mov
 - `ValueError`: the insets are more than the width or the height, which would leave a negative size.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 page = f.ground.inset(20)
-header = page.inset(bottom=page.height - 60)
+header = page.inset(bottom=page.height - 60)    # the top 60 pixels of the page
+f.rect(page.left, page.top, page.width, page.height)
+f.rect(header.left, header.top, header.width, header.height)
 ```
 
 See also: [`grid`](#cls-Cell-grid), [`area`](#fn-area).
@@ -9388,11 +11154,15 @@ f.grid() and area.grid() make one. A grid works like a list of its cells, row by
 A grid never changes. Columns, rows and cells are all counted from 0.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(4, 3, gutter=10)
 for cell in g:
     f.circle(cell.cx, cell.cy, cell.width * 0.6)
-banner = g.span(0, 0, cols=4)
-g.show()
+banner = g.span(0, 0, cols=4)    # the whole top row
+f.rect(banner.left, banner.top, banner.width, banner.height)
 ```
 
 <a id="cls-Grid-area"></a>
@@ -9428,7 +11198,11 @@ Both count from 0, so g.cell(0, 0) is the top-left cell. It is the same cell as 
 - `IndexError`: there is no such column or row. The message says which ones there are.
 
 ```py
-corner = f.grid(3, 3).cell(2, 0)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+corner = f.grid(3, 3).cell(2, 0)    # column 2, row 0
 f.rect(corner.left, corner.top, corner.width, corner.height)
 ```
 
@@ -9502,9 +11276,13 @@ The lines are 1 unit wide and follow the current transform. show() does not chan
 - `RuntimeError`: it is used inside a ``with f.mark()`` block without in_files=True, or before f.size().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(4, 3, gutter=10)
-g.show()
-g.show(color="red", in_files=True)
+g.show()    # draws the guide lines
+g.show(color="red", in_files=True)    # in red, and saved with the file
 ```
 
 See also: [`cell`](#cls-Grid-cell), [`span`](#cls-Grid-span).
@@ -9536,8 +11314,12 @@ The area starts at the cell (col, row) and is cols cells wide and rows cells hig
 - `IndexError`: the cells it would cover are not all in the grid. The message says which ones there are.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(4, 3, gutter=10)
-title = g.span(0, 0, cols=4)
+title = g.span(0, 0, cols=4)    # four cells wide
 f.rect(title.left, title.top, title.width, title.height)
 ```
 
@@ -9561,7 +11343,9 @@ The parts are in Path.segments, a tuple. Each part is a tuple: ("move", (x, y)),
 counts the parts and you can loop over them. y grows downward and angles are in degrees.
 
 ```py
-p = f.path().circle(50, 50, 60).geometry
+import funground as f
+
+p = f.path().circle(50, 50, 60).geometry    # the finished path
 print(len(p), p.is_closed)
 ```
 
@@ -9845,8 +11629,13 @@ because no transform is built.
 **Returns.** a new Path. This one is not changed.
 
 ```py
-p = f.path().circle(0, 0, 40).geometry
-moved = p.translated(100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().circle(0, 0, 80).geometry
+moved = p.translated(200, 150)    # a copy, moved across and down
+f.draw_path(moved)
 ```
 
 See also: [`transformed`](#cls-Path-transformed).
@@ -9868,8 +11657,14 @@ font from a collection (.ttc) file has # and the face number after the file name
 Two fonts are equal when they have the same name.
 
 ```py
-face = f.load_font("MyFont.ttf")   # your own file
-f.text_font(face)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+face = f.load_font("DejaVuSans.ttf")    # a font file next to your sketch
+f.text_font(face, 40)
+f.text("Hello", 40, 100)
 print(face.family(), face.style())
 ```
 
@@ -9891,8 +11686,12 @@ Spaces count. A new line is ignored.
 **Returns.** True when every character has a shape in the font, otherwise False.
 
 ```py
+import funground as f
+
 if not f.current_font().contains("hello"):
     print("some letters are missing")
+else:
+    print("every letter is there")
 ```
 
 See also: [`features`](#cls-Font-features), [`family`](#cls-Font-family).
@@ -9909,6 +11708,8 @@ The family name of the font, as written in the font file.
 **Returns.** the name, such as "DejaVu Sans".
 
 ```py
+import funground as f
+
 print(f.current_font().family())
 ```
 
@@ -9928,6 +11729,8 @@ Use f.text_features() to turn one on or off.
 **Returns.** a sorted list of four-letter tags, such as ["kern", "liga"].
 
 ```py
+import funground as f
+
 print(f.current_font().features())
 ```
 
@@ -9945,6 +11748,8 @@ The style name of the font, as written in the font file.
 **Returns.** the name, such as "Bold" or "Book".
 
 ```py
+import funground as f
+
 print(f.current_font().style())
 ```
 
@@ -9964,8 +11769,11 @@ An ordinary font has none. Use f.font_variations() to set an axis.
 **Returns.** a dictionary from the axis tag, such as "wght", to (minimum, default, maximum). It is {} for a font that is not variable.
 
 ```py
+import funground as f
+
 for tag, (low, normal, high) in f.current_font().variations().items():
     print(tag, low, normal, high)
+print("done")
 ```
 
 See also: [`features`](#cls-Font-features), [`family`](#cls-Font-family).
@@ -9995,6 +11803,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -10021,6 +11832,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False
@@ -10043,10 +11857,16 @@ moves in jumps of that size from low. Whole numbers in give whole numbers out, w
 both whole.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size_slider = f.create_slider(10, 200, 50, label="size")
 
 def draw():
-    f.circle(200, 200, size_slider.value())
+    f.background("white")
+    f.circle(200, 150, size_slider.value())
+
+f.run()
 ```
 
 <a id="cls-Slider-high"></a>
@@ -10074,6 +11894,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -10118,6 +11941,9 @@ The value as the panel shows it.
 **Returns.** the value as text. A step of 0.1 gives one decimal place.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 s = f.create_slider(0, 1, 0.5, 0.1)
 print(s.text())    # 0.5
 ```
@@ -10148,9 +11974,13 @@ high and rounded to the step. It changes in the panel too.
 - `ValueError`: if v is infinity or nan.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 s = f.create_slider(0, 1, 0.5)
 print(s.value())    # 0.5
 s.value(0.8)
+print(s.value())    # 0.8
 ```
 
 See also: [`text`](#cls-Slider-text), [`low`](#cls-Slider-low), [`high`](#cls-Slider-high).
@@ -10175,6 +12005,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False
@@ -10195,11 +12028,18 @@ You get one from f.create_checkbox(label, checked). Make it in setup(). In draw(
 box.checked().
 
 ```py
+import funground as f
+
+f.size(400, 300)
 grid = f.create_checkbox("Show grid", True)
 
 def draw():
+    f.background("white")
     if grid.checked():
-        f.line(0, 200, 400, 200)
+        f.line(0, 150, 400, 150)
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 <a id="cls-Checkbox-checked"></a>
@@ -10218,9 +12058,13 @@ Read whether the box is ticked, or tick or untick it.
 **Returns.** True or False when you leave b out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Fill", True)
 if box.checked():
-    box.checked(False)
+    box.checked(False)    # untick it
+print(box.checked())    # False
 ```
 
 See also: [`create_checkbox`](#fn-create_checkbox).
@@ -10237,6 +12081,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -10263,6 +12110,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False
@@ -10283,11 +12133,17 @@ You get one from f.create_button(label). Make it in setup(). In draw(), ask butt
 once for each click.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 again = f.create_button("Again")
 
 def draw():
+    f.circle(f.mouse_x, f.mouse_y, 20)
     if again.clicked():
         f.background("white")
+
+f.run()
 ```
 
 <a id="cls-Button-clicked"></a>
@@ -10304,8 +12160,17 @@ It is True once for each click. Asking again straight away gives False.
 **Returns.** True if there was a click since the last time you asked, otherwise False.
 
 ```py
-if again.clicked():
-    f.background("white")
+import funground as f
+
+f.size(400, 300)
+again = f.create_button("Again")
+
+def draw():
+    f.circle(f.mouse_x, f.mouse_y, 20)
+    if again.clicked():
+        f.background("white")
+
+f.run()
 ```
 
 See also: [`create_button`](#fn-create_button).
@@ -10322,6 +12187,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -10348,6 +12216,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False
@@ -10376,9 +12247,14 @@ A colour made by f.cmyk() also remembers its ink amounts, in c.cmyk. A PDF then 
 amounts. Everywhere else the colour shows as the red, green and blue that match them.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 c = f.color("tomato")
 print(c.red, c.green, c.blue)    # 255 99 71
 f.fill(c)
+f.circle(200, 150, 160)
 ```
 
 <a id="cls-Color-alpha"></a>
@@ -10393,6 +12269,8 @@ How solid the colour is.
 **Returns.** a whole number from 0 (see-through) to 255 (solid).
 
 ```py
+import funground as f
+
 print(f.color(255, 0, 0, 128).alpha)    # 128
 ```
 
@@ -10410,6 +12288,8 @@ How much blue the colour has.
 **Returns.** a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").blue)
 ```
 
@@ -10427,6 +12307,8 @@ How bright the colour is, in the HSB way of measuring.
 **Returns.** a number from 0 (black) to 100 (full brightness).
 
 ```py
+import funground as f
+
 print(f.color("red").brightness)    # 100.0
 ```
 
@@ -10523,6 +12405,8 @@ How much green the colour has.
 **Returns.** a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").green)
 ```
 
@@ -10540,6 +12424,8 @@ The hue of the colour: its place on the colour wheel.
 **Returns.** a number from 0 to 360. Red is 0, green is 120 and blue is 240.
 
 ```py
+import funground as f
+
 print(f.color("blue").hue)    # 240.0
 ```
 
@@ -10564,7 +12450,13 @@ f.lerp_color() does the same. It mixes red, green, blue and alpha.
 **Returns.** a new Color. If both colours came from f.cmyk(), the result is a cmyk colour too, with mixed inks.
 
 ```py
-mid = f.color("red").lerp(f.color("blue"), 0.5)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+mid = f.color("red").lerp(f.color("blue"), 0.5)    # halfway between
+f.fill(mid)
+f.circle(200, 150, 160)
 ```
 
 See also: [`from_hsb`](#cls-Color-from_hsb).
@@ -10581,6 +12473,8 @@ How light the colour is, in the HSL way of measuring.
 **Returns.** a number from 0 (black) to 100 (white). A pure colour such as red is 50.
 
 ```py
+import funground as f
+
 print(f.color("red").lightness)    # 50.0
 ```
 
@@ -10622,6 +12516,8 @@ How much red the colour has.
 **Returns.** a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").red)
 ```
 
@@ -10639,7 +12535,10 @@ The red, green and blue parts together.
 **Returns.** a tuple (red, green, blue), each a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 r, g, b = f.color("tomato").rgb
+print(r, g, b)
 ```
 
 See also: [`rgba`](#cls-Color-rgba).
@@ -10656,6 +12555,8 @@ The red, green, blue and alpha parts together.
 **Returns.** a tuple (red, green, blue, alpha), each a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").rgba)    # (255, 99, 71, 255)
 ```
 
@@ -10673,6 +12574,8 @@ How strong the colour is, in the HSB way of measuring.
 **Returns.** a number from 0 (grey) to 100 (the strongest colour).
 
 ```py
+import funground as f
+
 print(f.color("red").saturation)    # 100.0
 ```
 
@@ -10701,7 +12604,10 @@ A gradient cannot be changed.
 | `stops` | a tuple of (position, colour) pairs, with positions from 0 to 1. |
 
 ```py
-sky = f.linear_gradient(0, 0, 0, 400, ["navy", "skyblue"])
+import funground as f
+
+f.size(400, 300)
+sky = f.linear_gradient(0, 0, 0, 300, ["navy", "skyblue"])
 f.background(sky)
 ```
 
@@ -10732,6 +12638,8 @@ and the table gives a start, not the raga.
 | `sources` | a tuple of texts that say where each fact was checked. |
 
 ```py
+from funground import sangeet, sound
+
 yaman = sangeet.raga("Yaman")
 print(yaman.thaat, yaman.swaras)
 sound.melody(yaman.aroha, sa="D4").play()
@@ -10762,6 +12670,8 @@ str(tala) gives a short summary. Use sangeet.tala(name) to hear the theka.
 | `sources` | a tuple of texts that say where each fact was checked. |
 
 ```py
+from funground import sangeet
+
 teentaal = sangeet.tala_info("Teentaal")
 print(teentaal.beats, teentaal.bols)
 ```

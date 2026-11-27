@@ -58,7 +58,12 @@ def raga(name: str) -> Raga:
         ValueError: the name is not in the table. The message lists the table.
 
     Example:
-        sound.melody(sangeet.raga("Yaman").aroha, sa="D4").play()
+        from funground import sangeet, sound
+
+        yaman = sangeet.raga("Yaman")
+        tune = sound.melody(yaman.aroha, sa="D4")    # the notes going up, from Sa on D4
+        tune.play()
+        print(yaman.aroha)
 
     Blocks:
         also: scale, mode, melody type, hindustani, notes
@@ -97,7 +102,9 @@ def tala_info(name: str) -> Tala:
         ValueError: the name is not in the table.
 
     Example:
-        print(sangeet.tala_info("Rupak").khali)
+        from funground import sangeet
+
+        print(sangeet.tala_info("Rupak").khali)    # the beat with no clap
 
     Blocks:
         also: rhythm, beats, taal, clap pattern, cycle
@@ -124,7 +131,11 @@ def tala(name: str, tempo: float = 80, cycles: int = 1) -> Sound:
         ValueError: the name is not in the table.
 
     Example:
-        sangeet.tala("Teentaal", tempo=100).loop()
+        from funground import sangeet
+
+        beat = sangeet.tala("Teentaal", tempo=100)
+        beat.loop()
+        print(beat.duration())
 
     Blocks:
         plain: Make the sound of a tala being played on drums.
@@ -147,8 +158,11 @@ def match_ragas(histogram: Any) -> list[tuple[str, float]]:
         A list of (name, score) pairs, best first, with scores from 0 to 1.
 
     Example:
-        h = song.swara_histogram("C#4")
-        print(sangeet.match_ragas(h)[0])
+        from funground import sangeet, sound
+
+        song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+        h = song.swara_histogram("D4")    # how much of the song is on each swara
+        print(sangeet.match_ragas(h)[0])    # the closest raga
 
     Blocks:
         plain: Find the ragas that fit the notes you played.

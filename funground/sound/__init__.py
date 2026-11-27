@@ -60,8 +60,11 @@ def load(path: str) -> Sound:
         ValueError: the file is not sound.
 
     Example:
-        beep = sound.load("beep.wav")
+        from funground import sound
+
+        beep = sound.load("beep.wav")    # a file next to your sketch
         beep.play()
+        print(beep.duration())
 
     Blocks:
         plain: Open a sound file so you can play it.
@@ -90,8 +93,11 @@ def create(samples: Any, rate: int = 44100) -> Sound:
 
     Example:
         import math
-        s = sound.create([math.sin(i / 9) for i in range(44100)])
+        from funground import sound
+
+        s = sound.create([math.sin(i / 9) for i in range(44100)])    # one second of numbers
         s.play()
+        print(s.duration())
 
     Blocks:
         plain: Make a sound out of a list of numbers.
@@ -122,7 +128,11 @@ def tone(frequency: float, seconds: float, wave: Wave = "sine", volume: float = 
         A Sound: play(), loop(), stop(), level() and so on.
 
     Example:
-        sound.tone(440, 1, "square").play()
+        from funground import sound
+
+        tone = sound.tone(440, 1, "square")    # 440 hertz, one second
+        tone.play()
+        print(tone.duration())
 
     Blocks:
         plain: Make a steady beep at a pitch you choose.
@@ -159,7 +169,11 @@ def note(name: str, seconds: float, wave: Wave = "sine", volume: float = 0.5,
         ValueError: the note name is not understood.
 
     Example:
-        sound.note("C4", 2, attack=0.5, sustain=1).play()
+        from funground import sound
+
+        middle = sound.note("C4", 2, attack=0.5, sustain=1)
+        middle.play()
+        print(middle.duration())
 
     Blocks:
         plain: Make a sound that is one note, such as C4.
@@ -188,7 +202,11 @@ def pluck(name_or_frequency: float | str, seconds: float, volume: float = 0.5) -
         A Sound: play(), loop(), stop(), reverb() and so on.
 
     Example:
-        sound.pluck("E3", 2).play()
+        from funground import sound
+
+        string = sound.pluck("E3", 2)
+        string.play()
+        print(string.duration())
 
     Blocks:
         plain: Make a sound like a plucked string.
@@ -222,7 +240,11 @@ def melody(text: str, tempo: float = 120, wave: Wave = "soft", sa: str | None = 
         ValueError: a token cannot be read. The message names it.
 
     Example:
-        sound.melody("C4 E4 G4:2 -", tempo=100).play()
+        from funground import sound
+
+        tune = sound.melody("C4 E4 G4:2 -", tempo=100)    # ":2" holds a note, "-" is a rest
+        tune.play()
+        print(tune.duration())
 
     Blocks:
         plain: Make music from a line of note names.
@@ -245,7 +267,11 @@ def sequence(*sounds: Sound) -> Sound:
         A Sound that lasts as long as all of them together.
 
     Example:
-        sound.sequence(sound.note("C4", 1), sound.note("E4", 1)).play()
+        from funground import sound
+
+        both = sound.sequence(sound.note("C4", 1), sound.note("E4", 1))    # one after the other
+        both.play()
+        print(both.duration())
 
     Blocks:
         plain: Play sounds one after another.
@@ -268,7 +294,11 @@ def mix(*sounds: Sound) -> Sound:
         A Sound as long as the longest of them.
 
     Example:
-        sound.mix(sound.note("C4", 2), sound.note("E4", 2), sound.note("G4", 2)).play()
+        from funground import sound
+
+        chord = sound.mix(sound.note("C4", 2), sound.note("E4", 2), sound.note("G4", 2))    # all at once
+        chord.play()
+        print(chord.duration())
 
     Blocks:
         plain: Play several sounds at the same time.
@@ -293,7 +323,9 @@ def note_to_frequency(name: str, sa: str | None = None) -> float:
         ValueError: the name is not understood.
 
     Example:
-        print(sound.note_to_frequency("A4"))
+        from funground import sound
+
+        print(sound.note_to_frequency("A4"))    # 440.0
 
     Blocks:
         also: pitch, hertz, hz, note number, frequency
@@ -316,7 +348,9 @@ def frequency_to_note(hz: float, sa: str | None = None) -> str:
         A note name, such as "A4".
 
     Example:
-        print(sound.frequency_to_note(440))
+        from funground import sound
+
+        print(sound.frequency_to_note(440))    # A4
 
     Blocks:
         also: pitch name, note name, hertz to note, which note, hz
@@ -339,6 +373,8 @@ def chord_notes(name: str) -> list[str]:
         ValueError: the chord name is not understood.
 
     Example:
+        from funground import sound
+
         print(sound.chord_notes("Am"))
 
     Blocks:
@@ -364,7 +400,11 @@ def drone(sa: float | str, seconds: float, pattern: str = "P S' S' S", volume: f
         A Sound: loop(), play(), reverb() and so on.
 
     Example:
-        sound.drone("D3", 8).loop()
+        from funground import sound
+
+        drone = sound.drone("D3", 8)
+        drone.loop()    # plays again and again
+        print(drone.duration())
 
     Blocks:
         plain: Make a steady humming background note.
@@ -392,8 +432,18 @@ def microphone(name: str | None = None) -> Microphone:
         RuntimeError: there is no microphone, or access is refused.
 
     Example:
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
         mic = sound.microphone()
         mic.start()
+
+        def draw():
+            f.background("white")
+            f.circle(200, 150, 40 + 200 * mic.level())    # bigger when it is louder
+
+        f.run()
 
     Blocks:
         plain: Listen to the microphone.
@@ -411,7 +461,9 @@ def microphones() -> list[str]:
         A list of names. Give part of one to microphone().
 
     Example:
-        print(sound.microphones())
+        from funground import sound
+
+        print(sound.microphones())    # the names of the microphones
 
     Blocks:
         also: mics, inputs, devices, audio inputs
@@ -432,7 +484,14 @@ def draw_wave(source: Any, x: float, y: float, w: float, h: float) -> None:
         w, h: the width and height of the box, in pixels.
 
     Example:
-        sound.draw_wave(song, 20, 20, 400, 80)
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
+        f.background("white")
+        song = sound.melody("C4 E4 G4 C5", tempo=120)
+        song.play()
+        sound.draw_wave(song, 20, 100, 360, 100)
 
     Blocks:
         plain: Draw the wiggly line of a sound.
@@ -456,7 +515,18 @@ def draw_spectrum(source: Any, x: float, y: float, w: float, h: float, bands: in
         bands: how many bars. The default is 32.
 
     Example:
-        sound.draw_spectrum(mic, 20, 120, 400, 80)
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
+        mic = sound.microphone()
+        mic.start()
+
+        def draw():
+            f.background("white")
+            sound.draw_spectrum(mic, 20, 100, 360, 100)
+
+        f.run()
 
     Blocks:
         plain: Draw bars that show how loud each pitch is.
@@ -481,7 +551,13 @@ def spectrogram(sound: Sound, width: int, height: int) -> Picture:
         A Picture. Draw it with image(), or save it.
 
     Example:
-        pic = sound.spectrogram(song, 400, 200)
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
+        f.background("white")
+        song = sound.melody("C4 E4 G4 C5", tempo=120)
+        pic = sound.spectrogram(song, 360, 200)
         f.image(pic, 20, 20)
 
     Blocks:
@@ -510,7 +586,18 @@ def draw_pitch_line(source: Any, x: float, y: float, w: float, h: float, seconds
         sa: a note name such as "C4". With it the guide lines are swaras. The default None uses note names.
 
     Example:
-        sound.draw_pitch_line(mic, 20, 20, 400, 150)
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
+        mic = sound.microphone()
+        mic.start()
+
+        def draw():
+            f.background("white")
+            sound.draw_pitch_line(mic, 20, 20, 360, 150)
+
+        f.run()
 
     Blocks:
         plain: Draw a line that follows how high a sound is.

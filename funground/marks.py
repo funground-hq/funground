@@ -220,6 +220,10 @@ class Mark:
     raised an error. Inside the block you cannot open a layer, make controls, save files or read pixels.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         with f.mark() as flower:
             for a in range(0, 360, 60):
                 with f.saved_state():
@@ -228,8 +232,8 @@ class Mark:
                     f.ellipse(0, -30, 18, 40)
             f.fill("gold")
             f.circle(0, 0, 24)
-        flower.place(150, 200)
-        flower.place(400, 200, scale=0.5, rotate=15, opacity=0.6)
+        flower.place(100, 150)
+        flower.place(280, 150, scale=0.5, rotate=15, opacity=0.6)
 
     See also: mark, path, layer, saved_state
     """
@@ -339,7 +343,13 @@ class Mark:
             RuntimeError: the mark is unfinished.
 
         Example:
-            x, y, w, h = flower.bounds()
+            import funground as f
+
+            f.size(400, 300)
+            with f.mark() as flower:
+                f.circle(0, 0, 48)
+            x, y, w, h = flower.bounds()    # the box round the mark
+            print(x, y, w, h)
 
         See also: width, height, is_empty, place
         """
@@ -357,6 +367,12 @@ class Mark:
             RuntimeError: the mark is unfinished.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            with f.mark() as flower:
+                f.circle(0, 0, 48)
             if not flower.is_empty:
                 flower.place(100, 100)
 
@@ -373,7 +389,15 @@ class Mark:
             RuntimeError: the mark is unfinished.
 
         Example:
-            gap = flower.width + 10
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            with f.mark() as flower:
+                f.circle(0, 0, 48)
+            gap = flower.width + 10    # space the marks out by their width
+            for i in range(3):
+                flower.place(60 + i * gap, 150)
 
         See also: height, bounds
         """
@@ -389,7 +413,13 @@ class Mark:
             RuntimeError: the mark is unfinished.
 
         Example:
-            f.size(400, int(flower.height) + 20)
+            import funground as f
+
+            with f.mark() as flower:
+                f.circle(0, 0, 48)
+            f.size(400, int(flower.height) + 20)    # a canvas just tall enough
+            f.background("white")
+            flower.place(200, f.height / 2)
 
         See also: width, bounds
         """
@@ -440,11 +470,18 @@ class Mark:
             TypeError: a number is not a number.
 
         Example:
-            flower.place(150, 200)
-            flower.place(400, 200, scale=0.5, rotate=15, opacity=0.6)
-            flower.place(200, 150, anchor="center", width=80)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            with f.mark() as flower:
+                f.fill("gold")
+                f.circle(0, 0, 48)
+            flower.place(80, 80)
+            flower.place(280, 80, scale=0.5, rotate=15, opacity=0.6)
+            flower.place(80, 200, anchor="center", width=80)
             f.fill("black")
-            flower.place(300, 200, style="current")
+            flower.place(280, 200, style="current")    # drawn in the colour now set
 
         See also: mark, bounds, saved_state
         """

@@ -32,8 +32,13 @@ class PathBuilder:
     Only closed paths are filled. An open path is stroked.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         star = f.path().polygon([(0, -50), (15, -15), (50, -10), (22, 10), (30, 45), (0, 25), (-30, 45), (-22, 10), (-50, -10), (-15, -15)])
-        f.translate(200, 200)
+        f.translate(200, 150)
+        f.scale(2)
         f.draw_path(star)
 
     See also: path, draw_path, clip, text_path, svg_paths
@@ -79,7 +84,13 @@ class PathBuilder:
             this builder, changed.
 
         Example:
-            p = f.path().move_to(10, 10).line_to(90, 10)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            p = f.path().move_to(60, 60).line_to(340, 60)    # start at (60, 60), then go across
+            f.stroke_width(4)
+            f.draw_path(p)
 
         See also: line_to, close
         """
@@ -99,7 +110,12 @@ class PathBuilder:
             ValueError: if the path has no starting point yet. Begin with move_to().
 
         Example:
-            p = f.path().move_to(10, 10).line_to(90, 10).line_to(50, 80).close()
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            p = f.path().move_to(60, 60).line_to(340, 60).line_to(200, 250).close()
+            f.draw_path(p)
 
         See also: move_to, curve_to, close
         """
@@ -124,7 +140,12 @@ class PathBuilder:
             ValueError: if the path has no starting point yet. Begin with move_to().
 
         Example:
-            p = f.path().move_to(10, 90).curve_to(10, 10, 90, 10, 90, 90)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.no_fill()
+            f.draw_path(f.path().move_to(40, 240).curve_to(40, 40, 360, 40, 360, 240))
 
         See also: quad_to, line_to
         """
@@ -146,7 +167,12 @@ class PathBuilder:
             ValueError: if the path has no starting point yet. Begin with move_to().
 
         Example:
-            p = f.path().move_to(10, 90).quad_to(50, 10, 90, 90)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.no_fill()
+            f.draw_path(f.path().move_to(40, 240).quad_to(200, 20, 360, 240))
 
         See also: curve_to, line_to
         """
@@ -166,7 +192,12 @@ class PathBuilder:
             ValueError: if the path has no starting point yet. Begin with move_to().
 
         Example:
-            p = f.path().move_to(10, 10).line_to(90, 10).line_to(50, 80).close()
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            p = f.path().move_to(60, 60).line_to(340, 60).line_to(200, 250).close()
+            f.draw_path(p)
 
         See also: move_to, line_to, is_closed
         """
@@ -190,7 +221,11 @@ class PathBuilder:
             ValueError: if the number of radii is not 0, 1 or 4, or a radius is negative.
 
         Example:
-            p = f.path().rect(10, 10, 80, 50, 8)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().rect(60, 60, 280, 180, 24))    # corners rounded by 24
 
         See also: ellipse, circle, polygon
         """
@@ -217,7 +252,11 @@ class PathBuilder:
             this builder, changed.
 
         Example:
-            p = f.path().ellipse(50, 50, 80, 40)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().ellipse(200, 150, 240, 120))
 
         See also: circle, rect
         """
@@ -235,7 +274,11 @@ class PathBuilder:
             this builder, changed.
 
         Example:
-            p = f.path().circle(50, 50, 60)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().circle(200, 150, 160))
 
         See also: ellipse, rect
         """
@@ -254,7 +297,11 @@ class PathBuilder:
             ValueError: if there are fewer than 3 points.
 
         Example:
-            p = f.path().polygon([(50, 10), (90, 80), (10, 80)])
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().polygon([(200, 40), (340, 250), (60, 250)]))
 
         See also: rect, line_to
         """
@@ -280,7 +327,11 @@ class PathBuilder:
             ValueError: if the number of radii is not 0, 1 or 4, or a radius is negative.
 
         Example:
-            p = f.path().square(10, 10, 60, 8)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().square(100, 50, 200, 24))
 
         See also: rect, circle
         """
@@ -298,7 +349,11 @@ class PathBuilder:
             this builder, changed.
 
         Example:
-            p = f.path().triangle(10, 90, 90, 90, 50, 10)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().triangle(60, 250, 340, 250, 200, 40))
 
         See also: quad, polygon
         """
@@ -320,7 +375,11 @@ class PathBuilder:
             this builder, changed.
 
         Example:
-            p = f.path().quad(20, 20, 80, 20, 90, 80, 10, 80)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            f.draw_path(f.path().quad(60, 60, 340, 80, 360, 240, 40, 260))
 
         See also: triangle, polygon
         """
@@ -340,7 +399,12 @@ class PathBuilder:
             TypeError: if other is not a path from f.path().
 
         Example:
-            both = f.path().circle(40, 50, 60).union(f.path().circle(70, 50, 60))
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            both = f.path().circle(160, 150, 200).union(f.path().circle(240, 150, 200))    # joined into one
+            f.draw_path(both)
 
         See also: intersection, difference, xor
         """
@@ -359,7 +423,12 @@ class PathBuilder:
             TypeError: if other is not a path from f.path().
 
         Example:
-            lens = f.path().circle(40, 50, 60).intersection(f.path().circle(70, 50, 60))
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            lens = f.path().circle(160, 150, 200).intersection(f.path().circle(240, 150, 200))    # only the overlap
+            f.draw_path(lens)
 
         See also: union, difference, xor
         """
@@ -378,7 +447,12 @@ class PathBuilder:
             TypeError: if other is not a path from f.path().
 
         Example:
-            ring = f.path().circle(50, 50, 80).difference(f.path().circle(50, 50, 40))
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            ring = f.path().circle(200, 150, 240).difference(f.path().circle(200, 150, 120))    # a hole in the middle
+            f.draw_path(ring)
 
         See also: union, intersection, xor
         """
@@ -397,7 +471,12 @@ class PathBuilder:
             TypeError: if other is not a path from f.path().
 
         Example:
-            p = f.path().circle(40, 50, 60).xor(f.path().circle(70, 50, 60))
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            p = f.path().circle(160, 150, 200).xor(f.path().circle(240, 150, 200))    # everything but the overlap
+            f.draw_path(p)
 
         See also: union, intersection, difference
         """
@@ -410,7 +489,12 @@ class PathBuilder:
             a new PathBuilder. This one is not changed.
 
         Example:
-            clean = f.path().circle(40, 50, 60).circle(70, 50, 60).remove_overlap()
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            clean = f.path().circle(160, 150, 200).circle(240, 150, 200).remove_overlap()    # one shape, no overlap
+            f.draw_path(clean)
 
         See also: union, expand_stroke
         """
@@ -453,8 +537,13 @@ class PathBuilder:
             ValueError: if width, cap, join, miter_limit or dash is not allowed.
 
         Example:
-            line = f.path().move_to(10, 50).line_to(90, 50)
-            outline = line.expand_stroke(8, cap="butt", dash=[10, 5])
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            line = f.path().move_to(40, 150).line_to(360, 150)
+            outline = line.expand_stroke(24, cap="butt", dash=[30, 15])    # the shape a thick dashed line covers
+            f.draw_path(outline)
 
         See also: remove_overlap, contains
         """
@@ -467,7 +556,10 @@ class PathBuilder:
             (x, y, w, h), the top left corner and the size, or None when the path has no lines or curves.
 
         Example:
-            x, y, w, h = f.path().circle(50, 50, 60).bounds()
+            import funground as f
+
+            x, y, w, h = f.path().circle(50, 50, 60).bounds()    # the smallest box round it
+            print(x, y, w, h)
 
         See also: contains
         """
@@ -483,9 +575,18 @@ class PathBuilder:
             True when the point is inside what is filled, otherwise False.
 
         Example:
-            button = f.path().rect(10, 10, 80, 30)
-            if button.contains(f.mouse_x, f.mouse_y):
-                f.fill("gold")
+            import funground as f
+
+            f.size(400, 300)
+            button = f.path().rect(100, 100, 200, 100)
+
+            def draw():
+                f.background("white")
+                if button.contains(f.mouse_x, f.mouse_y):    # is the mouse inside?
+                    f.fill("gold")
+                f.draw_path(button)
+
+            f.run()
 
         See also: bounds
         """
@@ -501,7 +602,12 @@ class PathBuilder:
             a new PathBuilder. This one is not changed.
 
         Example:
-            moved = f.path().circle(0, 0, 40).translate(100, 100)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            moved = f.path().circle(0, 0, 80).translate(200, 150)    # slide it across and down
+            f.draw_path(moved)
 
         See also: scale, rotate
         """
@@ -518,7 +624,12 @@ class PathBuilder:
             a new PathBuilder. This one is not changed.
 
         Example:
-            big = f.path().circle(0, 0, 40).scale(2)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            big = f.path().circle(0, 0, 40).scale(3).translate(200, 150)    # three times as big
+            f.draw_path(big)
 
         See also: translate, rotate
         """
@@ -535,7 +646,12 @@ class PathBuilder:
             a new PathBuilder. This one is not changed.
 
         Example:
-            bar = f.path().rect(-40, -5, 80, 10).rotate(45)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            bar = f.path().rect(-120, -15, 240, 30).rotate(45).translate(200, 150)
+            f.draw_path(bar)
 
         See also: translate, scale
         """
@@ -552,8 +668,14 @@ class PathBuilder:
             a new PathBuilder.
 
         Example:
-            a = f.path().move_to(0, 0).line_to(50, 0)
-            b = a.copy().line_to(50, 50)    # a is not changed
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            a = f.path().move_to(60, 60).line_to(200, 60)
+            b = a.copy().line_to(200, 200)    # a is not changed
+            f.no_fill()
+            f.draw_path(b)
 
         See also: translate
         """
@@ -587,6 +709,8 @@ class PathBuilder:
             True when the path has no parts, otherwise False.
 
         Example:
+            import funground as f
+
             print(f.path().is_empty)    # True
 
         See also: is_closed
@@ -603,6 +727,8 @@ class PathBuilder:
             True when the path is closed, otherwise False. An empty path is not closed.
 
         Example:
+            import funground as f
+
             print(f.path().circle(50, 50, 60).is_closed)    # True
 
         See also: close, is_empty

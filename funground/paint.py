@@ -33,7 +33,10 @@ class Gradient:
         stops: a tuple of (position, colour) pairs, with positions from 0 to 1.
 
     Example:
-        sky = f.linear_gradient(0, 0, 0, 400, ["navy", "skyblue"])
+        import funground as f
+
+        f.size(400, 300)
+        sky = f.linear_gradient(0, 0, 0, 300, ["navy", "skyblue"])
         f.background(sky)
 
     See also: linear_gradient, radial_gradient, fill

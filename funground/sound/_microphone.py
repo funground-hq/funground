@@ -214,9 +214,18 @@ class Microphone(_Analysis):
     file unless you call save() on a capture. With FUNGROUND_HEADLESS=1 it is silent and hears nothing.
 
     Example:
+        import funground as f
+        from funground import sound
+
+        f.size(400, 300)
         mic = sound.microphone()
         mic.start()
-        f.circle(200, 200, 20 + 400 * mic.level())
+
+        def draw():
+            f.background("white")
+            f.circle(200, 150, 40 + 200 * mic.level())    # bigger when it is louder
+
+        f.run()
 
     See also: microphone, microphones, Sound
     """
@@ -246,8 +255,11 @@ class Microphone(_Analysis):
             RuntimeError: if there is no microphone, or the computer will not let funground use it.
 
         Example:
+            from funground import sound
+
             mic = sound.microphone()
-            mic.start()
+            mic.start()    # it begins to listen
+            print(mic.is_listening())
 
         See also: stop, is_listening, capture
         """
@@ -270,8 +282,13 @@ class Microphone(_Analysis):
         """Stop listening, but keep what was heard, so that capture() still works.
 
         Example:
+            from funground import sound
+
+            mic = sound.microphone()
+            mic.start()
             recording = mic.capture(2)
-            mic.stop()
+            mic.stop()    # it stops listening, and can start again
+            print(mic.is_listening())
 
         See also: start, capture
         """
@@ -289,8 +306,12 @@ class Microphone(_Analysis):
             True between start() and stop(), otherwise False.
 
         Example:
+            from funground import sound
+
+            mic = sound.microphone()
             if not mic.is_listening():
                 mic.start()
+            print(mic.is_listening())
 
         See also: start, stop
         """
@@ -424,10 +445,13 @@ class Microphone(_Analysis):
             ValueError: if seconds is not more than 0 and at most 10.
 
         Example:
+            from funground import sound
+
             mic = sound.microphone()
             mic.start()
-            recording = mic.capture(1)   # use it after about a second
-            recording.save("heard.wav")  # writes a new file
+            recording = mic.capture(1)    # the last second heard
+            recording.save("heard.wav")    # writes a new file
+            print(recording.duration())
 
         See also: start, stop
         """
@@ -445,7 +469,12 @@ class Microphone(_Analysis):
         funground calls it when a sketch ends, so you do not need to.
 
         Example:
-            mic.close()
+            from funground import sound
+
+            mic = sound.microphone()
+            mic.start()
+            mic.close()    # let go of the microphone for good
+            print(mic.is_listening())
 
         See also: stop
         """
