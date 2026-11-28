@@ -332,6 +332,9 @@ A few other p5 names have no funground name and need none:
 - `createCanvas(windowWidth, windowHeight)`: `f.full_screen()` in `setup()`. There is no `windowResized()`.
 - An inverted clip (`beginClip({invert: true})`): clip to the canvas with the shapes taken away,
   `f.path().rect(0, 0, f.width, f.height).difference(shapes)`.
+- Text before any `fill()`: p5 draws it black, funground in the fill, which starts white. Call `f.fill(0)` first.
+- `strokeWeight()` below 1: funground's thinnest line is `f.stroke_width(1)`.
+- `p5.Vector`'s `heading()` and `angleBetween()` give radians; funground's `Vector` gives degrees.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
