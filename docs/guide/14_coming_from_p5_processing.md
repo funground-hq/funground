@@ -118,10 +118,32 @@ in pixels. The points come back as a list of `(x, y)` tuples. `f.text_path()` gi
 | `createSlider(min, max, value, step)` | — (a library such as ControlP5) | `f.create_slider(low, high, value, step, label)`; read it with `slider.value()` |
 | `createCheckbox(label, checked)` | — | `f.create_checkbox(label, checked)`; read it with `box.checked()` |
 | `createButton(label)` then `button.mousePressed(fn)` | — | `f.create_button(label)`; ask `button.clicked()` in `draw()` |
+| `createSelect()`, `createRadio()` | — | No list control. Use a slider over the choices, or one button for each choice |
+| `createInput()` | — | No text box. Collect the keys yourself: in `key_pressed()`, add `f.key` to a string |
+| `createP(text)`, `createDiv(text)`, `element.html(text)` | — | No page. Draw the words on the canvas with `f.text()` |
+| `doubleClicked()` | `mouseClicked()` with `mouseEvent.getCount() == 2` | No double-click callback. In `mouse_pressed()`, compare `f.millis()` with the time of the last press: two presses within 400 ms make a double click |
 
 p5 puts these controls on the web page. funground puts them in a panel below the canvas, in the order
 you made them, with the label and value shown. Make them in `setup()`, as in p5. You choose the
 label when you make them, so there is no `position()`. Chapter 10 has an example.
+
+### Numbers as text, and data files
+
+Python does these itself, so funground has no names for them.
+
+| p5.js | Processing | Python |
+|---|---|---|
+| `nf(n, 3)` | `nf(n, 3)` | `f"{n:03d}"`: at least 3 digits, with zeros in front |
+| `nf(n, 1, 2)` | `nf(n, 1, 2)` | `f"{n:.2f}"`: 2 digits after the point |
+| `nfc(n)` | `nfc(n)` | `f"{n:,}"`: commas between thousands |
+| `nfp(n)` | `nfp(n)` | `f"{n:+}"`: a sign in front, `+` or `-` |
+| `nfs(n)` | `nfs(n)` | `f"{n: }"`: a space in front of a positive number, so columns line up |
+| `loadTable("data.csv", "csv", "header")` | `loadTable("data.csv", "header")` | `import csv`, then `rows = list(csv.DictReader(open("data.csv")))`: a list of rows, each a dictionary from column name to text |
+| `loadStrings("words.txt")` | `loadStrings("words.txt")` | `lines = open("words.txt").read().splitlines()` |
+| `loadJSON("data.json")` | `loadJSONObject("data.json")` | `import json`, then `data = json.load(open("data.json"))` |
+
+p5 loads files in `preload()`. In Python a file is read at once, so read it at the top of the sketch or in
+`setup()`. The numbers in a CSV file come back as text: use `int()` or `float()` before you count with them.
 
 ### Maths
 
