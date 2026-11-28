@@ -35,6 +35,7 @@ coming from p5.
 | `triangle(...)`, `quad(...)` | `triangle(...)`, `quad(...)` | `f.triangle(...)`, `f.quad(...)` |
 | `beginShape()`/`vertex()`/`endShape()` | same | `f.begin_shape()`/`f.vertex()`/`f.end_shape()` |
 | `bezierVertex(...)`, `curveVertex(...)` | same | `f.bezier_vertex(...)`, `f.curve_vertex(...)` |
+| `spline(...)`, `splineVertex(...)`, `splinePoint(...)` (p5 2.0) | `curve(...)`, `curveVertex(...)`, `curvePoint(...)` | `f.curve(...)`, `f.curve_vertex(...)`, `f.curve_point(...)`: the same Catmull-Rom curve |
 
 ![The basic shapes](../gallery/images/shapes-01_basic_shapes.png)
 
@@ -141,9 +142,15 @@ Python does these itself, so funground has no names for them.
 | `loadTable("data.csv", "csv", "header")` | `loadTable("data.csv", "header")` | `import csv`, then `rows = list(csv.DictReader(open("data.csv")))`: a list of rows, each a dictionary from column name to text |
 | `loadStrings("words.txt")` | `loadStrings("words.txt")` | `lines = open("words.txt").read().splitlines()` |
 | `loadJSON("data.json")` | `loadJSONObject("data.json")` | `import json`, then `data = json.load(open("data.json"))` |
+| `loadXML("data.xml")` | `loadXML("data.xml")` | `import xml.etree.ElementTree as ET`, then `root = ET.parse("data.xml").getroot()` |
+| `saveJSON(data, "out.json")`, `saveStrings(lines, "out.txt")` | `saveJSONObject(...)`, `saveStrings(...)` | `json.dump(data, open("out.json", "w"))`, `open("out.txt", "w").write("\n".join(lines))` |
+| `storeItem("best", 10)`, `getItem("best")` | (none) | a dictionary, `saved["best"] = 10`. It is not kept when the sketch stops; to keep it, save it to a JSON file |
 
 p5 loads files in `preload()`. In Python a file is read at once, so read it at the top of the sketch or in
 `setup()`. The numbers in a CSV file come back as text: use `int()` or `float()` before you count with them.
+
+p5's `describe()` and `textOutput()` describe the canvas to a screen reader on the web page. A funground
+sketch has no page around it, so leave them out.
 
 ### Maths
 
@@ -294,6 +301,10 @@ Every rename above is a one-for-one swap: `createCanvas` to `size`, `ellipse` to
 
 Some things a p5 or Processing sketch might use are not in funground. 3D and running in a
 browser are not part of the first release.
+
+Some p5 sketches ask for `WEBGL` but draw only flat shapes: no `z`, no `rotateX` or `rotateY`, no lights or
+camera. Those convert to funground. A WEBGL canvas has its origin in the middle, so start `draw()` with
+`f.translate(f.width / 2, f.height / 2)`.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
