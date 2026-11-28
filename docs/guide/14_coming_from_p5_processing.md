@@ -350,6 +350,8 @@ A few other p5 names have no funground name and need none:
 - Text before any `fill()`: p5 draws it black, funground in the fill, which starts white. Call `f.fill(0)` first.
 - `strokeWeight()` below 1: funground's thinnest line is `f.stroke_width(1)`.
 - `p5.Vector`'s `heading()` and `angleBetween()` give radians; funground's `Vector` gives degrees.
+- `p5.Vector.sub(a, b)` and the other static forms are operators here: `a - b`, `a + b`, `v * n`, `v / n`; `p5.Vector.random2D()` is `f.Vector.random_2d()`.
+- p5 quietly clamps a colour number outside 0 to 255 and a stroke weight below 1; funground stops with an error that names the problem. When a number is worked out (a particle fading away), keep it in range with `f.constrain(alpha, 0, 255)`.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
