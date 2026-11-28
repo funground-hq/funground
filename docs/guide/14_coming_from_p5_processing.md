@@ -324,6 +324,11 @@ A few other p5 names have no funground name and need none:
 - `beginShape(TRIANGLES)`, `TRIANGLE_FAN`, `QUADS` and the other modes: draw each piece with `f.triangle()` or
   `f.quad()` in a loop (`POINTS` and `LINES` with `f.point()` and `f.line()`).
 - `blendMode(REPLACE)`: there is no replace mode; the normal mode is nearest.
+- `blendMode(DARKEST)` and `LIGHTEST` are `f.blend_mode("darken")` and `"lighten"`.
+- `colorMode(HWB)`: there is no HWB mode; turn whiteness and blackness into `f.hsb()` numbers.
+- `shuffle(list)`: Python's `random.shuffle`. `f.random_seed()` does not seed Python's `random`, so a seeded
+  sketch can sort instead: `items.sort(key=lambda item: f.random())`.
+- `mouseWheel`'s `event.deltaX`: `mouse_wheel(delta)` gives only the up-and-down delta.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
