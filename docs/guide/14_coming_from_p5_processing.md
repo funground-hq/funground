@@ -34,7 +34,7 @@ coming from p5.
 | `point(x, y)` | `point(x, y)` | `f.point(x, y)` |
 | `triangle(...)`, `quad(...)` | `triangle(...)`, `quad(...)` | `f.triangle(...)`, `f.quad(...)` |
 | `arc(x, y, w, h, start, stop, mode)` | same | `f.arc(x, y, w, h, start, stop, mode)`, angles in degrees. With no mode the area is filled and only the curve outlined, as in p5: funground calls that `"open"`. `PIE` is `"pie"`, `CHORD` is `"chord"` |
-| `beginShape()`/`vertex()`/`endShape()` | same | `f.begin_shape()`/`f.vertex()`/`f.end_shape()` |
+| `beginShape()`/`vertex()`/`endShape()` | same | `f.begin_shape()`/`f.vertex()`/`f.end_shape()`; `endShape(CLOSE)` is `f.end_shape(close=True)` |
 | `bezierVertex(...)`, `curveVertex(...)` | same | `f.bezier_vertex(...)`, `f.curve_vertex(...)` |
 | `spline(...)`, `splineVertex(...)`, `splinePoint(...)` (p5 2.0) | `curve(...)`, `curveVertex(...)`, `curvePoint(...)` | `f.curve(...)`, `f.curve_vertex(...)`, `f.curve_point(...)`: the same Catmull-Rom curve |
 
@@ -329,6 +329,9 @@ A few other p5 names have no funground name and need none:
 - `shuffle(list)`: Python's `random.shuffle`. `f.random_seed()` does not seed Python's `random`, so a seeded
   sketch can sort instead: `items.sort(key=lambda item: f.random())`.
 - `mouseWheel`'s `event.deltaX`: `mouse_wheel(delta)` gives only the up-and-down delta.
+- `createCanvas(windowWidth, windowHeight)`: `f.full_screen()` in `setup()`. There is no `windowResized()`.
+- An inverted clip (`beginClip({invert: true})`): clip to the canvas with the shapes taken away,
+  `f.path().rect(0, 0, f.width, f.height).difference(shapes)`.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
