@@ -33,7 +33,7 @@ coming from p5.
 | `line(x1, y1, x2, y2)` | `line(x1, y1, x2, y2)` | `f.line(x1, y1, x2, y2)` |
 | `point(x, y)` | `point(x, y)` | `f.point(x, y)` |
 | `triangle(...)`, `quad(...)` | `triangle(...)`, `quad(...)` | `f.triangle(...)`, `f.quad(...)` |
-| `arc(x, y, w, h, start, stop, mode)` | same | `f.arc(x, y, w, h, start, stop, mode)`, angles in degrees. With no mode the area is filled and only the curve outlined, as in p5: funground calls that `"open"`. `PIE` is `"pie"`, `CHORD` is `"chord"` |
+| `arc(x, y, w, h, start, stop, mode)` | same | `f.arc(x, y, w, h, start, stop, mode)`, angles in degrees. `OPEN` is `"open"` (funground's default: filled up to the straight line between the ends, only the curve outlined), `PIE` is `"pie"`, `CHORD` is `"chord"`. With no mode, p5 and Processing fill a slice through the centre: for a filled arc write `"pie"` |
 | `beginShape()`/`vertex()`/`endShape()` | same | `f.begin_shape()`/`f.vertex()`/`f.end_shape()`; `endShape(CLOSE)` is `f.end_shape(close=True)` |
 | `bezierVertex(...)`, `curveVertex(...)` | same | `f.bezier_vertex(...)`, `f.curve_vertex(...)` |
 | `spline(...)`, `splineVertex(...)`, `splinePoint(...)` (p5 2.0) | `curve(...)`, `curveVertex(...)`, `curvePoint(...)` | `f.curve(...)`, `f.curve_vertex(...)`, `f.curve_point(...)`: the same Catmull-Rom curve |
@@ -45,6 +45,7 @@ coming from p5.
 | p5.js | Processing | funground |
 |---|---|---|
 | `fill(...)`, `stroke(...)` | `fill(...)`, `stroke(...)` | `f.fill(...)`, `f.stroke(...)` |
+| `red(c)`, `green(c)`, `blue(c)`, `alpha(c)` | same | `c.red`, `c.green`, `c.blue`, `c.alpha` |
 | `noFill()`, `noStroke()` | `noFill()`, `noStroke()` | `f.no_fill()`, `f.no_stroke()` |
 | `colorMode(HSB, 360, 100, 100)` | `colorMode(HSB, 360, 100, 100)` | `f.color_mode("hsb", 360, 100, 100)`; `f.hsb(...)` / `f.hsl(...)` still make a colour directly |
 | `lerpColor(c1, c2, amt)` | `lerpColor(c1, c2, amt)` | `f.lerp_color(c1, c2, t)` |
@@ -95,6 +96,8 @@ coming from p5.
 | `textWidth(str)` | `textWidth(str)` | `f.text_width(message)` |
 | `font.textBounds(str, x, y)` | (none) | `f.text_width(message)` for the width; the text size for the height |
 | `textFont(font)` | `textFont(font)` | `f.text_font(font)` |
+| `loadFont("x.ttf")` | `createFont("x.ttf", size)` | `f.load_font("x.ttf")`, then `f.text_font(font)` and `f.text_size(size)` |
+| (none) | `createFont("Georgia", size)`, `loadFont("x.vlw")` | `f.system_font("Georgia")` for a font on this computer (it stops with an error if there is none), or `f.load_font("x.ttf")` for a font file. A .vlw file is Processing's own: use the font it was made from |
 | `font.textToPoints(str, x, y, ...)` | (none) | `f.text_to_points(message, x, y, spacing=5)` |
 | `textAscent()`, `textDescent()` (p5 2.0 also `fontAscent()`, `fontDescent()`) | `textAscent()`, `textDescent()` | `f.text_ascent()`, `f.text_descent()` |
 
