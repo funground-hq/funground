@@ -233,10 +233,10 @@ These are not gaps. They are choices, and each one has a reason.
 | `map(v, a1, b1, a2, b2)` | `f.map_range(v, a1, b1, a2, b2)` | `map` is a Python built-in; a helper called `map` would hide it |
 | `mouseIsPressed` is the live value; `mousePressed()` is the callback (p5 has to use two different names because JavaScript cannot tell a field from a method with the same name) | `f.is_mouse_pressed` is the live value; `f.mouse_pressed()` is the callback | Same split, `is_` prefix for the boolean |
 | `rotate()` takes radians by default (`angleMode(DEGREES)` switches it) | `f.rotate()` always takes degrees | Degrees read better for most sketches; `f.radians()`/`f.degrees()` convert for `math.sin` and friends |
-| The default text baseline is `BASELINE`: `(x, y)` sits text on that line | The default vertical anchor is the **top**: `(x, y)` is the top-left of the text. `f.text_align(h, v)` changes it | Matches funground's top-left convention for every other shape |
+| The default text baseline is `BASELINE`: `(x, y)` sits text on that line, at size 12 | The default vertical anchor is the **top**: `(x, y)` is the top-left of the text, at size 20. `f.text_align(h, v)` and `f.text_size()` change them | Matches funground's top-left convention for every other shape |
 | `text(str, x, y, w, h)` wraps text in a box, as part of `text()` | `f.text_box(message, x, y, w, h)` is its own function, and **returns the text that did not fit** | `text()`'s existing signature is frozen; the returned overflow lets text flow into a second box, as in DrawBot |
 | `push()` / `pop()` | `f.push()` / `f.pop()`, and `with f.saved_state():` | The `with` form can never leave a `pop()` unbalanced |
-| Colours are numbers per component, or a CSS string | funground takes the same: `f.fill(255, 0, 0)`, `f.fill(128)` (a grey), a name, a tuple, or a hex string, so the same colour goes into `fill`, `stroke`, `background` and `text(..., color=...)`, alpha is 0–255 unless you change `f.color_mode()`. A name or hex string is always one argument: `f.fill("red", 100)` is an error | One consistent way to pass any colour anywhere |
+| Colours are numbers per component, or a CSS string | funground takes the same: `f.fill(255, 0, 0)`, `f.fill(128)` (a grey), a name, a tuple, or a hex string, so the same colour goes into `fill`, `stroke`, `background` and `text(..., color=...)`, alpha is 0–255 unless you change `f.color_mode()`. A name or hex string is always one argument: `f.fill("red", 100)` is an error. A hex string has six or eight digits; CSS's `"rgb(...)"` and `"hsl(...)"` strings are not read, so write their numbers | One consistent way to pass any colour anywhere |
 | No global opacity — you set alpha on each colour yourself | `f.opacity(0–255)` multiplies the alpha of every fill and stroke drawn after it | Borrowed from DrawBot; useful for fading a whole group of shapes |
 | `v.cross(w)` returns a 3D `p5.Vector` | `v.cross(w)` returns a **number** | funground's `Vector` is 2D only; a 2D cross product is a scalar |
 | A graphics buffer keeps its pixels between frames (Processing also needs `beginDraw()`/`endDraw()` around every use) | `f.create_graphics()` pictures keep their pixels between frames too, with no begin/end needed | Simpler than Processing's `PGraphics`; matches p5's `createGraphics()` |
@@ -321,6 +321,9 @@ A few other p5 names have no funground name and need none:
 - `pixelDensity()`: funground's pixels are logical; leave it out.
 - Instance mode (`new p5(sketch => ...)`): write an ordinary sketch with `setup()`, `draw()` and `f.run()`.
 - A colour changed in place (`c.setRed(...)`, `c.setAlpha(...)`): keep the parts in variables and make the colour again.
+- `beginShape(TRIANGLES)`, `TRIANGLE_FAN`, `QUADS` and the other modes: draw each piece with `f.triangle()` or
+  `f.quad()` in a loop (`POINTS` and `LINES` with `f.point()` and `f.line()`).
+- `blendMode(REPLACE)`: there is no replace mode; the normal mode is nearest.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
