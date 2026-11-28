@@ -48,6 +48,8 @@ coming from p5.
 | `noFill()`, `noStroke()` | `noFill()`, `noStroke()` | `f.no_fill()`, `f.no_stroke()` |
 | `colorMode(HSB, 360, 100, 100)` | `colorMode(HSB, 360, 100, 100)` | `f.color_mode("hsb", 360, 100, 100)`; `f.hsb(...)` / `f.hsl(...)` still make a colour directly |
 | `lerpColor(c1, c2, amt)` | `lerpColor(c1, c2, amt)` | `f.lerp_color(c1, c2, t)` |
+| `background(gray, alpha)` | `background(gray, alpha)` | `f.background(gray, gray, gray, alpha)`; the numbers follow the colour mode, 0 to 255 by default |
+| `background(img)` | `background(img)` | `f.image(img, 0, 0, f.width, f.height)` |
 
 ![Hue-based colour](../gallery/images/colour-02_hsb_and_hsl.png)
 
@@ -91,6 +93,7 @@ coming from p5.
 | `textSize(n)` | `textSize(n)` | `f.text_size(n)` |
 | `textAlign(h, v)` | `textAlign(h, v)` | `f.text_align(h, v)` |
 | `textWidth(str)` | `textWidth(str)` | `f.text_width(message)` |
+| `font.textBounds(str, x, y)` | (none) | `f.text_width(message)` for the width; the text size for the height |
 | `textFont(font)` | `textFont(font)` | `f.text_font(font)` |
 | `font.textToPoints(str, x, y, ...)` | (none) | `f.text_to_points(message, x, y, spacing=5)` |
 | `textAscent()`, `textDescent()` (p5 2.0 also `fontAscent()`, `fontDescent()`) | `textAscent()`, `textDescent()` | `f.text_ascent()`, `f.text_descent()` |
@@ -120,6 +123,7 @@ in pixels. The points come back as a list of `(x, y)` tuples. `f.text_path()` gi
 | `mousePressed()` (callback) | `mousePressed()` (a method, not the field of the same name) | `f.mouse_pressed()` (callback) |
 | `keyIsPressed` | `keyPressed` (field) | `f.is_key_pressed` |
 | `key`, `keyCode` | `key`, `keyCode` | `f.key`, `f.key_code` |
+| `LEFT_ARROW`, `ENTER`, `ESCAPE`... | `LEFT`, `ENTER`, `ESC`... | `f.key` and `f.key_down()` name keys `"left"`, `"right"`, `"up"`, `"down"`, `"space"`, `"enter"`, `"escape"`; any other key is its character |
 | `createSlider(min, max, value, step)` | — (a library such as ControlP5) | `f.create_slider(low, high, value, step, label)`; read it with `slider.value()` |
 | `createCheckbox(label, checked)` | — | `f.create_checkbox(label, checked)`; read it with `box.checked()` |
 | `createButton(label)` then `button.mousePressed(fn)` | — | `f.create_button(label)`; ask `button.clicked()` in `draw()` |
@@ -165,6 +169,7 @@ sketch has no page around it, so leave them out.
 | `lerp(a, b, t)` | `lerp(a, b, t)` | `f.lerp(a, b, t)` |
 | `dist(x1, y1, x2, y2)` | `dist(x1, y1, x2, y2)` | `f.distance(x1, y1, x2, y2)` |
 | `constrain(v, lo, hi)` | `constrain(v, lo, hi)` | `f.constrain(v, lo, hi)` |
+| `PI`, `TWO_PI`, `TAU`, `HALF_PI` | `PI`, `TWO_PI`, `TAU`, `HALF_PI` | `math.pi`, `math.tau`; funground's angles are degrees, so `rotate(TAU / 8)` is `f.rotate(45)` |
 
 ### Noise
 
