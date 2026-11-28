@@ -338,7 +338,10 @@ A few other p5 names have no funground name and need none:
 - `colorMode(HWB)`: there is no HWB mode; turn whiteness and blackness into `f.hsb()` numbers.
 - `shuffle(list)`: Python's `random.shuffle`. `f.random_seed()` does not seed Python's `random`, so a seeded
   sketch can sort instead: `items.sort(key=lambda item: f.random())`.
-- `mouseWheel`'s `event.deltaX`: `mouse_wheel(delta)` gives only the up-and-down delta.
+- `mouseWheel`'s `event.deltaX`: `mouse_wheel(delta)` gives only the up-and-down delta, positive when the wheel turns down, as in p5.
+- `createCapture(VIDEO)` is the camera: `from funground import camera`, then `camera.open()`. Size and frame-rate constraints are not taken.
+- `winMouseX` and `winMouseY` are `f.mouse_x` and `f.mouse_y`; a canvas's own `cnv.mousePressed(fn)` is the sketch's `mouse_pressed()`.
+- `colorMode(LCH)`, `LAB` and `OKLCH` are not colour modes here; convert the numbers to RGB yourself. `blendMode(SUBTRACT)` has no match; `ADD` is `"add"`.
 - `createCanvas(windowWidth, windowHeight)`: `f.full_screen()` in `setup()`. There is no `windowResized()`.
 - An inverted clip (`beginClip({invert: true})`): clip to the canvas with the shapes taken away,
   `f.path().rect(0, 0, f.width, f.height).difference(shapes)`.
