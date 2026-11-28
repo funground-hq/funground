@@ -339,6 +339,8 @@ A few other p5 names have no funground name and need none:
 - `shuffle(list)`: Python's `random.shuffle`. `f.random_seed()` does not seed Python's `random`, so a seeded
   sketch can sort instead: `items.sort(key=lambda item: f.random())`.
 - `mouseWheel`'s `event.deltaX`: `mouse_wheel(delta)` gives only the up-and-down delta, positive when the wheel turns down, as in p5.
+- `deltaTime` is in milliseconds; `f.delta_time` is in seconds (0.016 at 60 frames a second), so a speed per millisecond is multiplied by 1000.
+- `movedX` and `movedY` are `f.mouse_x - f.pmouse_x` and `f.mouse_y - f.pmouse_y`. Pointer lock has no match.
 - `createCapture(VIDEO)` is the camera: `from funground import camera`, then `camera.open()`. Size and frame-rate constraints are not taken.
 - `winMouseX` and `winMouseY` are `f.mouse_x` and `f.mouse_y`; a canvas's own `cnv.mousePressed(fn)` is the sketch's `mouse_pressed()`.
 - `colorMode(LCH)`, `LAB` and `OKLCH` are not colour modes here; convert the numbers to RGB yourself. `blendMode(SUBTRACT)` has no match; `ADD` is `"add"`.
