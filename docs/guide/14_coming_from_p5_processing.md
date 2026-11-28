@@ -330,6 +330,9 @@ A few other p5 names have no funground name and need none:
   `f.quad()` in a loop (`POINTS` and `LINES` with `f.point()` and `f.line()`).
 - `blendMode(REPLACE)`: there is no replace mode; the normal mode is nearest.
 - `blendMode(DARKEST)` and `LIGHTEST` are `f.blend_mode("darken")` and `"lighten"`.
+- `blendMode(REMOVE)` is `f.erase()` before the shapes that cut away and `f.no_erase()` after.
+- `textAlign(CENTER)` with one argument keeps p5's vertical alignment, the baseline: `f.text_align("center", "baseline")`.
+- `text(str, x, y, w)` with only a width is `f.text_box(message, x, y, w)`.
 - `colorMode(HWB)`: there is no HWB mode; turn whiteness and blackness into `f.hsb()` numbers.
 - `shuffle(list)`: Python's `random.shuffle`. `f.random_seed()` does not seed Python's `random`, so a seeded
   sketch can sort instead: `items.sort(key=lambda item: f.random())`.
