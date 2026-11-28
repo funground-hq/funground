@@ -33,6 +33,7 @@ coming from p5.
 | `line(x1, y1, x2, y2)` | `line(x1, y1, x2, y2)` | `f.line(x1, y1, x2, y2)` |
 | `point(x, y)` | `point(x, y)` | `f.point(x, y)` |
 | `triangle(...)`, `quad(...)` | `triangle(...)`, `quad(...)` | `f.triangle(...)`, `f.quad(...)` |
+| `arc(x, y, w, h, start, stop, mode)` | same | `f.arc(x, y, w, h, start, stop, mode)`, angles in degrees. With no mode the area is filled and only the curve outlined, as in p5: funground calls that `"open"`. `PIE` is `"pie"`, `CHORD` is `"chord"` |
 | `beginShape()`/`vertex()`/`endShape()` | same | `f.begin_shape()`/`f.vertex()`/`f.end_shape()` |
 | `bezierVertex(...)`, `curveVertex(...)` | same | `f.bezier_vertex(...)`, `f.curve_vertex(...)` |
 | `spline(...)`, `splineVertex(...)`, `splinePoint(...)` (p5 2.0) | `curve(...)`, `curveVertex(...)`, `curvePoint(...)` | `f.curve(...)`, `f.curve_vertex(...)`, `f.curve_point(...)`: the same Catmull-Rom curve |
@@ -67,6 +68,7 @@ coming from p5.
 | `filter(THRESHOLD, v)`, `filter(GRAY)`, `filter(OPAQUE)`, `filter(INVERT)`, `filter(POSTERIZE, n)`, `filter(BLUR, r)`, `filter(ERODE)`, `filter(DILATE)` | same | `f.filter("threshold", v)`, `f.filter("gray")`, and so on: the kind is a lower-case word. Works on the canvas (everything drawn so far) and on pictures: `g.filter(...)`. `"posterize"` needs its value. `"posterize"`, `"erode"` and `"dilate"` are faster with `pip install funground[extras]` |
 | `img.copy()`, `img.resize(w, h)`, `img.mask(m)` | same | `g.copy()` (a new picture), `g.resize(w, h)` (a 0 for one side keeps the shape; Processing's rule), `g.mask(other)` (multiplies alpha; `other` is a picture, scaled to fit). All three are methods of a picture, not `f.` functions |
 | `noSmooth()` for images | same | `f.no_smooth()` also makes `f.image()` scale pictures with the nearest pixel, so enlarged pixel art stays crisp |
+| `beginClip()` … `endClip()` | `clip(x, y, w, h)` (a rectangle only) | Build the shapes as one path, `mask = f.path().circle(x, y, d).rect(x, y, w, h)` (also `.ellipse()`, `.polygon()`), then `f.clip(mask)` inside `with f.saved_state():`. The clip ends with the block |
 
 ### Transforms
 
@@ -76,6 +78,7 @@ coming from p5.
 | `rotate(angle)` | `rotate(angle)` | `f.rotate(degrees)` |
 | `scale(s)` | `scale(s)` | `f.scale(s)` |
 | `push()` / `pop()` | `push()` / `pop()` (or the older `pushMatrix()`/`popMatrix()`, `pushStyle()`/`popStyle()`) | `f.push()` / `f.pop()`, or `with f.saved_state():` |
+| `applyMatrix(a, b, c, d, e, f)` | `applyMatrix(...)` (its 2D form) | `f.apply_matrix(a, b, c, d, e, f)` |
 
 ![saved_state](../gallery/images/transforms-02_saved_state.png)
 
@@ -90,6 +93,7 @@ coming from p5.
 | `textWidth(str)` | `textWidth(str)` | `f.text_width(message)` |
 | `textFont(font)` | `textFont(font)` | `f.text_font(font)` |
 | `font.textToPoints(str, x, y, ...)` | (none) | `f.text_to_points(message, x, y, spacing=5)` |
+| `textAscent()`, `textDescent()` (p5 2.0 also `fontAscent()`, `fontDescent()`) | `textAscent()`, `textDescent()` | `f.text_ascent()`, `f.text_descent()` |
 
 `textToPoints` belongs to the font object in p5, takes the text size and a sampling option, and
 spaces its points by how finely it samples the curves. funground's is a function that uses your
@@ -123,6 +127,7 @@ in pixels. The points come back as a list of `(x, y)` tuples. `f.text_path()` gi
 | `createInput()` | — | No text box. Collect the keys yourself: in `key_pressed()`, add `f.key` to a string |
 | `createP(text)`, `createDiv(text)`, `element.html(text)` | — | No page. Draw the words on the canvas with `f.text()` |
 | `doubleClicked()` | `mouseClicked()` with `mouseEvent.getCount() == 2` | No double-click callback. In `mouse_pressed()`, compare `f.millis()` with the time of the last press: two presses within 400 ms make a double click |
+| `touches` | — | No list of touches. On a phone the first finger is the mouse: `f.mouse_x`, `f.mouse_y` while `f.is_mouse_pressed` |
 
 p5 puts these controls on the web page. funground puts them in a panel below the canvas, in the order
 you made them, with the label and value shown. Make them in `setup()`, as in p5. You choose the
@@ -196,7 +201,9 @@ matches p5's exactly.
 | p5.js | Processing | funground |
 |---|---|---|
 | `save(filename)` | `save(filename)` | `f.save(path)` |
+| `saveCanvas("name", "jpg")` | `save("name.jpg")` | `f.save("name.png")`. funground saves PNG, PDF and SVG, not JPEG |
 | `saveFrame("line-####.png")` | `saveFrame("line-####.png")` | `f.save_frames(pattern, count)` |
+| `saveFrames("out", "png", seconds, fps)` | (none) | `f.save_frames("out-####.png", seconds * fps)`: you give how many frames, not how long |
 | `saveGif("name", seconds)` | (none) | `f.save_gif("name.gif", seconds)`. The name must end in `.gif`. Frames are shown for 1 / frame rate; the GIF loops. Needs Pillow (`pip install funground[extras]`) or ffmpeg. For a video, `f.save_movie("name.mp4", seconds)` (needs ffmpeg) |
 
 ### Sound
@@ -204,6 +211,7 @@ matches p5's exactly.
 | p5.js | Processing | funground |
 |---|---|---|
 | `loadSound("x.mp3")`, `s.play()`, `s.loop()`, `s.stop()`, `s.pause()`, `s.setVolume(v)`, `s.isPlaying()`, `s.duration()` (the p5.sound add-on) | the Sound library | `s = sound.load("x.mp3")`, then `s.play()`, `s.loop()`, `s.stop()`, `s.pause()`, `s.set_volume(v)`, `s.is_playing()`, `s.duration()`. They are methods of the sound, in snake_case. WAV, OGG or MP3. With no sound device it plays silently and keeps time |
+| `createAudio("x.mp3")`, `audio.showControls()` | (the Sound library's `SoundFile`) | `s = sound.load("x.mp3")` and make your own controls: a Play and a Pause button (`f.create_button`). There is no seeking (`audio.time(t)`) |
 | `new p5.Amplitude()`, `amp.getLevel()` | `Amplitude`, `analyze()` | `s.level()`: 0 to 1, how loud the sound is right now. There is no separate object: ask the sound |
 | `new p5.FFT()`, `fft.analyze()` | `FFT`, `analyze()` | `s.spectrum(bands)`: a list of `bands` numbers from 0 to 1, low pitch to high, spaced evenly in pitch from 40 Hz to 16 kHz. p5 gives 1024 numbers from 0 to 255, spaced evenly in frequency |
 | `new p5.Oscillator("sine")`, `osc.freq(440)`, `osc.start()` | (the Sound library's `SinOsc`) | `sound.tone(440, 2, "sine").play()`. There is no live oscillator: you make a sound of a set length first, then play it. The waves are `"sine"`, `"square"`, `"saw"`, `"triangle"` and `"noise"` (p5's `"sawtooth"` is `"saw"`) |
@@ -305,6 +313,14 @@ browser are not part of the first release.
 Some p5 sketches ask for `WEBGL` but draw only flat shapes: no `z`, no `rotateX` or `rotateY`, no lights or
 camera. Those convert to funground. A WEBGL canvas has its origin in the middle, so start `draw()` with
 `f.translate(f.width / 2, f.height / 2)`.
+
+A few other p5 names have no funground name and need none:
+
+- A phone's motion sensors (`accelerationX`, `rotationX`, `deviceShaken()`) are not read; funground runs on a computer
+  as well as a phone.
+- `pixelDensity()`: funground's pixels are logical; leave it out.
+- Instance mode (`new p5(sketch => ...)`): write an ordinary sketch with `setup()`, `draw()` and `f.run()`.
+- A colour changed in place (`c.setRed(...)`, `c.setAlpha(...)`): keep the parts in variables and make the colour again.
 
 Some features are left out on purpose. [This list](../reference/Compared_with_p5_and_DrawBot.md#what-funground-lacks) says what, and what to use instead.
 
