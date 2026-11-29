@@ -199,7 +199,7 @@ Both have `blendMode(mode)`/`f.blend_mode(mode)` for the same idea — how new d
 what's underneath — though the two libraries don't spell every mode name the same way (DrawBot's
 `colorDodge`, `colorBurn`, `softLight`, `hardLight` and `plusLighter` are funground's `dodge`,
 `burn`, `soft_light`, `hard_light` and `add`; `screen` is the same). The API reference explains
-what each mode does under [`f.blend_mode`](../reference/API.md#fn-blend_mode).
+what each mode does under [`f.blend_mode`](../reference/api/fill_and_stroke.md#fn-blend_mode).
 
 DrawBot's `opacity(value)` (0.0–1.0) is a single, global setting. funground's `f.opacity(0–255)`
 multiplies the alpha of fill and stroke **separately**, so a stroke drawn over its

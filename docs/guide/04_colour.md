@@ -40,7 +40,7 @@ f.run()
 If you write the name wrongly, funground helps: `f.COLORS.TOMATOE` stops with "Did you mean TOMATO?".
 The list cannot be changed. To make your own colour, use your own variable, such as `my_red = "crimson"`.
 After `from funground import *` write `COLORS.TOMATO` with no `f.`. Strings still work everywhere, so you never have to
-use `f.COLORS`. `list(f.COLORS)` is every colour name; the [named colours table](../reference/API.md#named-colours)
+use `f.COLORS`. `list(f.COLORS)` is every colour name; the [named colours table](../reference/api/constants_and_reference_tables.md#named-colours)
 shows them with their hex values.
 
 Picking at random from all 665 names gives a muddle, with many greys. For a picture that looks planned, choose a

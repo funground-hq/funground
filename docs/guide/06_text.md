@@ -100,7 +100,7 @@ f.run()
 include `BLEND` (for `blend_mode`), `MODE` (for `rect_mode`), `STYLE`, `CAP`, `JOIN`, `FILTER`, `WAVE` and `PAGE`.
 After `from funground import *` write `CONSTANTS.ALIGN.CENTER`. A variable of your own with the name `CONSTANTS` would hide it.
 The lists cannot be changed, and a misspelt group or word stops with "Did you mean ...?".
-The [reference](../reference/API.md#const-CONSTANTS) lists every group.
+The [reference](../reference/api/names_for_colours_and_options.md#const-CONSTANTS) lists every group.
 
 ## Several lines and text boxes
 

@@ -25,6 +25,12 @@ sys.modules["make_api_reference"] = tool
 _spec.loader.exec_module(tool)
 
 
+def has_anchor(path: str, anchor: str) -> bool:
+    """Is the anchor on the page the url names? The page is in docs/reference/api."""
+    page = ROOT / "docs" / path
+    return path.startswith("reference/api/") and page.exists() and f'<a id="{anchor}"></a>' in page.read_text(encoding="utf-8")
+
+
 def data() -> dict:
     return json.loads(FILE.read_text(encoding="utf-8"))
 
@@ -49,14 +55,12 @@ def test_the_names_are_the_public_names_most_used_first():
 
 
 def test_every_entry_has_a_summary_and_a_link_that_exists():
-    api = (ROOT / "docs" / "reference" / "API.md").read_text(encoding="utf-8")
-    anchors = set(re.findall(r'<a id="([^"]+)"></a>', api))
     for e in data()["names"]:
         assert e["kind"] in ("function", "class", "value", "namespace"), e["name"]
         assert e["summary"].strip(), e["name"]
         assert e["signature"] and e["detail"], e["name"]
         path, _, anchor = e["url"].partition("#")
-        assert path == "reference/API.md" and anchor in anchors, e
+        assert has_anchor(path, anchor), e
 
 
 def test_kinds_and_signatures():
@@ -130,13 +134,11 @@ def test_functions_name_the_class_they_give_back():
 def test_every_documented_class_lists_its_members():
     classes = data()["classes"]
     assert set(classes) == {name for name, _ in tool.all_classes()}
-    api = (ROOT / "docs" / "reference" / "API.md").read_text(encoding="utf-8")
-    anchors = set(re.findall(r'<a id="([^"]+)"></a>', api))
     for name, cls in classes.items():
-        assert cls["summary"].strip() and cls["url"] == f"reference/API.md#cls-{name}", name
+        assert cls["summary"].strip() and cls["url"] == f"reference/api/class_{name}.md#cls-{name}", name
         for member in cls["members"]:
             assert member["kind"] in ("method", "property") and member["signature"], (name, member)
-            assert member["url"].partition("#")[2] in anchors, member
+            assert has_anchor(*member["url"].partition("#")[::2]), member
             if "returns" in member:
                 assert member["returns"] in classes, member
 
