@@ -14,6 +14,7 @@ import cmath
 import math
 import os
 import time
+import wave
 from array import array
 
 from .. import analysis, host_services
@@ -93,11 +94,26 @@ def load(path: str, base_dir: str | None, frame_source=None) -> "Sound":
     the sketch's frame number, used to analyse at most once per frame."""
     resolved = _resolve_path(path, base_dir, "sound.load()", "sound")
     mixer, silent = _open_output("sound.load()")
+    mixer_rate = mixer.get_init()[0]
+    if _shorter_than_one_frame(resolved, mixer_rate):
+        raise ValueError(f"sound.load(): {path!r} is too short to play: it lasts less than one sample at "
+                         f"{mixer_rate} samples a second")
     try:
         device_sound = mixer.Sound(resolved)
     except Exception as exc:
         raise ValueError(f"sound.load(): {path!r} is not a sound funground can read ({exc})") from exc
     return Sound(device_sound, mixer, silent=silent, frame_source=frame_source)
+
+
+def _shorter_than_one_frame(path: str, mixer_rate: int) -> bool:
+    """Whether a WAV file would become less than one sample at the mixer's rate. SDL 2.32 (pygame-ce 2.5.8) frees
+    memory twice when it resamples such a file, and on Linux Python aborts (S-353), so it never gets there.
+    Other formats are left to the decoder."""
+    try:
+        with wave.open(path, "rb") as source:
+            return source.getnframes() * mixer_rate < source.getframerate()
+    except (wave.Error, EOFError, OSError):
+        return False
 
 
 def create(samples, rate: int = 44100, frame_source=None, who: str = "sound.create()") -> "Sound":
