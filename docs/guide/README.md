@@ -101,6 +101,7 @@ purpose.
 |---|---|
 | 14 | [Coming from p5.js and Processing](14_coming_from_p5_processing.md) |
 | 15 | [Coming from DrawBot](15_coming_from_drawbot.md) |
+| 21 | [Converting with an AI assistant](21_converting_with_an_ai_assistant.md) |
 
 ### Reference
 
@@ -138,6 +139,8 @@ After this part you can find any function, understand any message and look up an
 | 17 | [Ragas and talas](17_ragas_and_talas.md) |
 | 18 | [Projects](18_projects.md) |
 | 19 | [Studios: the same picture, twice](19_studios.md) |
+| 20 | [Models: bodies, hands, words and sounds](20_models.md) |
+| 21 | [Converting with an AI assistant](21_converting_with_an_ai_assistant.md) |
 
 **Using the code.** Every code example in this guide is free to copy, change and use in any way,
 with no conditions ([CC0](../../examples/LICENSE)).
