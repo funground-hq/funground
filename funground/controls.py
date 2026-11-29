@@ -78,6 +78,9 @@ class Control:
             the label, or "" when it has none.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
             box = f.create_checkbox("Show grid")
             print(box.label)    # Show grid
 
@@ -99,6 +102,9 @@ class Control:
             True or False when you leave flag out. None when you set it.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
             size = f.create_slider(10, 100, 50)
             size.visible(False)
             print(size.visible())    # False
@@ -130,10 +136,16 @@ class Slider(Control):
     both whole.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
         size_slider = f.create_slider(10, 200, 50, label="size")
 
         def draw():
-            f.circle(200, 200, size_slider.value())
+            f.background("white")
+            f.circle(200, 150, size_slider.value())
+
+        f.run()
 
     See also: create_slider, value, Checkbox, Button
     """
@@ -219,9 +231,13 @@ class Slider(Control):
             ValueError: if v is infinity or nan.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
             s = f.create_slider(0, 1, 0.5)
             print(s.value())    # 0.5
             s.value(0.8)
+            print(s.value())    # 0.8
 
         See also: text, low, high
         """
@@ -237,6 +253,9 @@ class Slider(Control):
             the value as text. A step of 0.1 gives one decimal place.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
             s = f.create_slider(0, 1, 0.5, 0.1)
             print(s.text())    # 0.5
 
@@ -266,11 +285,18 @@ class Checkbox(Control):
     box.checked().
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
         grid = f.create_checkbox("Show grid", True)
 
         def draw():
+            f.background("white")
             if grid.checked():
-                f.line(0, 200, 400, 200)
+                f.line(0, 150, 400, 150)
+            f.circle(200, 150, 100)
+
+        f.run()
 
     See also: create_checkbox, checked, Slider, Button
     """
@@ -289,9 +315,13 @@ class Checkbox(Control):
             True or False when you leave b out. None when you set it.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
             box = f.create_checkbox("Fill", True)
             if box.checked():
-                box.checked(False)
+                box.checked(False)    # untick it
+            print(box.checked())    # False
 
         See also: create_checkbox
         """
@@ -311,11 +341,17 @@ class Button(Control):
     once for each click.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
         again = f.create_button("Again")
 
         def draw():
+            f.circle(f.mouse_x, f.mouse_y, 20)
             if again.clicked():
                 f.background("white")
+
+        f.run()
 
     See also: create_button, clicked, Slider, Checkbox
     """
@@ -334,8 +370,17 @@ class Button(Control):
             True if there was a click since the last time you asked, otherwise False.
 
         Example:
-            if again.clicked():
-                f.background("white")
+            import funground as f
+
+            f.size(400, 300)
+            again = f.create_button("Again")
+
+            def draw():
+                f.circle(f.mouse_x, f.mouse_y, 20)
+                if again.clicked():
+                    f.background("white")
+
+            f.run()
 
         See also: create_button
         """

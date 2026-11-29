@@ -54,10 +54,13 @@ class Vector:
         x, y: the two parts of the vector. Both are 0 at first.
 
     Example:
+        import funground as f
+
         v = f.Vector(3, 4)
-        print(v.mag())            # 5.0
-        v.add(1, 1).mult(2)       # now (8, 10)
+        print(v.mag())    # 5.0
+        v.add(1, 1).mult(2)    # now (8, 10)
         w = v + f.Vector(1, 0)    # a new vector, v is not changed
+        print(v, w)
 
     Blocks:
         plain: Two numbers, x and y, for a position, a speed or a push.
@@ -88,7 +91,10 @@ class Vector:
             a new Vector.
 
         Example:
-            v = f.Vector.from_angle(90, 10)    # (0, 10): ten pixels down
+            import funground as f
+
+            v = f.Vector.from_angle(90, 10)    # ten pixels long, pointing down
+            print(v)
 
         See also: heading, random_2d
         """
@@ -105,7 +111,10 @@ class Vector:
             a new Vector of length 1.
 
         Example:
-            push = f.Vector.random_2d().mult(5)
+            import funground as f
+
+            push = f.Vector.random_2d().mult(5)    # 5 pixels long, in a random direction
+            print(push.mag())
 
         See also: from_angle, set_mag
         """
@@ -122,9 +131,12 @@ class Vector:
             a new Vector.
 
         Example:
+            import funground as f
+
             a = f.Vector(1, 2)
             b = a.copy()
-            b.add(5, 5)       # a is still (1, 2)
+            b.add(5, 5)    # a is still (1, 2)
+            print(a, b)
 
         See also: set
         """
@@ -143,9 +155,12 @@ class Vector:
             TypeError: if the values are not numbers, a Vector or an (x, y) pair.
 
         Example:
+            import funground as f
+
             v = f.Vector(1, 2)
             v.set(10, 20)
             v.set((3, 4))
+            print(v)
 
         See also: copy, add
         """
@@ -166,9 +181,18 @@ class Vector:
             TypeError: if the values are not numbers, a Vector or an (x, y) pair.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
             position = f.Vector(100, 100)
             velocity = f.Vector(2, 1)
-            position.add(velocity)
+
+            def draw():
+                f.background("white")
+                position.add(velocity)    # move one step
+                f.circle(position.x, position.y, 40)
+
+            f.run()
 
         See also: sub, mult
         """
@@ -190,7 +214,18 @@ class Vector:
             TypeError: if the values are not numbers, a Vector or an (x, y) pair.
 
         Example:
-            to_mouse = f.Vector(f.mouse_x, f.mouse_y).sub(position)
+            import funground as f
+
+            f.size(400, 300)
+            position = f.Vector(200, 150)
+
+            def draw():
+                f.background("white")
+                to_mouse = f.Vector(f.mouse_x, f.mouse_y).sub(position)    # from position to the mouse
+                f.line(position.x, position.y, position.x + to_mouse.x, position.y + to_mouse.y)
+                f.circle(position.x, position.y, 20)
+
+            f.run()
 
         See also: add, dist
         """
@@ -209,7 +244,11 @@ class Vector:
             this vector, changed.
 
         Example:
+            import funground as f
+
+            velocity = f.Vector(10, 0)
             velocity.mult(0.99)    # slow down a little
+            print(velocity)
 
         See also: div, set_mag, limit
         """
@@ -231,7 +270,10 @@ class Vector:
             ZeroDivisionError: if n is 0.
 
         Example:
-            v = f.Vector(10, 20).div(2)    # (5, 10)
+            import funground as f
+
+            v = f.Vector(10, 20).div(2)
+            print(v)    # (5, 10)
 
         See also: mult
         """
@@ -251,7 +293,10 @@ class Vector:
             this vector, changed.
 
         Example:
-            direction = f.Vector(3, 4).normalize()    # (0.6, 0.8)
+            import funground as f
+
+            direction = f.Vector(3, 4).normalize()    # length 1
+            print(direction)    # (0.6, 0.8)
 
         See also: set_mag, limit, mag
         """
@@ -273,7 +318,12 @@ class Vector:
             this vector, changed.
 
         Example:
-            velocity.add(acceleration).limit(8)
+            import funground as f
+
+            velocity = f.Vector(6, 0)
+            acceleration = f.Vector(5, 5)
+            velocity.add(acceleration).limit(8)    # never longer than 8
+            print(velocity.mag())    # 8.0
 
         See also: set_mag, normalize
         """
@@ -294,7 +344,10 @@ class Vector:
             this vector, changed.
 
         Example:
+            import funground as f
+
             v = f.Vector(3, 4).set_mag(10)    # (6, 8)
+            print(v)
 
         See also: mag, normalize, limit
         """
@@ -310,7 +363,10 @@ class Vector:
             this vector, changed.
 
         Example:
+            import funground as f
+
             v = f.Vector(5, 0).set_heading(90)    # about (0, 5)
+            print(v)
 
         See also: heading, rotate
         """
@@ -331,7 +387,10 @@ class Vector:
             this vector, changed.
 
         Example:
+            import funground as f
+
             v = f.Vector(1, 0).rotate(90)    # about (0, 1)
+            print(v)
 
         See also: set_heading, heading
         """
@@ -351,7 +410,17 @@ class Vector:
             this vector, changed.
 
         Example:
-            position.lerp(f.Vector(f.mouse_x, f.mouse_y), 0.1)    # follow the mouse
+            import funground as f
+
+            f.size(400, 300)
+            position = f.Vector(0, 0)
+
+            def draw():
+                f.background("white")
+                position.lerp(f.Vector(f.mouse_x, f.mouse_y), 0.1)    # follow the mouse
+                f.circle(position.x + 20, position.y + 20, 40)
+
+            f.run()
 
         See also: add, dist
         """
@@ -369,6 +438,8 @@ class Vector:
             the length, as a number that is 0 or more.
 
         Example:
+            import funground as f
+
             print(f.Vector(3, 4).mag())    # 5.0
 
         See also: mag_sq, set_mag, normalize
@@ -384,6 +455,8 @@ class Vector:
             x * x + y * y.
 
         Example:
+            import funground as f
+
             print(f.Vector(3, 4).mag_sq())    # 25.0
 
         See also: mag
@@ -397,6 +470,8 @@ class Vector:
             the angle in degrees, from -180 to 180. 0 is right and 90 is down.
 
         Example:
+            import funground as f
+
             print(f.Vector(0, 1).heading())    # 90.0
 
         See also: set_heading, angle_between, from_angle
@@ -413,6 +488,10 @@ class Vector:
             the distance, as a number that is 0 or more.
 
         Example:
+            import funground as f
+
+            position = f.Vector(10, 10)
+            target = f.Vector(12, 11)
             if position.dist(target) < 5:
                 print("arrived")
 
@@ -433,6 +512,8 @@ class Vector:
             a number.
 
         Example:
+            import funground as f
+
             print(f.Vector(1, 0).dot(f.Vector(0, 1)))    # 0.0
 
         See also: cross, angle_between
@@ -452,6 +533,8 @@ class Vector:
             a number.
 
         Example:
+            import funground as f
+
             print(f.Vector(1, 0).cross(f.Vector(0, 1)))    # 1.0
 
         See also: dot, angle_between
@@ -472,6 +555,8 @@ class Vector:
             ValueError: if either vector is zero.
 
         Example:
+            import funground as f
+
             print(f.Vector(1, 0).angle_between(f.Vector(0, 1)))    # 90.0
 
         See also: heading, dot, cross

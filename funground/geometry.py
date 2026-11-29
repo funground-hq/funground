@@ -106,7 +106,9 @@ class Path:
     counts the parts and you can loop over them. y grows downward and angles are in degrees.
 
     Example:
-        p = f.path().circle(50, 50, 60).geometry
+        import funground as f
+
+        p = f.path().circle(50, 50, 60).geometry    # the finished path
         print(len(p), p.is_closed)
 
     See also: path
@@ -419,8 +421,13 @@ class Path:
             a new Path. This one is not changed.
 
         Example:
-            p = f.path().circle(0, 0, 40).geometry
-            moved = p.translated(100, 50)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            p = f.path().circle(0, 0, 80).geometry
+            moved = p.translated(200, 150)    # a copy, moved across and down
+            f.draw_path(moved)
 
         See also: transformed
         """

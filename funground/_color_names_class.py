@@ -17,7 +17,12 @@ class COLORS(metaclass=_NamespaceMeta):
     it. Every name is written in capitals, so the colour ``antiquewhite1`` is ``ANTIQUEWHITE1``.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.fill(f.COLORS.TOMATO)
+        f.circle(200, 150, 160)
 
     See also: fill, background, stroke, CONSTANTS
     """

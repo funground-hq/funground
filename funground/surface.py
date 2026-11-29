@@ -92,6 +92,10 @@ class Area:
     An area never changes. inset() and grid() give new values. An area may be 0 wide or 0 high, but never less.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         panel = f.area(40, 40, 300, 200)
         f.rect(panel.left, panel.top, panel.width, panel.height)
         f.circle(panel.cx, panel.cy, 20)
@@ -210,8 +214,14 @@ class Area:
             ValueError: the insets are more than the width or the height, which would leave a negative size.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
             page = f.ground.inset(20)
-            header = page.inset(bottom=page.height - 60)
+            header = page.inset(bottom=page.height - 60)    # the top 60 pixels of the page
+            f.rect(page.left, page.top, page.width, page.height)
+            f.rect(header.left, header.top, header.width, header.height)
 
         See also: grid, area
         """
@@ -247,6 +257,10 @@ class Area:
             ValueError: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
             for cell in f.ground.content.grid(4, 3, gutter=8):
                 f.circle(cell.cx, cell.cy, cell.width * 0.5)
 
@@ -261,9 +275,11 @@ class Ground(Area):
     f.ground is the whole canvas and f.ground.content is the part inside the margins. Both are areas, so they have left, top, right, bottom, width, height, cx and cy, and inset() and grid(). f.ground is made fresh each time you read it, so it always matches the canvas. You do not make a Ground yourself: set the margins with f.size(..., margin=...).
 
     Example:
+        import funground as f
+
         f.size("A5", margin=f.mm(12))
         f.background("linen")
-        c = f.ground.content
+        c = f.ground.content    # the page inside its margin
         f.rect(c.left, c.top, c.width, c.height)
 
     See also: area, grid, size
@@ -304,8 +320,12 @@ class Cell(Area):
     A cell has everything an area has (left, top, width, height, cx, cy and so on), plus col, row and index, all counted from 0. A cell can be the area of another grid, so grids nest.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         for cell in f.grid(3, 2, gutter=10):
-            if cell.row == 0:
+            if cell.row == 0:    # only the top row
                 f.circle(cell.cx, cell.cy, cell.width * 0.5)
 
     See also: grid, area
@@ -377,11 +397,15 @@ class Grid:
     A grid never changes. Columns, rows and cells are all counted from 0.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         g = f.grid(4, 3, gutter=10)
         for cell in g:
             f.circle(cell.cx, cell.cy, cell.width * 0.6)
-        banner = g.span(0, 0, cols=4)
-        g.show()
+        banner = g.span(0, 0, cols=4)    # the whole top row
+        f.rect(banner.left, banner.top, banner.width, banner.height)
 
     See also: grid, area
     """
@@ -534,7 +558,11 @@ class Grid:
             IndexError: there is no such column or row. The message says which ones there are.
 
         Example:
-            corner = f.grid(3, 3).cell(2, 0)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            corner = f.grid(3, 3).cell(2, 0)    # column 2, row 0
             f.rect(corner.left, corner.top, corner.width, corner.height)
 
         See also: span, columns, rows
@@ -562,8 +590,12 @@ class Grid:
             IndexError: the cells it would cover are not all in the grid. The message says which ones there are.
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
             g = f.grid(4, 3, gutter=10)
-            title = g.span(0, 0, cols=4)
+            title = g.span(0, 0, cols=4)    # four cells wide
             f.rect(title.left, title.top, title.width, title.height)
 
         See also: cell, columns, rows
@@ -611,9 +643,13 @@ class Grid:
             RuntimeError: it is used inside a ``with f.mark()`` block without in_files=True, or before f.size().
 
         Example:
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
             g = f.grid(4, 3, gutter=10)
-            g.show()
-            g.show(color="red", in_files=True)
+            g.show()    # draws the guide lines
+            g.show(color="red", in_files=True)    # in red, and saved with the file
 
         See also: cell, span
         """

@@ -33,6 +33,19 @@ tool = importlib.util.module_from_spec(_spec)
 sys.modules["make_api_reference"] = tool
 _spec.loader.exec_module(tool)
 
+API_FOLDER = ROOT / "docs" / "reference" / "api"       # one page for each section and each class (D-177)
+
+
+def api_pages() -> dict[str, str]:
+    """Every page of the reference: file name -> text."""
+    return {p.name: p.read_text(encoding="utf-8") for p in sorted(API_FOLDER.glob("*.md"))}
+
+
+def api_text() -> str:
+    """The text of every page, one after the other."""
+    return "\n".join(api_pages().values())
+
+
 LIVE = set(api.LIVE_NAMES)
 FUNCTIONS = [n for n in f._PUBLIC_NAMES if n not in LIVE and callable(getattr(f, n)) and not inspect.isclass(getattr(f, n))]
 CLASS_ENTRIES = tool.class_names()
@@ -128,8 +141,7 @@ def test_the_generated_page_is_current():
 
 
 def test_the_page_has_an_anchor_for_every_name():
-    text = (ROOT / "docs" / "reference" / "API.md").read_text(encoding="utf-8")
-    anchors = set(re.findall(r'<a id="([^"]+)"></a>', text))
+    anchors = set(re.findall(r'<a id="([^"]+)"></a>', api_text()))
     for name in f._PUBLIC_NAMES:
         if name in LIVE:
             assert f"live-{name}" in anchors
@@ -141,23 +153,53 @@ def test_the_page_has_an_anchor_for_every_name():
             assert f"fn-{name}" in anchors
 
 
-def test_links_in_the_documentation_front_door_and_api_page_resolve():
-    for page in (ROOT / "docs" / "README.md", ROOT / "docs" / "reference" / "API.md"):
+def test_links_in_the_documentation_front_door_and_api_pages_resolve():
+    for page in (ROOT / "docs" / "README.md", ROOT / "docs" / "reference" / "API.md", *sorted(API_FOLDER.glob("*.md"))):
         text = page.read_text(encoding="utf-8")
         for target in re.findall(r"\]\(([^)\s]+)\)", text):
             if target.startswith(("http:", "https:", "mailto:")):
                 continue
             if target.startswith("#"):
-                continue                      # in-page anchors: test_in_page_anchor_links_resolve_in_the_api_page
+                continue                      # in-page anchors: test_anchor_links_resolve_in_the_api_pages
             path = target.split("#")[0]
             assert (page.parent / path).exists(), f"{page.name}: broken link {target}"
 
 
-def test_in_page_anchor_links_resolve_in_the_api_page():
-    text = (ROOT / "docs" / "reference" / "API.md").read_text(encoding="utf-8")
-    ids = set(re.findall(r'<a id="([^"]+)"></a>', text))
-    for target in re.findall(r"\]\(#([^)\s]+)\)", text):
-        assert target in ids, f"API.md: link to missing anchor #{target}"
+def test_anchor_links_resolve_in_the_api_pages():
+    """A link to an anchor goes to the page that holds it (shapes.md#fn-circle), or stays in the page (#fn-circle)."""
+    pages = api_pages()
+    ids = {name: set(re.findall(r'<a id="([^"]+)"></a>', text)) for name, text in pages.items()}
+    for name, text in pages.items():
+        for file, anchor in re.findall(r"\]\(([^)\s#]*)#([^)\s]+)\)", text):
+            if file.startswith(("http:", "https:", "../")):
+                continue
+            assert anchor in ids[file or name], f"{name}: link to missing anchor {file}#{anchor}"
+
+
+def test_the_index_lists_every_anchor_and_every_page():
+    """API.md is the index: one line for each anchor, starting with the anchor, so an old link API.md#fn-circle lands."""
+    index = (ROOT / "docs" / "reference" / "API.md").read_text(encoding="utf-8")
+    pages = api_pages()
+    for name, text in pages.items():
+        assert f"(api/{name})" in index, name
+        for anchor in re.findall(r'<a id="([^"]+)"></a>', text):
+            assert f'- <a id="{anchor}"></a>[' in index and f"](api/{name}#{anchor})" in index, anchor
+    assert "<script" not in index
+    assert "- <a id=\"fn-circle\"></a>[`f.circle`](api/shapes.md#fn-circle)" in index
+
+
+def test_the_pages_have_one_title_each_and_no_page_is_long():
+    for name, text in api_pages().items():
+        prose = re.sub(r"```.*?```", "", text, flags=re.S)                       # a comment in an example is no heading
+        assert len(re.findall(r"^# ", prose, re.M)) == 1, name
+        assert len(text.encode("utf-8")) < 40_000, f"{name} is long on a phone: split it"
+
+
+def test_a_page_that_is_no_longer_generated_is_found_and_only_md_files_of_the_folder():
+    pages = {API_FOLDER / "shapes.md": "x"}
+    left = tool.left_over(pages)
+    assert API_FOLDER / "colour.md" in left and API_FOLDER / "shapes.md" not in left
+    assert all(p.parent == API_FOLDER and p.suffix == ".md" for p in left)
 
 
 def test_every_option_word_is_explained():
@@ -221,10 +263,10 @@ def test_every_blocks_section_is_read_and_comes_before_see_also():
 
 
 def test_the_blocks_section_is_not_in_the_reference_or_the_llms_files():
-    for path in (ROOT / "docs" / "reference" / "API.md", ROOT / "llms.txt", ROOT / "llms-full.txt"):
-        text = path.read_text(encoding="utf-8")
-        assert "Blocks:" not in text and "kinds: " not in text, path.name
-        assert "transparent, see-through, fade" not in text, path.name
+    for name, text in (*api_pages().items(), *((p.name, p.read_text(encoding="utf-8"))
+                                               for p in (ROOT / "llms.txt", ROOT / "llms-full.txt"))):
+        assert "Blocks:" not in text and "kinds: " not in text, name
+        assert "transparent, see-through, fade" not in text, name
 
 
 def test_a_blocks_section_with_a_typo_is_an_error():

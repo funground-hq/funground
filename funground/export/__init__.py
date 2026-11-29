@@ -34,12 +34,13 @@ from ..renderers.cairo2d import CairoRenderer, paint_picture_pixels
 from ..surface import POINTS_PER_INCH
 from .cmyk import CmykStandins
 from .layers import LayerMarkers
+from .dxf import write_dxf
 from .pdf_colour import finish_colour
 from .pdf_text import PdfTextCollector
 from .printing import PrintSetup, write_print_boxes
 from .svg_text import SvgTextCollector
 
-FORMATS = ("png", "pdf", "svg")
+FORMATS = ("png", "pdf", "svg", "dxf")
 TEXT_MODES = ("live", "shapes")
 
 
@@ -247,6 +248,8 @@ def save_frame(frame: Frame, path: str, width: int, height: int, scale: float = 
             with open(path, "wb") as file:
                 file.write(_png_with_resolution(png.getvalue(), dpi))
         surface.finish()
+    elif fmt == "dxf":                                   # S-346, contract D6: the lines, in mm
+        write_dxf(path, lambda renderer, ctx: renderer.draw(ctx, frame), width, height)
     else:
         cls = cairo.PDFSurface if fmt == "pdf" else cairo.SVGSurface
 
@@ -303,6 +306,19 @@ def save_picture(pixels: Pixels, history: tuple | None, logical_width: int, logi
     check_text_mode(text)
     if fmt == "png":
         save_pixels(pixels, path)
+        return fmt
+    if fmt == "dxf":
+        if history is None:
+            raise ValueError(f"cannot save {path!r}: this picture has drawn too much to keep its lines (contract P3). "
+                             "Draw it again with background() first, then save the .dxf.")
+
+        def draw_history(renderer: CairoRenderer, ctx) -> None:
+            renderer._base_matrix = ctx.get_matrix()
+            depth = renderer._draw_ops(ctx, Frame(list(history)), 0)
+            while depth:
+                ctx.restore(); depth -= 1
+
+        write_dxf(path, draw_history, logical_width, logical_height)
         return fmt
     cls = cairo.PDFSurface if fmt == "pdf" else cairo.SVGSurface
 

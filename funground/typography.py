@@ -722,8 +722,14 @@ class Font:
     Two fonts are equal when they have the same name.
 
     Example:
-        face = f.load_font("MyFont.ttf")   # your own file
-        f.text_font(face)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        face = f.load_font("DejaVuSans.ttf")    # a font file next to your sketch
+        f.text_font(face, 40)
+        f.text("Hello", 40, 100)
         print(face.family(), face.style())
 
     See also: load_font, system_font, current_font, text_font
@@ -759,6 +765,8 @@ class Font:
             the name, such as "DejaVu Sans".
 
         Example:
+            import funground as f
+
             print(f.current_font().family())
 
         See also: style, variations, features
@@ -772,6 +780,8 @@ class Font:
             the name, such as "Bold" or "Book".
 
         Example:
+            import funground as f
+
             print(f.current_font().style())
 
         See also: family
@@ -787,8 +797,11 @@ class Font:
             a dictionary from the axis tag, such as "wght", to (minimum, default, maximum). It is {} for a font that is not variable.
 
         Example:
+            import funground as f
+
             for tag, (low, normal, high) in f.current_font().variations().items():
                 print(tag, low, normal, high)
+            print("done")
 
         See also: features, family
         """
@@ -803,6 +816,8 @@ class Font:
             a sorted list of four-letter tags, such as ["kern", "liga"].
 
         Example:
+            import funground as f
+
             print(f.current_font().features())
 
         See also: variations, contains
@@ -821,8 +836,12 @@ class Font:
             True when every character has a shape in the font, otherwise False.
 
         Example:
+            import funground as f
+
             if not f.current_font().contains("hello"):
                 print("some letters are missing")
+            else:
+                print("every letter is there")
 
         See also: features, family
         """

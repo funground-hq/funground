@@ -49,6 +49,8 @@ class Raga:
         sources: a tuple of texts that say where each fact was checked.
 
     Example:
+        from funground import sangeet, sound
+
         yaman = sangeet.raga("Yaman")
         print(yaman.thaat, yaman.swaras)
         sound.melody(yaman.aroha, sa="D4").play()
@@ -92,6 +94,8 @@ class Tala:
         sources: a tuple of texts that say where each fact was checked.
 
     Example:
+        from funground import sangeet
+
         teentaal = sangeet.tala_info("Teentaal")
         print(teentaal.beats, teentaal.bols)
 

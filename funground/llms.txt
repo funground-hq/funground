@@ -123,7 +123,7 @@ Names: `sound.load`, `sound.create`, `sound.tone`, `sound.note`, `sound.pluck`, 
 
 Renamed: `f.create_sound` is `sound.create`, `f.load_sound` is `sound.load`.
 
-[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/API.md#the-sound-library)
+[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/api/the_sound_library.md#the-sound-library)
 
 ### The sangeet library
 
@@ -131,7 +131,7 @@ Renamed: `f.create_sound` is `sound.create`, `f.load_sound` is `sound.load`.
 
 Names: `sangeet.ragas`, `sangeet.raga`, `sangeet.talas`, `sangeet.tala_info`, `sangeet.tala`, `sangeet.match_ragas`.
 
-[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/API.md#the-sangeet-library)
+[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/api/the_sangeet_library.md#the-sangeet-library)
 
 ### The camera library
 
@@ -139,7 +139,7 @@ Names: `sangeet.ragas`, `sangeet.raga`, `sangeet.talas`, `sangeet.tala_info`, `s
 
 Names: `camera.open`, `camera.names`, `camera.load_clip`.
 
-[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/API.md#the-camera-library)
+[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/api/the_camera_library.md#the-camera-library)
 
 ### The models library
 
@@ -147,7 +147,7 @@ Names: `camera.open`, `camera.names`, `camera.load_clip`.
 
 Names: `ml.pose`, `ml.hand`, `ml.person`, `ml.words`, `ml.sound`, `ml.teach`, `ml.guess`.
 
-[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/API.md#the-models-library)
+[Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/api/the_models_library.md#the-models-library)
 
 ## Docs
 

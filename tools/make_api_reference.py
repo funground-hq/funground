@@ -1,4 +1,4 @@
-"""Generate docs/reference/API.md from the docstrings and the data tables in funground (D-066).
+"""Generate docs/reference/API.md (the index) and the pages of docs/reference/api from the docstrings and the data tables in funground (D-066, D-177).
 
 Run:    .venv/Scripts/python tools/make_api_reference.py
 Check:  .venv/Scripts/python tools/make_api_reference.py --check     (exit 1 if a page is out of date)
@@ -22,6 +22,7 @@ Docstring format (parsed by parse_doc below; tests/test_api_docs.py holds the ru
 """
 from __future__ import annotations
 
+import functools
 import importlib
 import ast
 import inspect
@@ -62,6 +63,7 @@ from funground.platform.base import CURSOR_KINDS, KEY_NAMES, MOUSE_BUTTONS  # no
 from funground.sketch import CALLBACK_NAMES, Sketch  # noqa: E402
 
 OUT = ROOT / "docs" / "reference" / "API.md"
+API_FOLDER = ROOT / "docs" / "reference" / "api"                # one page for each section and each class (D-177)
 COMPLETIONS = ROOT / "funground" / "completions.json"
 COLORS_CLASS = ROOT / "funground" / "_color_names_class.py"
 CLASS_LIST = ROOT / "docs" / "reference" / "api_classes.txt"
@@ -190,7 +192,7 @@ GROUP_PARAMS: dict[str, list[tuple[str, str]]] = {
     "MOUSE": [("mouse_button", "value")],
     "PAGE": [("size", "width"), ("new_page", "width"), ("page_size", "name")],
 }
-# The sentences that already explain the words of a group (the S-179 tables), for completions.json and API.md.
+# The sentences that already explain the words of a group (the S-179 tables), for completions.json and the reference.
 GROUP_MEANINGS: dict[str, list[dict[str, str]]] = {
     "ALIGN": [Sketch.TEXT_ALIGNS, Sketch.TEXT_VALIGNS], "STYLE": [typography.STYLE_MEANINGS],
     "CAP": [Sketch.STROKE_CAPS], "JOIN": [Sketch.STROKE_JOINS], "CURSOR": [CURSOR_KINDS],
@@ -483,14 +485,119 @@ def signature_text(prefix: str, name: str, obj, drop_first: bool = False) -> str
 
 
 class Page:
+    """Lines of Markdown. A heading is added with heading(), which also remembers its anchor and its words,
+    so the index of the reference can list every name (D-177)."""
+
     def __init__(self) -> None:
         self.out: list[str] = []
+        self.anchors: dict[str, str] = {}              # anchor id -> the words of its heading, in order
 
     def add(self, *lines: str) -> None:
         self.out.extend(lines)
 
+    def heading(self, anchor: str, level: str, words: str) -> None:
+        self.anchors[anchor] = words
+        self.add(f'<a id="{anchor}"></a>', f"{level} {words}", "")
+
     def text(self) -> str:
         return "\n".join(self.out).rstrip("\n") + "\n"
+
+
+class Part:
+    """One page of the reference: a section, or one class. *file* is None for a part that only exists in the whole
+    text (the heading above the classes). *rise* is how many heading levels the page's text rises, so that its
+    title is a single #."""
+
+    def __init__(self, title: str, file: str | None, rise: int) -> None:
+        self.title, self.file, self.rise = title, file, rise
+        self.page = Page()
+
+
+def raise_headings(text: str, levels: int) -> str:
+    """The text with every heading *levels* nearer the top (## becomes #), leaving code examples alone."""
+    out, in_code = [], False
+    for line in text.split("\n"):
+        if line.startswith("```"):
+            in_code = not in_code
+        elif not in_code and re.match(r"#{2,6} ", line):
+            line = line[levels:]
+        out.append(line)
+    return "\n".join(out)
+
+
+MARKDOWN_LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+class Reference:
+    """The API reference as the generator builds it (D-177): the start of the page and its contents, then the
+    parts in order. whole() is the one text it used to be, which llms-full.txt is made from; pages() are the files
+    of docs/reference/api; index() is API.md, which lists them and every anchor of the old single page, so a link to
+    API.md#fn-circle still lands one click from the entry."""
+
+    def __init__(self) -> None:
+        self.intro, self.contents, self.parts = Page(), Page(), []
+
+    def start(self, title: str, file: str | None = None, rise: int = 1) -> Page:
+        """Begin the next part; what is added to the returned page belongs to it."""
+        self.parts.append(Part(title, file, rise))
+        return self.parts[-1].page
+
+    def start_section(self, title: str) -> Page:
+        return self.start(title, slug_of(title).replace("-", "_") + ".md")
+
+    def start_class(self, name: str) -> Page:
+        return self.start(f"`{name}`", f"class_{name}.md", rise=2)
+
+    def whole(self) -> str:
+        everything = Page()
+        for page in (self.intro, self.contents, *(part.page for part in self.parts)):
+            everything.add(*page.out)
+        return everything.text()
+
+    def files(self) -> list[Part]:
+        return [part for part in self.parts if part.file]
+
+    def where(self) -> dict[str, str]:
+        """The file that holds each anchor."""
+        return {anchor: part.file for part in self.files() for anchor in part.page.anchors}
+
+    def url_of(self, anchor: str) -> str:
+        """The address of an anchor from the docs folder, such as reference/api/shapes.md#fn-circle."""
+        return f"reference/api/{self.where()[anchor]}#{anchor}"
+
+    def pages(self) -> dict[str, str]:
+        """The text of each file: its headings raised, a link to an anchor made to point at the page that holds it,
+        any other relative link made to work from the api folder."""
+        where = self.where()
+
+        def link(match: re.Match, own: str) -> str:
+            target = match.group(1)
+            if target.startswith("#"):
+                if target[1:] not in where:
+                    raise SystemExit(f"{own}: the link {target} has no anchor in any page")
+                return f"]({'' if where[target[1:]] == own else where[target[1:]]}{target})"
+            return match.group(0) if re.match(r"[a-z]+:", target) else f"](../{target})"
+
+        pages = {}
+        for part in self.files():
+            text = MARKDOWN_LINK.sub(lambda m: link(m, part.file), raise_headings(part.page.text(), part.rise))
+            anchor, title, rest = text.partition(f"\n# {part.title}\n")        # the anchor comes before the title
+            pages[part.file] = f"{anchor}{title}\nPart of the [API reference](../API.md).\n{rest}"
+        return pages
+
+    def index(self) -> str:
+        """API.md: the start of the page, the list of pages and then, for each anchor of the old page, a line that
+        begins with it and links to the entry."""
+        lines = [*self.intro.out, "## Sections", "", "The reference is in pages, one for each section.", ""]
+        lines += [f"- [{part.title}](api/{part.file})" for part in self.files() if part.rise == 1]
+        lines += ["", '<a id="classes-in-detail"></a>', "## Classes in detail", "", "One page for each class.", ""]
+        lines += [f"- [{part.title}](api/{part.file})" for part in self.files() if part.rise == 2]
+        lines += ["", "## Every name", "",
+                  "A link to the old single page, such as `API.md#fn-circle`, lands on its line here.", ""]
+        for part in self.files():
+            lines += [f'- <a id="{anchor}"></a>[{words}](api/{part.file}#{anchor})'
+                      for anchor, words in part.page.anchors.items()]
+        return "\n".join(lines).rstrip("\n") + "\n"
 
 
 def see_also(names: list[str], known: set[str], owner: tuple[str, set[str]] | None = None,
@@ -526,7 +633,7 @@ def render_entry(page: Page, anchor: str, heading: str, sig: str, doc: str | Non
                  level: str = "###", owner: tuple[str, set[str]] | None = None, arrives: str | None = None,
                  library: str | None = None) -> None:
     d = parse_doc(doc)
-    page.add(f'<a id="{anchor}"></a>', f"{level} {heading}", "")
+    page.heading(anchor, level, heading)
     add_since(page, arrives)
     page.add("```py", sig, "```", "")
     page.add(d["summary"] or "*(no documentation yet)*", "")
@@ -591,8 +698,8 @@ def environment_variables() -> list[str]:
 
 
 def reference_tables(page: Page) -> None:
-    page.add('<a id="constants-and-reference-tables"></a>', "## Constants and reference tables", "",
-             "Every table here is generated from the funground source, so it cannot drift from the code.", "")
+    page.heading("constants-and-reference-tables", "##", "Constants and reference tables")
+    page.add("Every table here is generated from the funground source, so it cannot drift from the code.", "")
     page.add("### Fixed words", "")
     rows = [
         ["`f.blend_mode(mode)`", code_list(Sketch.BLEND_MODES)],
@@ -661,8 +768,8 @@ def reference_tables(page: Page) -> None:
     table(page, ["Variable", "Meaning"],
           [[f"`{v}`", ENV_NOTES.get(v, "(see the source)")] for v in environment_variables()])
 
-    page.add('<a id="named-colours"></a>', "### Named colours", "",
-             f"All {len(_colornames.NAMED_COLORS)} names accepted wherever a colour is expected, such as "
+    page.heading("named-colours", "###", "Named colours")
+    page.add(f"All {len(_colornames.NAMED_COLORS)} names accepted wherever a colour is expected, such as "
              "`f.fill(\"tomato\")`, with their hex values.", "")
     items = sorted(_colornames.NAMED_COLORS.items())
     per = 4
@@ -681,7 +788,7 @@ def render_namespace(page: Page, name: str, known: set[str]) -> None:
     cls = getattr(f, name)
     d = parse_doc(cls.__doc__)
     example = 'f.COLORS.TOMATO  # "tomato"' if name == "COLORS" else 'f.CONSTANTS.ALIGN.CENTER  # "center"'
-    page.add(f'<a id="const-{name}"></a>', f"### `f.{name}`", "")
+    page.heading(f"const-{name}", "###", f"`f.{name}`")
     add_since(page, since.name_since(name))
     page.add("```py", example, "```", "", d["summary"], "")
     if d["prose"]:
@@ -697,8 +804,8 @@ def render_namespace(page: Page, name: str, known: set[str]) -> None:
                  "different groups: `LEFT` is a text alignment, a key and a mouse button.", "")
         for group, members in cls._members.items():
             summary = parse_doc(members.__doc__)["summary"]
-            page.add(f'<a id="const-{name}-{group}"></a>', f"#### `f.CONSTANTS.{group}`", "",
-                     f"{summary} Used by: {code_list(group_used_by(group))}.", "")
+            page.heading(f"const-{name}-{group}", "####", f"`f.CONSTANTS.{group}`")
+            page.add(f"{summary} Used by: {code_list(group_used_by(group))}.", "")
             rows = [[f"`{n}`", f'`"{v}"`', word_meaning(group, v) or ""] for n, v in members._members.items()]
             table(page, ["Name", "Word", "What it does"], rows)
     if d["Example"]:
@@ -735,8 +842,8 @@ def check_groups() -> None:
 def library_section(page: Page, lib: str, info: dict, known: set[str]) -> None:
     """The section of one library (S-246): its import line and what it is, the spellings that changed, then its names.
     There is no "Since" badge on a name: everything in a library was on f in 0.1."""
-    page.add(f'<a id="{slug_of(info["title"])}"></a>', f"## {info['title']}", "",
-             "```py", f"from funground import {lib}", "```", "",
+    page.heading(slug_of(info["title"]), "##", info["title"])
+    page.add("```py", f"from funground import {lib}", "```", "",
              info["history"], "")
     if info.get("install"):                                # a library that is not in the core (S-232)
         page.add(info["install"] + ".", "")
@@ -753,7 +860,13 @@ def library_section(page: Page, lib: str, info: dict, known: set[str]) -> None:
                      known, library=lib)
 
 
-def build() -> str:
+@functools.cache
+def reference() -> Reference:
+    """The whole reference, built once: the pages, the index and the addresses completions.json and llms.txt need."""
+    return build()
+
+
+def build() -> Reference:
     check_groups()
     live = set(_api.LIVE_NAMES)
     live_docs = getattr(_api, "LIVE_DOCS", {})
@@ -761,7 +874,8 @@ def build() -> str:
     classes = all_classes()
     class_set = {n for n, _ in classes}
 
-    p = Page()
+    ref = Reference()
+    p = ref.intro
     p.add("# funground API reference", "",
           "Every public name in funground, with its signature, arguments and an example. "
           "This page is generated from the docstrings in the code, so `help(f.name)` in Python shows the same text. "
@@ -772,7 +886,9 @@ def build() -> str:
           "[funground compared with p5 and DrawBot](Compared_with_p5_and_DrawBot.md) "
           "and the [documentation front door](../README.md).", "",
           "In the examples, `import funground as f` is understood. A library's examples also understand its own import "
-          "line, such as `from funground import sound`.", "", "## Contents", "")
+          "line, such as `from funground import sound`.", "")
+    p = ref.contents
+    p.add("## Contents", "")
     for title, names in GROUPS.items():
         p.add(f"- [{title}](#{slug_of(title)}): "
               + ", ".join(f"[`{n}`](#{'const-' if n in NAMESPACE_NAMES else 'cls-' if n in class_set else 'fn-'}{n})"
@@ -785,7 +901,8 @@ def build() -> str:
     p.add("- [Constants and reference tables](#constants-and-reference-tables)", "")
 
     for title, names in GROUPS.items():
-        p.add(f'<a id="{slug_of(title)}"></a>', f"## {title}", "")
+        p = ref.start_section(title)
+        p.heading(slug_of(title), "##", title)
         for name in names:
             obj = getattr(f, name)
             if name in NAMESPACE_NAMES:
@@ -798,14 +915,15 @@ def build() -> str:
                          arrives=since.name_since(name))
 
     for lib, info in LIBRARIES.items():
-        library_section(p, lib, info, known)
+        library_section(ref.start_section(info["title"]), lib, info, known)
 
-    p.add('<a id="live-values"></a>', "## Live values", "",
-          "These look like variables. Read them as `f.width`, `f.mouse_x` and so on. "
+    p = ref.start_section("Live values")
+    p.heading("live-values", "##", "Live values")
+    p.add("These look like variables. Read them as `f.width`, `f.mouse_x` and so on. "
           "They always hold the current value, and you cannot set them.", "")
     for name in sorted(live):
         d = parse_doc(live_docs.get(name))
-        p.add(f'<a id="live-{name}"></a>', f"### `f.{name}`", "")
+        p.heading(f"live-{name}", "###", f"`f.{name}`")
         add_since(p, since.name_since(name))
         p.add(d["summary"] or "*(no documentation yet)*", "")
         if d["prose"]:
@@ -817,7 +935,8 @@ def build() -> str:
         if d["see"]:
             p.add(see_also(d["see"], known), "")
 
-    p.add('<a id="classes-in-detail"></a>', "## Classes in detail", "")
+    p = ref.start("Classes in detail")                       # the heading only: each class is a page of its own
+    p.heading("classes-in-detail", "##", "Classes in detail")
     if not classes:
         p.add("*(The class list, docs/reference/api_classes.txt, is not written yet.)*", "")
     for name, cls in classes:
@@ -826,7 +945,8 @@ def build() -> str:
         except Exception:
             sig = f"{name}(...)"
         d = parse_doc(cls.__doc__)
-        p.add(f'<a id="cls-{name}"></a>', f"### `{name}`", "")
+        p = ref.start_class(name)
+        p.heading(f"cls-{name}", "###", f"`{name}`")
         add_since(p, since.class_since(name))
         p.add("```py", sig, "```", "", d["summary"] or "*(no documentation yet)*", "")
         if d["prose"]:
@@ -855,8 +975,8 @@ def build() -> str:
                              member.__doc__, known, level="####", owner=owner,
                              arrives=since.member_since(name, mname))
 
-    reference_tables(p)
-    return p.text()
+    reference_tables(ref.start_section("Constants and reference tables"))
+    return ref
 
 
 # ---- the pages for AI assistants (S-129)
@@ -899,7 +1019,7 @@ def llms_index() -> str:
                   "Names: " + ", ".join(f"`{lib}.{n}`" for n in info["names"]) + ".", ""]
         if info["renamed"]:
             lines += ["Renamed: " + ", ".join(f"`f.{old}` is `{lib}.{new}`" for old, new in info["renamed"]) + ".", ""]
-        lines += [f"[Reference]({REPO_URL}docs/reference/API.md#{slug_of(info['title'])})", ""]
+        lines += [f"[Reference]({REPO_URL}docs/reference/api/{reference().where()[slug_of(info['title'])]}#{slug_of(info['title'])})", ""]
     lines += ["## Docs", ""]
     lines += [f"- [{title}]({REPO_URL}{path}): {note}" for title, path, note in LLMS_LINKS]
     lines += ["", "## Optional", "",
@@ -908,7 +1028,7 @@ def llms_index() -> str:
 
 
 def llms_full(api: str) -> str:
-    """The rules, then API.md without its title, its anchors and its relative links, every heading one level down."""
+    """The rules, then the whole reference text (the pages one after the other) without its title, its anchors and its relative links, every heading one level down."""
     body = api.split("\n", 1)[1]
     body = absolute_links(ANCHOR_LINE.sub("", body), "docs/reference")
     body = re.sub(r"^(#{2,5}) ", r"#\1 ", body, flags=re.M)
@@ -1047,7 +1167,7 @@ def class_members(cls: type, class_set: set[str], used_member: dict[str, int]) -
     """The methods and properties of a class, as editors suggest them after ``object.`` (the order of the reference).
     The class's documented attributes come first, as properties; a models result then lists its named points."""
     members = []
-    url = f"reference/API.md#cls-{cls.__name__}"
+    url = reference().url_of(f"cls-{cls.__name__}")
     for name, kept, text in class_attributes(cls):
         entry = {"name": name, "kind": "property", "signature": name, "detail": learner_types(kept),
                  "summary": first_sentence(" ".join(text.split())), "url": url, "section": cls.__name__,
@@ -1075,7 +1195,7 @@ def class_members(cls: type, class_set: set[str], used_member: dict[str, int]) -
             signature, detail, _ = learner_signature(name, function, True)
             entry.update(signature=signature, detail=detail)
         entry.update(summary=first_sentence(parse_doc(function.__doc__)["summary"]),
-                     url=f"reference/API.md#cls-{cls.__name__}-{name}", section=cls.__name__, rank=used_member.get(name, 0))
+                     url=reference().url_of(f"cls-{cls.__name__}-{name}"), section=cls.__name__, rank=used_member.get(name, 0))
         returns = returned_class(annotation, function.__doc__, class_set)
         if returns:
             entry["returns"] = returns
@@ -1111,11 +1231,11 @@ def completions_text() -> str:
             cls = getattr(f, name)
             detail = f"{len(cls)} colours" if name == "COLORS" else f"{len(cls)} groups of words"
             entry.update(kind="namespace", signature=name, detail=detail,
-                         summary=first_sentence(parse_doc(cls.__doc__)["summary"]), url=f"reference/API.md#const-{name}")
+                         summary=first_sentence(parse_doc(cls.__doc__)["summary"]), url=reference().url_of(f"const-{name}"))
             entry["members"] = namespace_members(name)
         elif name in _api.LIVE_NAMES:
             entry.update(kind="value", signature=name, detail=value_types[name],
-                         summary=first_sentence(parse_doc(live_docs.get(name))["summary"]), url=f"reference/API.md#live-{name}")
+                         summary=first_sentence(parse_doc(live_docs.get(name))["summary"]), url=reference().url_of(f"live-{name}"))
             words_of = live_docs.get(name)
         else:
             obj = getattr(f, name)
@@ -1123,7 +1243,7 @@ def completions_text() -> str:
             signature, detail, colour = learner_signature(name, obj)
             entry.update(kind="class" if is_class else "function", signature=signature, detail=detail,
                          summary=first_sentence(parse_doc(obj.__doc__)["summary"]),
-                         url=f"reference/API.md#{'cls' if is_class else 'fn'}-{name}")
+                         url=reference().url_of(f"{'cls' if is_class else 'fn'}-{name}"))
             color_params += [{"function": name, "parameter": p} for p in colour]
             returns = None if is_class else returned_class(inspect.signature(obj).return_annotation, obj.__doc__, class_set)
             if returns:
@@ -1140,7 +1260,7 @@ def completions_text() -> str:
         entry.update(blocks_fields(words_of, f"f.{name}", parameter_names(callable_obj) if callable_obj else None, colour))
         names.append(entry)
     colors = [{"name": n, "hex": hex_of(rgba)[:7]} for n, rgba in sorted(_colornames.NAMED_COLORS.items())]
-    classes = {name: {"summary": first_sentence(parse_doc(cls.__doc__)["summary"]), "url": f"reference/API.md#cls-{name}",
+    classes = {name: {"summary": first_sentence(parse_doc(cls.__doc__)["summary"]), "url": reference().url_of(f"cls-{name}"),
                       **({"since": since.class_since(name)} if since.class_since(name) else {}),
                       "members": class_members(cls, class_set, used_member)} for name, cls in all_classes()}
     data = {"version": f.__version__, "names": by_rank(names), "colors": colors, "color_params": color_params, "classes": classes,
@@ -1161,7 +1281,7 @@ def library_completions(class_set: set[str], used_lib: dict[str, dict[str, int]]
             signature, detail, colour = learner_signature(name, obj)
             entry: dict = {"name": name, "kind": "function", "signature": signature, "detail": detail,
                            "summary": first_sentence(parse_doc(obj.__doc__)["summary"]),
-                           "url": f"reference/API.md#fn-{lib}-{name}", "section": lib, "rank": used_lib[lib].get(name, 0)}
+                           "url": reference().url_of(f"fn-{lib}-{name}"), "section": lib, "rank": used_lib[lib].get(name, 0)}
             returns = returned_class(inspect.signature(obj).return_annotation, obj.__doc__, class_set)
             if returns:
                 entry["returns"] = returns
@@ -1188,19 +1308,53 @@ def colors_class_text() -> str:
              '    Write whichever you like: ``f.fill(f.COLORS.TOMATO)`` and ``f.fill("tomato")`` do the same. After',
              "    ``from funground import *`` write ``COLORS.TOMATO``. The list is fixed: you cannot add to it or change",
              "    it. Every name is written in capitals, so the colour ``antiquewhite1`` is ``ANTIQUEWHITE1``.",
-             "", "    Example:", "        f.fill(f.COLORS.TOMATO)", "", "    See also: fill, background, stroke, CONSTANTS",
+             "", "    Example:", "        import funground as f", "", "        f.size(400, 300)",
+             "        f.background(\"white\")", "        f.fill(f.COLORS.TOMATO)", "        f.circle(200, 150, 160)", "",
+             "    See also: fill, background, stroke, CONSTANTS",
              '    """', ""]
     lines += [f'    {name.upper()}: Final = "{name}"' for name in sorted(_colornames.NAMED_COLORS)]
     return "\n".join(lines) + "\n"
 
 
+def reference_examples() -> list[tuple[str, str, str]]:
+    """Every Example of the reference, as (owner, section, code), in the order the page shows them (S-349).
+
+    tests/test_reference_examples.py runs each one. The owner is the name a learner looks up: "f.circle", "sound.load",
+    "Vector.add". A name without a docstring Example is left out."""
+    out: list[tuple[str, str, str]] = []
+
+    def add(owner: str, section: str, doc) -> None:
+        code = parse_doc(doc)["Example"]
+        if code:
+            out.append((owner, section, code))
+
+    for title, names in GROUPS.items():
+        for name in names:
+            obj = getattr(f, name)
+            if name in NAMESPACE_NAMES or not inspect.isclass(obj):
+                add(f"f.{name}", title, obj.__doc__)      # a class here is shown under "Classes in detail"
+    for lib, info in LIBRARIES.items():
+        for name in info["names"]:
+            add(f"{lib}.{name}", f"library: {lib}", getattr(info["module"], name).__doc__)
+    live_docs = getattr(_api, "LIVE_DOCS", {})
+    for name in sorted(_api.LIVE_NAMES):
+        add(f"f.{name}", "live values", live_docs.get(name))
+    for name, cls in all_classes():
+        add(name, "classes", cls.__doc__)
+        for mname, member in public_members(cls):
+            doc = member.fget.__doc__ if isinstance(member, property) else member.__doc__
+            add(f"{name}.{mname}", "classes", doc)
+    return out
+
+
 def outputs() -> dict[Path, str]:
-    """Every generated page and its text. The two pages for assistants are written twice: at the root of
-    the repository and inside the package (python -m pip install funground carries them). The list of
-    suggestions for editors, funground/completions.json, is written with them."""
-    api = build()
-    pages = {OUT: api}
-    for name, text in (("llms.txt", llms_index()), ("llms-full.txt", llms_full(api))):
+    """Every generated page and its text: API.md (the index), the pages of docs/reference/api and the two pages for
+    assistants, which are written twice: at the root of the repository and inside the package (python -m pip install
+    funground carries them). The list of suggestions for editors, funground/completions.json, is written with them."""
+    ref = reference()
+    pages = {OUT: ref.index()}
+    pages.update({API_FOLDER / file: text for file, text in ref.pages().items()})
+    for name, text in (("llms.txt", llms_index()), ("llms-full.txt", llms_full(ref.whole()))):
         pages[ROOT / name] = text
         pages[ROOT / "funground" / name] = text
     pages[COMPLETIONS] = completions_text()
@@ -1208,19 +1362,32 @@ def outputs() -> dict[Path, str]:
     return pages
 
 
+def left_over(pages: dict[Path, str]) -> list[Path]:
+    """The pages in docs/reference/api that the generator no longer writes (a section or class that is gone).
+    Only .md files of that one folder: nothing else is ever removed."""
+    return sorted(path for path in API_FOLDER.glob("*.md") if path not in pages) if API_FOLDER.exists() else []
+
+
 def main(argv: list[str]) -> int:
     pages = outputs()
+    old = left_over(pages)
     if "--check" in argv:
         stale = [path for path, text in pages.items()
                  if (path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else "") != text]
         for path in stale:
             print(f"{path.relative_to(ROOT).as_posix()} is out of date. Run: .venv/Scripts/python tools/make_api_reference.py")
-        if not stale:
-            print("docs/reference/API.md, llms.txt, llms-full.txt and completions.json are up to date.")
-        return 1 if stale else 0
+        for path in old:
+            print(f"{path.relative_to(ROOT).as_posix()} is no longer generated. Run: .venv/Scripts/python tools/make_api_reference.py")
+        if not (stale or old):
+            print("docs/reference/API.md, docs/reference/api, llms.txt, llms-full.txt and completions.json are up to date.")
+        return 1 if stale or old else 0
+    API_FOLDER.mkdir(exist_ok=True)
     for path, text in pages.items():
         path.write_bytes(text.encode("utf-8"))
-        print(f"wrote {path.relative_to(ROOT).as_posix()} ({len(text.encode('utf-8'))} bytes)")
+    print(f"wrote {len(pages)} files, {sum(path.parent == API_FOLDER for path in pages)} of them pages in docs/reference/api")
+    for path in old:
+        path.unlink()
+        print(f"removed {path.relative_to(ROOT).as_posix()} (no longer generated)")
     return 0
 
 if __name__ == "__main__":
