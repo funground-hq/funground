@@ -235,7 +235,7 @@ f.run()
 | Call | What it does |
 |---|---|
 | `f.create_graphics(w, h)` | A new picture, `w` x `h`, transparent to start. It has the same drawing commands as `f.` |
-| `f.image(picture, x, y, w=None, h=None)` | Draw *picture* at (x, y), stretched to `w` x `h` (default: its own size) |
+| `f.image(picture, x, y, width=None, height=None)` | Draw *picture* at (x, y), stretched to `width` x `height` (default: its own size) |
 
 A picture can hold another picture too, but never itself: `f.image(g, ...)` where `g` is
 drawing onto itself raises `ValueError`. Save a picture on its own with `g.save(path)`,
