@@ -792,10 +792,12 @@ class Picture:
         The file type comes from the name. A PNG file gets the picture's pixels. A PDF or SVG file replays the
         drawing as shapes when it can. It cannot when the picture drew more than 10 000 things since its last
         opaque background or clear, or when its pixels were changed directly. Then the pixels are put in the
-        file as an image instead, so saving never fails for being too big.
+        file as an image instead, so saving never fails for being too big. A DXF file holds only the lines, in
+        millimetres, for a laser cutter (as f.save() says); it has no pixels to fall back on, so then it is an
+        error.
 
         Arguments:
-            path: the file name, such as "art.png", "art.pdf" or "art.svg".
+            path: the file name, such as "art.png", "art.pdf", "art.svg" or "box.dxf".
             text: for PDF and SVG files only. "live" keeps text as text. "shapes" draws every letter as a shape. It is "live" at first.
 
         Example:

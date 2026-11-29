@@ -361,7 +361,8 @@
     "download",
     "png",
     "pdf",
-    "picture"
+    "dxf",
+    "laser"
    ],
    "kinds": {
     "path": {
