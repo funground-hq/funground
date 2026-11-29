@@ -13,11 +13,18 @@ You get one from f.create_checkbox(label, checked). Make it in setup(). In draw(
 box.checked().
 
 ```py
+import funground as f
+
+f.size(400, 300)
 grid = f.create_checkbox("Show grid", True)
 
 def draw():
+    f.background("white")
     if grid.checked():
-        f.line(0, 200, 400, 200)
+        f.line(0, 150, 400, 150)
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 <a id="cls-Checkbox-checked"></a>
@@ -36,9 +43,13 @@ Read whether the box is ticked, or tick or untick it.
 **Returns.** True or False when you leave b out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Fill", True)
 if box.checked():
-    box.checked(False)
+    box.checked(False)    # untick it
+print(box.checked())    # False
 ```
 
 See also: [`create_checkbox`](interaction_and_controls.md#fn-create_checkbox).
@@ -55,6 +66,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -81,6 +95,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False

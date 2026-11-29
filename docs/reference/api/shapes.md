@@ -19,8 +19,12 @@ The dot has the stroke colour and is about stroke_width pixels across.
 | `x`, `y` | the position, in pixels. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.stroke_width(6)
-f.point(400, 100)
+f.point(200, 150)
 ```
 
 See also: [`line`](#fn-line), [`stroke`](fill_and_stroke.md#fn-stroke), [`stroke_width`](fill_and_stroke.md#fn-stroke_width).
@@ -42,7 +46,12 @@ A line uses the stroke only. The fill does not matter.
 | `x2`, `y2` | where the line ends. |
 
 ```py
-f.line(220, 160, 340, 220)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(3)
+f.line(60, 60, 340, 240)
 ```
 
 See also: [`stroke`](fill_and_stroke.md#fn-stroke), [`stroke_width`](fill_and_stroke.md#fn-stroke_width), [`point`](#fn-point).
@@ -66,8 +75,12 @@ It uses the current fill and stroke. By default (x, y) is the top-left corner. r
 | `radii` | optional corner rounding. Give one number to round all four corners, or four numbers (top-left, top-right, bottom-right, bottom-left). |
 
 ```py
-f.rect(40, 160, 120, 60)
-f.rect(40, 240, 120, 60, 12)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.rect(40, 40, 120, 60)         # square corners
+f.rect(40, 160, 120, 60, 12)    # corners rounded by 12
 ```
 
 See also: [`square`](#fn-square), [`rect_mode`](#fn-rect_mode), [`fill`](fill_and_stroke.md#fn-fill), [`stroke`](fill_and_stroke.md#fn-stroke).
@@ -90,7 +103,12 @@ It is placed like rect(): by its top-left corner, unless rect_mode() says otherw
 | `radii` | optional corner rounding, as for rect(): one number, or four. |
 
 ```py
-f.square(40, 40, 60, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.square(40, 40, 80)
+f.square(180, 40, 80, 20)    # rounded corners
 ```
 
 See also: [`rect`](#fn-rect), [`rect_mode`](#fn-rect_mode).
@@ -113,7 +131,11 @@ It uses the current fill and stroke. By default (x, y) is the centre. ellipse_mo
 | `height` | the height, in pixels. |
 
 ```py
-f.ellipse(220, 80, 100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.ellipse(200, 150, 200, 100)
 ```
 
 See also: [`circle`](#fn-circle), [`ellipse_mode`](#fn-ellipse_mode), [`arc`](#fn-arc).
@@ -135,7 +157,11 @@ The circle uses the current fill and stroke. By default (x, y) is the centre. el
 | `diameter` | the width across, in pixels. |
 
 ```py
-f.circle(200, 150, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 160)    # the third number is the width across
 ```
 
 See also: [`ellipse`](#fn-ellipse), [`ellipse_mode`](#fn-ellipse_mode), [`fill`](fill_and_stroke.md#fn-fill), [`stroke`](fill_and_stroke.md#fn-stroke).
@@ -158,7 +184,11 @@ It uses the current fill and stroke.
 | `x3`, `y3` | the third corner. |
 
 ```py
-f.triangle(10, 90, 90, 90, 50, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.triangle(60, 250, 340, 250, 200, 40)
 ```
 
 See also: [`quad`](#fn-quad), [`polygon`](#fn-polygon).
@@ -182,7 +212,11 @@ The corners are joined in the order you give them. It uses the current fill and 
 | `x4`, `y4` | the fourth corner. |
 
 ```py
-f.quad(20, 20, 80, 20, 80, 80, 20, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.quad(60, 60, 340, 90, 300, 240, 100, 260)
 ```
 
 See also: [`triangle`](#fn-triangle), [`polygon`](#fn-polygon).
@@ -207,7 +241,11 @@ It uses the current fill and stroke. The last point is joined back to the first.
 - `ValueError`: an item is not an (x, y) pair, or there are fewer than two points.
 
 ```py
-f.polygon([(0, 0), (50, 20), (20, 60)])
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.polygon([(60, 250), (200, 40), (340, 250), (200, 180)])
 ```
 
 See also: [`triangle`](#fn-triangle), [`quad`](#fn-quad), [`begin_shape`](curves_and_custom_shapes.md#fn-begin_shape).
@@ -235,7 +273,12 @@ Angles are in degrees and go clockwise, starting from the right (3 o'clock). If 
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.arc(100, 100, 80, 80, 0, 270, "pie")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("seagreen")
+f.arc(200, 150, 240, 240, 20, 160, "pie")    # a slice, from 20 to 160 degrees
 ```
 
 See also: [`ellipse`](#fn-ellipse), [`ellipse_mode`](#fn-ellipse_mode).
@@ -260,8 +303,12 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.rect_mode("center")
-f.rect(200, 150, 80, 40)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.rect_mode("center")    # x and y now name the middle
+f.rect(200, 150, 160, 80)
 ```
 
 See also: [`rect`](#fn-rect), [`square`](#fn-square), [`ellipse_mode`](#fn-ellipse_mode), [`image_mode`](images_and_svg.md#fn-image_mode).
@@ -286,8 +333,12 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.ellipse_mode("corner")
-f.ellipse(20, 20, 100, 60)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.ellipse_mode("corner")    # x and y now name the top left corner
+f.ellipse(40, 40, 200, 120)
 ```
 
 See also: [`ellipse`](#fn-ellipse), [`circle`](#fn-circle), [`arc`](#fn-arc), [`rect_mode`](#fn-rect_mode).

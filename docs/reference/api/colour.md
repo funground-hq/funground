@@ -24,8 +24,12 @@ It ignores the fill, the stroke, the transform and any clip. Call it near the st
 - `ValueError`: the colour is not understood, or numbers follow a name or gradient.
 
 ```py
-f.background("white")
-f.background(30, 30, 60)
+import funground as f
+
+f.size(400, 300)
+f.background(30, 30, 60)    # red, green, blue
+f.fill("white")
+f.circle(200, 150, 100)
 ```
 
 See also: [`clear`](#fn-clear), [`fill`](fill_and_stroke.md#fn-fill), [`color_mode`](#fn-color_mode).
@@ -65,6 +69,8 @@ You can pass it to fill(), stroke(), background() and so on. It has these parts:
 - `ValueError`: there are no values, or more than four, or the colour is not understood.
 
 ```py
+import funground as f
+
 c = f.color("tomato")
 print(c.red, c.hue)
 ```
@@ -95,8 +101,13 @@ It affects colours given as numbers. Names, hex strings and colour objects are n
 - `ValueError`: the mode is unknown, a range is not a number above 0, or exactly two ranges are given.
 
 ```py
-f.color_mode("hsb", 360, 100, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.color_mode("hsb", 360, 100, 100)    # hue, saturation, brightness
 f.fill(200, 80, 90)
+f.circle(200, 150, 160)
 ```
 
 See also: [`color`](#fn-color), [`hsb`](#fn-hsb), [`hsl`](#fn-hsl), [`fill`](fill_and_stroke.md#fn-fill).
@@ -122,7 +133,12 @@ The ranges are always these, whatever the colour mode is.
 **Returns.** A colour, as from color().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.hsb(200, 80, 90))
+f.circle(200, 150, 160)
 ```
 
 See also: [`hsl`](#fn-hsl), [`color`](#fn-color), [`color_mode`](#fn-color_mode).
@@ -148,7 +164,12 @@ The ranges are always these, whatever the colour mode is.
 **Returns.** A colour, as from color().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.hsl(30, 90, 60))
+f.circle(200, 150, 160)
 ```
 
 See also: [`hsb`](#fn-hsb), [`color`](#fn-color), [`color_mode`](#fn-color_mode).
@@ -179,7 +200,12 @@ Use it where you want an exact print colour. A PDF you save holds exactly these 
 - `ValueError`: an ink is not a number from 0 to 100, or the alpha is not from 0 to 255.
 
 ```py
-f.fill(f.cmyk(0, 80, 100, 0))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill(f.cmyk(0, 80, 100, 0))    # for print: cyan, magenta, yellow, black
+f.circle(200, 150, 160)
 f.save("poster.pdf")
 ```
 
@@ -205,7 +231,12 @@ It mixes red, green, blue and alpha.
 **Returns.** A colour, as from color().
 
 ```py
-f.fill(f.lerp_color("red", "blue", 0.5))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill(f.lerp_color("red", "blue", 0.5))    # halfway between
+f.circle(200, 150, 160)
 ```
 
 See also: [`color`](#fn-color), [`lerp`](maths.md#fn-lerp), [`linear_gradient`](#fn-linear_gradient).
@@ -231,8 +262,12 @@ Use it like a colour in fill(), stroke() or background().
 **Returns.** A gradient. Give it to fill(), stroke() or background().
 
 ```py
-f.fill(f.linear_gradient(0, 0, 200, 0, ["red", "blue"]))
-f.rect(0, 0, 200, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill(f.linear_gradient(100, 0, 300, 0, ["red", "blue"]))
+f.rect(100, 60, 200, 180)
 ```
 
 See also: [`radial_gradient`](#fn-radial_gradient), [`fill`](fill_and_stroke.md#fn-fill), [`lerp_color`](#fn-lerp_color).
@@ -258,7 +293,10 @@ The first colour is at the centre. Use it like a colour in fill(), stroke() or b
 **Returns.** A gradient. Give it to fill(), stroke() or background().
 
 ```py
-f.background(f.radial_gradient(320, 200, 300, ["white", "navy"]))
+import funground as f
+
+f.size(400, 300)
+f.background(f.radial_gradient(200, 150, 250, ["white", "navy"]))
 ```
 
 See also: [`linear_gradient`](#fn-linear_gradient), [`fill`](fill_and_stroke.md#fn-fill).

@@ -34,11 +34,16 @@ It works in a script, in setup(), and in draw(), where it draws the sheet again 
 - `ValueError`: there is no parameter, more than two, a list is empty, columns is 0 or less or given with two parameters, or the cells do not fit in the canvas.
 
 ```py
-def study(gap):
-    for i in range(12):
-        f.circle(f.ground.content.left + i * gap, f.ground.content.cy, 20)
+import funground as f
 
-f.variations(study, gap=[10, 20, 35, 60])
+f.size(400, 300)
+
+def study(gap):
+    f.background("white")
+    for i in range(6):
+        f.circle(60 + i * gap, 150, 20)
+
+f.variations(study, gap=[10, 20, 35, 60])    # one picture for each gap
 ```
 
 See also: [`keep`](#fn-keep), [`mark`](marks.md#fn-mark), [`random_seed`](randomness_and_noise.md#fn-random_seed).
@@ -72,8 +77,12 @@ The seeds make funground's random() and noise() repeatable: f.random_seed(n) and
 - `TypeError`: the note is not text.
 
 ```py
-f.keep("gap 35 reads as a rhythm", gap=35)
-f.keep("for printing", pdf=True)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 100)
+f.keep("a plain circle", size=100)    # notes what you tried
 ```
 
 See also: [`variations`](#fn-variations), [`save`](saving.md#fn-save), [`random_seed`](randomness_and_noise.md#fn-random_seed).

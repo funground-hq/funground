@@ -18,7 +18,9 @@ The parts are in Path.segments, a tuple. Each part is a tuple: ("move", (x, y)),
 counts the parts and you can loop over them. y grows downward and angles are in degrees.
 
 ```py
-p = f.path().circle(50, 50, 60).geometry
+import funground as f
+
+p = f.path().circle(50, 50, 60).geometry    # the finished path
 print(len(p), p.is_closed)
 ```
 
@@ -302,8 +304,13 @@ because no transform is built.
 **Returns.** a new Path. This one is not changed.
 
 ```py
-p = f.path().circle(0, 0, 40).geometry
-moved = p.translated(100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().circle(0, 0, 80).geometry
+moved = p.translated(200, 150)    # a copy, moved across and down
+f.draw_path(moved)
 ```
 
 See also: [`transformed`](#cls-Path-transformed).

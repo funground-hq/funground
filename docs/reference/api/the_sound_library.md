@@ -37,8 +37,11 @@ A relative path is looked for next to your sketch file first, then in the curren
 - `ValueError`: the file is not sound.
 
 ```py
-beep = sound.load("beep.wav")
+from funground import sound
+
+beep = sound.load("beep.wav")    # a file next to your sketch
 beep.play()
+print(beep.duration())
 ```
 
 See also: [`create`](#fn-sound-create), [`tone`](#fn-sound-tone), [`note`](#fn-sound-note), [`draw_wave`](#fn-sound-draw_wave).
@@ -67,8 +70,11 @@ It is an ordinary sound. Its samples() method gives the numbers back.
 
 ```py
 import math
-s = sound.create([math.sin(i / 9) for i in range(44100)])
+from funground import sound
+
+s = sound.create([math.sin(i / 9) for i in range(44100)])    # one second of numbers
 s.play()
+print(s.duration())
 ```
 
 See also: [`tone`](#fn-sound-tone), [`load`](#fn-sound-load), [`mix`](#fn-sound-mix).
@@ -109,7 +115,11 @@ The loudness follows an envelope. It rises to full over the attack, falls to the
 **Returns.** A Sound: play(), loop(), stop(), level() and so on.
 
 ```py
-sound.tone(440, 1, "square").play()
+from funground import sound
+
+tone = sound.tone(440, 1, "square")    # 440 hertz, one second
+tone.play()
+print(tone.duration())
 ```
 
 See also: [`note`](#fn-sound-note), [`pluck`](#fn-sound-pluck), [`melody`](#fn-sound-melody), [`create`](#fn-sound-create).
@@ -154,7 +164,11 @@ It takes the same options as tone().
 - `ValueError`: the note name is not understood.
 
 ```py
-sound.note("C4", 2, attack=0.5, sustain=1).play()
+from funground import sound
+
+middle = sound.note("C4", 2, attack=0.5, sustain=1)
+middle.play()
+print(middle.duration())
 ```
 
 See also: [`tone`](#fn-sound-tone), [`melody`](#fn-sound-melody), [`note_to_frequency`](#fn-sound-note_to_frequency).
@@ -179,7 +193,11 @@ It dies away by itself. It repeats after random_seed().
 **Returns.** A Sound: play(), loop(), stop(), reverb() and so on.
 
 ```py
-sound.pluck("E3", 2).play()
+from funground import sound
+
+string = sound.pluck("E3", 2)
+string.play()
+print(string.duration())
 ```
 
 See also: [`tone`](#fn-sound-tone), [`note`](#fn-sound-note), [`drone`](#fn-sound-drone).
@@ -222,7 +240,11 @@ Separate the tokens with spaces. A token is a note name, "-" for a rest, or "[C4
 - `ValueError`: a token cannot be read. The message names it.
 
 ```py
-sound.melody("C4 E4 G4:2 -", tempo=100).play()
+from funground import sound
+
+tune = sound.melody("C4 E4 G4:2 -", tempo=100)    # ":2" holds a note, "-" is a rest
+tune.play()
+print(tune.duration())
 ```
 
 See also: [`note`](#fn-sound-note), [`sequence`](#fn-sound-sequence), [`mix`](#fn-sound-mix), [`sangeet.raga`](the_sangeet_library.md#fn-sangeet-raga).
@@ -243,7 +265,11 @@ Make a new sound that plays the given sounds one after another.
 **Returns.** A Sound that lasts as long as all of them together.
 
 ```py
-sound.sequence(sound.note("C4", 1), sound.note("E4", 1)).play()
+from funground import sound
+
+both = sound.sequence(sound.note("C4", 1), sound.note("E4", 1))    # one after the other
+both.play()
+print(both.duration())
 ```
 
 See also: [`mix`](#fn-sound-mix), [`melody`](#fn-sound-melody).
@@ -266,7 +292,11 @@ A soft limiter keeps the loudest moments at or below 0.9, so the sum never clips
 **Returns.** A Sound as long as the longest of them.
 
 ```py
-sound.mix(sound.note("C4", 2), sound.note("E4", 2), sound.note("G4", 2)).play()
+from funground import sound
+
+chord = sound.mix(sound.note("C4", 2), sound.note("E4", 2), sound.note("G4", 2))    # all at once
+chord.play()
+print(chord.duration())
 ```
 
 See also: [`sequence`](#fn-sound-sequence), [`chord_notes`](#fn-sound-chord_notes).
@@ -292,7 +322,11 @@ It is plucked strings that ring on, played in turn over and over. It loops smoot
 **Returns.** A Sound: loop(), play(), reverb() and so on.
 
 ```py
-sound.drone("D3", 8).loop()
+from funground import sound
+
+drone = sound.drone("D3", 8)
+drone.loop()    # plays again and again
+print(drone.duration())
 ```
 
 See also: [`pluck`](#fn-sound-pluck), [`sangeet.tala`](the_sangeet_library.md#fn-sangeet-tala), [`sangeet.raga`](the_sangeet_library.md#fn-sangeet-raga).
@@ -318,7 +352,9 @@ Return the frequency of a note, in hertz.
 - `ValueError`: the name is not understood.
 
 ```py
-print(sound.note_to_frequency("A4"))
+from funground import sound
+
+print(sound.note_to_frequency("A4"))    # 440.0
 ```
 
 See also: [`frequency_to_note`](#fn-sound-frequency_to_note), [`note`](#fn-sound-note), [`tone`](#fn-sound-tone).
@@ -342,7 +378,9 @@ Sharps are used, such as "C#5".
 **Returns.** A note name, such as "A4".
 
 ```py
-print(sound.frequency_to_note(440))
+from funground import sound
+
+print(sound.frequency_to_note(440))    # A4
 ```
 
 See also: [`note_to_frequency`](#fn-sound-note_to_frequency).
@@ -367,6 +405,8 @@ Return the note names in a chord.
 - `ValueError`: the chord name is not understood.
 
 ```py
+from funground import sound
+
 print(sound.chord_notes("Am"))
 ```
 
@@ -394,8 +434,18 @@ Call mic.start() to listen. While it listens, mic.level(), mic.spectrum(bands) a
 - `RuntimeError`: there is no microphone, or access is refused.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 40 + 200 * mic.level())    # bigger when it is louder
+
+f.run()
 ```
 
 See also: [`microphones`](#fn-sound-microphones), [`draw_wave`](#fn-sound-draw_wave), [`draw_spectrum`](#fn-sound-draw_spectrum), [`draw_pitch_line`](#fn-sound-draw_pitch_line).
@@ -412,7 +462,9 @@ Return the names of the computer's microphones (inputs).
 **Returns.** A list of names. Give part of one to microphone().
 
 ```py
-print(sound.microphones())
+from funground import sound
+
+print(sound.microphones())    # the names of the microphones
 ```
 
 See also: [`microphone`](#fn-sound-microphone).
@@ -435,7 +487,14 @@ It is drawn inside a box, with the current fill, stroke and transform. For a sou
 | `w`, `h` | the width and height of the box, in pixels. |
 
 ```py
-sound.draw_wave(song, 20, 20, 400, 80)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+f.background("white")
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
+sound.draw_wave(song, 20, 100, 360, 100)
 ```
 
 See also: [`draw_spectrum`](#fn-sound-draw_spectrum), [`spectrogram`](#fn-sound-spectrogram), [`draw_pitch_line`](#fn-sound-draw_pitch_line).
@@ -459,7 +518,18 @@ The bars stand on the bottom of a box, in the current style.
 | `bands` | how many bars. The default is 32. |
 
 ```py
-sound.draw_spectrum(mic, 20, 120, 400, 80)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+mic = sound.microphone()
+mic.start()
+
+def draw():
+    f.background("white")
+    sound.draw_spectrum(mic, 20, 100, 360, 100)
+
+f.run()
 ```
 
 See also: [`draw_wave`](#fn-sound-draw_wave), [`spectrogram`](#fn-sound-spectrogram).
@@ -483,7 +553,13 @@ Time goes across. Pitch goes up (about 40 hertz to 16 kilohertz, spaced like not
 **Returns.** A Picture. Draw it with image(), or save it.
 
 ```py
-pic = sound.spectrogram(song, 400, 200)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+f.background("white")
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+pic = sound.spectrogram(song, 360, 200)
 f.image(pic, 20, 20)
 ```
 
@@ -511,7 +587,18 @@ Call it once in every frame, because it reads source.pitch() each time. The line
 | `sa` | a note name such as "C4". With it the guide lines are swaras. The default None uses note names. |
 
 ```py
-sound.draw_pitch_line(mic, 20, 20, 400, 150)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+mic = sound.microphone()
+mic.start()
+
+def draw():
+    f.background("white")
+    sound.draw_pitch_line(mic, 20, 20, 360, 150)
+
+f.run()
 ```
 
 See also: [`draw_wave`](#fn-sound-draw_wave), [`microphone`](#fn-sound-microphone), [`frequency_to_note`](#fn-sound-frequency_to_note).

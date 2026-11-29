@@ -13,11 +13,17 @@ You get one from f.create_button(label). Make it in setup(). In draw(), ask butt
 once for each click.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 again = f.create_button("Again")
 
 def draw():
+    f.circle(f.mouse_x, f.mouse_y, 20)
     if again.clicked():
         f.background("white")
+
+f.run()
 ```
 
 <a id="cls-Button-clicked"></a>
@@ -34,8 +40,17 @@ It is True once for each click. Asking again straight away gives False.
 **Returns.** True if there was a click since the last time you asked, otherwise False.
 
 ```py
-if again.clicked():
-    f.background("white")
+import funground as f
+
+f.size(400, 300)
+again = f.create_button("Again")
+
+def draw():
+    f.circle(f.mouse_x, f.mouse_y, 20)
+    if again.clicked():
+        f.background("white")
+
+f.run()
 ```
 
 See also: [`create_button`](interaction_and_controls.md#fn-create_button).
@@ -52,6 +67,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -78,6 +96,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False

@@ -22,7 +22,12 @@ Two control points pull the curve. It is stroked only, never filled.
 | `x2`, `y2` | where the curve ends. |
 
 ```py
-f.bezier(20, 80, 20, 0, 180, 0, 180, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.bezier(40, 240, 40, 40, 360, 40, 360, 240)
 ```
 
 See also: [`curve`](#fn-curve), [`bezier_vertex`](#fn-bezier_vertex), [`bezier_point`](#fn-bezier_point).
@@ -49,8 +54,11 @@ Call it once for x and once for y.
 **Returns.** The coordinate at t.
 
 ```py
-x = f.bezier_point(20, 20, 180, 180, 0.5)
+import funground as f
+
+x = f.bezier_point(20, 20, 180, 180, 0.5)    # halfway along the curve
 y = f.bezier_point(80, 0, 0, 80, 0.5)
+print(x, y)
 ```
 
 See also: [`bezier`](#fn-bezier), [`bezier_tangent`](#fn-bezier_tangent).
@@ -97,7 +105,12 @@ Points 1 and 4 only steer it. It is stroked only, never filled. curve_tightness(
 | `x4`, `y4` | the last steering point. |
 
 ```py
-f.curve(0, 100, 40, 40, 160, 40, 200, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.curve(0, 250, 80, 80, 320, 80, 400, 250)
 ```
 
 See also: [`bezier`](#fn-bezier), [`curve_vertex`](#fn-curve_vertex), [`curve_tightness`](#fn-curve_tightness).
@@ -154,7 +167,13 @@ Set how tight curve_vertex() and curve() curves are.
 | `tightness` | 0 is smooth (the default). 1 gives straight lines. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
 f.curve_tightness(0.5)
+f.curve(0, 250, 80, 80, 320, 80, 400, 250)
 ```
 
 See also: [`curve_vertex`](#fn-curve_vertex), [`curve`](#fn-curve).
@@ -175,10 +194,14 @@ Call vertex() for each corner, then end_shape(). Calling it twice without end_sh
 - `RuntimeError`: a shape is already being built.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.begin_shape()
-f.vertex(100, 20)
-f.vertex(180, 80)
-f.vertex(60, 90)
+f.vertex(200, 40)
+f.vertex(340, 240)
+f.vertex(60, 260)
 f.end_shape(close=True)
 ```
 
@@ -204,7 +227,15 @@ It uses the current fill and stroke. An open shape is only stroked, never filled
 - `RuntimeError`: there is no begin_shape() before it.
 
 ```py
-f.end_shape(close=True)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.begin_shape()
+f.vertex(60, 60)
+f.vertex(340, 80)
+f.vertex(200, 250)
+f.end_shape(close=True)    # joins the last point back to the first
 ```
 
 See also: [`begin_shape`](#fn-begin_shape), [`vertex`](#fn-vertex).
@@ -250,9 +281,13 @@ It goes from the last point to (x, y). It needs a vertex() before it.
 - `RuntimeError`: there is no begin_shape() or no earlier vertex().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.begin_shape()
-f.vertex(20, 80)
-f.bezier_vertex(20, 0, 180, 0, 180, 80)
+f.vertex(40, 240)
+f.bezier_vertex(40, 40, 360, 40, 360, 240)
 f.end_shape()
 ```
 
@@ -279,7 +314,14 @@ It goes from the last point to (x, y), pulled by one control point.
 - `RuntimeError`: there is no begin_shape() or no earlier vertex().
 
 ```py
-f.quadratic_vertex(100, 0, 180, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.begin_shape()
+f.vertex(40, 240)
+f.quadratic_vertex(200, 20, 360, 240)
+f.end_shape()
 ```
 
 See also: [`bezier_vertex`](#fn-bezier_vertex), [`curve_vertex`](#fn-curve_vertex).
@@ -300,11 +342,14 @@ Give at least four in a row. The first and last only steer the curve. curve_tigh
 | `x`, `y` | the point, in pixels. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
 f.begin_shape()
-f.curve_vertex(0, 100)
-f.curve_vertex(40, 40)
-f.curve_vertex(160, 40)
-f.curve_vertex(200, 100)
+for x, y in [(0, 250), (80, 80), (320, 80), (400, 250)]:
+    f.curve_vertex(x, y)
 f.end_shape()
 ```
 

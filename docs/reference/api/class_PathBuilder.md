@@ -23,8 +23,13 @@ difference, and a ^ b is xor.
 Only closed paths are filled. An open path is stroked.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 star = f.path().polygon([(0, -50), (15, -15), (50, -10), (22, 10), (30, 45), (0, 25), (-30, 45), (-22, 10), (-50, -10), (-15, -15)])
-f.translate(200, 200)
+f.translate(200, 150)
+f.scale(2)
 f.draw_path(star)
 ```
 
@@ -40,7 +45,10 @@ The box that exactly holds the path.
 **Returns.** (x, y, w, h), the top left corner and the size, or None when the path has no lines or curves.
 
 ```py
-x, y, w, h = f.path().circle(50, 50, 60).bounds()
+import funground as f
+
+x, y, w, h = f.path().circle(50, 50, 60).bounds()    # the smallest box round it
+print(x, y, w, h)
 ```
 
 See also: [`contains`](#cls-PathBuilder-contains).
@@ -62,7 +70,11 @@ Add a circle as a closed part of the path.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().circle(50, 50, 60)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().circle(200, 150, 160))
 ```
 
 See also: [`ellipse`](#cls-PathBuilder-ellipse), [`rect`](#cls-PathBuilder-rect).
@@ -85,7 +97,12 @@ Only closed paths are filled.
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 10).line_to(90, 10).line_to(50, 80).close()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().move_to(60, 60).line_to(340, 60).line_to(200, 250).close()
+f.draw_path(p)
 ```
 
 See also: [`move_to`](#cls-PathBuilder-move_to), [`line_to`](#cls-PathBuilder-line_to), [`is_closed`](#cls-PathBuilder-is_closed).
@@ -106,9 +123,18 @@ Whether a point is inside the shape that the path fills.
 **Returns.** True when the point is inside what is filled, otherwise False.
 
 ```py
-button = f.path().rect(10, 10, 80, 30)
-if button.contains(f.mouse_x, f.mouse_y):
-    f.fill("gold")
+import funground as f
+
+f.size(400, 300)
+button = f.path().rect(100, 100, 200, 100)
+
+def draw():
+    f.background("white")
+    if button.contains(f.mouse_x, f.mouse_y):    # is the mouse inside?
+        f.fill("gold")
+    f.draw_path(button)
+
+f.run()
 ```
 
 See also: [`bounds`](#cls-PathBuilder-bounds).
@@ -127,8 +153,14 @@ Building on the copy does not change the original.
 **Returns.** a new PathBuilder.
 
 ```py
-a = f.path().move_to(0, 0).line_to(50, 0)
-b = a.copy().line_to(50, 50)    # a is not changed
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+a = f.path().move_to(60, 60).line_to(200, 60)
+b = a.copy().line_to(200, 200)    # a is not changed
+f.no_fill()
+f.draw_path(b)
 ```
 
 See also: [`translate`](#cls-PathBuilder-translate).
@@ -157,7 +189,12 @@ The two control points pull the curve towards them.
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 90).curve_to(10, 10, 90, 10, 90, 90)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.draw_path(f.path().move_to(40, 240).curve_to(40, 40, 360, 40, 360, 240))
 ```
 
 See also: [`quad_to`](#cls-PathBuilder-quad_to), [`line_to`](#cls-PathBuilder-line_to).
@@ -182,7 +219,12 @@ Make a new path of what this path covers, minus what another path covers.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-ring = f.path().circle(50, 50, 80).difference(f.path().circle(50, 50, 40))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+ring = f.path().circle(200, 150, 240).difference(f.path().circle(200, 150, 120))    # a hole in the middle
+f.draw_path(ring)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`intersection`](#cls-PathBuilder-intersection), [`xor`](#cls-PathBuilder-xor).
@@ -204,7 +246,11 @@ Add an ellipse as a closed part of the path.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().ellipse(50, 50, 80, 40)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().ellipse(200, 150, 240, 120))
 ```
 
 See also: [`circle`](#cls-PathBuilder-circle), [`rect`](#cls-PathBuilder-rect).
@@ -251,8 +297,13 @@ Open parts of the path are included. Overlaps are removed.
 - `ValueError`: if width, cap, join, miter_limit or dash is not allowed.
 
 ```py
-line = f.path().move_to(10, 50).line_to(90, 50)
-outline = line.expand_stroke(8, cap="butt", dash=[10, 5])
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+line = f.path().move_to(40, 150).line_to(360, 150)
+outline = line.expand_stroke(24, cap="butt", dash=[30, 15])    # the shape a thick dashed line covers
+f.draw_path(outline)
 ```
 
 See also: [`remove_overlap`](#cls-PathBuilder-remove_overlap), [`contains`](#cls-PathBuilder-contains).
@@ -292,7 +343,12 @@ Make a new path of only what both paths cover.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-lens = f.path().circle(40, 50, 60).intersection(f.path().circle(70, 50, 60))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+lens = f.path().circle(160, 150, 200).intersection(f.path().circle(240, 150, 200))    # only the overlap
+f.draw_path(lens)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`difference`](#cls-PathBuilder-difference), [`xor`](#cls-PathBuilder-xor).
@@ -311,6 +367,8 @@ Only closed paths are filled. Open ones are stroked.
 **Returns.** True when the path is closed, otherwise False. An empty path is not closed.
 
 ```py
+import funground as f
+
 print(f.path().circle(50, 50, 60).is_closed)    # True
 ```
 
@@ -328,6 +386,8 @@ Whether nothing has been added to the path.
 **Returns.** True when the path has no parts, otherwise False.
 
 ```py
+import funground as f
+
 print(f.path().is_empty)    # True
 ```
 
@@ -353,7 +413,12 @@ Add a straight line from the current point to a new point.
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 10).line_to(90, 10).line_to(50, 80).close()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().move_to(60, 60).line_to(340, 60).line_to(200, 250).close()
+f.draw_path(p)
 ```
 
 See also: [`move_to`](#cls-PathBuilder-move_to), [`curve_to`](#cls-PathBuilder-curve_to), [`close`](#cls-PathBuilder-close).
@@ -374,7 +439,13 @@ Start a new part of the path at a point, without drawing.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().move_to(10, 10).line_to(90, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().move_to(60, 60).line_to(340, 60)    # start at (60, 60), then go across
+f.stroke_width(4)
+f.draw_path(p)
 ```
 
 See also: [`line_to`](#cls-PathBuilder-line_to), [`close`](#cls-PathBuilder-close).
@@ -399,7 +470,11 @@ Add a closed shape through a list of corners.
 - `ValueError`: if there are fewer than 3 points.
 
 ```py
-p = f.path().polygon([(50, 10), (90, 80), (10, 80)])
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().polygon([(200, 40), (340, 250), (60, 250)]))
 ```
 
 See also: [`rect`](#cls-PathBuilder-rect), [`line_to`](#cls-PathBuilder-line_to).
@@ -427,7 +502,11 @@ The corners are joined in the order you give them.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().quad(20, 20, 80, 20, 90, 80, 10, 80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().quad(60, 60, 340, 80, 360, 240, 40, 260))
 ```
 
 See also: [`triangle`](#cls-PathBuilder-triangle), [`polygon`](#cls-PathBuilder-polygon).
@@ -453,7 +532,12 @@ Add a curve from the current point to a new point, pulled towards one control po
 - `ValueError`: if the path has no starting point yet. Begin with move_to().
 
 ```py
-p = f.path().move_to(10, 90).quad_to(50, 10, 90, 90)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()
+f.draw_path(f.path().move_to(40, 240).quad_to(200, 20, 360, 240))
 ```
 
 See also: [`curve_to`](#cls-PathBuilder-curve_to), [`line_to`](#cls-PathBuilder-line_to).
@@ -480,7 +564,11 @@ Add a rectangle as a closed part of the path.
 - `ValueError`: if the number of radii is not 0, 1 or 4, or a radius is negative.
 
 ```py
-p = f.path().rect(10, 10, 80, 50, 8)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().rect(60, 60, 280, 180, 24))    # corners rounded by 24
 ```
 
 See also: [`ellipse`](#cls-PathBuilder-ellipse), [`circle`](#cls-PathBuilder-circle), [`polygon`](#cls-PathBuilder-polygon).
@@ -497,7 +585,12 @@ Make a new path that fills the same area, drawn as one clean outline with no ove
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-clean = f.path().circle(40, 50, 60).circle(70, 50, 60).remove_overlap()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+clean = f.path().circle(160, 150, 200).circle(240, 150, 200).remove_overlap()    # one shape, no overlap
+f.draw_path(clean)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`expand_stroke`](#cls-PathBuilder-expand_stroke).
@@ -519,7 +612,12 @@ Make a new path that is this path turned about a point.
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-bar = f.path().rect(-40, -5, 80, 10).rotate(45)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+bar = f.path().rect(-120, -15, 240, 30).rotate(45).translate(200, 150)
+f.draw_path(bar)
 ```
 
 See also: [`translate`](#cls-PathBuilder-translate), [`scale`](#cls-PathBuilder-scale).
@@ -541,7 +639,12 @@ Make a new path that is this path scaled about the point (0, 0).
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-big = f.path().circle(0, 0, 40).scale(2)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+big = f.path().circle(0, 0, 40).scale(3).translate(200, 150)    # three times as big
+f.draw_path(big)
 ```
 
 See also: [`translate`](#cls-PathBuilder-translate), [`rotate`](#cls-PathBuilder-rotate).
@@ -570,7 +673,11 @@ Add a square as a closed part of the path.
 - `ValueError`: if the number of radii is not 0, 1 or 4, or a radius is negative.
 
 ```py
-p = f.path().square(10, 10, 60, 8)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().square(100, 50, 200, 24))
 ```
 
 See also: [`rect`](#cls-PathBuilder-rect), [`circle`](#cls-PathBuilder-circle).
@@ -591,7 +698,12 @@ Make a new path that is this path moved.
 **Returns.** a new PathBuilder. This one is not changed.
 
 ```py
-moved = f.path().circle(0, 0, 40).translate(100, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+moved = f.path().circle(0, 0, 80).translate(200, 150)    # slide it across and down
+f.draw_path(moved)
 ```
 
 See also: [`scale`](#cls-PathBuilder-scale), [`rotate`](#cls-PathBuilder-rotate).
@@ -616,7 +728,11 @@ Add a triangle through three corners as a closed part of the path.
 **Returns.** this builder, changed.
 
 ```py
-p = f.path().triangle(10, 90, 90, 90, 50, 10)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().triangle(60, 250, 340, 250, 200, 40))
 ```
 
 See also: [`quad`](#cls-PathBuilder-quad), [`polygon`](#cls-PathBuilder-polygon).
@@ -641,7 +757,12 @@ Make a new path of everything that either path covers.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-both = f.path().circle(40, 50, 60).union(f.path().circle(70, 50, 60))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+both = f.path().circle(160, 150, 200).union(f.path().circle(240, 150, 200))    # joined into one
+f.draw_path(both)
 ```
 
 See also: [`intersection`](#cls-PathBuilder-intersection), [`difference`](#cls-PathBuilder-difference), [`xor`](#cls-PathBuilder-xor).
@@ -666,7 +787,12 @@ Make a new path of what exactly one of the two paths covers.
 - `TypeError`: if other is not a path from f.path().
 
 ```py
-p = f.path().circle(40, 50, 60).xor(f.path().circle(70, 50, 60))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+p = f.path().circle(160, 150, 200).xor(f.path().circle(240, 150, 200))    # everything but the overlap
+f.draw_path(p)
 ```
 
 See also: [`union`](#cls-PathBuilder-union), [`intersection`](#cls-PathBuilder-intersection), [`difference`](#cls-PathBuilder-difference).

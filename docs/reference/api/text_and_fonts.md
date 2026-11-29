@@ -21,9 +21,13 @@ By default (x, y) is the top-left corner of the text; text_align() can change th
 | `color` | a colour for this text only, in any form that fill() takes. The default None uses the fill. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill("black")
-f.text("Hello", 30, 40)
-f.text(f.frame_count, 30, 80, color="navy")
+f.text("Hello", 30, 60)
+f.text(f.frame_count, 30, 120, color="navy")
 ```
 
 See also: [`text_size`](#fn-text_size), [`text_align`](#fn-text_align), [`text_width`](#fn-text_width), [`text_box`](#fn-text_box), [`text_font`](#fn-text_font), [`FormattedString`](class_FormattedString.md#cls-FormattedString).
@@ -69,6 +73,11 @@ The default is left and top. The choice is saved by push() and brought back by p
 - `ValueError`: a word is not one of those.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 f.text_align("center", "center")
 f.text("Middle", f.width / 2, f.height / 2)
 ```
@@ -121,7 +130,13 @@ It matters when a message has several lines, and in text_box().
 - `ValueError`: leading is negative.
 
 ```py
-f.text_leading(30)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_leading(40)    # 40 pixels from one line to the next
+f.text("one\ntwo\nthree", 40, 60)
 ```
 
 See also: [`text_size`](#fn-text_size), [`text`](#fn-text), [`text_box`](#fn-text_box).
@@ -154,7 +169,13 @@ With f.text_align("justify") each line is stretched to the width of the box, exc
 - `ValueError`: the width is not above 0, or the height is negative.
 
 ```py
-rest = f.text_box("A long story that wraps inside a box.", 20, 60, 280, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+rest = f.text_box("A long story that wraps inside a box.", 40, 60, 200, 100)
+print(repr(rest))    # the words that did not fit, if any
 ```
 
 See also: [`text`](#fn-text), [`text_align`](#fn-text_align), [`text_width`](#fn-text_width), [`text_leading`](#fn-text_leading), [`FormattedString`](class_FormattedString.md#cls-FormattedString).
@@ -178,7 +199,13 @@ It is set with the current font, style, size, alignment and leading, just like t
 **Returns.** A path (like f.path()). Draw it with draw_path(), or use union(), intersection(), expand_stroke() and so on.
 
 ```py
-f.draw_path(f.text_path("Hi", 20, 20))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("navy")
+f.text_size(120)
+f.draw_path(f.text_path("Hi", 60, 180))
 ```
 
 See also: [`text`](#fn-text), [`text_to_points`](#fn-text_to_points), [`draw_path`](paths_and_clipping.md#fn-draw_path), [`clip`](paths_and_clipping.md#fn-clip).
@@ -208,8 +235,14 @@ It draws nothing. Each outline starts at its first point, and curves are measure
 - `TypeError`: spacing is not a number.
 
 ```py
-for x, y in f.text_to_points("hi", 20, 20, 6):
-    f.circle(x, y, 3)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("tomato")
+f.text_size(120)
+for x, y in f.text_to_points("hi", 60, 180, 8):
+    f.circle(x, y, 5)
 ```
 
 See also: [`text_path`](#fn-text_path), [`text`](#fn-text).
@@ -228,7 +261,9 @@ It works for the built-in font too.
 **Returns.** A Font. Ask it font.family(), font.style(), font.variations() (axis tag to (minimum, default, maximum); empty if the font is not variable), font.features() (a sorted list of OpenType tags) and font.contains(text) (True when every character has a glyph).
 
 ```py
-print(f.current_font().contains("e"))
+import funground as f
+
+print(f.current_font().contains("e"))    # True when the font has an "e"
 ```
 
 See also: [`text_font`](#fn-text_font), [`load_font`](#fn-load_font), [`system_font`](#fn-system_font).
@@ -254,7 +289,13 @@ The size is an em of that many pixels, as in CSS. Capital letters come out about
 - `TypeError`: size is not a number.
 
 ```py
-f.text_size(28)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text("Big", 40, 100)
 ```
 
 See also: [`text`](#fn-text), [`text_width`](#fn-text_width), [`text_font`](#fn-text_font), [`text_leading`](#fn-text_leading).
@@ -288,7 +329,14 @@ It is ignored once you have chosen a font with text_font(), but remembered for w
 - `ValueError`: the style is not one of those words.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
 f.text_style("bold")
+f.text("Bold", 40, 100)
 ```
 
 See also: [`text_font`](#fn-text_font), [`text_size`](#fn-text_size).
@@ -309,7 +357,14 @@ The space is added after the last letter too. It changes text_width(), alignment
 | `pixels` | the extra space in pixels. A negative number tightens the text. |
 
 ```py
-f.text_tracking(4)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text_tracking(10)    # extra space between letters
+f.text("Spaced", 40, 100)
 ```
 
 See also: [`text_width`](#fn-text_width), [`text_size`](#fn-text_size).
@@ -330,7 +385,14 @@ They are tried before funground's built-in fallbacks (emoji, symbols and Devanag
 | `fonts` | fonts from load_font() or system_font(). Give none to use only the built-in fallbacks. Give None on its own to turn fallback off, so a missing letter is an empty box. |
 
 ```py
-f.text_fallback(f.system_font("Arial"))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text_fallback(f.system_font("Arial"))    # used for letters the main font lacks
+f.text("Hello", 40, 100)
 ```
 
 See also: [`system_font`](#fn-system_font), [`load_font`](#fn-load_font), [`text_font`](#fn-text_font).
@@ -357,7 +419,14 @@ A sketch that uses it can look different on another computer. Font collections (
 - `FileNotFoundError`: no installed font has that name.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
 f.text_font(f.system_font("Arial"))
+f.text("Hello", 40, 100)
 ```
 
 See also: [`load_font`](#fn-load_font), [`text_font`](#fn-text_font), [`text_fallback`](#fn-text_fallback).
@@ -382,7 +451,14 @@ Calls add to each other. With no arguments it goes back to the font's defaults.
 - `TypeError`: a value is not True or False.
 
 ```py
-f.text_features(liga=False)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.text_features(liga=False)    # no joined letters such as "fi"
+f.text("fine office", 40, 100)
 ```
 
 See also: [`font_variations`](#fn-font_variations), [`current_font`](#fn-current_font).
@@ -407,7 +483,14 @@ An axis that the font does not have is ignored, so it is harmless with an ordina
 - `TypeError`: a value is not a number.
 
 ```py
-f.font_variations(wght=700)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(48)
+f.font_variations(wght=700)    # needs a font that can vary its weight
+f.text("Weight", 40, 100)
 ```
 
 See also: [`text_features`](#fn-text_features), [`current_font`](#fn-current_font).
@@ -430,8 +513,13 @@ It is measured at the current text size and font, and it is the exact distance t
 **Returns.** The width in pixels.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 msg = "Hello"
-f.text(msg, (f.width - f.text_width(msg)) / 2, 100)
+f.text(msg, (f.width - f.text_width(msg)) / 2, 100)    # centred by hand
 ```
 
 See also: [`text`](#fn-text), [`text_size`](#fn-text_size), [`text_align`](#fn-text_align).
@@ -461,9 +549,14 @@ It sets the message in the current font, style, features, variations and trackin
 - `TypeError`: the message is a FormattedString, or the width or height is not a number.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 headline = "SPRING FAIR"
 f.text_size(f.fit_text_size(headline, f.width - 80))
-f.text(headline, 40, 60)
+f.text(headline, 40, 100)
 ```
 
 See also: [`text_width`](#fn-text_width), [`text_size`](#fn-text_size), [`text_tracking`](#fn-text_tracking), [`text_leading`](#fn-text_leading).
@@ -497,6 +590,12 @@ A closed path, such as a circle, carries on past its end, so text can start anyw
 - `TypeError`: path is not a path, the message is a FormattedString, or the offset is not a number.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_size(24)
 f.text_align("center", "baseline")
 wave = f.path().move_to(40, 200).curve_to(140, 100, 240, 300, 340, 200)
 f.text_on_path("Follow the wave", wave)
@@ -525,8 +624,14 @@ The choice is saved by push() and brought back by pop(). A path or a web address
 - `TypeError`: font is not a Font, a path, an address or None.
 
 ```py
-f.text_font(f.load_font("fonts/MyFont.ttf"), 24)
-f.text_font(None)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+f.text_font(f.load_font("DejaVuSans.ttf"), 40)    # a font file next to your sketch
+f.text("Hello", 40, 100)
+f.text_font(None)    # back to the standard font
 ```
 
 See also: [`load_font`](#fn-load_font), [`system_font`](#fn-system_font), [`text_size`](#fn-text_size), [`text_style`](#fn-text_style).
@@ -560,9 +665,14 @@ Pass the result to text_font(), text_fallback() and so on. A relative path is lo
 - `TypeError`: weight or italic was given without a provider.
 
 ```py
-mono = f.load_font("fonts/DejaVuSansMono.ttf")
-f.text_font(mono)
-serif = f.load_font("Lora", provider=f.CONSTANTS.PROVIDERS.GOOGLE_FONTS, weight=700)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
+mono = f.load_font("DejaVuSans.ttf")    # a font file next to your sketch
+f.text_font(mono, 40)
+f.text("Hello", 40, 100)
 ```
 
 See also: [`text_font`](#fn-text_font), [`system_font`](#fn-system_font), [`current_font`](#fn-current_font), [`font_variations`](#fn-font_variations).

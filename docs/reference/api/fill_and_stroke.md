@@ -24,8 +24,14 @@ It applies to the shapes you draw after the call. The start is white. The choice
 - `ValueError`: the colour is not understood, or numbers follow a name or gradient.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill("gold")
-f.fill(255, 99, 71, 128)
+f.circle(120, 150, 140)
+f.fill(255, 99, 71, 128)    # red, green, blue and see-through
+f.circle(220, 150, 140)
 ```
 
 See also: [`no_fill`](#fn-no_fill), [`stroke`](#fn-stroke), [`color_mode`](colour.md#fn-color_mode), [`linear_gradient`](colour.md#fn-linear_gradient).
@@ -42,8 +48,12 @@ Do not fill shapes drawn after this.
 Only their outlines are drawn. Use fill() to start filling again.
 
 ```py
-f.no_fill()
-f.circle(100, 100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_fill()    # only the outline
+f.circle(200, 150, 160)
 ```
 
 See also: [`fill`](#fn-fill), [`no_stroke`](#fn-no_stroke).
@@ -69,7 +79,13 @@ It applies to what you draw after the call. The start is black. The choice is sa
 - `ValueError`: the colour is not understood, or numbers follow a name or gradient.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.stroke("navy")
+f.stroke_width(6)
+f.circle(200, 150, 160)
 ```
 
 See also: [`no_stroke`](#fn-no_stroke), [`stroke_width`](#fn-stroke_width), [`fill`](#fn-fill).
@@ -86,8 +102,13 @@ Do not draw outlines or lines after this.
 Use stroke() to start again.
 
 ```py
-f.no_stroke()
-f.circle(100, 100, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("tomato")
+f.no_stroke()    # no outline
+f.circle(200, 150, 160)
 ```
 
 See also: [`stroke`](#fn-stroke), [`no_fill`](#fn-no_fill).
@@ -112,7 +133,14 @@ The stroke is centred on the edge of the shape: half of it lies outside and half
 - `ValueError`: pixels is less than 1.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(12)
+f.line(60, 100, 340, 100)
 f.stroke_width(3)
+f.line(60, 200, 340, 200)
 ```
 
 See also: [`stroke`](#fn-stroke), [`stroke_cap`](#fn-stroke_cap), [`stroke_join`](#fn-stroke_join), [`stroke_dash`](#fn-stroke_dash).
@@ -143,7 +171,13 @@ Choose how the ends of lines look.
 - `ValueError`: the cap is not one of those words.
 
 ```py
-f.stroke_cap("butt")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(30)
+f.stroke_cap("butt")    # flat ends; try "round" or "square"
+f.line(100, 150, 300, 150)
 ```
 
 See also: [`stroke_join`](#fn-stroke_join), [`stroke_width`](#fn-stroke_width).
@@ -174,7 +208,14 @@ Choose how corners of outlines look.
 - `ValueError`: the join is not one of those words.
 
 ```py
-f.stroke_join("miter")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(20)
+f.stroke_join("miter")    # sharp corners; try "round" or "bevel"
+f.no_fill()
+f.triangle(80, 240, 320, 240, 200, 50)
 ```
 
 See also: [`miter_limit`](#fn-miter_limit), [`stroke_cap`](#fn-stroke_cap), [`stroke_width`](#fn-stroke_width).
@@ -199,7 +240,14 @@ Past that limit the corner is cut off (bevelled). It matters only when stroke_jo
 - `ValueError`: limit is less than 1.
 
 ```py
-f.miter_limit(4)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(14)
+f.miter_limit(4)    # very sharp corners are cut off
+f.no_fill()
+f.triangle(80, 240, 320, 240, 200, 50)
 ```
 
 See also: [`stroke_join`](#fn-stroke_join).
@@ -225,8 +273,13 @@ Use no_dash() for solid lines again.
 - `ValueError`: the pattern is empty, has a negative length, or is all zeros.
 
 ```py
-f.stroke_dash([12, 4])
-f.line(20, 50, 300, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.stroke_width(4)
+f.stroke_dash([12, 4])    # 12 pixels drawn, 4 left out
+f.line(40, 150, 360, 150)
 ```
 
 See also: [`no_dash`](#fn-no_dash), [`stroke_width`](#fn-stroke_width).
@@ -264,7 +317,13 @@ Stop it with no_shadow(). The choice is saved by push() and brought back by pop(
 - `ValueError`: blur is negative.
 
 ```py
-f.shadow(4, 6, blur=8)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.shadow(4, 6, blur=8)    # across, down, softness
+f.fill("tomato")
+f.circle(200, 150, 140)
 ```
 
 See also: [`no_shadow`](#fn-no_shadow), [`opacity`](#fn-opacity).
@@ -300,7 +359,14 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: amount is not a number from 0 to 255.
 
 ```py
-f.opacity(128)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("navy")
+f.circle(150, 150, 140)
+f.opacity(128)    # from here on, half see-through
+f.circle(250, 150, 140)
 ```
 
 See also: [`blend_mode`](#fn-blend_mode), [`fill`](#fn-fill), [`tint`](#fn-tint).
@@ -347,7 +413,15 @@ Choose how what you draw next mixes with what is already there.
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.blend_mode("multiply")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("cyan")
+f.circle(150, 150, 140)
+f.blend_mode("multiply")    # overlaps get darker
+f.fill("yellow")
+f.circle(250, 150, 140)
 ```
 
 See also: [`opacity`](#fn-opacity), [`tint`](#fn-tint), [`erase`](#fn-erase).
@@ -373,8 +447,12 @@ Colours, gradients, tint, blend mode, opacity and shadow are ignored. Use it to 
 - `ValueError`: a strength is not a number from 0 to 255.
 
 ```py
-f.erase()
-f.circle(50, 50, 40)
+import funground as f
+
+f.size(400, 300)
+f.background("tomato")
+f.erase()    # drawing now rubs out
+f.circle(200, 150, 140)
 f.no_erase()
 ```
 
@@ -408,7 +486,11 @@ Red, green and blue of each pixel are multiplied by the tint's, and the alpha is
 | `more` | extra numbers, as for fill(). tint(255, 128) draws pictures half see-through. |
 
 ```py
-f.tint("gold")
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")
+f.tint("gold")    # colours the picture
 f.image(photo, 0, 0)
 ```
 

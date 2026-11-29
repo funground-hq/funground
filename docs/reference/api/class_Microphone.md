@@ -21,9 +21,18 @@ The microphone is never played back, so there is no squeal from the speakers. No
 file unless you call save() on a capture. With FUNGROUND_HEADLESS=1 it is silent and hears nothing.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-f.circle(200, 200, 20 + 400 * mic.level())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 40 + 200 * mic.level())    # bigger when it is louder
+
+f.run()
 ```
 
 <a id="cls-Microphone-beats"></a>
@@ -66,10 +75,13 @@ It is an ordinary Sound: play it, save it, or draw its wave with samples().
 - `ValueError`: if seconds is not more than 0 and at most 10.
 
 ```py
+from funground import sound
+
 mic = sound.microphone()
 mic.start()
-recording = mic.capture(1)   # use it after about a second
-recording.save("heard.wav")  # writes a new file
+recording = mic.capture(1)    # the last second heard
+recording.save("heard.wav")    # writes a new file
+print(recording.duration())
 ```
 
 See also: [`start`](#cls-Microphone-start), [`stop`](#cls-Microphone-stop).
@@ -90,7 +102,19 @@ guitar or a synth, not for a busy band.
 **Returns.** the chord name, or None when no chord stands out.
 
 ```py
-f.text(song.chord() or "-", 150, 100)
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.mix(sound.note("C4", 3), sound.note("E4", 3), sound.note("G4", 3))
+song.play()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text(song.chord() or "-", 150, 100)    # the chord now sounding
+
+f.run()
 ```
 
 See also: [`chroma`](#cls-Microphone-chroma), [`key`](#cls-Microphone-key), [`sound.chord_notes`](the_sound_library.md#fn-sound-chord_notes).
@@ -110,9 +134,21 @@ All of them are 0 when nothing is playing or listening, or when it is quiet.
 **Returns.** a list of 12 numbers from 0 to 1.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
 notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-for i, strength in enumerate(song.chroma()):
-    f.text(notes[i], 20 + i * 30, 380 - 200 * strength)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    for i, strength in enumerate(song.chroma()):
+        f.text(notes[i], 20 + i * 30, 250 - 150 * strength)    # higher when stronger
+
+f.run()
 ```
 
 See also: [`chord`](#cls-Microphone-chord), [`pitch`](#cls-Microphone-pitch), [`key`](#cls-Microphone-key).
@@ -129,7 +165,12 @@ Stop listening and let go of the microphone.
 funground calls it when a sketch ends, so you do not need to.
 
 ```py
-mic.close()
+from funground import sound
+
+mic = sound.microphone()
+mic.start()
+mic.close()    # let go of the microphone for good
+print(mic.is_listening())
 ```
 
 See also: [`stop`](#cls-Microphone-stop).
@@ -146,8 +187,12 @@ Whether the microphone is listening.
 **Returns.** True between start() and stop(), otherwise False.
 
 ```py
+from funground import sound
+
+mic = sound.microphone()
 if not mic.is_listening():
     mic.start()
+print(mic.is_listening())
 ```
 
 See also: [`start`](#cls-Microphone-start), [`stop`](#cls-Microphone-stop).
@@ -167,8 +212,22 @@ when nothing is playing or listening.
 **Returns.** True in the frame where a new note or hit begins, otherwise False.
 
 ```py
-if song.is_onset():
-    f.background("white")
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+song = sound.melody("C4 E4 G4 C5", tempo=120)
+song.play()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    if song.is_onset():    # a new note has just started
+        f.background("white")
+        f.fill("black")
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 See also: [`onsets`](#cls-Microphone-onsets), [`level`](#cls-Microphone-level).
@@ -205,9 +264,18 @@ sound is not playing, or the microphone is not listening.
 **Returns.** a number from 0 to 1.
 
 ```py
-snd = sound.load("song.wav")   # your own file
+import funground as f
+from funground import sound
+
+f.size(400, 300)
+snd = sound.melody("C4 E4 G4 C5", tempo=120)
 snd.loop()
-f.circle(200, 200, 50 + 300 * snd.level())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 60 + 200 * snd.level())    # bigger when it is louder
+
+f.run()
 ```
 
 See also: [`spectrum`](#cls-Microphone-spectrum), [`pitch`](#cls-Microphone-pitch), [`is_onset`](#cls-Microphone-is_onset).
@@ -245,11 +313,20 @@ has none), or when nothing is playing or listening.
 **Returns.** the frequency in hertz, or None.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-hz = mic.pitch()
-if hz:
-    f.text(sound.frequency_to_note(hz), 20, 40)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    hz = mic.pitch()    # the pitch heard now, or None
+    f.text(sound.frequency_to_note(hz) if hz else "-", 20, 40)
+
+f.run()
 ```
 
 See also: [`chroma`](#cls-Microphone-chroma), [`chord`](#cls-Microphone-chord), [`level`](#cls-Microphone-level).
@@ -278,10 +355,20 @@ a list of zeros when the sound is not playing, or the microphone is not listenin
 - `ValueError`: if bands is not a whole number from 1 to 256.
 
 ```py
+import funground as f
+from funground import sound
+
+f.size(400, 300)
 snd = sound.tone(220, 2)
 snd.play()
-for i, strength in enumerate(snd.spectrum(16)):
-    f.rect(20 + i * 24, 380, 20, -300 * strength)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    for i, strength in enumerate(snd.spectrum(16)):
+        f.rect(20 + i * 24, 280, 20, -3 - 250 * strength)    # one bar for each band
+
+f.run()
 ```
 
 See also: [`level`](#cls-Microphone-level), [`pitch`](#cls-Microphone-pitch), [`chroma`](#cls-Microphone-chroma).
@@ -302,8 +389,11 @@ It forgets what it heard before. Calling it when it is already listening does no
 - `RuntimeError`: if there is no microphone, or the computer will not let funground use it.
 
 ```py
+from funground import sound
+
 mic = sound.microphone()
-mic.start()
+mic.start()    # it begins to listen
+print(mic.is_listening())
 ```
 
 See also: [`stop`](#cls-Microphone-stop), [`is_listening`](#cls-Microphone-is_listening), [`capture`](#cls-Microphone-capture).
@@ -318,8 +408,13 @@ Microphone.stop() -> 'None'
 Stop listening, but keep what was heard, so that capture() still works.
 
 ```py
+from funground import sound
+
+mic = sound.microphone()
+mic.start()
 recording = mic.capture(2)
-mic.stop()
+mic.stop()    # it stops listening, and can start again
+print(mic.is_listening())
 ```
 
 See also: [`start`](#cls-Microphone-start), [`capture`](#cls-Microphone-capture).
@@ -344,7 +439,10 @@ n and N. The numbers add up to 1, or are all 0 if nothing had a pitch.
 **Returns.** a list of 12 numbers, the first for S and the last for N.
 
 ```py
-hist = recording.swara_histogram("D4")
+from funground import sangeet, sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+hist = song.swara_histogram("D4")    # how much of the song is on each swara
 print(sangeet.match_ragas(hist)[0])
 ```
 
@@ -383,7 +481,10 @@ explains a strong Sa and Pa. It is a rough guide, not an answer. For a microphon
 **Returns.** the frequency of Sa in hertz, or None when too little had a clear pitch.
 
 ```py
-sa = recording.tonic()
+from funground import sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+sa = song.tonic()    # a guess at the starting note, in hertz
 if sa:
     print(sound.frequency_to_note(sa))
 ```

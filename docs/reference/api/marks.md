@@ -36,12 +36,15 @@ A mark stays sharp at any size, and stays real shapes and text in a saved PDF or
 - `FileNotFoundError`: the SVG file is not there.
 
 ```py
-leaf = f.mark(f.path().ellipse(0, 0, 40, 16), fill="olive", stroke=None)
-badge = f.mark("badge.svg")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 with f.mark() as flower:
     f.fill("gold")
-    f.circle(0, 0, 24)
-flower.place(100, 100)
+    f.circle(0, 0, 48)
+flower.place(100, 150)
+flower.place(260, 150, scale=1.5)
 ```
 
 See also: [`path`](paths_and_clipping.md#fn-path), [`load_svg`](images_and_svg.md#fn-load_svg), [`saved_state`](transforms_and_the_state_stack.md#fn-saved_state), [`layer`](pictures_and_layers.md#fn-layer).

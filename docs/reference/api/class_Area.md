@@ -14,6 +14,10 @@ An area has a left edge, a top edge, a width and a height, in canvas units. It a
 An area never changes. inset() and grid() give new values. An area may be 0 wide or 0 high, but never less.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 panel = f.area(40, 40, 300, 200)
 f.rect(panel.left, panel.top, panel.width, panel.height)
 f.circle(panel.cx, panel.cy, 20)
@@ -71,6 +75,10 @@ It is the same as f.grid(cols, rows, gutter=gutter, area=this_area). A cell is a
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 for cell in f.ground.content.grid(4, 3, gutter=8):
     f.circle(cell.cx, cell.cy, cell.width * 0.5)
 ```
@@ -113,8 +121,14 @@ One number moves every edge in by that much. top=, right=, bottom= and left= mov
 - `ValueError`: the insets are more than the width or the height, which would leave a negative size.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 page = f.ground.inset(20)
-header = page.inset(bottom=page.height - 60)
+header = page.inset(bottom=page.height - 60)    # the top 60 pixels of the page
+f.rect(page.left, page.top, page.width, page.height)
+f.rect(header.left, header.top, header.width, header.height)
 ```
 
 See also: [`grid`](#cls-Area-grid), [`area`](ground.md#fn-area).

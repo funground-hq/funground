@@ -21,7 +21,12 @@ it. Every name is written in capitals, so the colour ``antiquewhite1`` is ``ANTI
 There is one name for each of the 665 named colours. The name is the colour in capitals and its value is the colour name, so `f.COLORS.TOMATO == "tomato"`. The [named colours table](constants_and_reference_tables.md#named-colours) lists every colour with its hex value; write its name in capitals. Iterate it for all the names: `list(f.COLORS)`.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.COLORS.TOMATO)
+f.circle(200, 150, 160)
 ```
 
 See also: [`fill`](fill_and_stroke.md#fn-fill), [`background`](colour.md#fn-background), [`stroke`](fill_and_stroke.md#fn-stroke), [`CONSTANTS`](#const-CONSTANTS).
@@ -298,7 +303,13 @@ The page sizes for size(), new_page() and page_size(). Used by: `size`, `new_pag
 | `TABLOID` | `"Tabloid"` |  |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 f.text_align(f.CONSTANTS.ALIGN.CENTER)
+f.text("Middle", 200, 150)
 f.blend_mode(f.CONSTANTS.BLEND.MULTIPLY)
 ```
 

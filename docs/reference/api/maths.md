@@ -21,7 +21,10 @@ Keep a number inside a minimum and a maximum.
 **Returns.** low if value is below it, high if value is above it, otherwise value.
 
 ```py
-x = f.constrain(x, 20, f.width - 20)
+import funground as f
+
+x = f.constrain(500, 20, 380)    # no less than 20, no more than 380
+print(x)
 ```
 
 See also: [`map_range`](#fn-map_range), [`lerp`](#fn-lerp).
@@ -43,7 +46,9 @@ Return the straight-line distance between two points.
 **Returns.** The distance, in the same units as the points.
 
 ```py
-d = f.distance(x, y, f.mouse_x, f.mouse_y)
+import funground as f
+
+print(f.distance(0, 0, 30, 40))    # 50.0
 ```
 
 See also: [`mag`](#fn-mag), [`constrain`](#fn-constrain).
@@ -66,7 +71,9 @@ Return the number that is part of the way from start to stop.
 **Returns.** start + (stop - start) * amount.
 
 ```py
-print(f.lerp(0, 100, 0.25))
+import funground as f
+
+print(f.lerp(0, 100, 0.25))    # a quarter of the way: 25.0
 ```
 
 See also: [`norm`](#fn-norm), [`map_range`](#fn-map_range), [`lerp_color`](colour.md#fn-lerp_color).
@@ -94,7 +101,10 @@ Re-scale a number from one range to another.
 - `ValueError`: start1 and stop1 are the same.
 
 ```py
-grey = f.map_range(f.mouse_x, 0, f.width, 0, 255)
+import funground as f
+
+grey = f.map_range(150, 0, 300, 0, 255)    # 150 of 300 becomes about 127 of 255
+print(grey)
 ```
 
 See also: [`lerp`](#fn-lerp), [`norm`](#fn-norm), [`constrain`](#fn-constrain).
@@ -117,7 +127,9 @@ That is the distance from (0, 0).
 **Returns.** The length. mag(3, 4) is 5.
 
 ```py
-print(f.mag(3, 4))
+import funground as f
+
+print(f.mag(3, 4))    # 5.0
 ```
 
 See also: [`distance`](#fn-distance).
@@ -144,7 +156,9 @@ Return where a number sits between two others, as 0 to 1.
 - `ValueError`: start and stop are the same.
 
 ```py
-print(f.norm(25, 0, 100))
+import funground as f
+
+print(f.norm(25, 0, 100))    # 0.25
 ```
 
 See also: [`lerp`](#fn-lerp), [`map_range`](#fn-map_range).
@@ -168,7 +182,9 @@ Use it, for example, to give rotate() an angle from math.atan2.
 
 ```py
 import math
-f.rotate(f.degrees(math.atan2(1, 1)))
+import funground as f
+
+print(f.degrees(math.atan2(1, 1)))    # 45.0
 ```
 
 See also: [`radians`](#fn-radians), [`rotate`](transforms_and_the_state_stack.md#fn-rotate).
@@ -192,7 +208,9 @@ Use it with math.sin and math.cos. rotate() itself takes degrees.
 
 ```py
 import math
-y = math.sin(f.radians(45))
+import funground as f
+
+print(math.sin(f.radians(30)))    # about 0.5
 ```
 
 See also: [`degrees`](#fn-degrees), [`rotate`](transforms_and_the_state_stack.md#fn-rotate).

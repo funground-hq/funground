@@ -15,10 +15,16 @@ moves in jumps of that size from low. Whole numbers in give whole numbers out, w
 both whole.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size_slider = f.create_slider(10, 200, 50, label="size")
 
 def draw():
-    f.circle(200, 200, size_slider.value())
+    f.background("white")
+    f.circle(200, 150, size_slider.value())
+
+f.run()
 ```
 
 <a id="cls-Slider-high"></a>
@@ -46,6 +52,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -90,6 +99,9 @@ The value as the panel shows it.
 **Returns.** the value as text. A step of 0.1 gives one decimal place.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 s = f.create_slider(0, 1, 0.5, 0.1)
 print(s.text())    # 0.5
 ```
@@ -120,9 +132,13 @@ high and rounded to the step. It changes in the panel too.
 - `ValueError`: if v is infinity or nan.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 s = f.create_slider(0, 1, 0.5)
 print(s.value())    # 0.5
 s.value(0.8)
+print(s.value())    # 0.8
 ```
 
 See also: [`text`](#cls-Slider-text), [`low`](#cls-Slider-low), [`high`](#cls-Slider-high).
@@ -147,6 +163,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False

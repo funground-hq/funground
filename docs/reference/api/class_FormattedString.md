@@ -20,6 +20,11 @@ str(line) is the plain text, len(line) is the number of characters, and a + b jo
 strings (or a formatted string and an ordinary string) into a new one.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 line = f.FormattedString()
 line.append("big ", size=60, color="tomato")
 line.append("and small", size=20)
@@ -66,8 +71,14 @@ the text is drawn. Numbers for the colour are read in the colour mode of the mom
 - `ValueError`: if size is 0 or less, or style is not one of the four.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.fill("black")
 line = f.FormattedString()
 line.append("Hello ", size=40).append("world", style="bold", color="navy")
+f.text(line, 20, 100)
 ```
 
 See also: [`runs`](#cls-FormattedString-runs), [`text`](text_and_fonts.md#fn-text).
@@ -99,6 +110,8 @@ The runs, in order.
 **Returns.** a tuple of Run objects.
 
 ```py
+import funground as f
+
 line = f.FormattedString().append("a").append("b", size=30)
 print(len(line.runs))    # 2
 ```

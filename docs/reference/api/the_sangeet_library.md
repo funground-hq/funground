@@ -46,7 +46,12 @@ Return one raga from the built-in table.
 - `ValueError`: the name is not in the table. The message lists the table.
 
 ```py
-sound.melody(sangeet.raga("Yaman").aroha, sa="D4").play()
+from funground import sangeet, sound
+
+yaman = sangeet.raga("Yaman")
+tune = sound.melody(yaman.aroha, sa="D4")    # the notes going up, from Sa on D4
+tune.play()
+print(yaman.aroha)
 ```
 
 See also: [`ragas`](#fn-sangeet-ragas), [`sound.melody`](the_sound_library.md#fn-sound-melody), [`match_ragas`](#fn-sangeet-match_ragas).
@@ -86,7 +91,9 @@ Return one tala from the built-in table.
 - `ValueError`: the name is not in the table.
 
 ```py
-print(sangeet.tala_info("Rupak").khali)
+from funground import sangeet
+
+print(sangeet.tala_info("Rupak").khali)    # the beat with no clap
 ```
 
 See also: [`talas`](#fn-sangeet-talas), [`tala`](#fn-sangeet-tala).
@@ -115,7 +122,11 @@ The sam is accented, and the khali part is softer. The sound is exactly beats * 
 - `ValueError`: the name is not in the table.
 
 ```py
-sangeet.tala("Teentaal", tempo=100).loop()
+from funground import sangeet
+
+beat = sangeet.tala("Teentaal", tempo=100)
+beat.loop()
+print(beat.duration())
 ```
 
 See also: [`talas`](#fn-sangeet-talas), [`tala_info`](#fn-sangeet-tala_info), [`sound.drone`](the_sound_library.md#fn-sound-drone).
@@ -138,8 +149,11 @@ It compares note sets only, so ragas with the same swaras score almost the same 
 **Returns.** A list of (name, score) pairs, best first, with scores from 0 to 1.
 
 ```py
-h = song.swara_histogram("C#4")
-print(sangeet.match_ragas(h)[0])
+from funground import sangeet, sound
+
+song = sound.melody("D4 E4 F#4 G4 A4 B4 C#5 D5", tempo=120)
+h = song.swara_histogram("D4")    # how much of the song is on each swara
+print(sangeet.match_ragas(h)[0])    # the closest raga
 ```
 
 See also: [`ragas`](#fn-sangeet-ragas), [`raga`](#fn-sangeet-raga).

@@ -38,11 +38,14 @@ A DXF is for a laser cutter or a cutting machine. It holds lines, not colours: e
 - `TypeError`: the bleed or dpi is not a number, or marks is not True or False.
 
 ```py
-if f.key_down("s"):
-    f.save("my_sketch.png")
-f.save("poster.pdf", bleed=f.mm(3), marks=True)
-f.save("poster.png", dpi=300)
-f.save("box.dxf")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 160)
+f.save("my_sketch.png")    # writes a file next to your sketch
+f.save("poster.png", dpi=300)    # sharper, for print
+f.save("box.dxf")    # only the lines, in mm, for a laser cutter
 ```
 
 See also: [`save_frames`](#fn-save_frames), [`save_gif`](#fn-save_gif), [`save_movie`](#fn-save_movie), [`new_page`](motion_and_pages.md#fn-new_page), [`mm`](ground.md#fn-mm).
@@ -62,7 +65,16 @@ Save this frame and the next ones as numbered picture files.
 | `count` | how many frames to save in all, this one included. |
 
 ```py
-f.save_frames("frames/####.png", 60)
+import funground as f
+
+def setup():
+    f.size(200, 150)
+    f.save_frames("frames/####.png", 4)    # four numbered pictures
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 10, 75, 40)
+f.run(max_frames=4)
 ```
 
 See also: [`save`](#fn-save), [`save_gif`](#fn-save_gif), [`save_movie`](#fn-save_movie).
@@ -84,7 +96,16 @@ The GIF loops for ever. Each frame lasts 1 divided by the frame rate. It needs P
 | `seconds` | how long to record, starting from the next frame. |
 
 ```py
-f.save_gif("spin.gif", 2)
+import funground as f
+
+def setup():
+    f.size(200, 150)
+    f.save_gif("spin.gif", 0.2)    # the first 0.2 seconds
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 10, 75, 40)
+f.run(max_frames=10)
 ```
 
 See also: [`save_movie`](#fn-save_movie), [`save_frames`](#fn-save_frames), [`frame_duration`](motion_and_pages.md#fn-frame_duration).
@@ -106,7 +127,16 @@ It needs ffmpeg on your PATH. A canvas with an odd width or height is padded by 
 | `seconds` | how long to record, starting from the next frame. |
 
 ```py
-f.save_movie("spin.mp4", 2)
+import funground as f
+
+def setup():
+    f.size(200, 150)
+    f.save_movie("spin.mp4", 0.2)    # the first 0.2 seconds
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 10, 75, 40)
+f.run(max_frames=10)
 ```
 
 See also: [`save_gif`](#fn-save_gif), [`save_frames`](#fn-save_frames), [`frame_duration`](motion_and_pages.md#fn-frame_duration).

@@ -29,6 +29,10 @@ An area has left, top, right, bottom, width, height, cx and cy (its centre). ins
 - `ValueError`: w or h is negative, or a value is nan or infinity.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 panel = f.area(40, 40, 320, 200)
 f.rect(panel.left, panel.top, panel.width, panel.height)
 for cell in panel.inset(10).grid(4, 2, gutter=6):
@@ -65,10 +69,14 @@ The grid also has g.cell(col, row), g.span(col, row, cols, rows) for one area ov
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(3, 2, gutter=10)
 for cell in g:
     f.circle(cell.cx, cell.cy, cell.width * 0.8)
-g.show()
+g.show()    # draws the guide lines
 ```
 
 See also: [`area`](#fn-area), [`ground`](#fn-ground), [`size`](sketch_and_loop.md#fn-size), [`mm`](#fn-mm).
@@ -91,7 +99,10 @@ One unit is one point, as in a PDF: 72 to the inch, so 1 mm is about 2.83 units.
 **Returns.** The length in funground units, as a float.
 
 ```py
-f.size("A4", margin=f.mm(15))
+import funground as f
+
+f.size("A4", margin=f.mm(15))    # 15 millimetres
+print(f.mm(15))    # the same length in pixels
 ```
 
 See also: [`inch`](#fn-inch), [`size`](sketch_and_loop.md#fn-size), [`grid`](#fn-grid).
@@ -114,7 +125,11 @@ One unit is one point, as in a PDF: 72 to the inch. It is a plain conversion. It
 **Returns.** The length in funground units, as a float. inch(1) is 72.0.
 
 ```py
-f.size(f.inch(6), f.inch(4))
+import funground as f
+
+f.size(f.inch(6), f.inch(4))    # six inches by four
+f.background("white")
+f.circle(f.width / 2, f.height / 2, f.height / 2)
 ```
 
 See also: [`mm`](#fn-mm), [`size`](sketch_and_loop.md#fn-size), [`grid`](#fn-grid).
@@ -131,9 +146,11 @@ The canvas as an area, with its margins.
 f.ground is the whole canvas and f.ground.content is the part inside the margins. Both are areas, so they have left, top, right, bottom, width, height, cx and cy, and inset() and grid(). f.ground is made fresh each time you read it, so it always matches the canvas. You do not make a Ground yourself: set the margins with f.size(..., margin=...).
 
 ```py
+import funground as f
+
 f.size("A5", margin=f.mm(12))
 f.background("linen")
-c = f.ground.content
+c = f.ground.content    # the page inside its margin
 f.rect(c.left, c.top, c.width, c.height)
 ```
 

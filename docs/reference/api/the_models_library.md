@@ -48,9 +48,23 @@ the learner's own left wrist, wherever it shows on the screen.
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-body = ml.pose(cam)
-if body:
-    f.line(body.left_wrist.x, body.left_wrist.y, body.right_wrist.x, body.right_wrist.y)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    body = ml.pose(cam)
+    if body:
+        f.line(body.left_wrist.x, body.left_wrist.y, body.right_wrist.x, body.right_wrist.y)
+    else:
+        f.text("No body seen yet", 20, 40)
+
+f.run()
 ```
 
 See also: [`hand`](#fn-ml-hand).
@@ -89,9 +103,23 @@ version.
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-palm = ml.hand(cam)
-if palm:
-    f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("black")
+    f.fill("white")
+    palm = ml.hand(cam)
+    if palm:
+        f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+    else:
+        f.text("No hand seen yet", 20, 40)
+
+f.run()
 ```
 
 See also: [`pose`](#fn-ml-pose).
@@ -127,8 +155,23 @@ does. In Play the browser keeps the copy, and the picture can be one frame behin
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-f.background("navy")
-f.image(ml.person(cam), 0, 0)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("navy")
+    f.fill("white")
+    cutout = ml.person(cam)
+    if cutout:
+        f.image(cutout, 0, 0)
+    else:
+        f.text("No person seen yet", 20, 40)
+
+f.run()
 ```
 
 See also: [`pose`](#fn-ml-pose), [`hand`](#fn-ml-hand), [`image`](images_and_svg.md#fn-image).
@@ -171,11 +214,20 @@ when it does. The sound never leaves your computer.
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
+import funground as f
+from funground import ml, sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-heard = ml.words(mic)
-if heard:
-    f.text(heard.text, 20, 100)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    heard = ml.words(mic)
+    f.text(heard.text if heard else "Listening...", 20, 100)
+
+f.run()
 ```
 
 See also: [`pose`](#fn-ml-pose), [`sound.microphone`](the_sound_library.md#fn-sound-microphone).
@@ -220,11 +272,20 @@ and the model is YAMNet by Google LLC (Apache 2.0).
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
+import funground as f
+from funground import ml, sound
+
+f.size(400, 300)
 mic = sound.microphone()
 mic.start()
-heard = ml.sound(mic)
-if heard:
-    f.text(heard.name, 20, 100)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    heard = ml.sound(mic)
+    f.text(heard.name if heard else "Listening...", 20, 100)
+
+f.run()
 ```
 
 See also: [`words`](#fn-ml-words), [`sound.microphone`](the_sound_library.md#fn-sound-microphone).
@@ -272,8 +333,21 @@ MobileNetV4 is by Google, and its weights are by timm (Apache 2.0). DINOv2 is by
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-if f.key_down("u"):
-    ml.teach("thumbs up", cam)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text("Hold the u key to teach thumbs up", 20, 40)
+    if f.key_down("u") and cam.is_ready():
+        ml.teach("thumbs up", cam)
+
+f.run()
 ```
 
 See also: [`guess`](#fn-ml-guess).
@@ -319,9 +393,20 @@ newest one. You get None if nothing is taught yet, or no taught picture is ready
 - `ConnectionError`: if the model has to be downloaded and there is no connection.
 
 ```py
-answer = ml.guess(cam)
-if answer:
-    f.text(answer.name, 20, 100)
+import funground as f
+from funground import camera, ml
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    answer = ml.guess(cam)
+    f.text(answer.name if answer else "Teach me something first", 20, 100)
+
+f.run()
 ```
 
 See also: [`teach`](#fn-ml-teach).

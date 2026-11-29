@@ -46,6 +46,8 @@ f.hour() -> 'int'
 Return the clock's hour, from 0 to 23.
 
 ```py
+import funground as f
+
 print(f.hour(), f.minute(), f.second())
 ```
 
@@ -85,7 +87,9 @@ Return the milliseconds since the sketch started running.
 **Returns.** A whole number of thousandths of a second.
 
 ```py
-seconds = f.millis() / 1000
+import funground as f
+
+print(f.millis() / 1000, "seconds since the sketch started")
 ```
 
 See also: [`frame_rate`](sketch_and_loop.md#fn-frame_rate).

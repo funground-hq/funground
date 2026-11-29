@@ -22,8 +22,13 @@ It sees what has been drawn so far, this frame included. Outside the canvas is t
 **Returns.** With no w and h: a colour with .red, .green, .blue and .alpha. With w and h: a new Picture copied from that region.
 
 ```py
-c = f.get(10, 20)
-part = f.get(0, 0, 50, 50)
+import funground as f
+
+f.size(400, 300)
+f.background("tomato")
+c = f.get(10, 20)    # the colour of one pixel
+part = f.get(0, 0, 50, 50)    # a piece, as a picture
+print(c.red, part.width)
 ```
 
 See also: [`set`](#fn-set), [`load_pixels`](#fn-load_pixels), [`image`](images_and_svg.md#fn-image).
@@ -46,7 +51,13 @@ Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outsid
 | `more` | extra numbers, as for fill(). |
 
 ```py
-f.set(10, 20, "red")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.set(10, 20, "red")    # one pixel
+f.set(11, 20, "red")
+f.set(12, 20, "red")
 ```
 
 See also: [`get`](#fn-get), [`update_pixels`](#fn-update_pixels).
@@ -69,7 +80,12 @@ This name also works after from funground import *, where set is Python's own se
 | `more` | extra numbers, as for fill(). |
 
 ```py
-f.set_pixel(10, 20, "red")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+for x in range(10, 60):
+    f.set_pixel(x, 20, "red")
 ```
 
 See also: [`set`](#fn-set), [`get`](#fn-get), [`update_pixels`](#fn-update_pixels).
@@ -86,8 +102,13 @@ Copy the canvas into f.pixels.
 f.pixels is then a bytearray with red, green, blue and alpha (0 to 255, not premultiplied) for every pixel, row by row from the top left. The pixel at (x, y) starts at index (y * f.width + x) * 4. Change the numbers in place, then call update_pixels(). A Python loop over a whole 640 by 400 canvas takes seconds.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.load_pixels()
-f.pixels[(10 * f.width + 20) * 4] = 255
+for x in range(100):
+    f.pixels[(20 * f.width + x) * 4 + 1] = 0    # no green in 100 pixels: they turn pink
 f.update_pixels()
 ```
 
@@ -145,6 +166,11 @@ Alpha is kept, except by "opaque". "posterize", "erode" and "dilate" are faster 
 - `ValueError`: the kind is unknown, or the value is out of range.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 140)
 f.filter("blur", 3)
 ```
 
@@ -185,6 +211,11 @@ This name also works after from funground import *, where filter is Python's own
 - `ValueError`: the kind is unknown, or the value is out of range.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.circle(200, 150, 140)
 f.apply_filter("blur", 3)
 ```
 

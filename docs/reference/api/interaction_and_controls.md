@@ -37,8 +37,19 @@ Escape also closes the sketch. With no window, no key is ever down.
 - `ValueError`: the name is not one of those.
 
 ```py
-if f.key_down("left"):
-    x -= 3
+import funground as f
+
+f.size(400, 300)
+x = 200
+
+def draw():
+    global x
+    f.background("white")
+    if f.key_down("left"):
+        x -= 3
+    f.circle(x, 150, 60)
+
+f.run()
 ```
 
 See also: `is_key_pressed`, `key`, `key_code`.
@@ -72,7 +83,12 @@ Choose the shape of the mouse pointer over the canvas.
 - `ValueError`: the kind is not one of those names.
 
 ```py
-f.cursor("hand")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.rect(100, 100, 200, 100)
+f.cursor("hand")    # the pointer becomes a hand
 ```
 
 See also: [`no_cursor`](#fn-no_cursor).
@@ -108,9 +124,17 @@ Make it in setup(), and read it in draw().
 **Returns.** A Button. button.clicked() is True once for each click since it was last asked.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 reset = f.create_button("reset")
-if reset.clicked():
-    f.background("white")
+
+def draw():
+    if f.frame_count == 1 or reset.clicked():
+        f.background("white")
+    f.circle(f.mouse_x, f.mouse_y, 20)
+
+f.run()
 ```
 
 See also: [`create_slider`](#fn-create_slider), [`create_checkbox`](#fn-create_checkbox).
@@ -134,9 +158,18 @@ Make it in setup(), and read it in draw().
 **Returns.** A Checkbox. box.checked() reads it. box.checked(True) sets it.
 
 ```py
-grid = f.create_checkbox("grid")
-if grid.checked():
-    f.line(0, 0, f.width, f.height)
+import funground as f
+
+f.size(400, 300)
+grid = f.create_checkbox("grid", True)
+
+def draw():
+    f.background("white")
+    if grid.checked():
+        f.line(0, 0, f.width, f.height)
+    f.circle(200, 150, 100)
+
+f.run()
 ```
 
 See also: [`create_slider`](#fn-create_slider), [`create_button`](#fn-create_button).
@@ -166,8 +199,16 @@ Make it in setup() (or at the top of the file) and keep it in a variable. Read i
 - `ValueError`: low is not below high, or step is 0 or less.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 40, step=5, label="size")
-f.circle(200, 150, size.value())
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, size.value())
+
+f.run()
 ```
 
 See also: [`create_checkbox`](#fn-create_checkbox), [`create_button`](#fn-create_button).

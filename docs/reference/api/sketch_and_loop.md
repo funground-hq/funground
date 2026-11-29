@@ -28,7 +28,12 @@ Call it once, at the start of setup(). In an animated sketch it opens the window
 - `ValueError`: the width, height or fps is 0 or less, a page name has a height, the name is unknown, a margin is negative, or the margins leave no room.
 
 ```py
-f.size("A4", margin=f.mm(15))
+import funground as f
+
+f.size("A4", margin=f.mm(15))    # a sheet of paper with a 15 mm margin
+f.background("white")
+c = f.ground.content
+f.rect(c.left, c.top, c.width, c.height)
 ```
 
 See also: [`ground`](ground.md#fn-ground), [`grid`](ground.md#fn-grid), [`run`](#fn-run), [`resize_canvas`](#fn-resize_canvas), [`full_screen`](#fn-full_screen), [`page_size`](motion_and_pages.md#fn-page_size).
@@ -49,7 +54,17 @@ f.width and f.height follow the new size.
 | `width`, `height` | the new size in pixels. |
 
 ```py
-f.resize_canvas(800, 600)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    if f.frame_count == 3:
+        f.resize_canvas(200, 150)    # f.width and f.height follow
+    f.circle(f.width / 2, f.height / 2, f.height * 0.8)
+
+f.run()
 ```
 
 See also: [`size`](#fn-size), [`full_screen`](#fn-full_screen).
@@ -66,8 +81,17 @@ Fill the whole screen with the canvas.
 Use it instead of size(), in setup(). f.width and f.height become the screen's size. Escape still ends the sketch. In a script it makes the canvas the screen's size, and show() then shows it full screen.
 
 ```py
+import funground as f
+
 def setup():
-    f.full_screen()
+    f.full_screen()    # used instead of f.size()
+
+def draw():
+    f.background("navy")
+    f.fill("gold")
+    f.circle(f.width / 2, f.height / 2, f.height / 2)
+
+f.run()
 ```
 
 See also: [`size`](#fn-size), [`resize_canvas`](#fn-resize_canvas).
@@ -93,7 +117,18 @@ Put it as the last line of your file. It finds the functions called setup() and 
 - `RuntimeError`: f.run() cannot find the file that called it, or the file mixes the script style with run().
 
 ```py
-f.run(max_frames=300)
+import funground as f
+
+f.size(400, 300)
+x = 0
+
+def draw():
+    global x
+    f.background("white")
+    f.circle(x, 150, 40)
+    x = (x + 4) % f.width
+
+f.run(max_frames=300)    # stops by itself after 300 frames
 ```
 
 See also: [`size`](#fn-size), [`stop`](#fn-stop), [`no_loop`](#fn-no_loop).
@@ -121,7 +156,16 @@ Stop calling draw() every frame. The window stays open.
 draw() still runs once at the start, and after redraw(). Use loop() to start again.
 
 ```py
-f.no_loop()
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(200, 150, 100)
+    f.no_loop()    # draw() runs once and then waits
+
+f.run()
 ```
 
 See also: [`loop`](#fn-loop), [`redraw`](#fn-redraw), [`is_looping`](#fn-is_looping).
@@ -138,8 +182,25 @@ Call draw() once more.
 Use it, for example, after a key press when the sketch is not looping.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+count = 1
+
+def setup():
+    f.no_loop()    # draw only when asked
+
+def draw():
+    f.background("white")
+    for i in range(count):
+        f.circle(40 + i * 50, 150, 20)
+
 def key_pressed():
-    f.redraw()
+    global count
+    count += 1
+    f.redraw()    # draw once more now
+
+f.run()
 ```
 
 See also: [`no_loop`](#fn-no_loop), [`loop`](#fn-loop).
@@ -169,7 +230,17 @@ End the sketch after this frame.
 It is the same as stop(). It shadows Python's own exit() only inside funground.
 
 ```py
-f.exit()
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.circle(f.frame_count * 20, 150, 30)
+    if f.frame_count == 5:
+        f.exit()    # the window closes after this frame
+
+f.run()
 ```
 
 See also: [`stop`](#fn-stop).
@@ -186,8 +257,17 @@ Ask the sketch to stop.
 The sketch ends after the current frame. It is the same as exit().
 
 ```py
-if f.frame_count > 600:
-    f.stop()
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.rect(10, 10, f.frame_count * 3, 40)
+    if f.frame_count > 6:
+        f.stop()    # the sketch ends after this frame
+
+f.run()
 ```
 
 See also: [`exit`](#fn-exit), [`run`](#fn-run), [`no_loop`](#fn-no_loop).
@@ -206,7 +286,16 @@ The number is smoothed over a few frames. It is 0.0 until the second frame.
 **Returns.** A number of frames a second.
 
 ```py
-f.text(round(f.frame_rate()), 10, 10)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    f.text(round(f.frame_rate()), 20, 40)    # frames per second now
+
+f.run()
 ```
 
 See also: [`size`](#fn-size), [`millis`](time.md#fn-millis).
@@ -223,9 +312,12 @@ Open a window on what a script has drawn, and wait until it is closed.
 This is for the script style (a file with no draw()). Call size() first. The window also closes with the Escape key. With a document of several pages, the arrow keys turn the pages. With no window (FUNGROUND_HEADLESS=1) it returns at once.
 
 ```py
+import funground as f
+
 f.size(400, 300)
+f.background("white")
 f.circle(200, 150, 100)
-f.show()
+f.show()    # opens a window on the drawing
 ```
 
 See also: [`size`](#fn-size), [`new_page`](motion_and_pages.md#fn-new_page), [`save`](saving.md#fn-save).
@@ -255,7 +347,12 @@ Draw hard, pixel-sharp edges from now on.
 There is no anti-aliasing, which suits pixel art. It is a setting of the sketch, so pop() does not undo it. Use smooth() to go back.
 
 ```py
-f.no_smooth()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.no_smooth()    # hard edges, no softening
+f.circle(200, 150, 100)
 ```
 
 See also: [`smooth`](#fn-smooth).

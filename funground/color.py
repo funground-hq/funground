@@ -31,9 +31,14 @@ class Color:
     amounts. Everywhere else the colour shows as the red, green and blue that match them.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         c = f.color("tomato")
         print(c.red, c.green, c.blue)    # 255 99 71
         f.fill(c)
+        f.circle(200, 150, 160)
 
     See also: color, hsb, hsl, cmyk, lerp_color
     """
@@ -59,7 +64,10 @@ class Color:
             a tuple (red, green, blue), each a whole number from 0 to 255.
 
         Example:
+            import funground as f
+
             r, g, b = f.color("tomato").rgb
+            print(r, g, b)
 
         See also: rgba
         """
@@ -73,6 +81,8 @@ class Color:
             a tuple (red, green, blue, alpha), each a whole number from 0 to 255.
 
         Example:
+            import funground as f
+
             print(f.color("tomato").rgba)    # (255, 99, 71, 255)
 
         See also: rgb
@@ -89,6 +99,8 @@ class Color:
             a whole number from 0 to 255.
 
         Example:
+            import funground as f
+
             print(f.color("tomato").red)
 
         See also: green, blue
@@ -103,6 +115,8 @@ class Color:
             a whole number from 0 to 255.
 
         Example:
+            import funground as f
+
             print(f.color("tomato").green)
 
         See also: red, blue
@@ -117,6 +131,8 @@ class Color:
             a whole number from 0 to 255.
 
         Example:
+            import funground as f
+
             print(f.color("tomato").blue)
 
         See also: red, green
@@ -131,6 +147,8 @@ class Color:
             a whole number from 0 (see-through) to 255 (solid).
 
         Example:
+            import funground as f
+
             print(f.color(255, 0, 0, 128).alpha)    # 128
 
         See also: rgba
@@ -145,6 +163,8 @@ class Color:
             a number from 0 to 360. Red is 0, green is 120 and blue is 240.
 
         Example:
+            import funground as f
+
             print(f.color("blue").hue)    # 240.0
 
         See also: saturation, brightness, lightness
@@ -160,6 +180,8 @@ class Color:
             a number from 0 (grey) to 100 (the strongest colour).
 
         Example:
+            import funground as f
+
             print(f.color("red").saturation)    # 100.0
 
         See also: hue, brightness
@@ -175,6 +197,8 @@ class Color:
             a number from 0 (black) to 100 (full brightness).
 
         Example:
+            import funground as f
+
             print(f.color("red").brightness)    # 100.0
 
         See also: hue, saturation, lightness
@@ -190,6 +214,8 @@ class Color:
             a number from 0 (black) to 100 (white). A pure colour such as red is 50.
 
         Example:
+            import funground as f
+
             print(f.color("red").lightness)    # 50.0
 
         See also: brightness, hue
@@ -282,7 +308,13 @@ class Color:
             a new Color. If both colours came from f.cmyk(), the result is a cmyk colour too, with mixed inks.
 
         Example:
-            mid = f.color("red").lerp(f.color("blue"), 0.5)
+            import funground as f
+
+            f.size(400, 300)
+            f.background("white")
+            mid = f.color("red").lerp(f.color("blue"), 0.5)    # halfway between
+            f.fill(mid)
+            f.circle(200, 150, 160)
 
         See also: from_hsb
         """

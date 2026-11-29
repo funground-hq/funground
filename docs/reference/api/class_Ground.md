@@ -12,9 +12,11 @@ The canvas as an area, with its margins.
 f.ground is the whole canvas and f.ground.content is the part inside the margins. Both are areas, so they have left, top, right, bottom, width, height, cx and cy, and inset() and grid(). f.ground is made fresh each time you read it, so it always matches the canvas. You do not make a Ground yourself: set the margins with f.size(..., margin=...).
 
 ```py
+import funground as f
+
 f.size("A5", margin=f.mm(12))
 f.background("linen")
-c = f.ground.content
+c = f.ground.content    # the page inside its margin
 f.rect(c.left, c.top, c.width, c.height)
 ```
 
@@ -79,6 +81,10 @@ It is the same as f.grid(cols, rows, gutter=gutter, area=this_area). A cell is a
 - `ValueError`: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 for cell in f.ground.content.grid(4, 3, gutter=8):
     f.circle(cell.cx, cell.cy, cell.width * 0.5)
 ```
@@ -121,8 +127,14 @@ One number moves every edge in by that much. top=, right=, bottom= and left= mov
 - `ValueError`: the insets are more than the width or the height, which would leave a negative size.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 page = f.ground.inset(20)
-header = page.inset(bottom=page.height - 60)
+header = page.inset(bottom=page.height - 60)    # the top 60 pixels of the page
+f.rect(page.left, page.top, page.width, page.height)
+f.rect(header.left, header.top, header.width, header.height)
 ```
 
 See also: [`grid`](#cls-Ground-grid), [`area`](ground.md#fn-area).

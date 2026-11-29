@@ -24,10 +24,13 @@ so it cannot be a dictionary key.
 | `x`, `y` | the two parts of the vector. Both are 0 at first. |
 
 ```py
+import funground as f
+
 v = f.Vector(3, 4)
-print(v.mag())            # 5.0
-v.add(1, 1).mult(2)       # now (8, 10)
+print(v.mag())    # 5.0
+v.add(1, 1).mult(2)    # now (8, 10)
 w = v + f.Vector(1, 0)    # a new vector, v is not changed
+print(v, w)
 ```
 
 <a id="cls-Vector-add"></a>
@@ -50,9 +53,18 @@ Add to the vector, in place.
 - `TypeError`: if the values are not numbers, a Vector or an (x, y) pair.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 position = f.Vector(100, 100)
 velocity = f.Vector(2, 1)
-position.add(velocity)
+
+def draw():
+    f.background("white")
+    position.add(velocity)    # move one step
+    f.circle(position.x, position.y, 40)
+
+f.run()
 ```
 
 See also: [`sub`](#cls-Vector-sub), [`mult`](#cls-Vector-mult).
@@ -77,6 +89,8 @@ The angle that turns this vector's direction onto another's.
 - `ValueError`: if either vector is zero.
 
 ```py
+import funground as f
+
 print(f.Vector(1, 0).angle_between(f.Vector(0, 1)))    # 90.0
 ```
 
@@ -96,9 +110,12 @@ Changing the copy does not change the original.
 **Returns.** a new Vector.
 
 ```py
+import funground as f
+
 a = f.Vector(1, 2)
 b = a.copy()
-b.add(5, 5)       # a is still (1, 2)
+b.add(5, 5)    # a is still (1, 2)
+print(a, b)
 ```
 
 See also: [`set`](#cls-Vector-set).
@@ -121,6 +138,8 @@ It is positive when the other vector is clockwise from this one on the screen.
 **Returns.** a number.
 
 ```py
+import funground as f
+
 print(f.Vector(1, 0).cross(f.Vector(0, 1)))    # 1.0
 ```
 
@@ -142,6 +161,10 @@ The distance from this point to another.
 **Returns.** the distance, as a number that is 0 or more.
 
 ```py
+import funground as f
+
+position = f.Vector(10, 10)
+target = f.Vector(12, 11)
 if position.dist(target) < 5:
     print("arrived")
 ```
@@ -168,7 +191,10 @@ Divide both parts by a number, in place.
 - `ZeroDivisionError`: if n is 0.
 
 ```py
-v = f.Vector(10, 20).div(2)    # (5, 10)
+import funground as f
+
+v = f.Vector(10, 20).div(2)
+print(v)    # (5, 10)
 ```
 
 See also: [`mult`](#cls-Vector-mult).
@@ -191,6 +217,8 @@ It is x * other.x + y * other.y. It is 0 when the two are at right angles.
 **Returns.** a number.
 
 ```py
+import funground as f
+
 print(f.Vector(1, 0).dot(f.Vector(0, 1)))    # 0.0
 ```
 
@@ -215,7 +243,10 @@ Make a vector that points at an angle.
 **Returns.** a new Vector.
 
 ```py
-v = f.Vector.from_angle(90, 10)    # (0, 10): ten pixels down
+import funground as f
+
+v = f.Vector.from_angle(90, 10)    # ten pixels long, pointing down
+print(v)
 ```
 
 See also: [`heading`](#cls-Vector-heading), [`random_2d`](#cls-Vector-random_2d).
@@ -232,6 +263,8 @@ The direction the vector points in.
 **Returns.** the angle in degrees, from -180 to 180. 0 is right and 90 is down.
 
 ```py
+import funground as f
+
 print(f.Vector(0, 1).heading())    # 90.0
 ```
 
@@ -254,7 +287,17 @@ Move part of the way towards another vector, in place.
 **Returns.** this vector, changed.
 
 ```py
-position.lerp(f.Vector(f.mouse_x, f.mouse_y), 0.1)    # follow the mouse
+import funground as f
+
+f.size(400, 300)
+position = f.Vector(0, 0)
+
+def draw():
+    f.background("white")
+    position.lerp(f.Vector(f.mouse_x, f.mouse_y), 0.1)    # follow the mouse
+    f.circle(position.x + 20, position.y + 20, 40)
+
+f.run()
 ```
 
 See also: [`add`](#cls-Vector-add), [`dist`](#cls-Vector-dist).
@@ -277,7 +320,12 @@ A vector that is already short enough is not changed.
 **Returns.** this vector, changed.
 
 ```py
-velocity.add(acceleration).limit(8)
+import funground as f
+
+velocity = f.Vector(6, 0)
+acceleration = f.Vector(5, 5)
+velocity.add(acceleration).limit(8)    # never longer than 8
+print(velocity.mag())    # 8.0
 ```
 
 See also: [`set_mag`](#cls-Vector-set_mag), [`normalize`](#cls-Vector-normalize).
@@ -294,6 +342,8 @@ The length of the vector.
 **Returns.** the length, as a number that is 0 or more.
 
 ```py
+import funground as f
+
 print(f.Vector(3, 4).mag())    # 5.0
 ```
 
@@ -313,6 +363,8 @@ It is quicker than mag(), because it needs no square root. Use it to compare len
 **Returns.** x * x + y * y.
 
 ```py
+import funground as f
+
 print(f.Vector(3, 4).mag_sq())    # 25.0
 ```
 
@@ -334,7 +386,11 @@ Multiply both parts by a number, in place.
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
+velocity = f.Vector(10, 0)
 velocity.mult(0.99)    # slow down a little
+print(velocity)
 ```
 
 See also: [`div`](#cls-Vector-div), [`set_mag`](#cls-Vector-set_mag), [`limit`](#cls-Vector-limit).
@@ -353,7 +409,10 @@ A zero vector stays zero.
 **Returns.** this vector, changed.
 
 ```py
-direction = f.Vector(3, 4).normalize()    # (0.6, 0.8)
+import funground as f
+
+direction = f.Vector(3, 4).normalize()    # length 1
+print(direction)    # (0.6, 0.8)
 ```
 
 See also: [`set_mag`](#cls-Vector-set_mag), [`limit`](#cls-Vector-limit), [`mag`](#cls-Vector-mag).
@@ -372,7 +431,10 @@ f.random_seed() makes the choice repeatable.
 **Returns.** a new Vector of length 1.
 
 ```py
-push = f.Vector.random_2d().mult(5)
+import funground as f
+
+push = f.Vector.random_2d().mult(5)    # 5 pixels long, in a random direction
+print(push.mag())
 ```
 
 See also: [`from_angle`](#cls-Vector-from_angle), [`set_mag`](#cls-Vector-set_mag).
@@ -395,7 +457,10 @@ A positive angle turns clockwise on the screen, like f.rotate().
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
 v = f.Vector(1, 0).rotate(90)    # about (0, 1)
+print(v)
 ```
 
 See also: [`set_heading`](#cls-Vector-set_heading), [`heading`](#cls-Vector-heading).
@@ -420,9 +485,12 @@ Give the vector new x and y values, in place.
 - `TypeError`: if the values are not numbers, a Vector or an (x, y) pair.
 
 ```py
+import funground as f
+
 v = f.Vector(1, 2)
 v.set(10, 20)
 v.set((3, 4))
+print(v)
 ```
 
 See also: [`copy`](#cls-Vector-copy), [`add`](#cls-Vector-add).
@@ -443,7 +511,10 @@ Turn the vector to point at an angle, in place, keeping its length.
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
 v = f.Vector(5, 0).set_heading(90)    # about (0, 5)
+print(v)
 ```
 
 See also: [`heading`](#cls-Vector-heading), [`rotate`](#cls-Vector-rotate).
@@ -466,7 +537,10 @@ A zero vector stays zero, because it has no direction.
 **Returns.** this vector, changed.
 
 ```py
+import funground as f
+
 v = f.Vector(3, 4).set_mag(10)    # (6, 8)
+print(v)
 ```
 
 See also: [`mag`](#cls-Vector-mag), [`normalize`](#cls-Vector-normalize), [`limit`](#cls-Vector-limit).
@@ -491,7 +565,18 @@ Take away from the vector, in place.
 - `TypeError`: if the values are not numbers, a Vector or an (x, y) pair.
 
 ```py
-to_mouse = f.Vector(f.mouse_x, f.mouse_y).sub(position)
+import funground as f
+
+f.size(400, 300)
+position = f.Vector(200, 150)
+
+def draw():
+    f.background("white")
+    to_mouse = f.Vector(f.mouse_x, f.mouse_y).sub(position)    # from position to the mouse
+    f.line(position.x, position.y, position.x + to_mouse.x, position.y + to_mouse.y)
+    f.circle(position.x, position.y, 20)
+
+f.run()
 ```
 
 See also: [`add`](#cls-Vector-add), [`dist`](#cls-Vector-dist).

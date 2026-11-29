@@ -25,11 +25,15 @@ A layer made by f.layer() is a picture too. Use it with with: everything drawn i
 the layer.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
 g.fill("tomato")
 g.circle(50, 50, 80)
 f.image(g, 10, 10)
-f.image(g, 120, 10, 50, 50)    # the same picture, smaller
+f.image(g, 140, 10, 50, 50)    # the same picture, smaller
 ```
 
 <a id="cls-Picture-copy"></a>
@@ -47,10 +51,17 @@ transform, like any new picture.
 **Returns.** a new Picture.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
+g.fill("tomato")
 g.circle(50, 50, 80)
 h = g.copy()
 h.background("black")    # g is not changed
+f.image(g, 20, 20)
+f.image(h, 140, 20)
 ```
 
 See also: [`resize`](#cls-Picture-resize), [`mask`](#cls-Picture-mask).
@@ -105,11 +116,16 @@ transform, clip, blend mode and opacity.
 - `ValueError`: if picture is this picture, if only some of sx, sy, sw and sh are given, or if sw or sh is 0 or less.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 g = f.create_graphics(200, 200)
-stamp = f.create_graphics(20, 20)
+g.background("white")
+stamp = f.create_graphics(40, 40)
 stamp.fill("gold")
-stamp.circle(10, 10, 18)
-g.image(stamp, 50, 50)
+stamp.circle(20, 20, 36)
+g.image(stamp, 50, 50)    # a small picture drawn on a bigger one
+f.image(g, 100, 50)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`save`](#cls-Picture-save).
@@ -135,10 +151,15 @@ size first. Only how see-through the mask is matters, not its colours. Draw a sh
 - `TypeError`: if other is not a Picture.
 
 ```py
-photo = f.load_image("photo.png")           # your own file
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+photo = f.load_image("photo.jpg")    # a file next to your sketch
 stencil = f.create_graphics(photo.width, photo.height)
-stencil.circle(photo.width / 2, photo.height / 2, photo.width)
-photo.mask(stencil)                         # now it is a circle
+stencil.circle(photo.width / 2, photo.height / 2, photo.height)
+photo.mask(stencil)    # now it is a circle
+f.image(photo, 100, 50)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`image`](#cls-Picture-image).
@@ -171,11 +192,16 @@ an empty list. The picture is not changed.
 - `ValueError`: if points is not a whole number of 3 or more.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
 g.fill("tomato")
 g.circle(50, 50, 60)
-shape = g.outline(points=12)        # 12 points round the circle
-edge = f.path().polygon(shape)
+shape = g.outline(points=12)    # 12 points round the circle
+f.translate(150, 100)
+f.draw_path(f.path().polygon(shape))
 ```
 
 See also: [`remove_background`](#cls-Picture-remove_background), [`remove_color`](#cls-Picture-remove_color), [`mask`](#cls-Picture-mask).
@@ -195,11 +221,16 @@ from the top left. Change the numbers, then call update_pixels() to put them bac
 **Returns.** the numbers, or None before g.load_pixels() has been called.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(10, 10)
 g.background("white")
 g.load_pixels()
-g.pixels[0] = 0       # no red in the first pixel
+g.pixels[0] = 0    # no red in the first pixel
 g.update_pixels()
+f.image(g, 100, 100, 100, 100)    # drawn bigger
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`mask`](#cls-Picture-mask).
@@ -239,12 +270,17 @@ own colours. With at=(x, y), a point on you, the part that contains that point i
 - `ValueError`: if the tolerance is not a whole number from 0 to 255, if empty has a different size, or if at is not a point, is outside the picture, or is on a pixel that is see-through after the removal.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 empty = f.create_graphics(100, 100)
 empty.background("navy")
 now = empty.copy()
 now.fill("gold")
 now.circle(50, 50, 40)
 now.remove_background(empty)    # only the gold circle is left
+f.image(now, 150, 100)
 ```
 
 See also: [`remove_color`](#cls-Picture-remove_color), [`mask`](#cls-Picture-mask), [`filter`](pixels_and_filters.md#fn-filter).
@@ -284,12 +320,16 @@ with the picture's own colours. With at=(x, y) the part that contains that point
 - `ValueError`: if the tolerance is not a whole number from 0 to 255, or if at is not a point, is outside the picture, or is on a pixel that is see-through after the removal.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(100, 100)
 g.background("lime")
 g.fill("tomato")
 g.circle(50, 50, 60)
 g.remove_color("lime", tolerance=60)    # only the red circle is left
-f.image(g, 0, 0)
+f.image(g, 150, 100)
 ```
 
 See also: [`remove_background`](#cls-Picture-remove_background), [`mask`](#cls-Picture-mask), [`filter`](pixels_and_filters.md#fn-filter).
@@ -315,8 +355,12 @@ the clip and any open push() start again.
 - `ValueError`: if a side is not a whole number, is negative, or both are 0.
 
 ```py
-photo = f.load_image("photo.png")    # your own file
-photo.resize(200, 0)                 # 200 wide, with the height to match
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")    # a file next to your sketch
+photo.resize(200, 0)    # 200 wide, with the height to match
+f.image(photo, 0, 0)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`mask`](#cls-Picture-mask).
@@ -343,9 +387,15 @@ error.
 | `text` | for PDF and SVG files only. "live" keeps text as text. "shapes" draws every letter as a shape. It is "live" at first. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.create_graphics(200, 200)
+g.fill("tomato")
 g.circle(100, 100, 150)
 g.save("circle.png")    # writes a new file
+f.image(g, 100, 50)
 ```
 
 See also: [`copy`](#cls-Picture-copy), [`image`](#cls-Picture-image).

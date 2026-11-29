@@ -21,9 +21,14 @@ A colour made by f.cmyk() also remembers its ink amounts, in c.cmyk. A PDF then 
 amounts. Everywhere else the colour shows as the red, green and blue that match them.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 c = f.color("tomato")
 print(c.red, c.green, c.blue)    # 255 99 71
 f.fill(c)
+f.circle(200, 150, 160)
 ```
 
 <a id="cls-Color-alpha"></a>
@@ -38,6 +43,8 @@ How solid the colour is.
 **Returns.** a whole number from 0 (see-through) to 255 (solid).
 
 ```py
+import funground as f
+
 print(f.color(255, 0, 0, 128).alpha)    # 128
 ```
 
@@ -55,6 +62,8 @@ How much blue the colour has.
 **Returns.** a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").blue)
 ```
 
@@ -72,6 +81,8 @@ How bright the colour is, in the HSB way of measuring.
 **Returns.** a number from 0 (black) to 100 (full brightness).
 
 ```py
+import funground as f
+
 print(f.color("red").brightness)    # 100.0
 ```
 
@@ -168,6 +179,8 @@ How much green the colour has.
 **Returns.** a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").green)
 ```
 
@@ -185,6 +198,8 @@ The hue of the colour: its place on the colour wheel.
 **Returns.** a number from 0 to 360. Red is 0, green is 120 and blue is 240.
 
 ```py
+import funground as f
+
 print(f.color("blue").hue)    # 240.0
 ```
 
@@ -209,7 +224,13 @@ f.lerp_color() does the same. It mixes red, green, blue and alpha.
 **Returns.** a new Color. If both colours came from f.cmyk(), the result is a cmyk colour too, with mixed inks.
 
 ```py
-mid = f.color("red").lerp(f.color("blue"), 0.5)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+mid = f.color("red").lerp(f.color("blue"), 0.5)    # halfway between
+f.fill(mid)
+f.circle(200, 150, 160)
 ```
 
 See also: [`from_hsb`](#cls-Color-from_hsb).
@@ -226,6 +247,8 @@ How light the colour is, in the HSL way of measuring.
 **Returns.** a number from 0 (black) to 100 (white). A pure colour such as red is 50.
 
 ```py
+import funground as f
+
 print(f.color("red").lightness)    # 50.0
 ```
 
@@ -267,6 +290,8 @@ How much red the colour has.
 **Returns.** a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").red)
 ```
 
@@ -284,7 +309,10 @@ The red, green and blue parts together.
 **Returns.** a tuple (red, green, blue), each a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 r, g, b = f.color("tomato").rgb
+print(r, g, b)
 ```
 
 See also: [`rgba`](#cls-Color-rgba).
@@ -301,6 +329,8 @@ The red, green, blue and alpha parts together.
 **Returns.** a tuple (red, green, blue, alpha), each a whole number from 0 to 255.
 
 ```py
+import funground as f
+
 print(f.color("tomato").rgba)    # (255, 99, 71, 255)
 ```
 
@@ -318,6 +348,8 @@ How strong the colour is, in the HSB way of measuring.
 **Returns.** a number from 0 (grey) to 100 (the strongest colour).
 
 ```py
+import funground as f
+
 print(f.color("red").saturation)    # 100.0
 ```
 

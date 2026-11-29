@@ -25,6 +25,9 @@ The text shown beside the control.
 **Returns.** the label, or "" when it has none.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 box = f.create_checkbox("Show grid")
 print(box.label)    # Show grid
 ```
@@ -51,6 +54,9 @@ value(), checked() and clicked() still work while it is hidden. You can call vis
 **Returns.** True or False when you leave flag out. None when you set it.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 size = f.create_slider(10, 100, 50)
 size.visible(False)
 print(size.visible())    # False

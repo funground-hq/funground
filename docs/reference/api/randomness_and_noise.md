@@ -22,8 +22,11 @@ random(10) gives a number from 0 up to 10. random(5, 10) gives a number from 5 u
 **Returns.** A floating-point number.
 
 ```py
-x = f.random(f.width)
-d = f.random(10, 40)
+import funground as f
+
+x = f.random(400)    # from 0 up to 400
+d = f.random(10, 40)    # from 10 up to 40
+print(round(x), round(d))
 ```
 
 See also: [`random_seed`](#fn-random_seed), [`random_choice`](#fn-random_choice), [`random_gaussian`](#fn-random_gaussian), [`noise`](#fn-noise).
@@ -47,7 +50,9 @@ This name also works after from funground import *, where random is Python's ran
 **Returns.** A floating-point number.
 
 ```py
-x = f.random_number(f.width)
+import funground as f
+
+print(f.random_number(400))    # a whole number from 0 up to 400
 ```
 
 See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed), [`random_choice`](#fn-random_choice), [`random_gaussian`](#fn-random_gaussian).
@@ -74,8 +79,12 @@ It can be repeated with random_seed().
 - `ValueError`: there are no items.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.fill(f.random_choice(["red", "gold", "skyblue"]))
-f.fill(f.random_choice(f.COLORS))
+f.circle(200, 150, 160)
 ```
 
 See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed).
@@ -103,7 +112,9 @@ Most values are near the mean. About two thirds are within one sd of it.
 - `ValueError`: sd is negative.
 
 ```py
-f.random_gaussian(200, 30)
+import funground as f
+
+print(f.random_gaussian(200, 30))    # most often near 200
 ```
 
 See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed).
@@ -126,7 +137,10 @@ When you do not call random_seed(), funground picks a seed at the start of the r
 | `seed` | a whole number. The default None starts from a different, unpredictable place each time, and records where. |
 
 ```py
-f.random_seed(7)
+import funground as f
+
+f.random_seed(7)    # the same numbers every time
+print(f.random(100), f.random(100))
 ```
 
 See also: [`random`](#fn-random), [`noise_seed`](#fn-noise_seed).
@@ -151,7 +165,16 @@ Nearby inputs give nearby outputs, so it makes gentle wandering. Take small step
 **Returns.** A number from 0 to 1.
 
 ```py
-y = f.height * f.noise(f.frame_count * 0.01)
+import funground as f
+
+f.size(400, 300)
+
+def draw():
+    f.background("white")
+    y = f.height * f.noise(f.frame_count * 0.01)    # a smooth wander
+    f.circle(200, y, 40)
+
+f.run()
 ```
 
 See also: [`noise_seed`](#fn-noise_seed), [`noise_detail`](#fn-noise_detail), [`random`](#fn-random).
@@ -175,7 +198,10 @@ Choose how much detail noise() has.
 - `ValueError`: octaves is less than 1, or falloff is not between 0 and 1.
 
 ```py
-f.noise_detail(2)
+import funground as f
+
+f.noise_detail(2)    # fewer layers of detail: smoother
+print(f.noise(0.5))
 ```
 
 See also: [`noise`](#fn-noise), [`noise_seed`](#fn-noise_seed).
@@ -196,7 +222,10 @@ The same seed gives the same values as p5.js's noiseSeed. Any whole number works
 | `seed` | a whole number. |
 
 ```py
-f.noise_seed(1)
+import funground as f
+
+f.noise_seed(1)    # the same noise every time
+print(f.noise(0.5))
 ```
 
 See also: [`noise`](#fn-noise), [`random_seed`](#fn-random_seed).

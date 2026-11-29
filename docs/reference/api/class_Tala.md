@@ -25,6 +25,8 @@ str(tala) gives a short summary. Use sangeet.tala(name) to hear the theka.
 | `sources` | a tuple of texts that say where each fact was checked. |
 
 ```py
+from funground import sangeet
+
 teentaal = sangeet.tala_info("Teentaal")
 print(teentaal.beats, teentaal.bols)
 ```

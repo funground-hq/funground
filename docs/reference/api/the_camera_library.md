@@ -32,9 +32,22 @@ Nothing opens, and no light comes on, until you call cam.start(). Then use it li
 - `RuntimeError`: there is no camera, no camera has that name, or this is a Mac desktop.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
 cam = camera.open()
 cam.start()
-f.image(cam, 0, 0)
+
+def draw():
+    f.background("black")
+    if cam.is_ready():
+        f.image(cam, 0, 0)
+    else:
+        f.fill("white")
+        f.text("Waiting for the camera", 20, 40)
+
+f.run()
 ```
 
 See also: [`names`](#fn-camera-names), [`load_clip`](#fn-camera-load_clip), [`image`](images_and_svg.md#fn-image), [`load_image`](images_and_svg.md#fn-load_image).
@@ -53,7 +66,9 @@ The list is empty in the browser, where the browser chooses the camera, and on a
 **Returns.** A list of names. Give part of one to open().
 
 ```py
-print(camera.names())
+from funground import camera
+
+print(camera.names())    # the names of the cameras
 ```
 
 See also: [`open`](#fn-camera-open).
@@ -85,8 +100,16 @@ one is used.
 - `ValueError`: the file is not a picture funground can read, or it is an SVG file.
 
 ```py
-take = camera.load_clip("take.gif")
-f.image(take.frame(f.frame_count % len(take)), 0, 0)
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+take = camera.load_clip("take.gif")    # a file next to your sketch
+
+def draw():
+    f.image(take.frame(f.frame_count % len(take)), 0, 0)
+
+f.run()
 ```
 
 See also: [`open`](#fn-camera-open), [`load_image`](images_and_svg.md#fn-load_image).

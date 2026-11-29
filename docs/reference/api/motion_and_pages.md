@@ -23,7 +23,12 @@ This is for scripts. It applies to this page and the pages after it, until you c
 - `ValueError`: seconds is 0 or less.
 
 ```py
-f.frame_duration(0.2)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.frame_duration(0.2)    # this page shows for 0.2 seconds
+f.circle(200, 150, 100)
 ```
 
 See also: [`new_page`](#fn-new_page), [`save`](saving.md#fn-save), [`save_gif`](saving.md#fn-save_gif).
@@ -50,7 +55,14 @@ This is for scripts (a file with no draw()). Colours, text settings and other st
 - `ValueError`: a page name was given together with a height, or the name is unknown.
 
 ```py
-f.new_page("A5")
+import funground as f
+
+f.size("A5")
+f.background("white")
+f.circle(200, 200, 100)
+f.new_page("A5")    # a second page
+f.background("gold")
+f.circle(200, 200, 100)
 ```
 
 See also: [`page_count`](#fn-page_count), [`page_size`](#fn-page_size), [`save`](saving.md#fn-save).
@@ -78,7 +90,11 @@ Add "Landscape" to the name, or give landscape=True, to turn the page on its sid
 - `ValueError`: the name is not one of the page names.
 
 ```py
-f.size(*f.page_size("A4"))
+import funground as f
+
+f.size(*f.page_size("A4"))    # the width and height of an A4 page
+f.background("white")
+f.circle(f.width / 2, f.height / 2, 200)
 ```
 
 See also: [`new_page`](#fn-new_page), [`size`](sketch_and_loop.md#fn-size).
@@ -95,7 +111,11 @@ Return how many pages the document has so far.
 **Returns.** A whole number, 1 or more.
 
 ```py
-print(f.page_count())
+import funground as f
+
+f.size("A5")
+f.new_page("A5")
+print(f.page_count())    # 2
 ```
 
 See also: [`new_page`](#fn-new_page).

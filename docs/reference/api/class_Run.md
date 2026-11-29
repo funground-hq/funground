@@ -14,6 +14,8 @@ text, font (the name of the font, or None), size, style, color, tracking, featur
 field that is None was not given, so it follows the drawing state when the text is drawn.
 
 ```py
+import funground as f
+
 line = f.FormattedString().append("Hello ", size=40).append("world", style="bold")
 for run in line.runs:
     print(run.text, run.size)

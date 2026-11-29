@@ -20,7 +20,12 @@ Everything drawn after this is shifted by (dx, dy). Transforms add up, and they 
 | `dy` | how far to move down, in pixels. |
 
 ```py
-f.translate(f.width / 2, f.height / 2)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.translate(f.width / 2, f.height / 2)    # (0, 0) is now the middle
+f.circle(0, 0, 100)
 ```
 
 See also: [`rotate`](#fn-rotate), [`scale`](#fn-scale), [`push`](#fn-push), [`pop`](#fn-pop).
@@ -41,9 +46,13 @@ Degrees are used. 90 is a quarter turn clockwise on the screen. Each call adds t
 | `degrees` | the angle, in degrees. Use radians() or degrees() to convert if you work in radians. |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.translate(200, 150)
 f.rotate(45)
-f.rect(-40, -25, 80, 50)
+f.rect(-80, -50, 160, 100)
 ```
 
 See also: [`translate`](#fn-translate), [`scale`](#fn-scale), [`radians`](maths.md#fn-radians), [`push`](#fn-push).
@@ -69,8 +78,14 @@ Each call multiplies the scale already in force.
 - `ValueError`: a factor is 0.
 
 ```py
-f.scale(2)
-f.scale(2, 1)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.scale(2)    # everything after this is twice as big
+f.rect(20, 20, 60, 40)
+f.scale(1, 0.5)    # then half as tall again
+f.rect(20, 80, 60, 40)
 ```
 
 See also: [`translate`](#fn-translate), [`rotate`](#fn-rotate), [`push`](#fn-push).
@@ -91,7 +106,12 @@ Each point moves along x by tan(degrees) times its y.
 | `degrees` | the slant, in degrees. |
 
 ```py
-f.shear_x(20)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.shear_x(20)    # slants the drawing by 20 degrees
+f.rect(100, 60, 120, 160)
 ```
 
 See also: [`shear_y`](#fn-shear_y), [`apply_matrix`](#fn-apply_matrix).
@@ -130,7 +150,12 @@ A point (x, y) goes to x' = a*x + c*y + e and y' = b*x + d*y + f.
 | `e`, `f` | how far to move along x and y, in pixels. |
 
 ```py
-f.apply_matrix(1, 0, 0.5, 1, 0, 0)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.apply_matrix(1, 0, 0.5, 1, 0, 0)    # a slant, written as six numbers
+f.rect(100, 60, 120, 160)
 ```
 
 See also: [`translate`](#fn-translate), [`rotate`](#fn-rotate), [`scale`](#fn-scale), [`shear_x`](#fn-shear_x), [`reset_matrix`](#fn-reset_matrix).
@@ -160,10 +185,16 @@ Save the current transform and style.
 pop() brings them back. The style includes fill, stroke, stroke width, text settings, modes and clip. If you forget a pop(), funground pops for you at the end of draw() and prints a warning.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 f.push()
+f.translate(200, 150)
 f.rotate(30)
-f.rect(0, 0, 80, 40)
-f.pop()
+f.rect(-80, -40, 160, 80)
+f.pop()    # the turn is undone
+f.rect(20, 20, 60, 40)
 ```
 
 See also: [`pop`](#fn-pop), [`saved_state`](#fn-saved_state).
@@ -195,9 +226,15 @@ It does push() on entry and pop() on exit, even if the block raises an error.
 **Returns.** A context manager. Use it as ``with f.saved_state():``.
 
 ```py
-with f.saved_state():
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.saved_state():    # the turn is undone at the end of the block
+    f.translate(200, 150)
     f.rotate(30)
-    f.rect(0, 0, 80, 40)
+    f.rect(-80, -40, 160, 80)
+f.rect(20, 20, 60, 40)
 ```
 
 See also: [`push`](#fn-push), [`pop`](#fn-pop).

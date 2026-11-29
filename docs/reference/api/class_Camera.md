@@ -27,9 +27,22 @@ Frames stay on your computer: funground never sends them anywhere. With FUNGROUN
 nothing and is never ready.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
 cam = camera.open()
 cam.start()
-f.image(cam, 0, 0)
+
+def draw():
+    f.background("black")
+    if cam.is_ready():
+        f.image(cam, 0, 0)
+    else:
+        f.fill("white")
+        f.text("Waiting for the camera", 20, 40)
+
+f.run()
 ```
 
 <a id="cls-Camera-height"></a>
@@ -44,6 +57,10 @@ Camera.height  # property
 The height of every frame, in pixels: the size asked in start(), or 480 before that.
 
 ```py
+from funground import camera
+
+cam = camera.open()
+cam.start()
 print(cam.width, cam.height)
 ```
 
@@ -63,8 +80,20 @@ Whether a frame has arrived.
 **Returns.** True once the camera is started and its first frame has come, otherwise False. It stays False if you refuse permission, and always with FUNGROUND_HEADLESS=1.
 
 ```py
-if not cam.is_ready():
-    f.text("Waiting for the camera", 20, 40)
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    if not cam.is_ready():
+        f.text("Waiting for the camera", 20, 40)
+
+f.run()
 ```
 
 See also: [`start`](#cls-Camera-start), [`picture`](#cls-Camera-picture).
@@ -86,8 +115,17 @@ get(x, y), change them, filter it, or draw on it. Before the first frame it is b
 **Returns.** a new Picture, as wide and high as the camera's frames.
 
 ```py
-shot = cam.picture()
-colour = shot.get(100, 100)
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+f.background("white")
+cam = camera.open()
+cam.start()
+if cam.is_ready():
+    shot = cam.picture()    # a still copy
+    f.fill(shot.get(100, 100))    # the colour of one pixel
+f.circle(200, 150, 160)
 ```
 
 See also: [`save`](#cls-Camera-save), [`is_ready`](#cls-Camera-is_ready), [`image`](images_and_svg.md#fn-image).
@@ -119,9 +157,24 @@ in memory, so it is limited to 10 seconds. Nothing is written until you call cli
 - `RuntimeError`: if the camera is not started.
 
 ```py
-clip = cam.record(3)
-# later, when clip.done is True:
-clip.save("me.gif")
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+cam = camera.open()
+cam.start()
+clip = cam.record(3)    # keep three seconds
+
+def draw():
+    f.background("white")
+    f.fill("black")
+    if clip.done:
+        clip.save("me.gif")
+        f.text("Saved me.gif", 20, 40)
+    else:
+        f.text("Recording...", 20, 40)
+
+f.run()
 ```
 
 See also: `Clip`, [`stop`](#cls-Camera-stop), [`save`](#cls-Camera-save).
@@ -150,7 +203,16 @@ writes a new file. Before the first frame the photo is black.
 - `RuntimeError`: for a .jpg, if Pillow is not installed.
 
 ```py
-cam.save("me.png")
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+f.background("white")
+cam = camera.open()
+cam.start()
+f.circle(200, 150, 160)
+if cam.is_ready():
+    cam.save("me.png")    # writes a photo
 ```
 
 See also: [`picture`](#cls-Camera-picture), [`record`](#cls-Camera-record).
@@ -182,8 +244,11 @@ the sketch ends.
 - `RuntimeError`: if the camera is busy, or the computer will not let funground use it.
 
 ```py
+from funground import camera
+
 cam = camera.open()
-cam.start(320, 240)
+cam.start(320, 240)    # ask for a size
+print(cam.is_ready())
 ```
 
 See also: [`stop`](#cls-Camera-stop), [`is_ready`](#cls-Camera-is_ready), [`picture`](#cls-Camera-picture).
@@ -203,7 +268,12 @@ A recording that is still going ends early, and what it kept stays. After stop()
 f.image(cam) draws nothing, until you call start() again. funground calls it when a sketch ends.
 
 ```py
-cam.stop()
+from funground import camera
+
+cam = camera.open()
+cam.start()
+cam.stop()    # the light goes off
+print(cam.is_ready())
 ```
 
 See also: [`start`](#cls-Camera-start), [`record`](#cls-Camera-record).
@@ -220,6 +290,10 @@ Camera.width  # property
 The width of every frame, in pixels: the size asked in start(), or 640 before that.
 
 ```py
+from funground import camera
+
+cam = camera.open()
+cam.start()
 print(cam.width, cam.height)
 ```
 

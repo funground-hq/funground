@@ -16,9 +16,19 @@ is how many frames it holds, clip.frame(i) is one of them as a picture, and clip
 an animated GIF (or an MP4 on a computer with the video extra). Nothing is written to a file until you save.
 
 ```py
-clip = cam.record(2)
-if clip.done:
-    clip.save("me.gif")
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+clip = camera.load_clip("take.gif")    # a file next to your sketch
+
+def draw():
+    f.background("white")
+    f.image(clip.frame(f.frame_count % len(clip)), 0, 0)
+    if clip.done:
+        clip.save("copy.gif")
+
+f.run()
 ```
 
 <a id="cls-Clip-done"></a>
@@ -36,8 +46,15 @@ It is True when the clip is full, or when clip.stop() or cam.stop() ended the re
 len(clip) to see how many frames it holds.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+f.background("white")
+clip = camera.load_clip("take.gif")
+f.circle(200, 150, 160)
 if clip.done:
-    clip.save("me.gif")
+    clip.save("copy.gif")
 ```
 
 See also: [`save`](#cls-Clip-save).
@@ -54,7 +71,10 @@ Clip.fps  # property
 How many frames a second the clip plays: the sketch's frame rate when it was recorded.
 
 ```py
-print(clip.fps)
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+print(clip.fps)    # frames a second
 ```
 
 See also: [`done`](#cls-Clip-done).
@@ -81,8 +101,15 @@ Make a picture from one frame of the clip.
 - `IndexError`: if there is no frame i.
 
 ```py
+import funground as f
+from funground import camera
+
+f.size(400, 300)
+clip = camera.load_clip("take.gif")
 first = clip.frame(0)
-last = clip.frame(-1)
+last = clip.frame(-1)    # -1 is the last one
+f.image(first, 0, 0, 200, 150)
+f.image(last, 200, 150, 200, 150)
 ```
 
 See also: [`save`](#cls-Clip-save), [`done`](#cls-Clip-done).
@@ -101,7 +128,11 @@ Whether the recording is paused.
 **Returns.** True after pause() until resume(), otherwise False.
 
 ```py
+from funground import camera
+
+clip = camera.load_clip("take.gif")
 label = "Resume" if clip.is_paused() else "Pause"
+print(label)
 ```
 
 See also: [`pause`](#cls-Clip-pause), [`resume`](#cls-Clip-resume), [`done`](#cls-Clip-done).
@@ -121,7 +152,11 @@ The time a clip can hold only counts the frames it keeps, so a paused clip waits
 clip that is done does nothing.
 
 ```py
+from funground import camera
+
+clip = camera.load_clip("take.gif")
 clip.pause()
+print(clip.is_paused())    # True
 ```
 
 See also: [`resume`](#cls-Clip-resume), [`is_paused`](#cls-Clip-is_paused), [`stop`](#cls-Clip-stop).
@@ -138,7 +173,12 @@ Clip.resume() -> 'None'
 Go on recording after pause().
 
 ```py
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+clip.pause()
 clip.resume()
+print(clip.is_paused())    # False
 ```
 
 See also: [`pause`](#cls-Clip-pause), [`is_paused`](#cls-Clip-is_paused).
@@ -168,7 +208,11 @@ new file.
 - `RuntimeError`: if the computer has nothing to write that type with.
 
 ```py
-clip.save("me.gif")
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+clip.save("copy.gif")    # writes a new file
+print(len(clip))
 ```
 
 See also: [`frame`](#cls-Clip-frame), [`done`](#cls-Clip-done).
@@ -188,10 +232,12 @@ The frames kept so far stay, and clip.done becomes True. The camera stays on. Us
 you press again to stop: record the longest clip you allow, and stop it when the button is pressed.
 
 ```py
-clip = cam.record(10)
-# later, when the button is pressed again:
-clip.stop()
-clip.save("take.gif")
+from funground import camera
+
+clip = camera.load_clip("take.gif")
+clip.stop()    # no more frames are added
+clip.save("take_copy.gif")
+print(len(clip))
 ```
 
 See also: [`done`](#cls-Clip-done), [`save`](#cls-Clip-save), `record`.

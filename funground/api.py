@@ -44,7 +44,11 @@ LIVE_DOCS: dict[str, str] = {
     It is a whole number, exactly what you gave to size(). It is 640 until you call size(). It changes with resize_canvas() and full_screen(). On a high-resolution screen it is still the number you asked for.
 
     Example:
-        f.circle(f.width / 2, f.height / 2, 80)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.circle(f.width / 2, f.height / 2, 160)    # in the middle
 
     Blocks:
         also: canvas width, wide, across, screen width
@@ -54,7 +58,11 @@ LIVE_DOCS: dict[str, str] = {
     It is a whole number, exactly what you gave to size(). It is 480 until you call size(). It changes with resize_canvas() and full_screen().
 
     Example:
-        f.line(0, f.height, f.width, 0)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.line(0, f.height, f.width, 0)    # from the bottom left to the top right
 
     Blocks:
         also: canvas height, tall, up and down, screen height
@@ -64,7 +72,15 @@ LIVE_DOCS: dict[str, str] = {
     It is a number. It is updated before every call to draw(). It is 0 with no window.
 
     Example:
-        f.circle(f.mouse_x, f.mouse_y, 30)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.circle(f.mouse_x, f.mouse_y, 60)    # follows the mouse
+
+        f.run()
 
     Blocks:
         also: mouse, cursor, pointer, across
@@ -74,7 +90,15 @@ LIVE_DOCS: dict[str, str] = {
     It is a number. It is updated before every call to draw(). It is 0 with no window. The panel of controls below the canvas is not counted.
 
     Example:
-        f.circle(f.mouse_x, f.mouse_y, 30)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.circle(f.mouse_x, f.mouse_y, 60)    # follows the mouse
+
+        f.run()
 
     Blocks:
         also: mouse, cursor, pointer, up and down
@@ -84,38 +108,87 @@ LIVE_DOCS: dict[str, str] = {
     It is a number. It is updated before every call to draw(), together with mouse_x. Use it with mouse_x to draw a line that follows the mouse.
 
     Example:
-        f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+        import funground as f
+
+        def setup():
+            f.size(400, 300)
+            f.background("white")
+
+        def draw():
+            f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)    # draws where the mouse moved
+            f.circle(f.width / 2, f.height / 2, 20)
+
+        f.run()
     """,
     "pmouse_y": """Where the mouse's y was in the previous frame, in pixels.
 
     It is a number. It is updated before every call to draw(), together with mouse_y.
 
     Example:
-        f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+        import funground as f
+
+        def setup():
+            f.size(400, 300)
+            f.background("white")
+
+        def draw():
+            f.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)    # draws where the mouse moved
+            f.circle(f.width / 2, f.height / 2, 20)
+
+        f.run()
     """,
     "is_mouse_pressed": """Whether a mouse button is held down now.
 
     It is True or False. It is True while any of the first three mouse buttons is held. It is updated before every call to draw(). To act once when a click starts, define a mouse_pressed() function instead.
 
     Example:
-        if f.is_mouse_pressed:
-            f.fill("tomato")
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            if f.is_mouse_pressed:
+                f.fill("tomato")
+            f.circle(200, 150, 160)
+
+        f.run()
     """,
     "mouse_button": """The last mouse button that was pressed or released.
 
     It is the word "left", "center" or "right", or None before any button has been used. It changes when a button goes down or up, and it stays after the button is let go.
 
     Example:
-        if f.mouse_button == "right":
-            f.background("white")
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("gold")
+            f.circle(200, 150, 100)
+            if f.mouse_button == "right":
+                f.background("white")
+
+        f.run()
     """,
     "key": """The last key that was pressed or released.
 
     It is a one-character string such as "a" or " ", or a name such as "left", "right", "up", "down", "enter" or "escape". It is None before any key has been used. It changes when a key goes down or up, and it stays after the key is let go. To ask whether a key is held right now, use key_down().
 
     Example:
-        if f.key == "r":
-            f.background("white")
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("gold")
+            f.circle(200, 150, 100)
+
+        def key_pressed():
+            if f.key == "r":    # the r key was pressed
+                f.background("white")
+
+        f.run()
 
     Blocks:
         also: keyboard, key pressed, letter, typed
@@ -125,22 +198,52 @@ LIVE_DOCS: dict[str, str] = {
     It is a whole number, or None before any key has been used. It changes at the same time as key. Most programs use key instead, which is easier to read.
 
     Example:
-        print(f.key_code)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.circle(200, 150, 100)
+
+        def key_pressed():
+            print(f.key_code)    # the name of the key that was pressed
+
+        f.run()
     """,
     "is_key_pressed": """Whether any key is held down now.
 
     It is True or False. It is updated before every call to draw(). It is always False with no window.
 
     Example:
-        if f.is_key_pressed:
-            f.fill("gold")
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            if f.is_key_pressed:
+                f.fill("gold")
+            f.circle(200, 150, 160)
+
+        f.run()
     """,
     "frame_count": """How many frames have been completed since the sketch started.
 
     It is a whole number. It is 0 during the first draw(), 1 during the second, and so on. It goes up by one after each draw().
 
     Example:
-        f.rotate(f.frame_count * 3)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.translate(200, 150)
+            f.rotate(f.frame_count * 3)    # three more degrees each frame
+            f.rect(-80, -20, 160, 40)
+
+        f.run()
 
     Blocks:
         also: frames, counter, time, ticks
@@ -150,23 +253,43 @@ LIVE_DOCS: dict[str, str] = {
     It is a number, such as 0.016 at 60 frames a second. It is 0.0 in the first frame. It is updated once a frame. Use it to move at the same speed on any computer.
 
     Example:
-        x += 120 * f.delta_time
+        import funground as f
+
+        f.size(400, 300)
+        x = 0
+
+        def draw():
+            global x
+            f.background("white")
+            x = (x + 120 * f.delta_time) % f.width    # 120 pixels a second, on any computer
+            f.circle(x + 40, 150, 60)
+
+        f.run()
     """,
     "ground": """The canvas as an area, with its margins.
 
     It is a read-only value, always up to date, like width. It is an Area, so it has left, top, right, bottom, width, height, cx and cy (the centre), and inset() and grid(). It also has margin, a tuple (top, right, bottom, left) from size(). It starts at (0, 0), so left and top are 0, and right and bottom are the canvas width and height. Its content is the area inside the margins: a value of the same kind, whose own margin is (0, 0, 0, 0) and whose own content is itself. With no margin, ground.content is ground. It follows size(), resize_canvas() and new_page(). The margin stays when the canvas changes size. Margins are a guide: drawing outside them is allowed. Inside a ``with f.layer(...)`` block it is still the canvas.
 
     Example:
+        import funground as f
+
         f.size(400, 300, margin=20)
-        f.rect(f.ground.content.left, f.ground.content.top, f.ground.content.width, f.ground.content.height)
+        f.background("white")
+        c = f.ground.content    # the canvas inside its margin
+        f.rect(c.left, c.top, c.width, c.height)
     """,
     "pixels": """The canvas pixels, after load_pixels().
 
     It is a bytearray with red, green, blue and alpha (0 to 255, not premultiplied) for every pixel, row by row from the top left. The pixel at (x, y) starts at index (y * f.width + x) * 4. It is None until you call load_pixels(). Change the numbers in place, then call update_pixels(). Inside a ``with f.layer(...)`` block it holds the layer's pixels.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.load_pixels()
-        f.pixels[0] = 255
+        for x in range(100):
+            f.pixels[x * 4 + 1] = 0    # no green in the first row: red pixels
         f.update_pixels()
     """,
 }
@@ -365,7 +488,12 @@ def size(width: int | PageName | str, height: int | None = None, *, title: str =
         ValueError: the width, height or fps is 0 or less, a page name has a height, the name is unknown, a margin is negative, or the margins leave no room.
 
     Example:
-        f.size("A4", margin=f.mm(15))
+        import funground as f
+
+        f.size("A4", margin=f.mm(15))    # a sheet of paper with a 15 mm margin
+        f.background("white")
+        c = f.ground.content
+        f.rect(c.left, c.top, c.width, c.height)
 
     Blocks:
         plain: Set how big the drawing area is.
@@ -392,7 +520,18 @@ def run(*, fps: int | None = None, max_frames: int | None = None) -> None:
         RuntimeError: f.run() cannot find the file that called it, or the file mixes the script style with run().
 
     Example:
-        f.run(max_frames=300)
+        import funground as f
+
+        f.size(400, 300)
+        x = 0
+
+        def draw():
+            global x
+            f.background("white")
+            f.circle(x, 150, 40)
+            x = (x + 4) % f.width
+
+        f.run(max_frames=300)    # stops by itself after 300 frames
 
     Blocks:
         plain: Start the sketch and keep drawing, frame after frame.
@@ -412,9 +551,12 @@ def show() -> None:
     This is for the script style (a file with no draw()). Call size() first. The window also closes with the Escape key. With a document of several pages, the arrow keys turn the pages. With no window (FUNGROUND_HEADLESS=1) it returns at once.
 
     Example:
+        import funground as f
+
         f.size(400, 300)
+        f.background("white")
         f.circle(200, 150, 100)
-        f.show()
+        f.show()    # opens a window on the drawing
 
     Blocks:
         plain: Open a window to see what you drew.
@@ -440,7 +582,14 @@ def new_page(width: int | PageName | str | None = None, height: int | None = Non
         ValueError: a page name was given together with a height, or the name is unknown.
 
     Example:
-        f.new_page("A5")
+        import funground as f
+
+        f.size("A5")
+        f.background("white")
+        f.circle(200, 200, 100)
+        f.new_page("A5")    # a second page
+        f.background("gold")
+        f.circle(200, 200, 100)
 
     See also: page_count, page_size, save
     """
@@ -456,7 +605,11 @@ def page_count() -> int:
         A whole number, 1 or more.
 
     Example:
-        print(f.page_count())
+        import funground as f
+
+        f.size("A5")
+        f.new_page("A5")
+        print(f.page_count())    # 2
 
     See also: new_page
     """
@@ -479,7 +632,11 @@ def page_size(name: PageName | str, landscape: bool = False) -> tuple[int, int]:
         ValueError: the name is not one of the page names.
 
     Example:
-        f.size(*f.page_size("A4"))
+        import funground as f
+
+        f.size(*f.page_size("A4"))    # the width and height of an A4 page
+        f.background("white")
+        f.circle(f.width / 2, f.height / 2, 200)
 
     See also: new_page, size
     """
@@ -507,6 +664,10 @@ def area(x: float, y: float, w: float, h: float) -> Area:
         ValueError: w or h is negative, or a value is nan or infinity.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         panel = f.area(40, 40, 320, 200)
         f.rect(panel.left, panel.top, panel.width, panel.height)
         for cell in panel.inset(10).grid(4, 2, gutter=6):
@@ -538,10 +699,14 @@ def grid(cols: int, rows: int, *, gutter: float | tuple = 0, area: object = None
         ValueError: cols or rows is 0 or less, a gutter is negative, or the gutters leave no room for the cells.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         g = f.grid(3, 2, gutter=10)
         for cell in g:
             f.circle(cell.cx, cell.cy, cell.width * 0.8)
-        g.show()
+        g.show()    # draws the guide lines
 
     Blocks:
         plain: Cut an area into rows and columns of equal boxes.
@@ -568,7 +733,10 @@ def mm(n: float) -> float:
         The length in funground units, as a float.
 
     Example:
-        f.size("A4", margin=f.mm(15))
+        import funground as f
+
+        f.size("A4", margin=f.mm(15))    # 15 millimetres
+        print(f.mm(15))    # the same length in pixels
 
     Blocks:
         also: millimetres, millimeters, print size, paper size
@@ -592,7 +760,11 @@ def inch(n: float) -> float:
         The length in funground units, as a float. inch(1) is 72.0.
 
     Example:
-        f.size(f.inch(6), f.inch(4))
+        import funground as f
+
+        f.size(f.inch(6), f.inch(4))    # six inches by four
+        f.background("white")
+        f.circle(f.width / 2, f.height / 2, f.height / 2)
 
     See also: mm, size, grid
     """
@@ -607,8 +779,17 @@ def stop() -> None:
     The sketch ends after the current frame. It is the same as exit().
 
     Example:
-        if f.frame_count > 600:
-            f.stop()
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.rect(10, 10, f.frame_count * 3, 40)
+            if f.frame_count > 6:
+                f.stop()    # the sketch ends after this frame
+
+        f.run()
 
     See also: exit, run, no_loop
     """
@@ -621,7 +802,17 @@ def exit() -> None:  # noqa: A001 - p5/Processing name; shadows the REPL helper 
     It is the same as stop(). It shadows Python's own exit() only inside funground.
 
     Example:
-        f.exit()
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.circle(f.frame_count * 20, 150, 30)
+            if f.frame_count == 5:
+                f.exit()    # the window closes after this frame
+
+        f.run()
 
     See also: stop
     """
@@ -634,7 +825,16 @@ def no_loop() -> None:
     draw() still runs once at the start, and after redraw(). Use loop() to start again.
 
     Example:
-        f.no_loop()
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.circle(200, 150, 100)
+            f.no_loop()    # draw() runs once and then waits
+
+        f.run()
 
     See also: loop, redraw, is_looping
     """
@@ -655,8 +855,25 @@ def redraw() -> None:
     Use it, for example, after a key press when the sketch is not looping.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        count = 1
+
+        def setup():
+            f.no_loop()    # draw only when asked
+
+        def draw():
+            f.background("white")
+            for i in range(count):
+                f.circle(40 + i * 50, 150, 20)
+
         def key_pressed():
-            f.redraw()
+            global count
+            count += 1
+            f.redraw()    # draw once more now
+
+        f.run()
 
     See also: no_loop, loop
     """
@@ -681,7 +898,9 @@ def millis() -> int:
         A whole number of thousandths of a second.
 
     Example:
-        seconds = f.millis() / 1000
+        import funground as f
+
+        print(f.millis() / 1000, "seconds since the sketch started")
 
     See also: frame_rate
     """
@@ -697,7 +916,16 @@ def frame_rate() -> float:
         A number of frames a second.
 
     Example:
-        f.text(round(f.frame_rate()), 10, 10)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            f.fill("black")
+            f.text(round(f.frame_rate()), 20, 40)    # frames per second now
+
+        f.run()
 
     See also: size, millis
     """
@@ -724,6 +952,8 @@ def hour() -> int:
     """Return the clock's hour, from 0 to 23.
 
     Example:
+        import funground as f
+
         print(f.hour(), f.minute(), f.second())
 
     See also: minute, second
@@ -782,11 +1012,14 @@ def save(path: str, *, text: SaveText = "live", bleed: float = 0, marks: bool = 
         TypeError: the bleed or dpi is not a number, or marks is not True or False.
 
     Example:
-        if f.key_down("s"):
-            f.save("my_sketch.png")
-        f.save("poster.pdf", bleed=f.mm(3), marks=True)
-        f.save("poster.png", dpi=300)
-        f.save("box.dxf")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.circle(200, 150, 160)
+        f.save("my_sketch.png")    # writes a file next to your sketch
+        f.save("poster.png", dpi=300)    # sharper, for print
+        f.save("box.dxf")    # only the lines, in mm, for a laser cutter
 
     Blocks:
         also: export, download, png, pdf, dxf, laser
@@ -807,7 +1040,17 @@ def resize_canvas(width: int, height: int) -> None:
         width, height: the new size in pixels.
 
     Example:
-        f.resize_canvas(800, 600)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            if f.frame_count == 3:
+                f.resize_canvas(200, 150)    # f.width and f.height follow
+            f.circle(f.width / 2, f.height / 2, f.height * 0.8)
+
+        f.run()
 
     See also: size, full_screen
     """
@@ -821,8 +1064,17 @@ def full_screen() -> None:
     Use it instead of size(), in setup(). f.width and f.height become the screen's size. Escape still ends the sketch. In a script it makes the canvas the screen's size, and show() then shows it full screen.
 
     Example:
+        import funground as f
+
         def setup():
-            f.full_screen()
+            f.full_screen()    # used instead of f.size()
+
+        def draw():
+            f.background("navy")
+            f.fill("gold")
+            f.circle(f.width / 2, f.height / 2, f.height / 2)
+
+        f.run()
 
     See also: size, resize_canvas
     """
@@ -840,7 +1092,12 @@ def cursor(kind: CursorKind = "arrow") -> None:
         ValueError: the kind is not one of those names.
 
     Example:
-        f.cursor("hand")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.rect(100, 100, 200, 100)
+        f.cursor("hand")    # the pointer becomes a hand
 
     See also: no_cursor
     """
@@ -865,7 +1122,16 @@ def save_frames(pattern: str, count: int) -> None:
         count: how many frames to save in all, this one included.
 
     Example:
-        f.save_frames("frames/####.png", 60)
+        import funground as f
+
+        def setup():
+            f.size(200, 150)
+            f.save_frames("frames/####.png", 4)    # four numbered pictures
+
+        def draw():
+            f.background("white")
+            f.circle(f.frame_count * 10, 75, 40)
+        f.run(max_frames=4)
 
     See also: save, save_gif, save_movie
     """
@@ -883,7 +1149,16 @@ def save_gif(path: str, seconds: float) -> None:
         seconds: how long to record, starting from the next frame.
 
     Example:
-        f.save_gif("spin.gif", 2)
+        import funground as f
+
+        def setup():
+            f.size(200, 150)
+            f.save_gif("spin.gif", 0.2)    # the first 0.2 seconds
+
+        def draw():
+            f.background("white")
+            f.circle(f.frame_count * 10, 75, 40)
+        f.run(max_frames=10)
 
     See also: save_movie, save_frames, frame_duration
     """
@@ -901,7 +1176,16 @@ def save_movie(path: str, seconds: float) -> None:
         seconds: how long to record, starting from the next frame.
 
     Example:
-        f.save_movie("spin.mp4", 2)
+        import funground as f
+
+        def setup():
+            f.size(200, 150)
+            f.save_movie("spin.mp4", 0.2)    # the first 0.2 seconds
+
+        def draw():
+            f.background("white")
+            f.circle(f.frame_count * 10, 75, 40)
+        f.run(max_frames=10)
 
     See also: save_gif, save_frames, frame_duration
     """
@@ -921,7 +1205,12 @@ def frame_duration(seconds: float) -> None:
         ValueError: seconds is 0 or less.
 
     Example:
-        f.frame_duration(0.2)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.frame_duration(0.2)    # this page shows for 0.2 seconds
+        f.circle(200, 150, 100)
 
     See also: new_page, save, save_gif
     """
@@ -942,8 +1231,12 @@ def background(color: Color, *more: float) -> None:
         ValueError: the colour is not understood, or numbers follow a name or gradient.
 
     Example:
-        f.background("white")
-        f.background(30, 30, 60)
+        import funground as f
+
+        f.size(400, 300)
+        f.background(30, 30, 60)    # red, green, blue
+        f.fill("white")
+        f.circle(200, 150, 100)
 
     Blocks:
         also: paper, wipe, backdrop, sky, colour
@@ -967,7 +1260,11 @@ def circle(x: float, y: float, diameter: float) -> None:
         diameter: the width across, in pixels.
 
     Example:
-        f.circle(200, 150, 80)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.circle(200, 150, 160)    # the third number is the width across
 
     Blocks:
         also: round, ball, dot, oval
@@ -989,7 +1286,11 @@ def ellipse(x: float, y: float, width: float, height: float) -> None:
         height: the height, in pixels.
 
     Example:
-        f.ellipse(220, 80, 100, 50)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.ellipse(200, 150, 200, 100)
 
     Blocks:
         also: oval, egg, round, squashed circle
@@ -1012,8 +1313,12 @@ def rect(x: float, y: float, width: float, height: float, *radii: float) -> None
         *radii: optional corner rounding. Give one number to round all four corners, or four numbers (top-left, top-right, bottom-right, bottom-left).
 
     Example:
-        f.rect(40, 160, 120, 60)
-        f.rect(40, 240, 120, 60, 12)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.rect(40, 40, 120, 60)         # square corners
+        f.rect(40, 160, 120, 60, 12)    # corners rounded by 12
 
     Blocks:
         also: rectangle, box, square, block, bar
@@ -1036,8 +1341,12 @@ def rect_mode(mode: RectMode) -> None:
         ValueError: the mode is not one of those words.
 
     Example:
-        f.rect_mode("center")
-        f.rect(200, 150, 80, 40)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.rect_mode("center")    # x and y now name the middle
+        f.rect(200, 150, 160, 80)
 
     See also: rect, square, ellipse_mode, image_mode
     """
@@ -1056,8 +1365,12 @@ def ellipse_mode(mode: EllipseMode) -> None:
         ValueError: the mode is not one of those words.
 
     Example:
-        f.ellipse_mode("corner")
-        f.ellipse(20, 20, 100, 60)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.ellipse_mode("corner")    # x and y now name the top left corner
+        f.ellipse(40, 40, 200, 120)
 
     See also: ellipse, circle, arc, rect_mode
     """
@@ -1076,7 +1389,12 @@ def image_mode(mode: ImageMode) -> None:
         ValueError: the mode is not one of those words.
 
     Example:
-        f.image_mode("center")
+        import funground as f
+
+        f.size(400, 300)
+        photo = f.load_image("photo.jpg")
+        f.image_mode("center")    # x and y now name the middle
+        f.image(photo, 200, 150)
 
     See also: image, rect_mode
     """
@@ -1093,7 +1411,12 @@ def line(x1: float, y1: float, x2: float, y2: float) -> None:
         x2, y2: where the line ends.
 
     Example:
-        f.line(220, 160, 340, 220)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.stroke_width(3)
+        f.line(60, 60, 340, 240)
 
     Blocks:
         also: segment, connect, join, stick
@@ -1113,8 +1436,12 @@ def point(x: float, y: float) -> None:
         x, y: the position, in pixels.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.stroke_width(6)
-        f.point(400, 100)
+        f.point(200, 150)
 
     Blocks:
         also: dot, pixel, spot, speck
@@ -1136,7 +1463,12 @@ def square(x: float, y: float, size: float, *radii: float) -> None:
         *radii: optional corner rounding, as for rect(): one number, or four.
 
     Example:
-        f.square(40, 40, 60, 10)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.square(40, 40, 80)
+        f.square(180, 40, 80, 20)    # rounded corners
 
     See also: rect, rect_mode
     """
@@ -1154,7 +1486,11 @@ def triangle(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float) -
         x3, y3: the third corner.
 
     Example:
-        f.triangle(10, 90, 90, 90, 50, 10)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.triangle(60, 250, 340, 250, 200, 40)
 
     Blocks:
         also: three corners, three sides, pointy, arrow
@@ -1177,7 +1513,11 @@ def quad(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: f
         x4, y4: the fourth corner.
 
     Example:
-        f.quad(20, 20, 80, 20, 80, 80, 20, 80)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.quad(60, 60, 340, 90, 300, 240, 100, 260)
 
     See also: triangle, polygon
     """
@@ -1196,7 +1536,11 @@ def polygon(points: list[tuple[float, float]]) -> None:
         ValueError: an item is not an (x, y) pair, or there are fewer than two points.
 
     Example:
-        f.polygon([(0, 0), (50, 20), (20, 60)])
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.polygon([(60, 250), (200, 40), (340, 250), (200, 180)])
 
     See also: triangle, quad, begin_shape
     """
@@ -1218,7 +1562,12 @@ def arc(x: float, y: float, width: float, height: float, start: float, stop: flo
         ValueError: the mode is not one of those words.
 
     Example:
-        f.arc(100, 100, 80, 80, 0, 270, "pie")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("seagreen")
+        f.arc(200, 150, 240, 240, 20, 160, "pie")    # a slice, from 20 to 160 degrees
 
     Blocks:
         plain: Draw a curved piece of an oval, from one angle to another.
@@ -1255,9 +1604,13 @@ def text(message: object, x: float, y: float, color: Color | None = None) -> Non
         color: a colour for this text only, in any form that fill() takes. The default None uses the fill.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.fill("black")
-        f.text("Hello", 30, 40)
-        f.text(f.frame_count, 30, 80, color="navy")
+        f.text("Hello", 30, 60)
+        f.text(f.frame_count, 30, 120, color="navy")
 
     Blocks:
         also: say, print, write, words, label, type
@@ -1281,7 +1634,13 @@ def text_path(message: object, x: float, y: float) -> PathBuilder:
         A path (like f.path()). Draw it with draw_path(), or use union(), intersection(), expand_stroke() and so on.
 
     Example:
-        f.draw_path(f.text_path("Hi", 20, 20))
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("navy")
+        f.text_size(120)
+        f.draw_path(f.text_path("Hi", 60, 180))
 
     See also: text, text_to_points, draw_path, clip
     """
@@ -1306,8 +1665,14 @@ def text_to_points(message: object, x: float, y: float, spacing: float = 5) -> l
         TypeError: spacing is not a number.
 
     Example:
-        for x, y in f.text_to_points("hi", 20, 20, 6):
-            f.circle(x, y, 3)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("tomato")
+        f.text_size(120)
+        for x, y in f.text_to_points("hi", 60, 180, 8):
+            f.circle(x, y, 5)
 
     See also: text_path, text
     """
@@ -1336,6 +1701,12 @@ def text_on_path(message: object, path: PathBuilder, offset: float = 0) -> str:
         TypeError: path is not a path, the message is a FormattedString, or the offset is not a number.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(24)
         f.text_align("center", "baseline")
         wave = f.path().move_to(40, 200).curve_to(140, 100, 240, 300, 340, 200)
         f.text_on_path("Follow the wave", wave)
@@ -1354,7 +1725,9 @@ def current_font() -> Font:
         A Font. Ask it font.family(), font.style(), font.variations() (axis tag to (minimum, default, maximum); empty if the font is not variable), font.features() (a sorted list of OpenType tags) and font.contains(text) (True when every character has a glyph).
 
     Example:
-        print(f.current_font().contains("e"))
+        import funground as f
+
+        print(f.current_font().contains("e"))    # True when the font has an "e"
 
     See also: text_font, load_font, system_font
     """
@@ -1376,6 +1749,11 @@ def text_align(horizontal: TextAlignX, vertical: TextAlignY | None = None) -> No
         ValueError: a word is not one of those.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
         f.text_align("center", "center")
         f.text("Middle", f.width / 2, f.height / 2)
 
@@ -1420,7 +1798,13 @@ def text_leading(leading: float | None) -> None:
         ValueError: leading is negative.
 
     Example:
-        f.text_leading(30)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_leading(40)    # 40 pixels from one line to the next
+        f.text("one\\ntwo\\nthree", 40, 60)
 
     See also: text_size, text, text_box
     """
@@ -1449,7 +1833,13 @@ def text_box(message: object, x: float, y: float, width: float, height: float | 
         ValueError: the width is not above 0, or the height is negative.
 
     Example:
-        rest = f.text_box("A long story that wraps inside a box.", 20, 60, 280, 100)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        rest = f.text_box("A long story that wraps inside a box.", 40, 60, 200, 100)
+        print(repr(rest))    # the words that did not fit, if any
 
     Blocks:
         also: paragraph, wrap, text area, wrap text
@@ -1472,8 +1862,13 @@ def text_width(message: object) -> float:
         The width in pixels.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
         msg = "Hello"
-        f.text(msg, (f.width - f.text_width(msg)) / 2, 100)
+        f.text(msg, (f.width - f.text_width(msg)) / 2, 100)    # centred by hand
 
     Blocks:
         also: measure text, how wide, text length
@@ -1501,9 +1896,14 @@ def fit_text_size(message: object, width: float, height: float | None = None) ->
         TypeError: the message is a FormattedString, or the width or height is not a number.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
         headline = "SPRING FAIR"
         f.text_size(f.fit_text_size(headline, f.width - 80))
-        f.text(headline, 40, 60)
+        f.text(headline, 40, 100)
 
     See also: text_width, text_size, text_tracking, text_leading
     """
@@ -1526,6 +1926,8 @@ def color(*values: Any) -> Color:
         ValueError: there are no values, or more than four, or the colour is not understood.
 
     Example:
+        import funground as f
+
         c = f.color("tomato")
         print(c.red, c.hue)
 
@@ -1555,7 +1957,12 @@ def hsb(hue: float, saturation: float, brightness: float, alpha: float = 255) ->
         A colour, as from color().
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.fill(f.hsb(200, 80, 90))
+        f.circle(200, 150, 160)
 
     See also: hsl, color, color_mode
     """
@@ -1579,7 +1986,12 @@ def hsl(hue: float, saturation: float, lightness: float, alpha: float = 255) -> 
         A colour, as from color().
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.fill(f.hsl(30, 90, 60))
+        f.circle(200, 150, 160)
 
     See also: hsb, color, color_mode
     """
@@ -1607,7 +2019,12 @@ def cmyk(cyan: float, magenta: float, yellow: float, black: float, alpha: float 
         ValueError: an ink is not a number from 0 to 100, or the alpha is not from 0 to 255.
 
     Example:
-        f.fill(f.cmyk(0, 80, 100, 0))
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill(f.cmyk(0, 80, 100, 0))    # for print: cyan, magenta, yellow, black
+        f.circle(200, 150, 160)
         f.save("poster.pdf")
 
     See also: hsb, color, save, lerp_color
@@ -1632,8 +2049,12 @@ def linear_gradient(x1: float, y1: float, x2: float, y2: float, colors: Any, sto
         A gradient. Give it to fill(), stroke() or background().
 
     Example:
-        f.fill(f.linear_gradient(0, 0, 200, 0, ["red", "blue"]))
-        f.rect(0, 0, 200, 100)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill(f.linear_gradient(100, 0, 300, 0, ["red", "blue"]))
+        f.rect(100, 60, 200, 180)
 
     Blocks:
         plain: Make a colour that fades from one to another along a line.
@@ -1662,7 +2083,10 @@ def radial_gradient(x: float, y: float, radius: float, colors: Any, stops: Any =
         A gradient. Give it to fill(), stroke() or background().
 
     Example:
-        f.background(f.radial_gradient(320, 200, 300, ["white", "navy"]))
+        import funground as f
+
+        f.size(400, 300)
+        f.background(f.radial_gradient(200, 150, 250, ["white", "navy"]))
 
     See also: linear_gradient, fill
     """
@@ -1688,8 +2112,13 @@ def color_mode(mode: ColorMode, max1: float | None = None, max2: float | None = 
         ValueError: the mode is unknown, a range is not a number above 0, or exactly two ranges are given.
 
     Example:
-        f.color_mode("hsb", 360, 100, 100)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.color_mode("hsb", 360, 100, 100)    # hue, saturation, brightness
         f.fill(200, 80, 90)
+        f.circle(200, 150, 160)
 
     See also: color, hsb, hsl, fill
     """
@@ -1708,7 +2137,15 @@ def blend_mode(mode: BlendMode) -> None:
         ValueError: the mode is not one of those words.
 
     Example:
-        f.blend_mode("multiply")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("cyan")
+        f.circle(150, 150, 140)
+        f.blend_mode("multiply")    # overlaps get darker
+        f.fill("yellow")
+        f.circle(250, 150, 140)
 
     See also: opacity, tint, erase
     """
@@ -1727,7 +2164,14 @@ def opacity(amount: float) -> None:
         ValueError: amount is not a number from 0 to 255.
 
     Example:
-        f.opacity(128)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("navy")
+        f.circle(150, 150, 140)
+        f.opacity(128)    # from here on, half see-through
+        f.circle(250, 150, 140)
 
     Blocks:
         plain: Make what you draw next see-through.
@@ -1753,7 +2197,13 @@ def shadow(x_offset: float, y_offset: float, blur: float = 5, color: Color = DEF
         ValueError: blur is negative.
 
     Example:
-        f.shadow(4, 6, blur=8)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.shadow(4, 6, blur=8)    # across, down, softness
+        f.fill("tomato")
+        f.circle(200, 150, 140)
 
     See also: no_shadow, opacity
     """
@@ -1782,7 +2232,12 @@ def lerp_color(c1: Color, c2: Color, amount: float) -> Color:
         A colour, as from color().
 
     Example:
-        f.fill(f.lerp_color("red", "blue", 0.5))
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill(f.lerp_color("red", "blue", 0.5))    # halfway between
+        f.circle(200, 150, 160)
 
     Blocks:
         plain: Mix two colours and give back the colour in between.
@@ -1809,8 +2264,14 @@ def fill(color: Color, *more: float) -> None:
         ValueError: the colour is not understood, or numbers follow a name or gradient.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.fill("gold")
-        f.fill(255, 99, 71, 128)
+        f.circle(120, 150, 140)
+        f.fill(255, 99, 71, 128)    # red, green, blue and see-through
+        f.circle(220, 150, 140)
 
     Blocks:
         also: color, colour, paint, inside, shade
@@ -1826,8 +2287,12 @@ def no_fill() -> None:
     Only their outlines are drawn. Use fill() to start filling again.
 
     Example:
-        f.no_fill()
-        f.circle(100, 100, 50)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.no_fill()    # only the outline
+        f.circle(200, 150, 160)
 
     Blocks:
         plain: Draw shapes with nothing inside, only their outlines.
@@ -1851,7 +2316,13 @@ def stroke(color: Color, *more: float) -> None:
         ValueError: the colour is not understood, or numbers follow a name or gradient.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.stroke("navy")
+        f.stroke_width(6)
+        f.circle(200, 150, 160)
 
     Blocks:
         also: outline, border, edge, pen, line colour
@@ -1867,8 +2338,13 @@ def no_stroke() -> None:
     Use stroke() to start again.
 
     Example:
-        f.no_stroke()
-        f.circle(100, 100, 50)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("tomato")
+        f.no_stroke()    # no outline
+        f.circle(200, 150, 160)
 
     Blocks:
         plain: Stop drawing outlines around shapes.
@@ -1891,7 +2367,14 @@ def stroke_width(pixels: int) -> None:
         ValueError: pixels is less than 1.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.stroke_width(12)
+        f.line(60, 100, 340, 100)
         f.stroke_width(3)
+        f.line(60, 200, 340, 200)
 
     Blocks:
         also: thickness, thick, line width, border size, pen size
@@ -1912,7 +2395,13 @@ def stroke_cap(cap: StrokeCap) -> None:
         ValueError: the cap is not one of those words.
 
     Example:
-        f.stroke_cap("butt")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.stroke_width(30)
+        f.stroke_cap("butt")    # flat ends; try "round" or "square"
+        f.line(100, 150, 300, 150)
 
     See also: stroke_join, stroke_width
     """
@@ -1929,7 +2418,14 @@ def stroke_join(join: StrokeJoin) -> None:
         ValueError: the join is not one of those words.
 
     Example:
-        f.stroke_join("miter")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.stroke_width(20)
+        f.stroke_join("miter")    # sharp corners; try "round" or "bevel"
+        f.no_fill()
+        f.triangle(80, 240, 320, 240, 200, 50)
 
     See also: miter_limit, stroke_cap, stroke_width
     """
@@ -1948,7 +2444,14 @@ def miter_limit(limit: float) -> None:
         ValueError: limit is less than 1.
 
     Example:
-        f.miter_limit(4)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.stroke_width(14)
+        f.miter_limit(4)    # very sharp corners are cut off
+        f.no_fill()
+        f.triangle(80, 240, 320, 240, 200, 50)
 
     See also: stroke_join
     """
@@ -1968,8 +2471,13 @@ def stroke_dash(pattern: float | list[float], offset: float = 0) -> None:
         ValueError: the pattern is empty, has a negative length, or is all zeros.
 
     Example:
-        f.stroke_dash([12, 4])
-        f.line(20, 50, 300, 50)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.stroke_width(4)
+        f.stroke_dash([12, 4])    # 12 pixels drawn, 4 left out
+        f.line(40, 150, 360, 150)
 
     See also: no_dash, stroke_width
     """
@@ -1990,7 +2498,12 @@ def no_smooth() -> None:
     There is no anti-aliasing, which suits pixel art. It is a setting of the sketch, so pop() does not undo it. Use smooth() to go back.
 
     Example:
-        f.no_smooth()
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.no_smooth()    # hard edges, no softening
+        f.circle(200, 150, 100)
 
     See also: smooth
     """
@@ -2020,7 +2533,13 @@ def text_size(size: float) -> None:
         TypeError: size is not a number.
 
     Example:
-        f.text_size(28)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
+        f.text("Big", 40, 100)
 
     Blocks:
         also: font size, bigger text, letters, big, small
@@ -2055,9 +2574,14 @@ def load_font(path: str, face: int | str = 0, *, provider: Provider | None = Non
         TypeError: weight or italic was given without a provider.
 
     Example:
-        mono = f.load_font("fonts/DejaVuSansMono.ttf")
-        f.text_font(mono)
-        serif = f.load_font("Lora", provider=f.CONSTANTS.PROVIDERS.GOOGLE_FONTS, weight=700)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        mono = f.load_font("DejaVuSans.ttf")    # a font file next to your sketch
+        f.text_font(mono, 40)
+        f.text("Hello", 40, 100)
 
     See also: text_font, system_font, current_font, font_variations
     """
@@ -2085,8 +2609,14 @@ def text_font(font: Font | str | None, size: float | None = None) -> None:
         TypeError: font is not a Font, a path, an address or None.
 
     Example:
-        f.text_font(f.load_font("fonts/MyFont.ttf"), 24)
-        f.text_font(None)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_font(f.load_font("DejaVuSans.ttf"), 40)    # a font file next to your sketch
+        f.text("Hello", 40, 100)
+        f.text_font(None)    # back to the standard font
 
     See also: load_font, system_font, text_size, text_style
     """
@@ -2113,7 +2643,14 @@ def text_style(style: TextStyle) -> None:
         ValueError: the style is not one of those words.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
         f.text_style("bold")
+        f.text("Bold", 40, 100)
 
     Blocks:
         also: bold, italic, font style, slanted
@@ -2133,7 +2670,14 @@ def text_fallback(*fonts: Font | str) -> None:
         *fonts: fonts from load_font() or system_font(). Give none to use only the built-in fallbacks. Give None on its own to turn fallback off, so a missing letter is an empty box.
 
     Example:
-        f.text_fallback(f.system_font("Arial"))
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
+        f.text_fallback(f.system_font("Arial"))    # used for letters the main font lacks
+        f.text("Hello", 40, 100)
 
     See also: system_font, load_font, text_font
     """
@@ -2155,7 +2699,14 @@ def system_font(name: str) -> Font:
         FileNotFoundError: no installed font has that name.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
         f.text_font(f.system_font("Arial"))
+        f.text("Hello", 40, 100)
 
     See also: load_font, text_font, text_fallback
     """
@@ -2171,7 +2722,14 @@ def text_tracking(pixels: float) -> None:
         pixels: the extra space in pixels. A negative number tightens the text.
 
     Example:
-        f.text_tracking(4)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
+        f.text_tracking(10)    # extra space between letters
+        f.text("Spaced", 40, 100)
 
     See also: text_width, text_size
     """
@@ -2190,7 +2748,14 @@ def text_features(**features: bool) -> None:
         TypeError: a value is not True or False.
 
     Example:
-        f.text_features(liga=False)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
+        f.text_features(liga=False)    # no joined letters such as "fi"
+        f.text("fine office", 40, 100)
 
     See also: font_variations, current_font
     """
@@ -2209,7 +2774,14 @@ def font_variations(**axes: float) -> None:
         TypeError: a value is not a number.
 
     Example:
-        f.font_variations(wght=700)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
+        f.text_size(48)
+        f.font_variations(wght=700)    # needs a font that can vary its weight
+        f.text("Weight", 40, 100)
 
     See also: text_features, current_font
     """
@@ -2227,7 +2799,12 @@ def translate(dx: float, dy: float) -> None:
         dy: how far to move down, in pixels.
 
     Example:
-        f.translate(f.width / 2, f.height / 2)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.translate(f.width / 2, f.height / 2)    # (0, 0) is now the middle
+        f.circle(0, 0, 100)
 
     Blocks:
         also: move, shift, slide, offset, origin
@@ -2247,9 +2824,13 @@ def rotate(degrees: float) -> None:
         degrees: the angle, in degrees. Use radians() or degrees() to convert if you work in radians.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.translate(200, 150)
         f.rotate(45)
-        f.rect(-40, -25, 80, 50)
+        f.rect(-80, -50, 160, 100)
 
     Blocks:
         plain: Turn everything you draw next, by a number of degrees.
@@ -2274,8 +2855,14 @@ def scale(sx: float, sy: float | None = None) -> None:
         ValueError: a factor is 0.
 
     Example:
-        f.scale(2)
-        f.scale(2, 1)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.scale(2)    # everything after this is twice as big
+        f.rect(20, 20, 60, 40)
+        f.scale(1, 0.5)    # then half as tall again
+        f.rect(20, 80, 60, 40)
 
     Blocks:
         plain: Make everything you draw next bigger or smaller.
@@ -2295,7 +2882,12 @@ def shear_x(degrees: float) -> None:
         degrees: the slant, in degrees.
 
     Example:
-        f.shear_x(20)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.shear_x(20)    # slants the drawing by 20 degrees
+        f.rect(100, 60, 120, 160)
 
     Blocks:
         plain: Slant everything you draw next sideways.
@@ -2335,7 +2927,12 @@ def apply_matrix(a: float, b: float, c: float, d: float, e: float, f: float) -> 
         e, f: how far to move along x and y, in pixels.
 
     Example:
-        f.apply_matrix(1, 0, 0.5, 1, 0, 0)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.apply_matrix(1, 0, 0.5, 1, 0, 0)    # a slant, written as six numbers
+        f.rect(100, 60, 120, 160)
 
     See also: translate, rotate, scale, shear_x, reset_matrix
     """
@@ -2358,10 +2955,16 @@ def push() -> None:
     pop() brings them back. The style includes fill, stroke, stroke width, text settings, modes and clip. If you forget a pop(), funground pops for you at the end of draw() and prints a warning.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.push()
+        f.translate(200, 150)
         f.rotate(30)
-        f.rect(0, 0, 80, 40)
-        f.pop()
+        f.rect(-80, -40, 160, 80)
+        f.pop()    # the turn is undone
+        f.rect(20, 20, 60, 40)
 
     Blocks:
         plain: Remember the style and position, so you can come back to them.
@@ -2395,9 +2998,15 @@ def saved_state() -> AbstractContextManager[None]:
         A context manager. Use it as ``with f.saved_state():``.
 
     Example:
-        with f.saved_state():
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        with f.saved_state():    # the turn is undone at the end of the block
+            f.translate(200, 150)
             f.rotate(30)
-            f.rect(0, 0, 80, 40)
+            f.rect(-80, -40, 160, 80)
+        f.rect(20, 20, 60, 40)
 
     Blocks:
         plain: Do some drawing, then put the style back as it was.
@@ -2418,10 +3027,14 @@ def begin_shape() -> None:
         RuntimeError: a shape is already being built.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.begin_shape()
-        f.vertex(100, 20)
-        f.vertex(180, 80)
-        f.vertex(60, 90)
+        f.vertex(200, 40)
+        f.vertex(340, 240)
+        f.vertex(60, 260)
         f.end_shape(close=True)
 
     Blocks:
@@ -2465,9 +3078,13 @@ def bezier_vertex(cx1: float, cy1: float, cx2: float, cy2: float, x: float, y: f
         RuntimeError: there is no begin_shape() or no earlier vertex().
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.begin_shape()
-        f.vertex(20, 80)
-        f.bezier_vertex(20, 0, 180, 0, 180, 80)
+        f.vertex(40, 240)
+        f.bezier_vertex(40, 40, 360, 40, 360, 240)
         f.end_shape()
 
     See also: quadratic_vertex, curve_vertex, bezier
@@ -2488,7 +3105,14 @@ def quadratic_vertex(cx: float, cy: float, x: float, y: float) -> None:
         RuntimeError: there is no begin_shape() or no earlier vertex().
 
     Example:
-        f.quadratic_vertex(100, 0, 180, 80)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.begin_shape()
+        f.vertex(40, 240)
+        f.quadratic_vertex(200, 20, 360, 240)
+        f.end_shape()
 
     See also: bezier_vertex, curve_vertex
     """
@@ -2504,11 +3128,14 @@ def curve_vertex(x: float, y: float) -> None:
         x, y: the point, in pixels.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.no_fill()
         f.begin_shape()
-        f.curve_vertex(0, 100)
-        f.curve_vertex(40, 40)
-        f.curve_vertex(160, 40)
-        f.curve_vertex(200, 100)
+        for x, y in [(0, 250), (80, 80), (320, 80), (400, 250)]:
+            f.curve_vertex(x, y)
         f.end_shape()
 
     See also: curve, curve_tightness, bezier_vertex
@@ -2523,7 +3150,13 @@ def curve_tightness(tightness: float) -> None:
         tightness: 0 is smooth (the default). 1 gives straight lines.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.no_fill()
         f.curve_tightness(0.5)
+        f.curve(0, 250, 80, 80, 320, 80, 400, 250)
 
     See also: curve_vertex, curve
     """
@@ -2560,7 +3193,12 @@ def bezier(x1: float, y1: float, cx1: float, cy1: float, cx2: float, cy2: float,
         x2, y2: where the curve ends.
 
     Example:
-        f.bezier(20, 80, 20, 0, 180, 0, 180, 80)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.no_fill()
+        f.bezier(40, 240, 40, 40, 360, 40, 360, 240)
 
     See also: curve, bezier_vertex, bezier_point
     """
@@ -2579,7 +3217,12 @@ def curve(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: 
         x4, y4: the last steering point.
 
     Example:
-        f.curve(0, 100, 40, 40, 160, 40, 200, 100)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.no_fill()
+        f.curve(0, 250, 80, 80, 320, 80, 400, 250)
 
     See also: bezier, curve_vertex, curve_tightness
     """
@@ -2602,8 +3245,11 @@ def bezier_point(a: float, b: float, c: float, d: float, t: float) -> float:
         The coordinate at t.
 
     Example:
-        x = f.bezier_point(20, 20, 180, 180, 0.5)
+        import funground as f
+
+        x = f.bezier_point(20, 20, 180, 180, 0.5)    # halfway along the curve
         y = f.bezier_point(80, 0, 0, 80, 0.5)
+        print(x, y)
 
     See also: bezier, bezier_tangent
     """
@@ -2678,7 +3324,15 @@ def end_shape(close: bool = False) -> None:
         RuntimeError: there is no begin_shape() before it.
 
     Example:
-        f.end_shape(close=True)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.begin_shape()
+        f.vertex(60, 60)
+        f.vertex(340, 80)
+        f.vertex(200, 250)
+        f.end_shape(close=True)    # joins the last point back to the first
 
     Blocks:
         also: finish shape, close shape, done, draw polygon
@@ -2697,7 +3351,12 @@ def path() -> PathBuilder:
         A path builder. It also has union(), intersection(), difference(), xor(), expand_stroke(), bounds(), contains(), translate(), scale(), rotate() and copy().
 
     Example:
-        tri = f.path().move_to(0, 0).line_to(40, 0).line_to(20, -30).close()
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        tri = f.path().move_to(0, 0).line_to(120, 0).line_to(60, -90).close()
+        f.translate(140, 200)
         f.draw_path(tri)
 
     Blocks:
@@ -2718,7 +3377,11 @@ def draw_path(path: PathBuilder) -> None:
         path: the path to draw.
 
     Example:
-        f.draw_path(f.path().circle(50, 50, 40))
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.draw_path(f.path().circle(200, 150, 160))
 
     Blocks:
         also: show path, paint path, draw shape, trace
@@ -2747,9 +3410,14 @@ def clip(path: PathBuilder) -> None:
         path: a path made with path() or text_path().
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         with f.saved_state():
-            f.clip(f.path().circle(100, 100, 80))
-            f.background("gold")
+            f.clip(f.path().circle(200, 150, 200))    # draw only inside the circle
+            f.fill("gold")
+            f.rect(0, 0, f.width, f.height)
 
     Blocks:
         plain: Only show your drawing inside a shape you choose.
@@ -2773,10 +3441,14 @@ def create_graphics(width: int, height: int) -> Picture:
         A Picture, with width and height, the drawing commands, get(), set(), copy(), resize(w, h), mask(other), filter(), load_pixels(), pixels, update_pixels() and save(path).
 
     Example:
-        g = f.create_graphics(200, 100)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        g = f.create_graphics(200, 100)    # a picture of its own
         g.fill("tomato")
         g.circle(100, 50, 80)
-        f.image(g, 20, 20)
+        f.image(g, 100, 100)
 
     Blocks:
         plain: Make a second picture to draw on, away from the screen.
@@ -2805,8 +3477,14 @@ def layer(name: str) -> Picture:
         ValueError: the name is empty.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
         with f.layer("sky"):
             f.background("skyblue")
+        with f.layer("sun"):    # layers lie over the canvas, in the order they were made
+            f.fill("gold")
+            f.circle(200, 150, 100)
 
     Blocks:
         also: sheet, level, tracing paper, group
@@ -2867,8 +3545,16 @@ def create_slider(low: float, high: float, value: float | None = None, step: flo
         ValueError: low is not below high, or step is 0 or less.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
         size = f.create_slider(10, 100, 40, step=5, label="size")
-        f.circle(200, 150, size.value())
+
+        def draw():
+            f.background("white")
+            f.circle(200, 150, size.value())
+
+        f.run()
 
     Blocks:
         also: control, dial, bar, knob, sliding
@@ -2892,9 +3578,18 @@ def create_checkbox(label: str, checked: bool = False) -> Checkbox:
         A Checkbox. box.checked() reads it. box.checked(True) sets it.
 
     Example:
-        grid = f.create_checkbox("grid")
-        if grid.checked():
-            f.line(0, 0, f.width, f.height)
+        import funground as f
+
+        f.size(400, 300)
+        grid = f.create_checkbox("grid", True)
+
+        def draw():
+            f.background("white")
+            if grid.checked():
+                f.line(0, 0, f.width, f.height)
+            f.circle(200, 150, 100)
+
+        f.run()
 
     Blocks:
         also: tick, tick box, switch, toggle, yes or no
@@ -2917,9 +3612,17 @@ def create_button(label: str) -> Button:
         A Button. button.clicked() is True once for each click since it was last asked.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
         reset = f.create_button("reset")
-        if reset.clicked():
-            f.background("white")
+
+        def draw():
+            if f.frame_count == 1 or reset.clicked():
+                f.background("white")
+            f.circle(f.mouse_x, f.mouse_y, 20)
+
+        f.run()
 
     Blocks:
         also: click, press, control, switch
@@ -2946,7 +3649,10 @@ def load_image(path: str) -> Picture:
         ValueError: the file is not an image.
 
     Example:
-        photo = f.load_image("photo.jpg")
+        import funground as f
+
+        f.size(400, 300)
+        photo = f.load_image("photo.jpg")    # a file next to your sketch
         f.image(photo, 0, 0)
 
     Blocks:
@@ -2997,7 +3703,11 @@ def load_svg(path: str) -> Picture:
         ValueError: the file is not an SVG.
 
     Example:
-        badge = f.load_svg("badge.svg")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        badge = f.load_svg("badge.svg")    # a file next to your sketch
         f.image(badge, 20, 20)
 
     See also: svg_paths, load_image, image
@@ -3021,7 +3731,11 @@ def svg_paths(path: str) -> list[PathBuilder]:
         ValueError: the file is not an SVG.
 
     Example:
-        shapes = f.svg_paths("badge.svg")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        shapes = f.svg_paths("badge.svg")    # a file next to your sketch
         f.draw_path(shapes[0])
 
     See also: load_svg, path, draw_path
@@ -3050,8 +3764,12 @@ def image(picture: Picture | FrameSource, x: float, y: float, width: float | Non
         ValueError: only some of sx, sy, sw and sh were given, or sw or sh is not above 0.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        photo = f.load_image("photo.jpg")
         f.image(photo, 0, 0)
-        f.image(photo, 0, 0, 200, 150, 40, 30, 100, 75)
+        f.image(photo, 200, 150, 100, 75, 40, 30, 50, 40)    # a piece of it, drawn bigger or smaller
 
     Blocks:
         also: picture, photo, show picture, paste
@@ -3072,7 +3790,11 @@ def tint(color: Any, *more: float) -> None:
         *more: extra numbers, as for fill(). tint(255, 128) draws pictures half see-through.
 
     Example:
-        f.tint("gold")
+        import funground as f
+
+        f.size(400, 300)
+        photo = f.load_image("photo.jpg")
+        f.tint("gold")    # colours the picture
         f.image(photo, 0, 0)
 
     See also: no_tint, image, opacity
@@ -3101,8 +3823,12 @@ def erase(fill_strength: float = 255, stroke_strength: float = 255) -> None:
         ValueError: a strength is not a number from 0 to 255.
 
     Example:
-        f.erase()
-        f.circle(50, 50, 40)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("tomato")
+        f.erase()    # drawing now rubs out
+        f.circle(200, 150, 140)
         f.no_erase()
 
     See also: no_erase, clear, create_graphics
@@ -3132,8 +3858,13 @@ def get(x: float, y: float, w: float | None = None, h: float | None = None) -> C
         With no w and h: a colour with .red, .green, .blue and .alpha. With w and h: a new Picture copied from that region.
 
     Example:
-        c = f.get(10, 20)
-        part = f.get(0, 0, 50, 50)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("tomato")
+        c = f.get(10, 20)    # the colour of one pixel
+        part = f.get(0, 0, 50, 50)    # a piece, as a picture
+        print(c.red, part.width)
 
     See also: set, load_pixels, image
     """
@@ -3152,7 +3883,13 @@ def set(x: float, y: float, color: Any, *more: float) -> None:  # noqa: A001  (p
         *more: extra numbers, as for fill().
 
     Example:
-        f.set(10, 20, "red")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.set(10, 20, "red")    # one pixel
+        f.set(11, 20, "red")
+        f.set(12, 20, "red")
 
     See also: get, update_pixels
     """
@@ -3171,7 +3908,12 @@ def set_pixel(x: float, y: float, color: Any, *more: float) -> None:
         *more: extra numbers, as for fill().
 
     Example:
-        f.set_pixel(10, 20, "red")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        for x in range(10, 60):
+            f.set_pixel(x, 20, "red")
 
     See also: set, get, update_pixels
     """
@@ -3185,8 +3927,13 @@ def load_pixels() -> None:
     f.pixels is then a bytearray with red, green, blue and alpha (0 to 255, not premultiplied) for every pixel, row by row from the top left. The pixel at (x, y) starts at index (y * f.width + x) * 4. Change the numbers in place, then call update_pixels(). A Python loop over a whole 640 by 400 canvas takes seconds.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.load_pixels()
-        f.pixels[(10 * f.width + 20) * 4] = 255
+        for x in range(100):
+            f.pixels[(20 * f.width + x) * 4 + 1] = 0    # no green in 100 pixels: they turn pink
         f.update_pixels()
 
     See also: update_pixels, get, set
@@ -3223,6 +3970,11 @@ def filter(kind: FilterKind, value: float | None = None) -> None:  # noqa: A001 
         ValueError: the kind is unknown, or the value is out of range.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.circle(200, 150, 140)
         f.filter("blur", 3)
 
     See also: get, create_graphics
@@ -3244,6 +3996,11 @@ def apply_filter(kind: FilterKind, value: float | None = None) -> None:
         ValueError: the kind is unknown, or the value is out of range.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.circle(200, 150, 140)
         f.apply_filter("blur", 3)
 
     See also: filter, get, create_graphics
@@ -3268,8 +4025,19 @@ def key_down(key: KeyName | str | int) -> bool:
         ValueError: the name is not one of those.
 
     Example:
-        if f.key_down("left"):
-            x -= 3
+        import funground as f
+
+        f.size(400, 300)
+        x = 200
+
+        def draw():
+            global x
+            f.background("white")
+            if f.key_down("left"):
+                x -= 3
+            f.circle(x, 150, 60)
+
+        f.run()
 
     Blocks:
         plain: Ask if a key is being held down right now.
@@ -3294,8 +4062,11 @@ def random(low: float = 1.0, high: float | None = None) -> float:
         A floating-point number.
 
     Example:
-        x = f.random(f.width)
-        d = f.random(10, 40)
+        import funground as f
+
+        x = f.random(400)    # from 0 up to 400
+        d = f.random(10, 40)    # from 10 up to 40
+        print(round(x), round(d))
 
     Blocks:
         also: dice, chance, roll, any number
@@ -3318,7 +4089,9 @@ def random_number(low: float = 1.0, high: float | None = None) -> float:
         A floating-point number.
 
     Example:
-        x = f.random_number(f.width)
+        import funground as f
+
+        print(f.random_number(400))    # a whole number from 0 up to 400
 
     See also: random, random_seed, random_choice, random_gaussian
     """
@@ -3336,7 +4109,10 @@ def random_seed(seed: int | None = None) -> None:
         seed: a whole number. The default None starts from a different, unpredictable place each time, and records where.
 
     Example:
-        f.random_seed(7)
+        import funground as f
+
+        f.random_seed(7)    # the same numbers every time
+        print(f.random(100), f.random(100))
 
     Blocks:
         plain: Make random() give the same numbers every time.
@@ -3361,7 +4137,16 @@ def noise(x: float, y: float = 0.0, z: float = 0.0) -> float:
         A number from 0 to 1.
 
     Example:
-        y = f.height * f.noise(f.frame_count * 0.01)
+        import funground as f
+
+        f.size(400, 300)
+
+        def draw():
+            f.background("white")
+            y = f.height * f.noise(f.frame_count * 0.01)    # a smooth wander
+            f.circle(200, y, 40)
+
+        f.run()
 
     See also: noise_seed, noise_detail, random
     """
@@ -3377,7 +4162,10 @@ def noise_seed(seed: int) -> None:
         seed: a whole number.
 
     Example:
-        f.noise_seed(1)
+        import funground as f
+
+        f.noise_seed(1)    # the same noise every time
+        print(f.noise(0.5))
 
     See also: noise, random_seed
     """
@@ -3395,7 +4183,10 @@ def noise_detail(octaves: int, falloff: float | None = None) -> None:
         ValueError: octaves is less than 1, or falloff is not between 0 and 1.
 
     Example:
-        f.noise_detail(2)
+        import funground as f
+
+        f.noise_detail(2)    # fewer layers of detail: smoother
+        print(f.noise(0.5))
 
     See also: noise, noise_seed
     """
@@ -3418,7 +4209,9 @@ def random_gaussian(mean: float = 0.0, sd: float = 1.0) -> float:
         ValueError: sd is negative.
 
     Example:
-        f.random_gaussian(200, 30)
+        import funground as f
+
+        print(f.random_gaussian(200, 30))    # most often near 200
 
     See also: random, random_seed
     """
@@ -3440,8 +4233,12 @@ def random_choice(items: Any) -> Any:
         ValueError: there are no items.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         f.fill(f.random_choice(["red", "gold", "skyblue"]))
-        f.fill(f.random_choice(f.COLORS))
+        f.circle(200, 150, 160)
 
     Blocks:
         also: pick, choose, choose one, draw lots
@@ -3467,7 +4264,10 @@ def map_range(value: float, start1: float, stop1: float, start2: float, stop2: f
         ValueError: start1 and stop1 are the same.
 
     Example:
-        grey = f.map_range(f.mouse_x, 0, f.width, 0, 255)
+        import funground as f
+
+        grey = f.map_range(150, 0, 300, 0, 255)    # 150 of 300 becomes about 127 of 255
+        print(grey)
 
     Blocks:
         plain: Change a number from one range to another.
@@ -3490,7 +4290,9 @@ def lerp(start: float, stop: float, amount: float) -> float:
         start + (stop - start) * amount.
 
     Example:
-        print(f.lerp(0, 100, 0.25))
+        import funground as f
+
+        print(f.lerp(0, 100, 0.25))    # a quarter of the way: 25.0
 
     See also: norm, map_range, lerp_color
     """
@@ -3512,7 +4314,9 @@ def norm(value: float, start: float, stop: float) -> float:
         ValueError: start and stop are the same.
 
     Example:
-        print(f.norm(25, 0, 100))
+        import funground as f
+
+        print(f.norm(25, 0, 100))    # 0.25
 
     See also: lerp, map_range
     """
@@ -3531,7 +4335,9 @@ def mag(x: float, y: float) -> float:
         The length. mag(3, 4) is 5.
 
     Example:
-        print(f.mag(3, 4))
+        import funground as f
+
+        print(f.mag(3, 4))    # 5.0
 
     See also: distance
     """
@@ -3550,7 +4356,10 @@ def constrain(value: float, low: float, high: float) -> float:
         low if value is below it, high if value is above it, otherwise value.
 
     Example:
-        x = f.constrain(x, 20, f.width - 20)
+        import funground as f
+
+        x = f.constrain(500, 20, 380)    # no less than 20, no more than 380
+        print(x)
 
     Blocks:
         plain: Keep a number from going below a low value or above a high one.
@@ -3574,7 +4383,9 @@ def radians(degrees: float) -> float:
 
     Example:
         import math
-        y = math.sin(f.radians(45))
+        import funground as f
+
+        print(math.sin(f.radians(30)))    # about 0.5
 
     Blocks:
         also: convert angle, degrees to radians, pi, angle
@@ -3598,7 +4409,9 @@ def degrees(radians: float) -> float:
 
     Example:
         import math
-        f.rotate(f.degrees(math.atan2(1, 1)))
+        import funground as f
+
+        print(f.degrees(math.atan2(1, 1)))    # 45.0
 
     See also: radians, rotate
     """
@@ -3616,7 +4429,9 @@ def distance(x1: float, y1: float, x2: float, y2: float) -> float:
         The distance, in the same units as the points.
 
     Example:
-        d = f.distance(x, y, f.mouse_x, f.mouse_y)
+        import funground as f
+
+        print(f.distance(0, 0, 30, 40))    # 50.0
 
     See also: mag, constrain
     """
@@ -3651,12 +4466,15 @@ def mark(path: PathBuilder | str | None = None, *, fill: Color | None = NOT_GIVE
         FileNotFoundError: the SVG file is not there.
 
     Example:
-        leaf = f.mark(f.path().ellipse(0, 0, 40, 16), fill="olive", stroke=None)
-        badge = f.mark("badge.svg")
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
         with f.mark() as flower:
             f.fill("gold")
-            f.circle(0, 0, 24)
-        flower.place(100, 100)
+            f.circle(0, 0, 48)
+        flower.place(100, 150)
+        flower.place(260, 150, scale=1.5)
 
     Blocks:
         plain: Make a drawing you can keep and place again and again.
@@ -3706,11 +4524,16 @@ def variations(fn: Callable[..., Any], *, columns: int | None = None, **values: 
         ValueError: there is no parameter, more than two, a list is empty, columns is 0 or less or given with two parameters, or the cells do not fit in the canvas.
 
     Example:
-        def study(gap):
-            for i in range(12):
-                f.circle(f.ground.content.left + i * gap, f.ground.content.cy, 20)
+        import funground as f
 
-        f.variations(study, gap=[10, 20, 35, 60])
+        f.size(400, 300)
+
+        def study(gap):
+            f.background("white")
+            for i in range(6):
+                f.circle(60 + i * gap, 150, 20)
+
+        f.variations(study, gap=[10, 20, 35, 60])    # one picture for each gap
 
     See also: keep, mark, random_seed
     """
@@ -3739,8 +4562,12 @@ def keep(note: str = "", *, pdf: bool = False, **settings: Any) -> str:
         TypeError: the note is not text.
 
     Example:
-        f.keep("gap 35 reads as a rhythm", gap=35)
-        f.keep("for printing", pdf=True)
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.circle(200, 150, 100)
+        f.keep("a plain circle", size=100)    # notes what you tried
 
     See also: variations, save, random_seed
     """

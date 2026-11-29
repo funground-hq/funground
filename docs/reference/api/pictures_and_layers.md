@@ -21,10 +21,14 @@ It starts transparent. It has the same drawing commands as f (fill, circle, text
 **Returns.** A Picture, with width and height, the drawing commands, get(), set(), copy(), resize(w, h), mask(other), filter(), load_pixels(), pixels, update_pixels() and save(path).
 
 ```py
-g = f.create_graphics(200, 100)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+g = f.create_graphics(200, 100)    # a picture of its own
 g.fill("tomato")
 g.circle(100, 50, 80)
-f.image(g, 20, 20)
+f.image(g, 100, 100)
 ```
 
 See also: [`image`](images_and_svg.md#fn-image), [`layer`](#fn-layer), [`load_image`](images_and_svg.md#fn-load_image).
@@ -52,8 +56,14 @@ A layer is a see-through picture the size of the canvas. Use it with ``with``: e
 - `ValueError`: the name is empty.
 
 ```py
+import funground as f
+
+f.size(400, 300)
 with f.layer("sky"):
     f.background("skyblue")
+with f.layer("sun"):    # layers lie over the canvas, in the order they were made
+    f.fill("gold")
+    f.circle(200, 150, 100)
 ```
 
 See also: [`hide_layer`](#fn-hide_layer), [`show_layer`](#fn-show_layer), [`create_graphics`](#fn-create_graphics).

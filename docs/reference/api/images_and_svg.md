@@ -26,8 +26,12 @@ It is drawn as it is at this moment: later drawing on the picture does not chang
 - `ValueError`: only some of sx, sy, sw and sh were given, or sw or sh is not above 0.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")
 f.image(photo, 0, 0)
-f.image(photo, 0, 0, 200, 150, 40, 30, 100, 75)
+f.image(photo, 200, 150, 100, 75, 40, 30, 50, 40)    # a piece of it, drawn bigger or smaller
 ```
 
 See also: [`load_image`](#fn-load_image), [`create_graphics`](pictures_and_layers.md#fn-create_graphics), [`image_mode`](#fn-image_mode), [`tint`](fill_and_stroke.md#fn-tint).
@@ -52,7 +56,12 @@ The choice is saved by push() and brought back by pop().
 - `ValueError`: the mode is not one of those words.
 
 ```py
-f.image_mode("center")
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")
+f.image_mode("center")    # x and y now name the middle
+f.image(photo, 200, 150)
 ```
 
 See also: [`image`](#fn-image), [`rect_mode`](shapes.md#fn-rect_mode).
@@ -80,7 +89,10 @@ Draw it with image(). A relative path is looked for next to your sketch file fir
 - `ValueError`: the file is not an image.
 
 ```py
-photo = f.load_image("photo.jpg")
+import funground as f
+
+f.size(400, 300)
+photo = f.load_image("photo.jpg")    # a file next to your sketch
 f.image(photo, 0, 0)
 ```
 
@@ -109,7 +121,11 @@ It stays sharp at any size, and stays vector in a saved PDF or SVG. The size is 
 - `ValueError`: the file is not an SVG.
 
 ```py
-badge = f.load_svg("badge.svg")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+badge = f.load_svg("badge.svg")    # a file next to your sketch
 f.image(badge, 20, 20)
 ```
 
@@ -138,7 +154,11 @@ There is one path for each shape, in the file's own coordinates. Use them for bo
 - `ValueError`: the file is not an SVG.
 
 ```py
-shapes = f.svg_paths("badge.svg")
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+shapes = f.svg_paths("badge.svg")    # a file next to your sketch
 f.draw_path(shapes[0])
 ```
 

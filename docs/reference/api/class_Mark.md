@@ -23,6 +23,10 @@ When the block ends, the transform, style and clip are exactly as before it, eve
 raised an error. Inside the block you cannot open a layer, make controls, save files or read pixels.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 with f.mark() as flower:
     for a in range(0, 360, 60):
         with f.saved_state():
@@ -31,8 +35,8 @@ with f.mark() as flower:
             f.ellipse(0, -30, 18, 40)
     f.fill("gold")
     f.circle(0, 0, 24)
-flower.place(150, 200)
-flower.place(400, 200, scale=0.5, rotate=15, opacity=0.6)
+flower.place(100, 150)
+flower.place(280, 150, scale=0.5, rotate=15, opacity=0.6)
 ```
 
 <a id="cls-Mark-bounds"></a>
@@ -55,7 +59,13 @@ and y are often negative.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
-x, y, w, h = flower.bounds()
+import funground as f
+
+f.size(400, 300)
+with f.mark() as flower:
+    f.circle(0, 0, 48)
+x, y, w, h = flower.bounds()    # the box round the mark
+print(x, y, w, h)
 ```
 
 See also: [`width`](#cls-Mark-width), [`height`](#cls-Mark-height), [`is_empty`](#cls-Mark-is_empty), [`place`](#cls-Mark-place).
@@ -74,7 +84,13 @@ The height of the area the mark covers, from bounds(); 0 for an empty mark.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
-f.size(400, int(flower.height) + 20)
+import funground as f
+
+with f.mark() as flower:
+    f.circle(0, 0, 48)
+f.size(400, int(flower.height) + 20)    # a canvas just tall enough
+f.background("white")
+flower.place(200, f.height / 2)
 ```
 
 See also: [`width`](#cls-Mark-width), [`bounds`](#cls-Mark-bounds).
@@ -95,6 +111,12 @@ Whether the mark paints nothing.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.mark() as flower:
+    f.circle(0, 0, 48)
 if not flower.is_empty:
     flower.place(100, 100)
 ```
@@ -150,11 +172,18 @@ style="own" (the default) draws every part with the style it was recorded with. 
 - `TypeError`: a number is not a number.
 
 ```py
-flower.place(150, 200)
-flower.place(400, 200, scale=0.5, rotate=15, opacity=0.6)
-flower.place(200, 150, anchor="center", width=80)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.mark() as flower:
+    f.fill("gold")
+    f.circle(0, 0, 48)
+flower.place(80, 80)
+flower.place(280, 80, scale=0.5, rotate=15, opacity=0.6)
+flower.place(80, 200, anchor="center", width=80)
 f.fill("black")
-flower.place(300, 200, style="current")
+flower.place(280, 200, style="current")    # drawn in the colour now set
 ```
 
 See also: [`mark`](marks.md#fn-mark), [`bounds`](#cls-Mark-bounds), [`saved_state`](transforms_and_the_state_stack.md#fn-saved_state).
@@ -173,7 +202,15 @@ The width of the area the mark covers, from bounds(); 0 for an empty mark.
 - `RuntimeError`: the mark is unfinished.
 
 ```py
-gap = flower.width + 10
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+with f.mark() as flower:
+    f.circle(0, 0, 48)
+gap = flower.width + 10    # space the marks out by their width
+for i in range(3):
+    flower.place(60 + i * gap, 150)
 ```
 
 See also: [`height`](#cls-Mark-height), [`bounds`](#cls-Mark-bounds).

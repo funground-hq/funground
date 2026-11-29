@@ -21,7 +21,13 @@ class CONSTANTS(metaclass=_NamespaceMeta):
     ``list(f.CONSTANTS.BLEND)``. A group holds the words its functions accept.
 
     Example:
+        import funground as f
+
+        f.size(400, 300)
+        f.background("white")
+        f.fill("black")
         f.text_align(f.CONSTANTS.ALIGN.CENTER)
+        f.text("Middle", 200, 150)
         f.blend_mode(f.CONSTANTS.BLEND.MULTIPLY)
 
     See also: text_align, blend_mode, rect_mode, COLORS

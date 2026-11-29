@@ -17,7 +17,12 @@ Chain its methods, each of which returns the builder: move_to(x, y), line_to(x, 
 **Returns.** A path builder. It also has union(), intersection(), difference(), xor(), expand_stroke(), bounds(), contains(), translate(), scale(), rotate() and copy().
 
 ```py
-tri = f.path().move_to(0, 0).line_to(40, 0).line_to(20, -30).close()
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+tri = f.path().move_to(0, 0).line_to(120, 0).line_to(60, -90).close()
+f.translate(140, 200)
 f.draw_path(tri)
 ```
 
@@ -39,7 +44,11 @@ It is filled (if it is closed) and then stroked, with the current style and tran
 | `path` | the path to draw. |
 
 ```py
-f.draw_path(f.path().circle(50, 50, 40))
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+f.draw_path(f.path().circle(200, 150, 160))
 ```
 
 See also: [`path`](#fn-path), [`clip`](#fn-clip), [`text_path`](text_and_fonts.md#fn-text_path).
@@ -60,9 +69,14 @@ The path is treated as closed and follows the current transform. The clip lasts 
 | `path` | a path made with path() or text_path(). |
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 with f.saved_state():
-    f.clip(f.path().circle(100, 100, 80))
-    f.background("gold")
+    f.clip(f.path().circle(200, 150, 200))    # draw only inside the circle
+    f.fill("gold")
+    f.rect(0, 0, f.width, f.height)
 ```
 
 See also: [`no_clip`](#fn-no_clip), [`path`](#fn-path), [`saved_state`](transforms_and_the_state_stack.md#fn-saved_state).

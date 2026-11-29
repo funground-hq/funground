@@ -14,11 +14,15 @@ f.grid() and area.grid() make one. A grid works like a list of its cells, row by
 A grid never changes. Columns, rows and cells are all counted from 0.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(4, 3, gutter=10)
 for cell in g:
     f.circle(cell.cx, cell.cy, cell.width * 0.6)
-banner = g.span(0, 0, cols=4)
-g.show()
+banner = g.span(0, 0, cols=4)    # the whole top row
+f.rect(banner.left, banner.top, banner.width, banner.height)
 ```
 
 <a id="cls-Grid-area"></a>
@@ -54,7 +58,11 @@ Both count from 0, so g.cell(0, 0) is the top-left cell. It is the same cell as 
 - `IndexError`: there is no such column or row. The message says which ones there are.
 
 ```py
-corner = f.grid(3, 3).cell(2, 0)
+import funground as f
+
+f.size(400, 300)
+f.background("white")
+corner = f.grid(3, 3).cell(2, 0)    # column 2, row 0
 f.rect(corner.left, corner.top, corner.width, corner.height)
 ```
 
@@ -128,9 +136,13 @@ The lines are 1 unit wide and follow the current transform. show() does not chan
 - `RuntimeError`: it is used inside a ``with f.mark()`` block without in_files=True, or before f.size().
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(4, 3, gutter=10)
-g.show()
-g.show(color="red", in_files=True)
+g.show()    # draws the guide lines
+g.show(color="red", in_files=True)    # in red, and saved with the file
 ```
 
 See also: [`cell`](#cls-Grid-cell), [`span`](#cls-Grid-span).
@@ -162,8 +174,12 @@ The area starts at the cell (col, row) and is cols cells wide and rows cells hig
 - `IndexError`: the cells it would cover are not all in the grid. The message says which ones there are.
 
 ```py
+import funground as f
+
+f.size(400, 300)
+f.background("white")
 g = f.grid(4, 3, gutter=10)
-title = g.span(0, 0, cols=4)
+title = g.span(0, 0, cols=4)    # four cells wide
 f.rect(title.left, title.top, title.width, title.height)
 ```
 
