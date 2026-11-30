@@ -15,6 +15,12 @@ Models are a library, and it is a **separate install**. Run this once, in a term
 python -m pip install funground-ml
 ```
 
+funground-ml is not on PyPI yet: it comes with 0.2.0. Until then, install it from GitHub:
+
+```sh
+python -m pip install "funground-ml @ git+https://github.com/funground-hq/funground@v0.2.0rc1#subdirectory=ml"
+```
+
 Then one line brings it in, and every call says `ml.`
 
 ```py

@@ -7,8 +7,7 @@ in the spirit of [Processing](https://processing.org), [p5.js](https://p5js.org)
 [DrawBot](https://www.drawbot.com). You write a short Python file, run it, and a window opens with
 your picture in it.
 
-> **Status: pre-release.** The first release, 0.1, will be published on PyPI as `funground`.
-> Until then, install from this repository (below). Names may still change before 0.1.
+> **Status:** 0.1.0 is on PyPI. 0.2 is being prepared: its release candidate, 0.2.0rc2, comes to PyPI first (see Install).
 
 **Documentation:** start at the [documentation front door](https://github.com/funground-hq/funground/blob/v0.2.0rc1/docs/README.md).
 
@@ -31,9 +30,10 @@ f.run()
 
 ## Install
 
-You need Python 3.11 or newer. funground 0.2.0rc1 is a **release candidate**: its
+You need Python 3.11 or newer. `python -m pip install funground` installs 0.1.0. funground 0.2 is a **release candidate** that is
+still being prepared; its
 [release notes](https://github.com/funground-hq/funground/blob/v0.2.0rc1/docs/releases/0.2.0rc1.md) list what has not
-yet been tried by hand. `--pre` asks pip for it; without it, pip installs 0.1.0.
+yet been tried by hand. Once 0.2.0rc2 is on PyPI, `--pre` asks pip for it:
 
 ```
 python -m pip install --pre funground
