@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 218,
+   "rank": 226,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 213,
+   "rank": 220,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 206,
+   "rank": 214,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 176,
+   "rank": 177,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 151,
+   "rank": 155,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -110,6 +110,34 @@
     "begin",
     "loop"
    ]
+  },
+  {
+   "name": "circle",
+   "kind": "function",
+   "signature": "circle(x, y, diameter)",
+   "detail": "(x: float, y: float, diameter: float) -> None",
+   "summary": "Draw a circle.",
+   "url": "reference/api/shapes.md#fn-circle",
+   "star": true,
+   "section": "Shapes",
+   "rank": 152,
+   "also": [
+    "round",
+    "ball",
+    "dot",
+    "oval"
+   ],
+   "kinds": {
+    "x": {
+     "kind": "pixels"
+    },
+    "y": {
+     "kind": "pixels"
+    },
+    "diameter": {
+     "kind": "pixels"
+    }
+   }
   },
   {
    "name": "text",
@@ -138,34 +166,6 @@
     },
     "color": {
      "kind": "colour"
-    }
-   }
-  },
-  {
-   "name": "circle",
-   "kind": "function",
-   "signature": "circle(x, y, diameter)",
-   "detail": "(x: float, y: float, diameter: float) -> None",
-   "summary": "Draw a circle.",
-   "url": "reference/api/shapes.md#fn-circle",
-   "star": true,
-   "section": "Shapes",
-   "rank": 144,
-   "also": [
-    "round",
-    "ball",
-    "dot",
-    "oval"
-   ],
-   "kinds": {
-    "x": {
-     "kind": "pixels"
-    },
-    "y": {
-     "kind": "pixels"
-    },
-    "diameter": {
-     "kind": "pixels"
     }
    }
   },
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 115,
+   "rank": 116,
    "also": [
     "rectangle",
     "box",
@@ -336,7 +336,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-show",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 67,
+   "rank": 71,
    "plain": "Open a window to see what you drew.",
    "also": [
     "open",
@@ -454,7 +454,7 @@
    "url": "reference/api/live_values.md#live-frame_count",
    "star": true,
    "section": "Live values",
-   "rank": 38,
+   "rank": 39,
    "also": [
     "frames",
     "counter",
@@ -658,7 +658,7 @@
    "url": "reference/api/shapes.md#fn-ellipse",
    "star": true,
    "section": "Shapes",
-   "rank": 23,
+   "rank": 24,
    "also": [
     "oval",
     "egg",
@@ -717,6 +717,40 @@
    ]
   },
   {
+   "name": "mouse_x",
+   "kind": "value",
+   "signature": "mouse_x",
+   "detail": "float",
+   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
+   "url": "reference/api/live_values.md#live-mouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 21,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "across"
+   ]
+  },
+  {
+   "name": "mouse_y",
+   "kind": "value",
+   "signature": "mouse_y",
+   "detail": "float",
+   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
+   "url": "reference/api/live_values.md#live-mouse_y",
+   "star": true,
+   "section": "Live values",
+   "rank": 20,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "up and down"
+   ]
+  },
+  {
    "name": "path",
    "kind": "function",
    "signature": "path()",
@@ -754,23 +788,6 @@
    ]
   },
   {
-   "name": "mouse_x",
-   "kind": "value",
-   "signature": "mouse_x",
-   "detail": "float",
-   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
-   "url": "reference/api/live_values.md#live-mouse_x",
-   "star": true,
-   "section": "Live values",
-   "rank": 19,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "across"
-   ]
-  },
-  {
    "name": "random_seed",
    "kind": "function",
    "signature": "random_seed(seed=None)",
@@ -804,23 +821,6 @@
     "press",
     "control",
     "switch"
-   ]
-  },
-  {
-   "name": "mouse_y",
-   "kind": "value",
-   "signature": "mouse_y",
-   "detail": "float",
-   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
-   "url": "reference/api/live_values.md#live-mouse_y",
-   "star": true,
-   "section": "Live values",
-   "rank": 18,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "up and down"
    ]
   },
   {

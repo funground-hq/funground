@@ -1,0 +1,38 @@
+# Lesson 4: Shapes
+
+*Drawing · 10 minutes*
+
+**You will make** a rectangle, a circle and an oval.
+
+**Open it:** [the sketch, `04_shapes.py`](../../../examples/lessons/code/04_shapes.py)
+
+## Change it
+
+Press Run after each change.
+
+1. On the `f.rect` line, change `40` to `200`. Which way did the rectangle move?
+2. Make the circle's `100` bigger.
+3. Give the oval the same width and height. What shape do you get?
+
+## Why it works
+
+Each shape is a **call**: a name, then numbers in brackets. The first two numbers are the x and y you met in
+lesson 3. The others say how big the shape is.
+
+- `f.rect(40, 60, 160, 100)` draws a rectangle. `40, 60` is its top-left corner. `160, 100` is how wide and how
+  tall it is.
+- `f.circle(320, 110, 100)` draws a circle. `320, 110` is its middle. `100` is how wide it is.
+- `f.ellipse(520, 110, 160, 80)` draws an oval: its middle, then its width and its height.
+
+`f.fill("skyblue")` picks the colour for the shapes after it, until you pick another.
+
+## Your turn
+
+Draw a face: a big circle, two small circles for eyes, and a wide oval for a mouth.
+
+## Next
+
+**[Lesson 5: Mix your own colours →](05_colour.md)**
+
+Look it up: [Shapes in the guide](../../guide/03_shapes.md) · [The basic shapes, in the gallery](../../gallery/README.md#the-basic-shapes)
+{: .fg-lookup }
