@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 226,
+   "rank": 230,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 220,
+   "rank": 222,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 214,
+   "rank": 218,
    "also": [
     "paper",
     "wipe",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 155,
+   "rank": 158,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 152,
+   "rank": 155,
    "also": [
     "round",
     "ball",
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 116,
+   "rank": 117,
    "also": [
     "rectangle",
     "box",
@@ -336,7 +336,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-show",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 71,
+   "rank": 72,
    "plain": "Open a window to see what you drew.",
    "also": [
     "open",
@@ -725,7 +725,7 @@
    "url": "reference/api/live_values.md#live-mouse_x",
    "star": true,
    "section": "Live values",
-   "rank": 21,
+   "rank": 22,
    "also": [
     "mouse",
     "cursor",
@@ -742,7 +742,7 @@
    "url": "reference/api/live_values.md#live-mouse_y",
    "star": true,
    "section": "Live values",
-   "rank": 20,
+   "rank": 21,
    "also": [
     "mouse",
     "cursor",
@@ -1197,6 +1197,56 @@
    }
   },
   {
+   "name": "key_down",
+   "kind": "function",
+   "signature": "key_down(key)",
+   "detail": "(key: CONSTANTS.KEY | str | int) -> bool",
+   "summary": "Return whether a key is held down right now.",
+   "url": "reference/api/interaction_and_controls.md#fn-key_down",
+   "star": true,
+   "options": {
+    "key": [
+     {
+      "word": "left",
+      "meaning": "The left arrow key."
+     },
+     {
+      "word": "right",
+      "meaning": "The right arrow key."
+     },
+     {
+      "word": "up",
+      "meaning": "The up arrow key."
+     },
+     {
+      "word": "down",
+      "meaning": "The down arrow key."
+     },
+     {
+      "word": "space",
+      "meaning": "The space bar."
+     },
+     {
+      "word": "enter",
+      "meaning": "The Enter (Return) key."
+     },
+     {
+      "word": "escape",
+      "meaning": "The Esc key. On the desktop it also closes the sketch's window."
+     }
+    ]
+   },
+   "section": "Interaction and controls",
+   "rank": 8,
+   "plain": "Ask if a key is being held down right now.",
+   "also": [
+    "is key held",
+    "keyboard",
+    "pressed",
+    "hold"
+   ]
+  },
+  {
    "name": "lerp_color",
    "kind": "function",
    "signature": "lerp_color(c1, c2, amount)",
@@ -1321,56 +1371,6 @@
    ]
   },
   {
-   "name": "key_down",
-   "kind": "function",
-   "signature": "key_down(key)",
-   "detail": "(key: CONSTANTS.KEY | str | int) -> bool",
-   "summary": "Return whether a key is held down right now.",
-   "url": "reference/api/interaction_and_controls.md#fn-key_down",
-   "star": true,
-   "options": {
-    "key": [
-     {
-      "word": "left",
-      "meaning": "The left arrow key."
-     },
-     {
-      "word": "right",
-      "meaning": "The right arrow key."
-     },
-     {
-      "word": "up",
-      "meaning": "The up arrow key."
-     },
-     {
-      "word": "down",
-      "meaning": "The down arrow key."
-     },
-     {
-      "word": "space",
-      "meaning": "The space bar."
-     },
-     {
-      "word": "enter",
-      "meaning": "The Enter (Return) key."
-     },
-     {
-      "word": "escape",
-      "meaning": "The Esc key. On the desktop it also closes the sketch's window."
-     }
-    ]
-   },
-   "section": "Interaction and controls",
-   "rank": 7,
-   "plain": "Ask if a key is being held down right now.",
-   "also": [
-    "is key held",
-    "keyboard",
-    "pressed",
-    "hold"
-   ]
-  },
-  {
    "name": "mark",
    "kind": "function",
    "signature": "mark(path=None, fill=<not given>, stroke=<not given>, stroke_width=None)",
@@ -1422,6 +1422,17 @@
      "kind": "angle"
     }
    }
+  },
+  {
+   "name": "is_mouse_pressed",
+   "kind": "value",
+   "signature": "is_mouse_pressed",
+   "detail": "bool",
+   "summary": "Whether a mouse button is held down now.",
+   "url": "reference/api/live_values.md#live-is_mouse_pressed",
+   "star": true,
+   "section": "Live values",
+   "rank": 6
   },
   {
    "name": "layer",
@@ -1484,17 +1495,6 @@
     "wipe",
     "nothing"
    ]
-  },
-  {
-   "name": "is_mouse_pressed",
-   "kind": "value",
-   "signature": "is_mouse_pressed",
-   "detail": "bool",
-   "summary": "Whether a mouse button is held down now.",
-   "url": "reference/api/live_values.md#live-is_mouse_pressed",
-   "star": true,
-   "section": "Live values",
-   "rank": 5
   },
   {
    "name": "text_to_points",
