@@ -3,8 +3,8 @@
 Teach the computer three things with your camera, then let it guess. Hold up a thumb inside the gold box and hold down the 1
 key: each moment you hold the key, what is in the box is kept as one example of "thumbs up". Do the same with 2 for "thumbs
 down" and 0 for "nothing" (the box with no hand in it). Then put a hand in the box and watch the guess on the right. With no
-camera it shows two photos in turn, and the keys teach the photo on the screen. It needs the models library, which is a
-separate install: funground-ml.
+camera it shows two photos in turn (the cricketer's photo is by Sampath s, CC BY-SA 3.0), and the keys teach the photo on
+the screen. It needs the models library, which is a separate install: funground-ml.
 
 How it works:
 - The model looks at the whole picture it is given. A whole camera picture is mostly you and the room, so the sketch cuts out
@@ -36,9 +36,9 @@ KEYS = {"1": "thumbs up", "2": "thumbs down", "0": "nothing"}
 BAR_WIDTH = 260
 BOX = 160                                                    # the focus box: the part of the camera that is taught and guessed
 counts = {name: 0 for name in KEYS.values()}
-photos = [f.load_image("data/gandhi_london_rain.jpg"), f.load_image("data/standing_woman_640.jpg")]   # when there is no camera
+photos = [f.load_image("data/kumar_sangakkara_640.jpg"), f.load_image("data/standing_woman_640.jpg")]   # when there is no camera
 for photo in photos:
-    photo.resize(300, 420)
+    photo.resize(0, 420)                                     # 420 tall, as wide as its shape needs
 cam = None
 focus = None
 
