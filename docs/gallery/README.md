@@ -2784,7 +2784,7 @@ A photograph with a green stick figure on it, and the same stick figure alone be
 
 **How it works**
 
-- The sketch tries my_photo.jpg, my_photo.png, my_photo.jpeg and my_photo.svg in turn. A photo opens with f.load_image(); a drawing made in a vector app (.svg) opens with f.load_svg(), and the model looks at it as it is drawn. When there is no file of those names, it opens the cricket photograph instead.
+- The sketch tries my_photo.jpg, my_photo.png, my_photo.jpeg and my_photo.svg in turn. A photo opens with f.load_image(); a drawing made in a vector app (.svg) opens with f.load_svg(), and the model looks at it as it is drawn. When there is no file of those names, it opens PHOTO instead: the cricket photograph.
 - ml.pose(photo) looks for a body in a picture. It gives a body with 33 named points, or None if no one is there. The first run downloads the pose model (once) into a models folder beside the sketch.
 - draw() asks for the body until it has one (in Play the answer comes a few frames later, while the model starts). Then draw_figure() draws the figure once, on a see-through picture the size of the photo (f.create_graphics). Each point is in the photo's own pixels, so the figure lines up with the body.
 - BONES is a list of pairs of names. The loop looks each name up in body.points and draws a line between the two points. A bone is bright when the model is sure of both ends (body.scores says how sure it is of each point, from 0 to 1) and faint when one end is a guess: in the cricket photograph the whole body can be seen, so every bone is bright, but in a photo with an arm hidden behind the body, that arm is faint. Tick All 33 points and draw_figure() draws again with MORE_BONES too (the face, the hands and the feet) and a dot on every point the model gives.
@@ -2793,7 +2793,7 @@ A photograph with a green stick figure on it, and the same stick figure alone be
 
 **Make it yours**
 
-- Use your own photo. In Play: open My files, press Add file and choose a photo of one whole person, then press Rename beside it and call it my_photo (the .jpg or .png ending stays). On your computer: put the photo beside this sketch and call it my_photo.jpg or my_photo.png. Run the sketch again. A drawing works too: draw a whole person in a vector app and save it as my_photo.svg (in Play, add it the same way). The model does best when the person faces the camera and both legs can be seen; from the side, or with crossed legs, it can mix the legs up.
+- Try another photo: change PHOTO to "data/standing_woman_640.jpg". Then use your own photo. In Play: open My files, press Add file and choose a photo of one whole person, then press Rename beside it and call it my_photo (the .jpg or .png ending stays). On your computer: put the photo beside this sketch and call it my_photo.jpg or my_photo.png. Run the sketch again. A drawing works too: draw a whole person in a vector app and save it as my_photo.svg (in Play, add it the same way). The model does best when the person faces the camera and both legs can be seen; from the side, or with crossed legs, it can mix the legs up.
 - Tick All 33 points and look at the hands and feet. Then give them a colour of their own: draw MORE_BONES with another figure.stroke().
 - Change "lime" and the line's thickness to give the figure a new look.
 - Change SURE to 0.9 and more bones go faint; change it to 0 and every bone is bright.
