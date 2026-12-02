@@ -118,15 +118,21 @@ off, your name on the front, the kerf allowed for, and a save button that writes
 
 ## Before you cut
 
-- **Use the PDF.** It is the real size. An SVG has no unit on its size, so some programs read it 3/4 as big.
-- **Ask an adult** who knows the laser cutter. Many schools, libraries and makerspaces have one.
-- **Cut only what the cutter is meant for**: plywood, MDF, card or acrylic. Never cut PVC or vinyl. Burning them gives
-  off a poisonous gas.
+Read [Safety and responsibility](https://funground-hq.github.io/safety/) first. It says who should use a craft knife at
+what age, and why a beginner does not run a laser cutter.
+
+- **Let an expert cut it.** Your sketch makes the design. As a beginner, do not run a laser cutter yourself: send the
+  file to a laser-cutting service, or give it to someone who runs the machine, for example at a makerspace, a school
+  workshop or a library.
+- **Send the PDF.** It is the real size. An SVG has no unit on its size, so some programs read it 3/4 as big.
+- **Choose a material the cutter is meant for**: plywood, MDF, card or acrylic. Never PVC or vinyl. Burning them gives
+  off a poisonous gas. Tell the person who cuts it the material and its thickness.
 - **Measure your sheet** and set the thickness slider to it. A "3 mm" sheet is often 2.8 or 3.2.
-- **Test a corner first.** Cut two small panels, as in Stage 1. If they are loose, make `KERF` bigger; if they will not
-  go together, make it smaller.
+- **Test a corner first.** Ask for two small panels to be cut first, as in Stage 1. If they are loose, make `KERF`
+  bigger; if they will not go together, make it smaller.
 - **No laser cutter?** Print the PDF at actual size (not "fit to page") onto thick card, about 2 mm, set the thickness
-  to match, and cut along the red lines with a craft knife and a metal ruler.
+  to match, and cut along the red lines with a craft knife and a metal ruler. Who holds the knife depends on your age:
+  see [Safety and responsibility](https://funground-hq.github.io/safety/).
 
 ## Challenge cards
 
