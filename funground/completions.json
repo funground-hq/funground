@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 222,
+   "rank": 223,
    "also": [
     "color",
     "colour",
@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 155,
+   "rank": 156,
    "also": [
     "round",
     "ball",
@@ -681,6 +681,23 @@
    }
   },
   {
+   "name": "mouse_x",
+   "kind": "value",
+   "signature": "mouse_x",
+   "detail": "float",
+   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
+   "url": "reference/api/live_values.md#live-mouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 23,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "across"
+   ]
+  },
+  {
    "name": "pop",
    "kind": "function",
    "signature": "pop()",
@@ -717,23 +734,6 @@
    ]
   },
   {
-   "name": "mouse_x",
-   "kind": "value",
-   "signature": "mouse_x",
-   "detail": "float",
-   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
-   "url": "reference/api/live_values.md#live-mouse_x",
-   "star": true,
-   "section": "Live values",
-   "rank": 22,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "across"
-   ]
-  },
-  {
    "name": "mouse_y",
    "kind": "value",
    "signature": "mouse_y",
@@ -742,7 +742,7 @@
    "url": "reference/api/live_values.md#live-mouse_y",
    "star": true,
    "section": "Live values",
-   "rank": 21,
+   "rank": 22,
    "also": [
     "mouse",
     "cursor",
@@ -1371,6 +1371,23 @@
    ]
   },
   {
+   "name": "is_mouse_pressed",
+   "kind": "value",
+   "signature": "is_mouse_pressed",
+   "detail": "bool",
+   "summary": "Whether a mouse button is held down now.",
+   "url": "reference/api/live_values.md#live-is_mouse_pressed",
+   "star": true,
+   "section": "Live values",
+   "rank": 7,
+   "also": [
+    "mouse",
+    "click",
+    "button",
+    "held down"
+   ]
+  },
+  {
    "name": "mark",
    "kind": "function",
    "signature": "mark(path=None, fill=<not given>, stroke=<not given>, stroke_width=None)",
@@ -1422,17 +1439,6 @@
      "kind": "angle"
     }
    }
-  },
-  {
-   "name": "is_mouse_pressed",
-   "kind": "value",
-   "signature": "is_mouse_pressed",
-   "detail": "bool",
-   "summary": "Whether a mouse button is held down now.",
-   "url": "reference/api/live_values.md#live-is_mouse_pressed",
-   "star": true,
-   "section": "Live values",
-   "rank": 6
   },
   {
    "name": "layer",

@@ -27,6 +27,6 @@ Each lesson is about one of three things:
 | 12 | [Your own function](code/12_your_own_function.md) | Python | `def`: a command of your own, with parameters | 15 |
 | 13 | [The mouse](code/13_the_mouse.md) | Python | `f.mouse_x`, `f.mouse_y` and `f.is_mouse_pressed` | 10 |
 | 14 | [Keys](code/14_keys.md) | Python | `f.key_down()`: is a key held? | 15 |
-| 15 | [Make your own](code/15_make_your_own.md) | Python | A sketch of your own, from the lines every sketch needs | 20 |
+| 15 | [Put it all together](code/15_put_it_together.md) | Python | Nothing new: a night sky from functions, `if`, `for` and the mouse | 20 |
 
 More lessons are coming: lists of things, and words on the canvas.

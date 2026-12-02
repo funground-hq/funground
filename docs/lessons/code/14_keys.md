@@ -61,7 +61,7 @@ Then stop the ball at the edges, with two `if`s as in lesson 10: if `x` is more 
 
 ## Next
 
-**[Lesson 15: Make your own →](15_make_your_own.md)**
+**[Lesson 15: Put it all together →](15_put_it_together.md)**
 
 Look it up: [Interaction in the guide](../../guide/10_interaction.md) · [Move with the keyboard, in the gallery](../../gallery/README.md#move-with-the-keyboard)
 {: .fg-lookup }
