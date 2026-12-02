@@ -11,8 +11,11 @@
 Press Run after each change.
 
 1. On the `f.rect` line, change `40` to `200`. Which way did the rectangle move?
+   <!-- step change anchor="f.rect(" old="40" praise="The rectangle moved." -->
 2. Make the circle's `100` bigger.
+   <!-- step change anchor="f.circle(" old="100" praise="The circle is a new size." -->
 3. Give the oval the same width and height. What shape do you get?
+   <!-- step change anchor="f.ellipse(" old="160, 80" praise="The oval changed shape." -->
 
 ## Why it works
 

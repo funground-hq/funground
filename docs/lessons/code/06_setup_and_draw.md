@@ -11,9 +11,12 @@
 Press Run after each change.
 
 1. Change `"gold"` to another colour and move the mouse over the picture.
+   <!-- step change anchor="f.fill(" old='"gold"' praise="The circle has a new colour." -->
 2. Move the line `f.background("navy")` from `draw()` into `setup()`, under `f.size(640, 400)`. Keep its four
    spaces at the start. Now move the mouse. What do you see?
+   <!-- step edit praise="Nothing paints over the old circles now, so they leave a trail." -->
 3. Put it back. Then delete the last line, `f.run()`, and press Run. What happens? Put it back.
+   <!-- step edit praise="Without f.run(), the sketch never starts." -->
 
 ## Why it works
 

@@ -11,8 +11,11 @@
 Press Run after each change, and move the mouse from left to right.
 
 1. Change `320` to `100`. Where does the colour change now?
+   <!-- step change anchor="if " old="320" praise="The colour changes in a new place." -->
 2. Change `<` to `>`. What happened to the colours?
+   <!-- step change anchor="if " old="<" praise="The question is the other way round now." -->
 3. Change `f.mouse_x` on the `if` line to `f.mouse_y`, and `320` to `200`. Now move the mouse up and down.
+   <!-- step edit praise="Now the question is about up and down." -->
 
 ## Why it works
 

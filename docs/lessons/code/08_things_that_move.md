@@ -11,8 +11,11 @@
 Press Run after each change.
 
 1. Change `3` to `10`. Then try `1`.
+   <!-- step change anchor="frame_count" old="3" praise="The ball has a new speed." -->
 2. Change `200` to `100`. Where does the ball roll now?
+   <!-- step change anchor="f.circle(" old="200" praise="The ball rolls along a new line." -->
 3. Swap the two: write `f.circle(200, x, 60)`. Which way does it go?
+   <!-- step edit praise="Now x says how far down, so the ball falls." -->
 
 ## Why it works
 

@@ -11,8 +11,11 @@
 Press Run after each change. Read the message, then fix it before the next one.
 
 1. Delete the four spaces before `f.size(640, 400)`, so the line starts at the left edge.
+   <!-- step error error="IndentationError" praise="That is an IndentationError. Read its last line." -->
 2. Put the spaces back. Now change `f.circle` to `f.circel`.
+   <!-- step error error="AttributeError" praise="That is an AttributeError, and Python guessed what you meant." -->
 3. Put it back. Now change `"gold"` to `"goldd"`.
+   <!-- step error error="ValueError" praise="That is a ValueError: funground does not know that colour." -->
 
 ## Why it works
 

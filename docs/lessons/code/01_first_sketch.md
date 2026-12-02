@@ -11,8 +11,11 @@
 Press Run after each change.
 
 1. Find `"navy"` and change it to another colour, such as `"plum"`.
+   <!-- step change anchor="f.background(" old='"navy"' praise="The background changed." -->
 2. Find `"tomato"` and change it to `"gold"`, or to a colour you like.
+   <!-- step change anchor="f.fill(" old='"tomato"' praise="The circle has a new colour." -->
 3. Find `80` and change it to a bigger or a smaller number.
+   <!-- step change anchor="f.circle(" old="80" praise="The circle is a new size." -->
 
 ## Why it works
 

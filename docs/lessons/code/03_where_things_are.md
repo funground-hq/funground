@@ -11,8 +11,11 @@
 Press Run after each change.
 
 1. The blue dot is at `600, 50`, near the top right. Change it to `40, 360`. Where did it go?
+   <!-- step change anchor="f.circle(" nth="4" old="600, 50" praise="The blue dot moved." -->
 2. Change `f.size(640, 400)` to `f.size(400, 400)`. What happened to the picture, and to the dot at `640, 400`?
+   <!-- step change anchor="f.size(" old="640, 400" praise="The canvas changed size." -->
 3. Put it back to `640, 400`. Then add a line `f.circle(640, 0, 40)`. Which corner is that?
+   <!-- step edit praise="A new dot. Which corner is it in?" -->
 
 ## Why it works
 
