@@ -1,5 +1,7 @@
 # Lesson 6: A sketch that keeps drawing
 
+*Python · 10 minutes*
+
 **You will make** a circle that follows your mouse, as in lesson 1, and find out why it can.
 
 **Open it:** [the sketch, `06_setup_and_draw.py`](../../../examples/lessons/code/06_setup_and_draw.py)
@@ -35,7 +37,7 @@ the mouse.
 
 ## Next
 
-**[Lesson 7: Things that move →](07_things_that_move.md)**
+**[Lesson 7: When something goes wrong →](07_errors.md)**
 
 Look it up: [The sketch in the guide](../../guide/02_the_sketch.md) · [setup() once, draw() every frame, in the gallery](../../gallery/README.md#setup-once-draw-every-frame)
 {: .fg-lookup }

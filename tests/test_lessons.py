@@ -54,3 +54,9 @@ def test_lesson_links_resolve():
             if not (page.parent / target.split("#", 1)[0]).resolve().exists():
                 broken.append(f"{page.relative_to(ROOT)}: {target}")
     assert not broken, "\n".join(broken)
+
+
+@pytest.mark.parametrize("page", sorted((LESSONS / "code").glob("[0-9][0-9]_*.md")), ids=lambda p: p.stem)
+def test_lesson_says_what_it_is_about(page):
+    # Each lesson names its strand, Play, Drawing or Python, and its minutes, under the title (maintainer, 2 Dec 2026).
+    assert re.search(r"^\*(Play|Drawing|Python) · \d+ minutes\*$", page.read_text(encoding="utf-8"), re.M)

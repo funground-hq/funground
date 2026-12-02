@@ -1,5 +1,7 @@
 # Lesson 4: Shapes
 
+*Drawing · 10 minutes*
+
 **You will make** a rectangle, a circle and an oval.
 
 **Open it:** [the sketch, `04_shapes.py`](../../../examples/lessons/code/04_shapes.py)

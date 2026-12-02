@@ -1,8 +1,10 @@
-# Lesson 9: Remember a value
+# Lesson 10: Remember a value
+
+*Python · 15 minutes*
 
 **You will make** a ball that bounces from side to side, for ever.
 
-**Open it:** [the sketch, `09_remember.py`](../../../examples/lessons/code/09_remember.py)
+**Open it:** [the sketch, `10_remember.py`](../../../examples/lessons/code/10_remember.py)
 
 ## Change it
 
@@ -14,7 +16,7 @@ Press Run after each change.
 
 ## Why it works
 
-In lesson 7, `x` was worked out again from `f.frame_count` in every frame. Here the ball must **remember**
+In lesson 8, `x` was worked out again from `f.frame_count` in every frame. Here the ball must **remember**
 where it is and which way it is going, from one frame to the next.
 
 - `x = 60` and `speed = 5` are made at the top, outside `draw()`. So they are not forgotten when a frame ends.
@@ -22,7 +24,7 @@ where it is and which way it is going, from one frame to the next.
   `draw()` each frame.
 - `x = x + speed` takes the old `x`, adds the speed, and keeps the answer as the new `x`. So the ball moves 5
   pixels each frame.
-- The two `if`s from lesson 8 turn it round. Near the right edge the speed becomes `-5`, so `x` gets smaller each
+- The two `if`s from lesson 9 turn it round. Near the right edge the speed becomes `-5`, so `x` gets smaller each
   frame and the ball goes left. Near the left edge the speed becomes `5` again.
 
 ## Your turn
@@ -32,7 +34,7 @@ top and the bottom.
 
 ## Next
 
-**[Lesson 10: Repeat with for →](10_repeat.md)**
+**[Lesson 11: Repeat with for →](11_repeat.md)**
 
 Look it up: [Animation and time in the guide](../../guide/07_animation_and_time.md) · [Bounce, in the gallery](../../gallery/README.md#bounce)
 {: .fg-lookup }

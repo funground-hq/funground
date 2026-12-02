@@ -1,8 +1,10 @@
-# Lesson 8: Choose with if
+# Lesson 9: Choose with if
+
+*Python · 10 minutes*
 
 **You will make** a circle that follows your mouse and changes colour when it crosses the middle.
 
-**Open it:** [the sketch, `08_choose.py`](../../../examples/lessons/code/08_choose.py)
+**Open it:** [the sketch, `09_choose.py`](../../../examples/lessons/code/09_choose.py)
 
 ## Change it
 
@@ -32,7 +34,7 @@ Make the circle big on the left half and small on the right half. Hint: use a di
 
 ## Next
 
-**[Lesson 9: Remember a value →](09_remember.md)**
+**[Lesson 10: Remember a value →](10_remember.md)**
 
 Look it up: [Interaction in the guide](../../guide/10_interaction.md)
 {: .fg-lookup }

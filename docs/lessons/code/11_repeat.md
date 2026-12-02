@@ -1,8 +1,10 @@
-# Lesson 10: Repeat with for
+# Lesson 11: Repeat with for
+
+*Python · 10 minutes*
 
 **You will make** a row of eight circles from one line that draws a circle.
 
-**Open it:** [the sketch, `10_repeat.py`](../../../examples/lessons/code/10_repeat.py)
+**Open it:** [the sketch, `11_repeat.py`](../../../examples/lessons/code/11_repeat.py)
 
 ## Change it
 
@@ -27,7 +29,7 @@ Add a second loop under the first one that draws a second row of circles at y 30
 
 ## Next
 
-That is the end of the first ten lessons. More are coming: your own function, then the mouse and keys, and a
+That is the end of the first eleven lessons. More are coming: your own function, then the mouse and keys, and a
 sketch of your own from an empty file.
 
 Look it up: [Shapes in the guide](../../guide/03_shapes.md) · [Confetti, in the gallery](../../gallery/README.md#confetti)

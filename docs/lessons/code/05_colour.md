@@ -1,5 +1,7 @@
 # Lesson 5: Mix your own colours
 
+*Drawing · 10 minutes*
+
 **You will make** three circles that overlap. One has a colour name, one a colour you mix, and one you can see
 through.
 

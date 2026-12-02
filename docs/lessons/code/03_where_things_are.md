@@ -1,5 +1,7 @@
 # Lesson 3: Where things are
 
+*Drawing · 10 minutes*
+
 **You will make** dots at the corners and in the middle of the picture, and learn to put a dot anywhere.
 
 **Open it:** [the sketch, `03_where_things_are.py`](../../../examples/lessons/code/03_where_things_are.py)

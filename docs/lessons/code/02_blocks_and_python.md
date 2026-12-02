@@ -1,5 +1,7 @@
 # Lesson 2: Blocks and Python
 
+*Play · 10 minutes*
+
 **You will see** the same sketch as blocks and as Python, and change it both ways.
 
 **Open it:** open Play with the sketch from lesson 1.

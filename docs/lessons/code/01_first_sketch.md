@@ -1,5 +1,7 @@
 # Lesson 1: Your first sketch
 
+*Play · 5 minutes*
+
 **You will make** a circle that follows your mouse or your finger, in colours you choose.
 
 **Open it:** open Play. A sketch is waiting for you. Press **Run**, then move the mouse over the picture.
