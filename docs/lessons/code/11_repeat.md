@@ -32,8 +32,7 @@ Add a second loop under the first one that draws a second row of circles at y 30
 
 ## Next
 
-That is the end of the first eleven lessons. More are coming: your own function, then the mouse and keys, and a
-sketch of your own from an empty file.
+**[Lesson 12: Your own function →](12_your_own_function.md)**
 
 Look it up: [Shapes in the guide](../../guide/03_shapes.md) · [Confetti, in the gallery](../../gallery/README.md#confetti)
 {: .fg-lookup }

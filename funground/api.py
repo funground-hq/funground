@@ -153,6 +153,9 @@ LIVE_DOCS: dict[str, str] = {
             f.circle(200, 150, 160)
 
         f.run()
+
+    Blocks:
+        also: mouse, click, button, held down
     """,
     "mouse_button": """The last mouse button that was pressed or released.
 

@@ -70,7 +70,7 @@ def test_lesson_says_what_it_is_about(page):
 
 STEP = re.compile(r"<!-- step (\w+)((?: \w+=(?:\"[^\"]*\"|'[^']*'))*) -->")
 PAIR = re.compile(r"(\w+)=(?:\"([^\"]*)\"|'([^']*)')")
-KINDS = {"change": {"anchor", "old", "praise"}, "edit": {"praise"}, "error": {"error", "praise"}, "look": set()}
+KINDS = {"change": {"anchor", "old", "praise"}, "edit": {"praise"}, "error": {"error", "praise"}, "look": set(), "run": set()}
 OPTIONAL = {"nth"}
 CODE_PAGES = sorted((LESSONS / "code").glob("[0-9][0-9]_*.md"))
 
@@ -125,3 +125,16 @@ def test_change_steps_point_at_a_line_of_the_sketch_that_has_the_old_text(page):
         nth = int(values.get("nth", 1))
         assert len(matches) >= nth, f"no line number {nth} with {values['anchor']!r} in {sketch.name}"
         assert still_has(matches[nth - 1], values["old"]), f"{values['old']!r} is not on {matches[nth - 1]!r}"
+
+
+@pytest.mark.parametrize("page", CODE_PAGES, ids=lambda p: p.stem)
+def test_a_run_it_section_has_one_run_step_before_change_it(page):
+    # A lesson starts by running the sketch as it is (maintainer, 2 Dec 2026): "## Run it", with one hidden run step,
+    # comes before "## Change it". Lessons written before that have no "Run it" section yet.
+    text = page.read_text(encoding="utf-8")
+    if "\n## Run it\n" not in text:
+        pytest.skip("written before the Run it section")
+    run_it = text.split("\n## Run it\n", 1)[1].split("\n## ", 1)[0]
+    assert [kind for kind, _ in STEP.findall(run_it)] == ["run"]
+    assert text.index("\n## Run it\n") < text.index("\n## Change it\n")
+
