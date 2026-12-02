@@ -12,8 +12,11 @@ through.
 Press Run after each change.
 
 1. On the blue circle's colour line, change `0, 120, 255` to `0, 200, 0`. What colour is it now?
+   <!-- step change anchor="f.fill(" nth="2" old="0, 120, 255" praise="You mixed a new colour." -->
 2. Change it to `255, 255, 0`. Which two colours make yellow on a screen?
+   <!-- step edit praise="Red and green make yellow on a screen." -->
 3. On the last colour line, change `140` to `255`. Then try `40`.
+   <!-- step change anchor="f.fill(" nth="3" old="140" praise="The yellow circle is more or less see-through now." -->
 
 ## Why it works
 

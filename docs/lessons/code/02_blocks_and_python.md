@@ -9,9 +9,13 @@
 ## Change it
 
 1. Next to the file name there is a switch: **Code | Blocks**. Choose **Blocks**.
+   <!-- step look -->
 2. Find the block with `80` in it. Change it to `150`. Press Run.
+   <!-- step edit praise="The block changed, and so did the Python." -->
 3. Turn on **Python on blocks**. Each block now shows its line of Python under it.
+   <!-- step look -->
 4. Switch back to **Code**. Find the `150` you typed.
+   <!-- step look -->
 
 ## Why it works
 

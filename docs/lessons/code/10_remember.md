@@ -11,8 +11,11 @@
 Press Run after each change.
 
 1. Change `speed = 5` at the top to `speed = 12`. Then change the two `5`s at the bottom to `12` as well.
+   <!-- step change anchor="speed = " old="5" praise="The ball has a new speed." -->
 2. Change `x = 60` to `x = 300`. Where does the ball start?
+   <!-- step change anchor="x = " old="60" praise="The ball starts in a new place." -->
 3. Change `610` to `400`. Where does the ball turn round now?
+   <!-- step change anchor="if x >" old="610" praise="The ball turns round in a new place." -->
 
 ## Why it works
 

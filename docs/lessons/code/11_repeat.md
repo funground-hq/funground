@@ -11,8 +11,11 @@
 Press Run after each change.
 
 1. Change `8` to `4`. Then try `20`. Where did the extra circles go?
+   <!-- step change anchor="range(" old="8" praise="A new number of circles." -->
 2. Put back `8`, then change `75` to `40`.
+   <!-- step change anchor="i * " old="75" praise="The circles are a new distance apart." -->
 3. Change `200` to `100 + i * 30`. What shape does the row make now?
+   <!-- step change anchor="f.circle(" old="200" praise="Each circle is lower than the one before." -->
 
 ## Why it works
 
