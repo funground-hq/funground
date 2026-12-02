@@ -16,9 +16,9 @@ Press Run after each change.
 
 A **sketch** is a small program that draws. Each line asks for one thing. `f.background("navy")` paints the
 whole picture navy. `f.fill("tomato")` picks the colour for the next shape. `f.circle(...)` draws the circle.
+A colour can be a name in quotes, such as `"plum"`, `"gold"` or `"skyblue"`.
 
-The circle's first two numbers say where it is. Here they are `f.mouse_x` and `f.mouse_y`, which is where your
-mouse is. The last number, `80`, is how wide the circle is.
+You do not need to understand every line yet. The next lessons explain them one at a time.
 
 You changed a program three times. That is what coding is.
 
@@ -27,7 +27,9 @@ You changed a program three times. That is what coding is.
 Make the background a dark colour and the circle a bright one. Then make the circle so big it nearly fills the
 picture.
 
-## More
+## Next
 
-- Guide: [Getting started](../../guide/01_getting_started.md)
-- Next: [Lesson 2, Blocks and Python](02_blocks_and_python.md)
+**[Lesson 2: Blocks and Python →](02_blocks_and_python.md)**
+
+Look it up: [Getting started in the guide](../../guide/01_getting_started.md)
+{: .fg-lookup }

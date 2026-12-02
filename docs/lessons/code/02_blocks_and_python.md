@@ -22,7 +22,9 @@ Blocks are a good way to find what you can do. Python is quicker to type once yo
 
 In Blocks, change the circle's colour. Then switch to Code and change it again there.
 
-## More
+## Next
 
-- Guide: [The sketch](../../guide/02_the_sketch.md)
-- Next: [Lesson 3, Shapes](03_shapes.md)
+**[Lesson 3: Where things are →](03_where_things_are.md)**
+
+Look it up: [The sketch in the guide](../../guide/02_the_sketch.md)
+{: .fg-lookup }

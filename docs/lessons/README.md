@@ -1,8 +1,7 @@
 # Lessons
 
-Short lessons, one new idea each, to take in order. Each lesson is one page: you open a sketch, change it, and then
-read why it works. The [guide](../guide/README.md) is the place to look a topic up; each lesson links the chapter it
-comes from.
+Short lessons, one new idea each, to take in order. In each lesson you open a sketch, change it, and then read why
+it works. The [guide](../guide/README.md) is the place to look a topic up later.
 
 ## Learn to code
 
@@ -10,8 +9,10 @@ comes from.
 |---|---|---|---|
 | 1 | [Your first sketch](code/01_first_sketch.md) | Change a program and run it again | 5 |
 | 2 | [Blocks and Python](code/02_blocks_and_python.md) | One program, shown two ways | 10 |
-| 3 | [Shapes](code/03_shapes.md) | A shape is a call with numbers | 10 |
-| 4 | [Colour](code/04_colour.md) | Three ways to say a colour | 10 |
-| 5 | [Things that move](code/05_things_that_move.md) | `draw()` runs again and again | 10 |
+| 3 | [Where things are](code/03_where_things_are.md) | The canvas: x goes across, y goes down | 10 |
+| 4 | [Shapes](code/04_shapes.md) | A shape is a call with numbers | 10 |
+| 5 | [Mix your own colours](code/05_colour.md) | Red, green and blue numbers, and see-through | 10 |
+| 6 | [A sketch that keeps drawing](code/06_setup_and_draw.md) | `setup()`, `draw()` and `f.run()` | 10 |
+| 7 | [Things that move](code/07_things_that_move.md) | A number that grows each frame | 10 |
 
 More lessons are coming: remember a value, choose with `if`, repeat with `for`, and your own function.
