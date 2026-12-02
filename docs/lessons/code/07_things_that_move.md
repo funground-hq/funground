@@ -19,7 +19,7 @@ Press Run after each change.
 The line `x = f.frame_count * 3` makes a **variable** called `x`. A variable is a name for a number. Each frame,
 `x` is 3 more than the frame before, so the ball is drawn 3 pixels further to the right.
 
-The ball rolls off the edge and does not come back. In the next lesson it will bounce.
+The ball rolls off the edge and does not come back. In lesson 9 it will bounce.
 
 ## Your turn
 
@@ -27,7 +27,7 @@ Make a second ball that rolls lower down and faster.
 
 ## Next
 
-More lessons are coming: remember a value, choose with `if`, repeat with `for`, and your own function.
+**[Lesson 8: Choose with if →](08_choose.md)**
 
 Look it up: [Animation and time in the guide](../../guide/07_animation_and_time.md) · [Bounce, in the gallery](../../gallery/README.md#bounce)
 {: .fg-lookup }

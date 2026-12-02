@@ -14,5 +14,8 @@ it works. The [guide](../guide/README.md) is the place to look a topic up later.
 | 5 | [Mix your own colours](code/05_colour.md) | Red, green and blue numbers, and see-through | 10 |
 | 6 | [A sketch that keeps drawing](code/06_setup_and_draw.md) | `setup()`, `draw()` and `f.run()` | 10 |
 | 7 | [Things that move](code/07_things_that_move.md) | A number that grows each frame | 10 |
+| 8 | [Choose with if](code/08_choose.md) | `if` and `else` | 10 |
+| 9 | [Remember a value](code/09_remember.md) | A variable kept between frames, `global` | 15 |
+| 10 | [Repeat with for](code/10_repeat.md) | A `for` loop and `range` | 10 |
 
-More lessons are coming: remember a value, choose with `if`, repeat with `for`, and your own function.
+More lessons are coming: your own function, the mouse and keys, and a sketch of your own from an empty file.
