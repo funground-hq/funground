@@ -14,6 +14,12 @@ under the LGPL: they are dedicated to the public domain under **CC0 1.0**
 ([examples/LICENSE](examples/LICENSE)), so learners can reuse them freely. They are original to
 funground; see [docs/qa/Example_Provenance.md](docs/qa/Example_Provenance.md).
 
+One file the examples use is not CC0: the photograph `examples/gallery/models/data/kumar_sangakkara_640.jpg`, by Sampath s
+on Wikimedia Commons, is under **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>). Credit the author
+when you share it, and share a picture made from it under the same licence, as the gallery's pictures of
+`models/01_stick_figure.py` and `models/06_teach_by_example.py` are. Where it comes from:
+`examples/gallery/models/data/SOURCES.md`.
+
 ## Included in funground
 
 These are part of the funground package itself.

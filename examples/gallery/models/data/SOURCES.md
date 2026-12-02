@@ -14,21 +14,20 @@
 
 The photograph is used by `02_follow_your_finger.py` when there is no camera. A copy of it is also in `ml/tests/data/`, where the tests use it.
 
-## gandhi_london_rain.jpg
+## kumar_sangakkara_640.jpg
 
-- **What:** a photograph of Mahatma Gandhi walking in the rain after landing at Folkestone (UK), 12 September 1931, under
-  an umbrella held by someone beside him. One person is clearly the main subject, full length.
-- **Where from:** Wikimedia Commons, "File:Gandhi London rain.jpg"
-  <https://commons.wikimedia.org/wiki/File:Gandhi_London_rain.jpg>. Commons gives its source as
-  <http://rena.wao.com/gandhi/jpg/MG48.jpg>.
-- **Author:** unknown (Commons: `{{unknown|Author}}`).
-- **Date:** 12 September 1931.
-- **Licence tags (as on Commons):** `{{PD-UK-unknown}}` and `{{PD-1996}}`. Commons' `PD-1996` says the work was public domain
-  in its source country on the date the US restored foreign copyrights (1996), so it is public domain in the US as well.
-- **What was done to it:** nothing but a conversion from a greyscale JPEG to an RGB JPEG (quality 95). It is Commons' own
-  original size, 330 x 454, not scaled.
+- **What:** a full-length photograph of the Sri Lankan cricketer Kumar Sangakkara in a practice session, standing at the
+  crease with his bat, during the ICC World Twenty20 2009 (Sri Lanka v West Indies, second semi-final, 19 June 2009).
+- **Where from:** Wikimedia Commons, "File:Kumar Sangakkara.jpg"
+  <https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg>.
+- **Author:** Sampath s (<https://en.wikipedia.org/wiki/User:Sampath_s>), own work.
+- **Licence:** Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0),
+  <https://creativecommons.org/licenses/by-sa/3.0/>. Unlike the other files here it is **not** CC0: anyone who shares
+  it, or a picture made from it, must credit the author as above and share that picture under the same licence. The
+  gallery's pictures of `01_stick_figure.py` and `06_teach_by_example.py` show it, so they are under CC BY-SA 3.0 too.
+- **What was done to it:** Commons' original, 716 x 1219, scaled down to 376 x 640 and saved as a JPEG (quality 85, 52 KB).
 
-The photograph is used by `01_stick_figure.py`. A copy of it is also in `ml/tests/data/`, where the tests use it.
+The photograph is used by `01_stick_figure.py`, and by `06_teach_by_example.py` when there is no camera.
 
 ## hero.png and friend.png
 

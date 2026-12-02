@@ -4,7 +4,7 @@
   "op": "Image",
   "source": "graphics-1",
   "version": 0,
-  "width": 349.0,
+  "width": 282.0,
   "x": 0.0,
   "y": 0.0
  },
@@ -13,7 +13,7 @@
   "op": "Image",
   "source": "graphics-2",
   "version": 1,
-  "width": 349.0,
+  "width": 282.0,
   "x": 0.0,
   "y": 0.0
  },
@@ -31,8 +31,8 @@
    "stroke_width": 1,
    "text_size": 20
   },
-  "width": 349,
-  "x": 349,
+  "width": 282,
+  "x": 282,
   "y": 0
  },
  {
@@ -40,8 +40,8 @@
   "op": "Image",
   "source": "graphics-2",
   "version": 1,
-  "width": 349.0,
-  "x": 349.0,
+  "width": 282.0,
+  "x": 282.0,
   "y": 0.0
  }
 ]

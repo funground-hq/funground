@@ -163,8 +163,15 @@ funground and its examples bundle very little. Each file, and where it came from
 | `funground/data/sRGB.icc` | **Made by littleCMS.** `tools/make_srgb_profile.py` asks Pillow's `ImageCms.createProfile("sRGB")` (littleCMS, MIT licence) for the standard sRGB profile and saves its bytes. The profile says "No copyright, use freely". Every PDF carries it to say what its RGB colours mean. |
 | The pictures in `docs/gallery/images/` and `docs/reference/images/` | Pictures of the examples and reference sketches, saved by funground itself (`tools/make_gallery.py`, `tools/make_reference_images.py`). |
 | Sounds in the examples (chimes, drones, tunes) | Made on the spot by funground's own synthesiser. No recorded sound is bundled. |
+| `examples/gallery/models/data/kumar_sangakkara_640.jpg` | **A photograph from Wikimedia Commons:** Kumar Sangakkara at a practice session, 2009, by Sampath s ([File:Kumar Sangakkara.jpg](https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg)), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Scaled down; not CC0. The gallery pictures of `models/01_stick_figure.py` and `models/06_teach_by_example.py` show it, so they are CC BY-SA 3.0 too. |
+| `examples/gallery/models/data/standing_woman_640.jpg` (and its copy in `ml/tests/data/`) | **A photograph from Wikimedia Commons**, by The Heart Truth (US National Heart, Lung, and Blood Institute), 2009. Public domain, a work of the US federal government. |
+| `ml/tests/data/gandhi_london_rain.jpg` | **A photograph from Wikimedia Commons:** Gandhi at Folkestone, 1931, author unknown. Public domain. Used only by the tests. |
+| `examples/gallery/models/data/hero.png` and `friend.png` | **Made by funground.** `tools/make_puppet_drawings.py` draws them. CC0. |
 
-No photograph, recording or clip-art from another source is in the repository.
+| `ml/tests/data/whistle.wav` and `clapping.wav` | **Recordings from Wikimedia Commons**, by stilgar and by Starlite. Public domain. Used only by the tests. |
+
+These photographs and recordings are the only ones from another source; each is described in full in the `SOURCES.md`
+beside it. No clip-art from another source is in the repository.
 
 ## Ideas the examples build on
 
