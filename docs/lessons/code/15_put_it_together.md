@@ -67,9 +67,10 @@ Pick whichever you like:
 - **Make a sketch of your own, from an empty file.** Open [Play](https://funground-hq.github.io/play/), press
   **New sketch**, delete everything, and type the lines every sketch needs from memory. Then add your own ideas: a
   face that smiles while a button is down, or a car you drive along a road.
-- **Creative coding:** patterns, colour, motion and randomness, one lesson at a time.
-- **How machines learn:** teach a sketch to tell things apart.
-- **The gallery:** more than a hundred sketches to run, change and take apart.
+- **[Creative coding](https://funground-hq.github.io/learn/creative/):** patterns, colour, motion and randomness, one
+  lesson at a time.
+- **[How machines learn](https://funground-hq.github.io/learn/ml/):** teach a sketch to tell things apart.
+- **[The gallery](../../gallery/README.md):** more than a hundred sketches to run, change and take apart.
 
-Look it up: [The sketch, in the guide](../../guide/02_the_sketch.md) · [The gallery](../../gallery/README.md)
+Look it up: [The sketch, in the guide](../../guide/02_the_sketch.md)
 {: .fg-lookup }
