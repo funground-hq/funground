@@ -30,10 +30,10 @@ the models, with projects that use them (E-52).
 - **A box for a laser cutter** (S-263, E-40, D-169): gallery `projects-10` makes six faces with fingers that lock
   together, at true size in mm, with the kerf allowed for and your name engraved; guide project 14 explains it. Not yet
   cut on a real machine.
-- **Talk to a board** (S-404): guide project 12 and `examples/make/board/`. A sketch sends lines of text to an Arduino
-  Uno: a click turns on its light, and a wire, a push button and a pencil-line knob change the sketch. In Play on a
-  computer, or with pyserial. It takes the place of the cardboard puppet with servos, which was never run on real
-  hardware.
+- **Talk to a board** (S-404): four lessons with an Arduino Uno, in `docs/lessons/board/`, with pictures of the board
+  and of each wiring. A click switches the board's light; two wires, a push button and a pencil-line knob change the
+  sketch. In Play on a computer, or with pyserial. The cardboard puppet with servos (guide project 12), never run on
+  real hardware, leaves the guide.
 - **Controls in Play** (S-329): the panel of sliders and buttons shows below the canvas and answers taps, as on the
   desktop.
 - **The models' licences** (S-327): `THIRD_PARTY_LICENSES.md` lists the models funground-ml downloads, who made them,

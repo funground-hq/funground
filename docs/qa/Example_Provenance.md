@@ -277,9 +277,11 @@ against the corpus files in `C:\Projects\funground-corpora`: nothing flagged (cl
 
 ## Talk to a board — 3 December 2026
 
-`examples/make/board/` (`light.py`, `wire.py`, `knob.py` and the Arduino program `line_link/line_link.ino`) and the guide
-project `docs/guide/projects/12_talk_to_a_board.md` (story S-404) are original CC0 work, written for funground. The
-text-line protocol (HELLO, LED, READ, WIRE) is our own. Blinking a light, reading a button and reading a
-potentiometer are the usual first steps with any board; no tutorial's code was read or used. `knob.py` and
-`line_link.ino` were first written in the maintainer's own hardware notes and ran on an Uno R3 on 1 December 2026.
-
+The board lessons (`docs/lessons/board/`, story S-404), their sketches and helper in `examples/lessons/board/`
+(`01_hello.py` to `04_knob.py`, `board.py`, `line_link/line_link.ino`) and their pictures
+(`tools/make_board_images.py`) are original CC0 work, written for funground. The text-line protocol (HELLO, LED, READ,
+WIRE) is our own. Blinking a light, reading a button and reading a potentiometer are the usual first steps with any
+board; no tutorial's code or wording was read or used. The pictures are drawn by funground from the Uno's published
+measurements (68.6 by 53.4 mm, pins 2.54 mm apart, the order of its pins), not traced from a photo or from another
+drawing. `line_link.ino` and the listening code in `board.py` come from the maintainer's own hardware notes, where
+they ran on an Uno R3 on 1 December 2026.

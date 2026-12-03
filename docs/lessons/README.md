@@ -3,7 +3,7 @@
 Short lessons, one new idea each, to take in order. In each lesson you open a sketch, change it, and then read why
 it works. The [guide](../guide/README.md) is the place to look a topic up later.
 
-Each lesson is about one of three things:
+Each *Learn to code* lesson is about one of three things:
 
 - **Play**: the place where you write and run your sketches.
 - **Drawing**: what funground can draw, and where.
@@ -30,3 +30,17 @@ Each lesson is about one of three things:
 | 15 | [Put it all together](code/15_put_it_together.md) | Python | Nothing new: a night sky from functions, `if`, `for` and the mouse | 20 |
 
 More lessons are coming: lists of things, and words on the canvas.
+
+## Talk to a board
+
+Four lessons with an Arduino Uno, a small board with pins for wires. Your sketch switches a real light, feels a wire
+being touched, and reads a knob you draw with a pencil. You need the board, a computer with Chrome or Edge, and an
+adult for the first lesson.
+
+| # | Lesson | The new idea | You need | Minutes |
+|---|---|---|---|---|
+| 1 | [Meet the board](board/01_hello.md) | A sketch and a board send each other lines of text | The Uno and its cable | 30 |
+| 2 | [A light you can click](board/02_light.md) | The sketch asks, the board does | Nothing more | 10 |
+| 3 | [A wire is a switch](board/03_wire.md) | A circuit, and a switch that closes it | 2 wires, a push button, a breadboard | 20 |
+| 4 | [A pencil line is a knob](board/04_knob.md) | A measuring pin gives a number from 0 to 1023 | 3 wires, a soft pencil, a 1 kΩ resistor | 30 |
+

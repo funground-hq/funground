@@ -9,7 +9,7 @@ Every sketch here is a complete program: run it with `python <file>.py`.
 | [studios/](studios/) | The studios of [guide chapter 19](../docs/guide/19_studios.md) written without the studio words, to compare with `gallery/studios/`. |
 | [session1/](session1/) | The first-lesson sketches, from a first window to transforms and paths. |
 | [make/box/](make/box/) | Three boxes made with the box library (`from funground import box`), for [guide project 14](../docs/guide/projects/14_print_a_box.md). |
-| [make/board/](make/board/) | Three sketches that talk to an Arduino Uno, and the program for the board, for [guide project 12](../docs/guide/projects/12_talk_to_a_board.md). They need pyserial. |
+| [lessons/](lessons/) | The short sketches of the [lessons](../docs/lessons/README.md). `lessons/board/` talks to an Arduino Uno: its helper `board.py`, and `line_link`, the program for the board. |
 
 ## Licence: do anything you like with these
 

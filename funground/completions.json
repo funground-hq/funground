@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 236,
+   "rank": 237,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 220,
+   "rank": 221,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 178,
+   "rank": 177,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 164,
+   "rank": 165,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 157,
+   "rank": 158,
    "also": [
     "round",
     "ball",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 151,
+   "rank": 150,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 142,
+   "rank": 141,
    "also": [
     "font size",
     "bigger text",
@@ -233,7 +233,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 107,
+   "rank": 106,
    "also": [
     "outline",
     "border",
@@ -256,7 +256,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_width",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 93,
+   "rank": 92,
    "also": [
     "thickness",
     "thick",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 92,
+   "rank": 90,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -410,7 +410,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 54,
+   "rank": 53,
    "plain": "Draw shapes with nothing inside, only their outlines.",
    "also": [
     "empty",
@@ -531,23 +531,6 @@
    }
   },
   {
-   "name": "width",
-   "kind": "value",
-   "signature": "width",
-   "detail": "int",
-   "summary": "The width of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-width",
-   "star": true,
-   "section": "Live values",
-   "rank": 31,
-   "also": [
-    "canvas width",
-    "wide",
-    "across",
-    "screen width"
-   ]
-  },
-  {
    "name": "image",
    "kind": "function",
    "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
@@ -579,20 +562,20 @@
    }
   },
   {
-   "name": "height",
+   "name": "width",
    "kind": "value",
-   "signature": "height",
+   "signature": "width",
    "detail": "int",
-   "summary": "The height of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-height",
+   "summary": "The width of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-width",
    "star": true,
    "section": "Live values",
-   "rank": 28,
+   "rank": 29,
    "also": [
-    "canvas height",
-    "tall",
-    "up and down",
-    "screen height"
+    "canvas width",
+    "wide",
+    "across",
+    "screen width"
    ]
   },
   {
@@ -647,6 +630,23 @@
     "key pressed",
     "letter",
     "typed"
+   ]
+  },
+  {
+   "name": "height",
+   "kind": "value",
+   "signature": "height",
+   "detail": "int",
+   "summary": "The height of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-height",
+   "star": true,
+   "section": "Live values",
+   "rank": 25,
+   "also": [
+    "canvas height",
+    "tall",
+    "up and down",
+    "screen height"
    ]
   },
   {
@@ -824,24 +824,6 @@
    ]
   },
   {
-   "name": "constrain",
-   "kind": "function",
-   "signature": "constrain(value, low, high)",
-   "detail": "(value: float, low: float, high: float) -> float",
-   "summary": "Keep a number inside a minimum and a maximum.",
-   "url": "reference/api/maths.md#fn-constrain",
-   "star": true,
-   "section": "Maths",
-   "rank": 16,
-   "plain": "Keep a number from going below a low value or above a high one.",
-   "also": [
-    "limit",
-    "clamp",
-    "keep between",
-    "stay inside"
-   ]
-  },
-  {
    "name": "draw_path",
    "kind": "function",
    "signature": "draw_path(path)",
@@ -856,6 +838,24 @@
     "paint path",
     "draw shape",
     "trace"
+   ]
+  },
+  {
+   "name": "constrain",
+   "kind": "function",
+   "signature": "constrain(value, low, high)",
+   "detail": "(value: float, low: float, high: float) -> float",
+   "summary": "Keep a number inside a minimum and a maximum.",
+   "url": "reference/api/maths.md#fn-constrain",
+   "star": true,
+   "section": "Maths",
+   "rank": 15,
+   "plain": "Keep a number from going below a low value or above a high one.",
+   "also": [
+    "limit",
+    "clamp",
+    "keep between",
+    "stay inside"
    ]
   },
   {
@@ -1155,23 +1155,6 @@
    ]
   },
   {
-   "name": "is_mouse_pressed",
-   "kind": "value",
-   "signature": "is_mouse_pressed",
-   "detail": "bool",
-   "summary": "Whether a mouse button is held down now.",
-   "url": "reference/api/live_values.md#live-is_mouse_pressed",
-   "star": true,
-   "section": "Live values",
-   "rank": 9,
-   "also": [
-    "mouse",
-    "click",
-    "button",
-    "held down"
-   ]
-  },
-  {
    "name": "random_choice",
    "kind": "function",
    "signature": "random_choice(items)",
@@ -1212,6 +1195,23 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "is_mouse_pressed",
+   "kind": "value",
+   "signature": "is_mouse_pressed",
+   "detail": "bool",
+   "summary": "Whether a mouse button is held down now.",
+   "url": "reference/api/live_values.md#live-is_mouse_pressed",
+   "star": true,
+   "section": "Live values",
+   "rank": 8,
+   "also": [
+    "mouse",
+    "click",
+    "button",
+    "held down"
+   ]
   },
   {
    "name": "key_down",
@@ -10728,7 +10728,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 29,
+     "rank": 30,
      "returns": "FormattedString"
     },
     {

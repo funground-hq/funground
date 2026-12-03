@@ -1,6 +1,6 @@
 // line_link: the Uno talks to a computer in plain text lines, one command per line.
 // Text lines at 115200 baud, so a funground sketch can talk to it in Play or on a computer
-// (guide project 12).
+// (the board lessons, docs/lessons/board).
 //
 //   computer sends     Uno does                          Uno replies
 //   HELLO              nothing                           UNO line_link 1
