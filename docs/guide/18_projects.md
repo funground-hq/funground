@@ -37,7 +37,6 @@ You do not have to do the projects in order. Pick the one that sounds like fun.
 | 10 | [From pixels to marks](projects/10_pixels_to_marks.md) | A photo, then your camera, redrawn as squares, dots, letters, lines and words, in six steps that open in Play | `get`, `map_range`, `camera`, `lerp_color`, `save_gif` | Beginner |
 | 11 | [Moving the paper](projects/11_moving_the_paper.md) | A flower, built in eight steps that open in Play, to see what `translate`, `rotate`, `push` and `pop` do to the paper you draw on; with exercises and answers | `translate`, `rotate`, `push`, `pop`, `saved_state`, `ellipse_mode`, `reset_matrix` | Beginner |
 | 12 | [A cardboard puppet that copies you (servos)](projects/12_servo_puppet.md) | A camera measures your shoulder angles and an ESP32 turns two servos. Desktop only, not yet run on real hardware | `ml.pose`, `Vector`, `camera`, pyserial (your own install) | Advanced |
-| 13 | [A box from a laser cutter](projects/13_finger_box.md) | Six panels with fingers that lock together, sized with sliders, your name engraved, saved as a true-size PDF for a laser cutter (or card and a craft knife) | `mm`, path booleans, `expand_stroke`, `text_path`, PDF | Beginner+ |
 | 14 | [Print and cut a box](projects/14_print_a_box.md) | A box from its size and material with the box library: holes, engraving, lids and hinges drawn on lettered faces, then printed on paper, cut by a laser shop and put together | `from funground import box`, `translate`, `rotate`, PDF, DXF | Beginner+ |
 
 **Previous:** [17. Ragas and talas](17_ragas_and_talas.md)

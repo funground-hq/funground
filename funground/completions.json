@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 218,
+   "rank": 217,
    "also": [
     "paper",
     "wipe",
@@ -751,26 +751,6 @@
    ]
   },
   {
-   "name": "path",
-   "kind": "function",
-   "signature": "path()",
-   "detail": "() -> PathBuilder",
-   "summary": "Make a new, empty path that you can reuse.",
-   "url": "reference/api/paths_and_clipping.md#fn-path",
-   "returns": "PathBuilder",
-   "star": true,
-   "section": "Paths and clipping",
-   "rank": 20,
-   "plain": "Make an empty path, a shape you can build and draw again.",
-   "also": [
-    "shape",
-    "outline",
-    "curve",
-    "route",
-    "trace"
-   ]
-  },
-  {
    "name": "random",
    "kind": "function",
    "signature": "random(low=1.0, high=None)",
@@ -785,6 +765,26 @@
     "chance",
     "roll",
     "any number"
+   ]
+  },
+  {
+   "name": "path",
+   "kind": "function",
+   "signature": "path()",
+   "detail": "() -> PathBuilder",
+   "summary": "Make a new, empty path that you can reuse.",
+   "url": "reference/api/paths_and_clipping.md#fn-path",
+   "returns": "PathBuilder",
+   "star": true,
+   "section": "Paths and clipping",
+   "rank": 19,
+   "plain": "Make an empty path, a shape you can build and draw again.",
+   "also": [
+    "shape",
+    "outline",
+    "curve",
+    "route",
+    "trace"
    ]
   },
   {
@@ -921,33 +921,6 @@
    }
   },
   {
-   "name": "create_graphics",
-   "kind": "function",
-   "signature": "create_graphics(width, height)",
-   "detail": "(width: int, height: int) -> Picture",
-   "summary": "Make a picture: an off-screen canvas.",
-   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
-   "returns": "Picture",
-   "star": true,
-   "section": "Pictures and layers",
-   "rank": 12,
-   "plain": "Make a second picture to draw on, away from the screen.",
-   "also": [
-    "new canvas",
-    "layer",
-    "off screen",
-    "buffer"
-   ],
-   "kinds": {
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
-    }
-   }
-  },
-  {
    "name": "create_slider",
    "kind": "function",
    "signature": "create_slider(low, high, value=None, step=None, label=None)",
@@ -1028,6 +1001,33 @@
    }
   },
   {
+   "name": "create_graphics",
+   "kind": "function",
+   "signature": "create_graphics(width, height)",
+   "detail": "(width: int, height: int) -> Picture",
+   "summary": "Make a picture: an off-screen canvas.",
+   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
+   "returns": "Picture",
+   "star": true,
+   "section": "Pictures and layers",
+   "rank": 11,
+   "plain": "Make a second picture to draw on, away from the screen.",
+   "also": [
+    "new canvas",
+    "layer",
+    "off screen",
+    "buffer"
+   ],
+   "kinds": {
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    }
+   }
+  },
+  {
    "name": "scale",
    "kind": "function",
    "signature": "scale(sx, sy=None)",
@@ -1063,25 +1063,6 @@
     "polygon",
     "custom shape",
     "corners"
-   ]
-  },
-  {
-   "name": "create_checkbox",
-   "kind": "function",
-   "signature": "create_checkbox(label, checked=False)",
-   "detail": "(label: str, checked: bool = False) -> Checkbox",
-   "summary": "Make a tick box in the panel below the canvas.",
-   "url": "reference/api/interaction_and_controls.md#fn-create_checkbox",
-   "returns": "Checkbox",
-   "star": true,
-   "section": "Interaction and controls",
-   "rank": 10,
-   "also": [
-    "tick",
-    "tick box",
-    "switch",
-    "toggle",
-    "yes or no"
    ]
   },
   {
@@ -1134,6 +1115,25 @@
     "crop",
     "hole",
     "window"
+   ]
+  },
+  {
+   "name": "create_checkbox",
+   "kind": "function",
+   "signature": "create_checkbox(label, checked=False)",
+   "detail": "(label: str, checked: bool = False) -> Checkbox",
+   "summary": "Make a tick box in the panel below the canvas.",
+   "url": "reference/api/interaction_and_controls.md#fn-create_checkbox",
+   "returns": "Checkbox",
+   "star": true,
+   "section": "Interaction and controls",
+   "rank": 9,
+   "also": [
+    "tick",
+    "tick box",
+    "switch",
+    "toggle",
+    "yes or no"
    ]
   },
   {
@@ -1281,23 +1281,6 @@
    }
   },
   {
-   "name": "mm",
-   "kind": "function",
-   "signature": "mm(n)",
-   "detail": "(n: float) -> float",
-   "summary": "Convert millimetres to funground units.",
-   "url": "reference/api/ground.md#fn-mm",
-   "star": true,
-   "section": "Ground",
-   "rank": 8,
-   "also": [
-    "millimetres",
-    "millimeters",
-    "print size",
-    "paper size"
-   ]
-  },
-  {
    "name": "text_box",
    "kind": "function",
    "signature": "text_box(message, x, y, width, height=None, color=None)",
@@ -1417,6 +1400,23 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "mm",
+   "kind": "function",
+   "signature": "mm(n)",
+   "detail": "(n: float) -> float",
+   "summary": "Convert millimetres to funground units.",
+   "url": "reference/api/ground.md#fn-mm",
+   "star": true,
+   "section": "Ground",
+   "rank": 7,
+   "also": [
+    "millimetres",
+    "millimeters",
+    "print size",
+    "paper size"
+   ]
   },
   {
    "name": "radians",
@@ -10195,7 +10195,7 @@
      "summary": "The height of every frame, in pixels: the size asked in start(), or 480 before that.",
      "url": "reference/api/class_Camera.md#cls-Camera-height",
      "section": "Camera",
-     "rank": 15,
+     "rank": 16,
      "since": "0.2"
     },
     {
@@ -10274,7 +10274,7 @@
      "summary": "The width of every frame, in pixels: the size asked in start(), or 640 before that.",
      "url": "reference/api/class_Camera.md#cls-Camera-width",
      "section": "Camera",
-     "rank": 15,
+     "rank": 16,
      "since": "0.2"
     }
    ]
@@ -10728,7 +10728,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 30,
+     "rank": 29,
      "returns": "FormattedString"
     },
     {
@@ -10803,7 +10803,7 @@
      "summary": "The box that exactly holds the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-bounds",
      "section": "PathBuilder",
-     "rank": 5
+     "rank": 4
     },
     {
      "name": "circle",
@@ -10889,7 +10889,7 @@
      "summary": "Make a new path that is the outline a stroke would paint, so you can fill, cut or clip with it.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-expand_stroke",
      "section": "PathBuilder",
-     "rank": 3,
+     "rank": 2,
      "returns": "PathBuilder"
     },
     {
@@ -10998,7 +10998,7 @@
      "summary": "Add a rectangle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rect",
      "section": "PathBuilder",
-     "rank": 15,
+     "rank": 14,
      "returns": "PathBuilder"
     },
     {
@@ -11031,7 +11031,7 @@
      "summary": "Make a new path that is this path scaled about the point (0, 0).",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-scale",
      "section": "PathBuilder",
-     "rank": 5,
+     "rank": 4,
      "returns": "PathBuilder"
     },
     {
@@ -11054,7 +11054,7 @@
      "summary": "Make a new path that is this path moved.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-translate",
      "section": "PathBuilder",
-     "rank": 6,
+     "rank": 5,
      "returns": "PathBuilder"
     },
     {
@@ -11105,7 +11105,7 @@
      "summary": "Return the area the mark covers, in its own coordinates.",
      "url": "reference/api/class_Mark.md#cls-Mark-bounds",
      "section": "Mark",
-     "rank": 5
+     "rank": 4
     },
     {
      "name": "height",
@@ -11115,7 +11115,7 @@
      "summary": "The height of the area the mark covers, from bounds(); 0 for an empty mark.",
      "url": "reference/api/class_Mark.md#cls-Mark-height",
      "section": "Mark",
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "is_empty",
@@ -11145,7 +11145,7 @@
      "summary": "The width of the area the mark covers, from bounds(); 0 for an empty mark.",
      "url": "reference/api/class_Mark.md#cls-Mark-width",
      "section": "Mark",
-     "rank": 15
+     "rank": 16
     }
    ]
   },
@@ -11202,7 +11202,7 @@
      "summary": "How high the area is: 0 or more.",
      "url": "reference/api/class_Area.md#cls-Area-height",
      "section": "Area",
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "inset",
@@ -11253,7 +11253,7 @@
      "summary": "How wide the area is: 0 or more.",
      "url": "reference/api/class_Area.md#cls-Area-width",
      "section": "Area",
-     "rank": 15
+     "rank": 16
     }
    ]
   },
@@ -11321,7 +11321,7 @@
      "summary": "How high the area is: 0 or more.",
      "url": "reference/api/class_Ground.md#cls-Ground-height",
      "section": "Ground",
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "inset",
@@ -11382,7 +11382,7 @@
      "summary": "How wide the area is: 0 or more.",
      "url": "reference/api/class_Ground.md#cls-Ground-width",
      "section": "Ground",
-     "rank": 15
+     "rank": 16
     }
    ]
   },
@@ -11449,7 +11449,7 @@
      "summary": "How high the area is: 0 or more.",
      "url": "reference/api/class_Cell.md#cls-Cell-height",
      "section": "Cell",
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "index",
@@ -11520,7 +11520,7 @@
      "summary": "How wide the area is: 0 or more.",
      "url": "reference/api/class_Cell.md#cls-Cell-width",
      "section": "Cell",
-     "rank": 15
+     "rank": 16
     }
    ]
   },
@@ -11608,7 +11608,7 @@
      "summary": "Draw thin guide lines that show the grid: the outline of its area and of every cell.",
      "url": "reference/api/class_Grid.md#cls-Grid-show",
      "section": "Grid",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "span",
@@ -11646,7 +11646,7 @@
      "summary": "The box that holds every point of the path, including curve control points.",
      "url": "reference/api/class_Path.md#cls-Path-bounds",
      "section": "Path",
-     "rank": 5
+     "rank": 4
     },
     {
      "name": "close",
@@ -11762,7 +11762,7 @@
      "summary": "Make a new path that is one closed rectangle.",
      "url": "reference/api/class_Path.md#cls-Path-rect",
      "section": "Path",
-     "rank": 15,
+     "rank": 14,
      "returns": "Path"
     },
     {
@@ -11970,7 +11970,7 @@
      "summary": "Read whether the box is ticked, or tick or untick it.",
      "url": "reference/api/class_Checkbox.md#cls-Checkbox-checked",
      "section": "Checkbox",
-     "rank": 10
+     "rank": 9
     },
     {
      "name": "label",

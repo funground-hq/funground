@@ -1,7 +1,8 @@
 # Project 14: Print and cut a box
 
-In [project 13](13_finger_box.md) you drew every finger of a box yourself. Here funground's box library does that
-work. You say how big the box is and what it is made of. You draw holes and pictures on its faces. The library makes
+A laser cutter is a machine that cuts flat sheets of wood, card or acrylic with a beam of light. It follows lines in
+a file, so if you can draw the lines, you can make a real thing. Here you make a box whose sides have teeth, called
+**fingers**, that slot into each other, and funground's box library does the work. You say how big the box is and what it is made of. You draw holes and pictures on its faces. The library makes
 the fingers, lays the faces out on a sheet and saves the files a laser cutter needs. Then this page takes you from the
 file to a real box: a paper print first, then the laser cutter, then putting it together.
 
@@ -15,6 +16,11 @@ The box library is part of funground. A sketch asks for it by name, next to fung
 import funground as f
 from funground import box
 ```
+
+To play first, run the slider box in the gallery, `python examples/gallery/projects/10_finger_box.py`: drag the
+sliders and the faces follow.
+
+![Six box faces with fingers on their edges, on a plywood-coloured sheet](../../gallery/images/projects-10_finger_box.png)
 
 Three boxes to start from:
 
@@ -182,6 +188,53 @@ a craft knife and a metal ruler, on a cutting mat, with an adult. Draw the blue 
 `pencil_box.py` is 200 by 60 by 40 mm. The front has a half-circle notch in its top edge, for your finger: the circle
 is drawn half off the face, so it cuts a notch. The lid sits on the walls, and a row of holes along its back side and
 the top of the back wall holds the elastic cord.
+
+## Look inside: fingers by hand
+
+The library builds each face from funground's own paths, and you can do the same. Two faces meet along a side. Cut
+the side into an odd number of pieces. One face gets pieces 0, 2, 4 and so on; the other gets pieces 1, 3, 5. Each
+finger is as deep as the sheet is thick, so it fills the gap in the other face.
+
+Here are two panels that meet along one edge, 70 mm long, cut into seven pieces of 10 mm. The sheet is 3 mm thick.
+`f.mm(1)` is how many funground units make one millimetre (about 2.83), so `.scale(f.mm(1))` makes a path drawn in
+millimetres its real size. Each panel is a rectangle joined to its fingers with `|` (union), which makes one outline.
+
+```python
+import funground as f
+
+T = 3          # how thick the sheet is, in mm
+PIECES = 7     # the shared edge is cut into 7 pieces
+SIZE = 10      # each piece is 10 mm long, so the edge is 70 mm
+
+f.size(f.mm(100), f.mm(110))
+first = f.path().rect(0, 0, 70, 40 - T)        # each panel without the strip along the shared edge
+second = f.path().rect(0, T, 70, 40 - T)
+for k in range(PIECES):
+    if k % 2 == 0:
+        first = first | f.path().rect(k * SIZE, 40 - T, SIZE, T)     # a finger on the first panel
+    else:
+        second = second | f.path().rect(k * SIZE, 0, SIZE, T)        # a finger on the second panel
+
+f.no_fill()
+f.stroke("red")
+f.draw_path(first.translate(10, 10).scale(f.mm(1)))
+f.draw_path(second.translate(10, 60).scale(f.mm(1)))
+f.save("two_panels.pdf")
+f.show()
+```
+
+Look at the two edges. Where one has a finger, the other has a gap. Stand them up at a right angle in your head: the
+fingers of the bottom of the first fill the gaps in the top of the second.
+
+The library also allows for the kerf. By hand, you make an outline bigger by half of it:
+
+```py
+def cut(shape):
+    return shape | shape.expand_stroke(KERF, join="miter")
+```
+
+`expand_stroke(KERF)` is the shape a line `KERF` wide would paint along the outline: half of it outside, half inside.
+`|` adds it on, so the outline grows by half the kerf all round. `join="miter"` keeps the corners square.
 
 ## Challenge cards
 
