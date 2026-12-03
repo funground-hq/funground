@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 233,
+   "rank": 236,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 223,
+   "rank": 226,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 217,
+   "rank": 220,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 177,
+   "rank": 178,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 161,
+   "rank": 164,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 156,
+   "rank": 157,
    "also": [
     "round",
     "ball",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 148,
+   "rank": 151,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 139,
+   "rank": 142,
    "also": [
     "font size",
     "bigger text",
@@ -233,7 +233,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 106,
+   "rank": 107,
    "also": [
     "outline",
     "border",
@@ -256,7 +256,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_width",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 92,
+   "rank": 93,
    "also": [
     "thickness",
     "thick",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 90,
+   "rank": 92,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -410,7 +410,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 53,
+   "rank": 54,
    "plain": "Draw shapes with nothing inside, only their outlines.",
    "also": [
     "empty",
@@ -531,6 +531,23 @@
    }
   },
   {
+   "name": "width",
+   "kind": "value",
+   "signature": "width",
+   "detail": "int",
+   "summary": "The width of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-width",
+   "star": true,
+   "section": "Live values",
+   "rank": 31,
+   "also": [
+    "canvas width",
+    "wide",
+    "across",
+    "screen width"
+   ]
+  },
+  {
    "name": "image",
    "kind": "function",
    "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
@@ -562,20 +579,20 @@
    }
   },
   {
-   "name": "width",
+   "name": "height",
    "kind": "value",
-   "signature": "width",
+   "signature": "height",
    "detail": "int",
-   "summary": "The width of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-width",
+   "summary": "The height of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-height",
    "star": true,
    "section": "Live values",
    "rank": 28,
    "also": [
-    "canvas width",
-    "wide",
-    "across",
-    "screen width"
+    "canvas height",
+    "tall",
+    "up and down",
+    "screen height"
    ]
   },
   {
@@ -633,23 +650,6 @@
    ]
   },
   {
-   "name": "height",
-   "kind": "value",
-   "signature": "height",
-   "detail": "int",
-   "summary": "The height of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-height",
-   "star": true,
-   "section": "Live values",
-   "rank": 25,
-   "also": [
-    "canvas height",
-    "tall",
-    "up and down",
-    "screen height"
-   ]
-  },
-  {
    "name": "ellipse",
    "kind": "function",
    "signature": "ellipse(x, y, width, height)",
@@ -689,7 +689,7 @@
    "url": "reference/api/live_values.md#live-mouse_x",
    "star": true,
    "section": "Live values",
-   "rank": 23,
+   "rank": 24,
    "also": [
     "mouse",
     "cursor",
@@ -824,6 +824,24 @@
    ]
   },
   {
+   "name": "constrain",
+   "kind": "function",
+   "signature": "constrain(value, low, high)",
+   "detail": "(value: float, low: float, high: float) -> float",
+   "summary": "Keep a number inside a minimum and a maximum.",
+   "url": "reference/api/maths.md#fn-constrain",
+   "star": true,
+   "section": "Maths",
+   "rank": 16,
+   "plain": "Keep a number from going below a low value or above a high one.",
+   "also": [
+    "limit",
+    "clamp",
+    "keep between",
+    "stay inside"
+   ]
+  },
+  {
    "name": "draw_path",
    "kind": "function",
    "signature": "draw_path(path)",
@@ -838,24 +856,6 @@
     "paint path",
     "draw shape",
     "trace"
-   ]
-  },
-  {
-   "name": "constrain",
-   "kind": "function",
-   "signature": "constrain(value, low, high)",
-   "detail": "(value: float, low: float, high: float) -> float",
-   "summary": "Keep a number inside a minimum and a maximum.",
-   "url": "reference/api/maths.md#fn-constrain",
-   "star": true,
-   "section": "Maths",
-   "rank": 15,
-   "plain": "Keep a number from going below a low value or above a high one.",
-   "also": [
-    "limit",
-    "clamp",
-    "keep between",
-    "stay inside"
    ]
   },
   {
@@ -1083,6 +1083,24 @@
    ]
   },
   {
+   "name": "map_range",
+   "kind": "function",
+   "signature": "map_range(value, start1, stop1, start2, stop2, clamp=False)",
+   "detail": "(value: float, start1: float, stop1: float, start2: float, stop2: float, clamp: bool = False) -> float",
+   "summary": "Re-scale a number from one range to another.",
+   "url": "reference/api/maths.md#fn-map_range",
+   "star": true,
+   "section": "Maths",
+   "rank": 10,
+   "plain": "Change a number from one range to another.",
+   "also": [
+    "map",
+    "rescale",
+    "convert",
+    "remap"
+   ]
+  },
+  {
    "name": "text_width",
    "kind": "function",
    "signature": "text_width(message)",
@@ -1137,21 +1155,20 @@
    ]
   },
   {
-   "name": "map_range",
-   "kind": "function",
-   "signature": "map_range(value, start1, stop1, start2, stop2, clamp=False)",
-   "detail": "(value: float, start1: float, stop1: float, start2: float, stop2: float, clamp: bool = False) -> float",
-   "summary": "Re-scale a number from one range to another.",
-   "url": "reference/api/maths.md#fn-map_range",
+   "name": "is_mouse_pressed",
+   "kind": "value",
+   "signature": "is_mouse_pressed",
+   "detail": "bool",
+   "summary": "Whether a mouse button is held down now.",
+   "url": "reference/api/live_values.md#live-is_mouse_pressed",
    "star": true,
-   "section": "Maths",
+   "section": "Live values",
    "rank": 9,
-   "plain": "Change a number from one range to another.",
    "also": [
-    "map",
-    "rescale",
-    "convert",
-    "remap"
+    "mouse",
+    "click",
+    "button",
+    "held down"
    ]
   },
   {
@@ -1354,23 +1371,6 @@
    ]
   },
   {
-   "name": "is_mouse_pressed",
-   "kind": "value",
-   "signature": "is_mouse_pressed",
-   "detail": "bool",
-   "summary": "Whether a mouse button is held down now.",
-   "url": "reference/api/live_values.md#live-is_mouse_pressed",
-   "star": true,
-   "section": "Live values",
-   "rank": 7,
-   "also": [
-    "mouse",
-    "click",
-    "button",
-    "held down"
-   ]
-  },
-  {
    "name": "mark",
    "kind": "function",
    "signature": "mark(path=None, fill=<not given>, stroke=<not given>, stroke_width=None)",
@@ -1567,6 +1567,18 @@
    "url": "reference/api/pictures_and_layers.md#fn-hide_layer",
    "star": true,
    "section": "Pictures and layers",
+   "rank": 4
+  },
+  {
+   "name": "hsb",
+   "kind": "function",
+   "signature": "hsb(hue, saturation, brightness, alpha=255)",
+   "detail": "(hue: float, saturation: float, brightness: float, alpha: float = 255) -> Color",
+   "summary": "Make a colour from hue, saturation and brightness.",
+   "url": "reference/api/colour.md#fn-hsb",
+   "returns": "Color",
+   "star": true,
+   "section": "Colour",
    "rank": 4
   },
   {
@@ -1814,18 +1826,6 @@
    "rank": 3
   },
   {
-   "name": "hsb",
-   "kind": "function",
-   "signature": "hsb(hue, saturation, brightness, alpha=255)",
-   "detail": "(hue: float, saturation: float, brightness: float, alpha: float = 255) -> Color",
-   "summary": "Make a colour from hue, saturation and brightness.",
-   "url": "reference/api/colour.md#fn-hsb",
-   "returns": "Color",
-   "star": true,
-   "section": "Colour",
-   "rank": 3
-  },
-  {
    "name": "keep",
    "kind": "function",
    "signature": "keep(note='', pdf=False, **settings)",
@@ -1846,6 +1846,17 @@
    "returns": "Picture",
    "star": true,
    "section": "Images and SVG",
+   "rank": 3
+  },
+  {
+   "name": "millis",
+   "kind": "function",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
+   "star": true,
+   "section": "Time",
    "rank": 3
   },
   {
@@ -2013,17 +2024,6 @@
    "returns": "Font",
    "star": true,
    "section": "Text and fonts",
-   "rank": 2
-  },
-  {
-   "name": "millis",
-   "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
-   "star": true,
-   "section": "Time",
    "rank": 2
   },
   {

@@ -274,3 +274,12 @@ woodworking joint, and box makers for laser cutters exist; none was read or used
 own: each is its middle joined with `|` to the border pieces it owns, an edge's pieces go to the higher-ranked panel
 by parity, and a corner square to the highest of the three panels that meet there. `tools/check_originality.py`
 against the corpus files in `C:\Projects\funground-corpora`: nothing flagged (closest combined score 0.17).
+
+## Talk to a board — 3 December 2026
+
+`examples/make/board/` (`light.py`, `wire.py`, `knob.py` and the Arduino program `line_link/line_link.ino`) and the guide
+project `docs/guide/projects/12_talk_to_a_board.md` (story S-404) are original CC0 work, written for funground. The
+text-line protocol (HELLO, LED, READ, WIRE) is our own. Blinking a light, reading a button and reading a
+potentiometer are the usual first steps with any board; no tutorial's code was read or used. `knob.py` and
+`line_link.ino` were first written in the maintainer's own hardware notes and ran on an Uno R3 on 1 December 2026.
+
