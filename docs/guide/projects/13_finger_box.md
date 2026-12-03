@@ -6,6 +6,9 @@ Their edges have teeth, called **fingers**, that slot into each other, so the si
 choose its size with sliders, put your name on the front, and save a PDF that comes out at its real size. You will
 learn about millimetres, path booleans, and what a machine needs from a drawing.
 
+Once you know how the fingers work, [project 14](14_print_a_box.md) makes boxes with a library that does it for you,
+and takes you from the file to a real box: a paper print, the laser cutter and putting it together.
+
 ## Run it
 
 ![Six box panels with fingers on their edges, on a plywood-coloured sheet](../../gallery/images/projects-10_finger_box.png)

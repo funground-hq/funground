@@ -1,0 +1,192 @@
+# Project 14: Print and cut a box
+
+In [project 13](13_finger_box.md) you drew every finger of a box yourself. Here a small library, `box.py`, does that
+work. You say how big the box is and what it is made of. You draw holes and pictures on its faces. The library makes
+the fingers, lays the faces out on a sheet and saves the files a laser cutter needs. Then this page takes you from the
+file to a real box: a paper print first, then the laser cutter, then putting it together.
+
+![A plywood sheet with five faces of a box and a sun engraved on the front, and an acrylic sheet with the lid](images/14_sun_box.png)
+
+## Get the files
+
+Make a folder and put these files in it, side by side:
+
+- [`box.py`](../../../examples/make/box/box.py): the library. Keep it next to your sketch.
+- [`first_box.py`](../../../examples/make/box/first_box.py): a closed box with your name on the front.
+- [`sun_box.py`](../../../examples/make/box/sun_box.py): a clear lid on two hinges, slots in the lid, a sun on the front.
+- [`pencil_box.py`](../../../examples/make/box/pencil_box.py): a lid held by an elastic cord.
+
+Run `first_box.py` with funground on your computer. It shows the sheet, saves `first_box.pdf`, `first_box.svg` and
+`first_box.dxf`, and prints a parts list. (`box.py` is a preview. It will soon be part of funground itself, and then
+you will write `from funground import box` instead of `import box`.)
+
+## The faces have letters
+
+Every box has six faces. They are named as the six views of a technical drawing, the way engineers name them:
+
+| Letter | Face | You see it |
+|---|---|---|
+| A | front | from the front, upright |
+| B | top | from above, with the front at the bottom |
+| C | left | from the left, upright (the front is on its right) |
+| D | right | from the right, upright (the front is on its left) |
+| E | bottom | from below, with the front at the top |
+| F | back | from behind, upright |
+
+Each face is drawn as you see it **from outside the box**. Its corner (0, 0) is the top left, x goes right and y goes
+down, in millimetres. Two letters name a **side** of a face: `"BA"` is the top face's front side, where the top
+meets the front.
+
+## setup(): say what the box is
+
+```py
+def setup():
+    f.size(756, 535)
+    box.size(100, 80, 60)                            # width, depth, height in mm, outside
+    box.material("plywood", thickness=3, kerf=0.2)
+    f.no_loop()
+```
+
+- **Size.** Width is left to right, depth is front to back, height is bottom to top. These are outside sizes. Add
+  `inside=True` if you know the inside size you need, for example to fit a board.
+- **Thickness.** Measure your sheet. A "3 mm" sheet is often 2.8 or 3.2 mm, and the fingers must be exactly that long.
+- **Kerf.** The laser burns away a thin line, the **kerf**, about 0.1 to 0.3 mm wide. Ask the shop for theirs. The
+  library makes every outline bigger by half the kerf, so the parts come out the size you drew.
+- **`f.no_loop()`** makes `draw()` run once, so the files are saved once.
+
+Every side starts with **fingers**. Change what you need:
+
+```py
+box.leave_out("B")                   # no top: a tray
+box.join("BA BC BD BF", "butt")      # the top sits on the walls, glued flat; the first face covers the other's edge
+box.loose("B", "on")                 # the top is a loose lid that sits on the walls
+box.loose("B", "in")                 # ... or drops in between them, 0.2 mm clear all round
+box.loose("B", "on", material="acrylic", thickness=3, kerf=0.15)   # a lid of another material, on its own sheet
+box.sheet("A4", material="acrylic")  # that material's sheet size (the start is A3)
+```
+
+**Hinges** join a loose lid to a wall:
+
+```py
+box.hinge("BF", length=25, leaf=10, bolt="M2")             # two bought hinges at the top's back side
+box.hinge("BF", kind="thread", hole=2, pitch=10, inset=6)  # a row of holes for an elastic cord
+```
+
+A bought hinge has two leaves that turn on a pin. Measure yours: `length` is how long it is along the side and `leaf`
+is how far a leaf reaches from the pin. The library cuts two bolt holes in each leaf's place, and the parts list says
+which bolts and nuts to buy. A **thread hinge** needs only cord: lace an elastic cord through the two rows of holes,
+round the corner. Pull it tight and the lid stays shut; let it out and it opens like a hinge.
+
+## draw(): mark the faces
+
+```py
+def draw():
+    face_A()
+    box.show()                                       # the sheet on the screen
+    box.save("first_box")                            # the files, at real size
+
+
+def face_A():                                        # A is the front
+    face = box.face("A")
+    face.circle(50, 20, 8)                           # cut out: an 8 mm hole
+    face.engrave()
+    face.text_size(10)                               # letters 10 mm tall
+    face.text("My box", 50, 40)                      # engraved
+```
+
+`box.face("A")` gives you the front to draw on. It uses funground's own commands (`circle`, `rect`, `text`,
+`translate`, `rotate`, `push` and `pop`), in millimetres from the face's top-left corner.
+
+- **Cut** is how a face starts. A closed shape you draw is cut out: a hole, a slot, or, where it crosses a free edge,
+  a notch. A line is cut along.
+- **`face.engrave()`** makes what follows engraved: burnt into the surface, filled blue.
+- **`face.add()`** makes a closed shape join the outline instead, such as a handle that sticks out of a lid.
+- **Turning works.** `face.translate()` and `face.rotate()` move the paper, as in [project 11](11_moving_the_paper.md),
+  for cuts and engraving alike. `sun_box.py` cuts twelve slots in a ring by turning 30 degrees each time.
+
+The library stops with a plain message if a hole comes too close to an edge where another face joins (it would cut
+into the fingers), or if the faces do not fit on the sheet.
+
+## What you get
+
+`box.save("first_box")` writes three files at the sheet's real size:
+
+| File | For |
+|---|---|
+| `first_box.pdf` | printing on paper, and most laser shops |
+| `first_box.dxf` | laser and drawing programs such as CorelDraw, LightBurn and Inkscape; in millimetres, with a RED layer to cut and a BLUE layer to engrave |
+| `first_box.svg` | the web and Inkscape; check its size when you open it, because some programs read an SVG at 3/4 size |
+
+Red lines are cut. Blue is engraved. There is no background and no face letters in the files, because a cutter treats
+everything in the file as something to do. A box of two materials saves one set of files for each, such as
+`sun_box_plywood.pdf` and `sun_box_acrylic.pdf`. The parts list in the window says each face's size and joints, and
+the hinges, bolts and nuts to buy.
+
+## Print it on paper first
+
+Before anything is cut, print the PDF:
+
+1. **Print at actual size**, "100 %", not "fit to page". Fit to page shrinks everything a little.
+2. **Measure one face with a ruler.** A face that should be 100 mm wide must measure 100 mm. If it does not, the printer
+   scaled it: print again.
+3. **Hold the real parts against it.** Push a knob or a button through its hole in the paper, lay a hinge on its holes.
+   Paper is cheap; a wrong hole in wood is not.
+4. **Make a paper or card model.** Cut the faces out, fold them up and tape them. You will see at once if a hole is on
+   the wrong face or upside down.
+
+## Send it to a laser cutter
+
+A beginner sends the file to someone who knows the machine: a school, a library, a makerspace or a laser shop. Ask an
+adult to help.
+
+Tell them:
+
+- **The material and its thickness**, for example "3 mm plywood", "3 mm MDF" or "3 mm cast acrylic". Never cut PVC or
+  vinyl: burning them gives off a poisonous gas.
+- **Red is cut, blue is engraved.** In the DXF these are the layers RED and BLUE.
+- **The kerf you used**, and ask whether it matches their machine.
+- **The sheet size**, A3 or A4.
+- **The lines are 1 point thin.** Some machines cut only "hairline" lines. The shop can set the red lines to hairline
+  in its program.
+
+**Why do the lines overlap?** If someone lines up two faces on the screen, edge to edge, the way the fingers will meet,
+the outlines overlap a little, about 0.2 mm. That is the kerf allowance, half the kerf on each face, and it is meant to
+be there: the laser burns it away.
+
+**Cut a test first.** Ask for two small faces from your box, or one corner. Push them together. If they are loose,
+make `kerf` bigger. If they will not go together, make it smaller. Then cut the whole box.
+
+## Put it together
+
+1. **Dry fit.** Push all the faces together without glue. Each face's fingers go into the gaps of the next.
+2. **Glue.** For wood and MDF, use wood glue (white PVA). Put a thin line in the gaps, push the faces together and hold
+   them with tape or rubber bands until it dries. Wipe off what squeezes out.
+3. **Hinges.** Put each bolt through the hinge's leaf and the face, from outside, and tighten a nut on the inside.
+4. **Thread hinge.** Lace the cord through the first hole in the lid, down through the first hole in the back wall,
+   back up round the outside to the next hole in the lid, and so on. Tie a knot at each end.
+
+## No laser cutter?
+
+Print the PDF at actual size onto thick card, about 2 mm, and set the thickness to match. Cut along the red lines with
+a craft knife and a metal ruler, on a cutting mat, with an adult. Draw the blue parts with a pen.
+
+## A box with a cord hinge
+
+![A pencil box: five faces with fingers, a finger notch in the front, a row of small holes along the top of the back, and the lid with a row of holes and the word Pencils](images/14_pencil_box.png)
+
+`pencil_box.py` is 200 by 60 by 40 mm. The front has a half-circle notch in its top edge, for your finger: the circle
+is drawn half off the face, so it cuts a notch. The lid sits on the walls, and a row of holes along its back side and
+the top of the back wall holds the elastic cord.
+
+## Challenge cards
+
+- **Your own box.** Measure something you want to keep, such as a set of cards or a small board, and make a box that
+  fits it with `inside=True`.
+- **A window.** Cut a big rectangle out of the lid and glue a piece of clear acrylic under it.
+- **A board box.** Make holes in the front for knobs and buttons, and a port in the left side for the USB cable. Hold
+  the real parts against the paper print first.
+- **Patterns.** Engrave a rangoli from [project 2](02_rangoli.md) on the lid. Turn and repeat, as `sun_box.py` does.
+
+**This is new.** The library makes exactly the same tray and lid as the hand-written script it replaces, line for
+line, but nothing made with the library has been cut yet. If something does not fit, measure it, change the numbers,
+and print on paper again.

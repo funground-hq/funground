@@ -389,6 +389,9 @@ Every shop is a little different. Before you finish, ask three questions:
 
 Keep one copy for yourself with live text, and hand over the other.
 
+Cutting rather than printing? A laser cutter needs lines at their real size, red to cut and blue to engrave:
+[project 14](projects/14_print_a_box.md) prints a box on paper first, then takes it to a laser shop.
+
 > funground does not match a screen to a press, and its PDF is not a certified "PDF/X" file. If a shop
 > insists on PDF/X, ask whether an ordinary PDF with a bleed will do. Many shops accept it.
 
