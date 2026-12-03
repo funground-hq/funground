@@ -43,10 +43,14 @@ Two letters name a side of a face: "BA" is the top face's front side, where the 
 """
 from __future__ import annotations
 
+import functools
+import inspect
 import math
+import weakref
 from contextlib import contextmanager
 
 import funground as f
+from funground import api
 
 FACES = "ABCDEF"
 NAMES = {"A": "front", "B": "top", "C": "left", "D": "right", "E": "bottom", "F": "back"}
@@ -768,6 +772,35 @@ def _side(side: str) -> tuple[str, str]:
 
 # ====================================================================== the sketch's box
 _box = Box()
-size, material, sheet, leave_out, loose = _box.size, _box.material, _box.sheet, _box.leave_out, _box.loose
-join, hinge, face, show, save, report = _box.join, _box.hinge, _box.face, _box.show, _box.save, _box.report
-faces, size_of, joint, outline, check = _box.faces, _box.size_of, _box.joint, _box.outline, _box.check
+_sketch: weakref.ref | None = None     # the sketch _box belongs to
+
+
+def _the_box() -> Box:
+    """The running sketch's box. Each sketch starts with a new one, so where sketches run one after another in the
+    same Python (Play, a notebook, the tests) a box takes no lid or hinge from the sketch before it."""
+    global _box, _sketch
+    sketch = api.canvas_sketch()
+    if _sketch is None or _sketch() is not sketch:
+        _box, _sketch = Box(), weakref.ref(sketch)
+    return _box
+
+
+def _for_the_sketch(name: str):
+    """A module function that calls the Box method of this name on the running sketch's box."""
+    method = getattr(Box, name)
+
+    @functools.wraps(method)
+    def call(*args, **kwargs):
+        return getattr(_the_box(), name)(*args, **kwargs)
+
+    parameters = list(inspect.signature(method).parameters.values())[1:]      # without self
+    call.__signature__ = inspect.signature(method).replace(parameters=parameters)
+    return call
+
+
+size, material, sheet, leave_out, loose = (_for_the_sketch(name) for name in
+                                           ("size", "material", "sheet", "leave_out", "loose"))
+join, hinge, face, show, save, report = (_for_the_sketch(name) for name in
+                                         ("join", "hinge", "face", "show", "save", "report"))
+faces, size_of, joint, outline, check = (_for_the_sketch(name) for name in
+                                         ("faces", "size_of", "joint", "outline", "check"))

@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 import funground as f
-from conftest import ROOT, run_sketch
+from conftest import ROOT, reset_funground, run_sketch
 from funground import box
 from funground.box import CLEARANCE, NEIGHBOURS, Box
 
@@ -316,7 +316,7 @@ def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
 
 
 def test_the_module_adds_nothing_to_f():
-    assert "box" not in f._PUBLIC_NAMES and box.size.__self__ is box._box
+    assert "box" not in f._PUBLIC_NAMES and not hasattr(f, "size_of")
 
 
 def test_the_dxf_has_a_layer_for_cuts_and_one_for_engraving(tmp_path, monkeypatch):
@@ -330,3 +330,17 @@ def test_the_dxf_has_a_layer_for_cuts_and_one_for_engraving(tmp_path, monkeypatc
     b.save("layers")
     dxf = (tmp_path / "layers.dxf").read_text(encoding="utf-8")
     assert {"RED", "BLUE"} <= set(dxf.splitlines())
+
+
+def test_each_sketch_starts_with_a_new_box():
+    """Play runs one sketch after another in the same Python: a lid or hinge must not carry over (S-409)."""
+    box.size(100, 80, 60)
+    box.material("MDF", thickness=3, kerf=0.2)
+    box.leave_out("B")
+    assert box.faces() == list("ACDEF")
+    reset_funground()                          # what a new run does: a new sketch
+    with pytest.raises(RuntimeError):
+        box.check()                            # no size or material yet
+    box.size(100, 80, 60)
+    box.material("MDF", thickness=3, kerf=0.2)
+    assert box.faces() == list("ABCDEF")
