@@ -1,14 +1,13 @@
 """box: a box for a laser cutter, written the way a funground sketch is written.
 
-A preview of funground's box library (S-396, guide project 14). Keep this file next to your sketch and write
-`import box`. It will become part of funground itself (`from funground import box`, S-409); then the sketches change
-only that one line.
+funground's box library (S-396, S-409; D-199, D-202; guide project 14; contract BX1 to BX6). A sketch asks for it
+by name, `from funground import box`: it adds nothing to `f`.
 
 setup() says what the box is: its size, its material and thickness, which faces are left out or loose, the joints
 and the hinges. draw() marks the faces (what is cut and what is engraved), then shows the sheet and saves it:
 
     import funground as f
-    import box
+    from funground import box
 
     def setup():
         f.size(840, 594)

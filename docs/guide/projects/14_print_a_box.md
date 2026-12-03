@@ -1,6 +1,6 @@
 # Project 14: Print and cut a box
 
-In [project 13](13_finger_box.md) you drew every finger of a box yourself. Here a small library, `box.py`, does that
+In [project 13](13_finger_box.md) you drew every finger of a box yourself. Here funground's box library does that
 work. You say how big the box is and what it is made of. You draw holes and pictures on its faces. The library makes
 the fingers, lays the faces out on a sheet and saves the files a laser cutter needs. Then this page takes you from the
 file to a real box: a paper print first, then the laser cutter, then putting it together.
@@ -9,16 +9,21 @@ file to a real box: a paper print first, then the laser cutter, then putting it 
 
 ## Get the files
 
-Make a folder and put these files in it, side by side:
+The box library is part of funground. A sketch asks for it by name, next to funground itself:
 
-- [`box.py`](../../../examples/make/box/box.py): the library. Keep it next to your sketch.
+```py
+import funground as f
+from funground import box
+```
+
+Three boxes to start from:
+
 - [`first_box.py`](../../../examples/make/box/first_box.py): a closed box with your name on the front.
 - [`sun_box.py`](../../../examples/make/box/sun_box.py): a clear lid on two hinges, slots in the lid, a sun on the front.
 - [`pencil_box.py`](../../../examples/make/box/pencil_box.py): a lid held by an elastic cord.
 
-Run `first_box.py` with funground on your computer. It shows the sheet, saves `first_box.pdf`, `first_box.svg` and
-`first_box.dxf`, and prints a parts list. (`box.py` is a preview. It will soon be part of funground itself, and then
-you will write `from funground import box` instead of `import box`.)
+Run `first_box.py`. It shows the sheet, saves `first_box.pdf`, `first_box.svg` and `first_box.dxf`, and prints a
+parts list.
 
 ## The faces have letters
 

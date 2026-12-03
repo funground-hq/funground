@@ -2,11 +2,11 @@
 
 A row of small holes runs along the lid's back side and the top of the back wall. Lace an elastic cord through them,
 round the corner: pull it tight and the lid stays shut; let it out and the lid opens like a hinge. The front has a
-finger notch to lift the lid, and the lid has your name. Keep box.py in the same folder.
+finger notch to lift the lid, and the lid has your name.
 Guide: docs/guide/projects/14_print_a_box.md.
 """
 import funground as f
-import box
+from funground import box
 
 NAME = "Pencils"
 
