@@ -315,6 +315,21 @@ def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
     assert "Saved" in capsys.readouterr().out
 
 
+def test_the_pencil_box_lid_has_a_tab_over_the_front_notch(tmp_path, monkeypatch):
+    """pencil_box.py shows all three modes: a notch cut in the front, a tab added to the lid, the name engraved."""
+    monkeypatch.chdir(tmp_path)
+    run_sketch(FOLDER / "pencil_box.py", frames=1)
+    sketch_box = box._box                                       # the box the sketch made
+    (tab,) = sketch_box._faces["B"].adds
+    x, y, across, down = tab.bounds()
+    lid_width, lid_depth = sketch_box.size_of("B")
+    assert y + down == pytest.approx(lid_depth + 12)             # 12 mm out past the lid's front edge
+    assert y < lid_depth                                          # and joined to the lid
+    (notch,) = sketch_box._faces["A"].holes
+    nx, ny, n_across, n_down = notch.bounds()
+    assert x + across / 2 == pytest.approx(lid_width / 2) == pytest.approx(nx + n_across / 2)   # over the notch
+
+
 def test_the_module_adds_nothing_to_f():
     assert "box" not in f._PUBLIC_NAMES and not hasattr(f, "size_of")
 

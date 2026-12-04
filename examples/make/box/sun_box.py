@@ -37,6 +37,7 @@ def face_A():                                        # the front: a sun, engrave
 
 def face_B():                                        # the lid: twelve slots round the middle, cut out
     face = box.face("B")
+    face.cut()
     face.translate(face.width / 2, face.height / 2)
     for _ in range(12):
         face.rect(30, -2, 18, 4, 2)

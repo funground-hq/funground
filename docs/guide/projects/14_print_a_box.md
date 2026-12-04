@@ -99,6 +99,7 @@ def draw():
 
 def face_A():                                        # A is the front
     face = box.face("A")
+    face.cut()
     face.circle(50, 20, 8)                           # cut out: an 8 mm hole
     face.engrave()
     face.text_size(10)                               # letters 10 mm tall
@@ -108,15 +109,24 @@ def face_A():                                        # A is the front
 `box.face("A")` gives you the front to draw on. It uses funground's own commands (`circle`, `rect`, `text`,
 `translate`, `rotate`, `push` and `pop`), in millimetres from the face's top-left corner.
 
-- **Cut** is how a face starts. A closed shape you draw is cut out: a hole, a slot, or, where it crosses a free edge,
-  a notch. A line is cut along.
-- **`face.engrave()`** makes what follows engraved: burnt into the surface, filled blue.
-- **`face.add()`** makes a closed shape join the outline instead, such as a handle that sticks out of a lid.
+A face has three **modes**. Each says what happens to what you draw next, until you choose another:
+
+| Mode | A closed shape (circle, rect, ...) | A line | On the sheet |
+|---|---|---|---|
+| `face.cut()` | is cut out: a hole, a slot, or, where it crosses a free edge, a notch | is cut along | red |
+| `face.add()` | becomes part of the face, so it is cut round, not out: a tab or a handle | not allowed: a line has no inside | red, as part of the outline |
+| `face.engrave()` | is burnt into the surface, filled | is burnt in | blue |
+
+A face starts in cut mode, but write `face.cut()` anyway: whoever reads the sketch then sees what each shape does
+without having to remember. Text follows the mode too: cut, each letter is cut out; engraved, it is burnt in.
+
+- **Add only past a free edge.** A tab can stick out past an edge no other face joins, such as a lid's front. Past an
+  edge where another face's fingers join, it would be in the way, so the library stops and says which edge.
 - **Turning works.** `face.translate()` and `face.rotate()` move the paper, as in [project 11](11_moving_the_paper.md),
   for cuts and engraving alike. `sun_box.py` cuts twelve slots in a ring by turning 30 degrees each time.
 
 The library stops with a plain message if a hole comes too close to an edge where another face joins (it would cut
-into the fingers), or if the faces do not fit on the sheet.
+into the fingers), if an added shape reaches out past such an edge, or if the faces do not fit on the sheet.
 
 ## What you get
 
@@ -183,11 +193,27 @@ a craft knife and a metal ruler, on a cutting mat, with an adult. Draw the blue 
 
 ## A box with a cord hinge
 
-![A pencil box: five faces with fingers, a finger notch in the front, a row of small holes along the top of the back, and the lid with a row of holes and the word Pencils](images/14_pencil_box.png)
+![A pencil box: five faces with fingers, a finger notch in the front, a row of small holes along the top of the back, and the lid with a row of holes, a tab sticking out of its front edge and the word Pencils](images/14_pencil_box.png)
 
-`pencil_box.py` is 200 by 60 by 40 mm. The front has a half-circle notch in its top edge, for your finger: the circle
-is drawn half off the face, so it cuts a notch. The lid sits on the walls, and a row of holes along its back side and
-the top of the back wall holds the elastic cord.
+`pencil_box.py` is 200 by 60 by 40 mm. It uses all three modes:
+
+- **Cut:** the front has a half-circle notch in its top edge, for your finger. The circle is drawn half off the face,
+  so it cuts a notch.
+- **Add:** the lid has a tab, 40 mm wide, that sticks out 12 mm past its front edge, over the notch. Your finger goes
+  into the notch and lifts the tab. The rectangle starts 8 mm inside the lid, so it joins the lid in one piece.
+- **Engrave:** the name on the lid.
+
+The lid sits on the walls, and a row of holes along its back side and the top of the back wall holds the elastic
+cord.
+
+```py
+def face_B():                                        # the lid
+    face = box.face("B")
+    face.add()                                       # the tab joins the lid's outline
+    face.rect(face.width / 2 - 20, face.height - 8, 40, 20, 6)
+    face.engrave()
+    face.text(NAME, face.width / 2, face.height / 2)
+```
 
 ## Look inside: fingers by hand
 
