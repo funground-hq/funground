@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 233,
+   "rank": 234,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 224,
+   "rank": 225,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 219,
+   "rank": 220,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 178,
+   "rank": 179,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 161,
+   "rank": 162,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 156,
+   "rank": 157,
    "also": [
     "round",
     "ball",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 148,
+   "rank": 149,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 139,
+   "rank": 140,
    "also": [
     "font size",
     "bigger text",
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 118,
+   "rank": 119,
    "also": [
     "rectangle",
     "box",
@@ -233,7 +233,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 106,
+   "rank": 107,
    "also": [
     "outline",
     "border",
@@ -256,7 +256,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_width",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 92,
+   "rank": 93,
    "also": [
     "thickness",
     "thick",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 90,
+   "rank": 91,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -347,6 +347,37 @@
    ]
   },
   {
+   "name": "line",
+   "kind": "function",
+   "signature": "line(x1, y1, x2, y2)",
+   "detail": "(x1: float, y1: float, x2: float, y2: float) -> None",
+   "summary": "Draw a straight line between two points.",
+   "url": "reference/api/shapes.md#fn-line",
+   "star": true,
+   "section": "Shapes",
+   "rank": 57,
+   "also": [
+    "segment",
+    "connect",
+    "join",
+    "stick"
+   ],
+   "kinds": {
+    "x1": {
+     "kind": "pixels"
+    },
+    "y1": {
+     "kind": "pixels"
+    },
+    "x2": {
+     "kind": "pixels"
+    },
+    "y2": {
+     "kind": "pixels"
+    }
+   }
+  },
+  {
    "name": "save",
    "kind": "function",
    "signature": "save(path, text='live', bleed=0, marks=False, dpi=None)",
@@ -371,37 +402,6 @@
    }
   },
   {
-   "name": "line",
-   "kind": "function",
-   "signature": "line(x1, y1, x2, y2)",
-   "detail": "(x1: float, y1: float, x2: float, y2: float) -> None",
-   "summary": "Draw a straight line between two points.",
-   "url": "reference/api/shapes.md#fn-line",
-   "star": true,
-   "section": "Shapes",
-   "rank": 56,
-   "also": [
-    "segment",
-    "connect",
-    "join",
-    "stick"
-   ],
-   "kinds": {
-    "x1": {
-     "kind": "pixels"
-    },
-    "y1": {
-     "kind": "pixels"
-    },
-    "x2": {
-     "kind": "pixels"
-    },
-    "y2": {
-     "kind": "pixels"
-    }
-   }
-  },
-  {
    "name": "no_fill",
    "kind": "function",
    "signature": "no_fill()",
@@ -410,7 +410,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 53,
+   "rank": 54,
    "plain": "Draw shapes with nothing inside, only their outlines.",
    "also": [
     "empty",
@@ -428,7 +428,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-translate",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 43,
+   "rank": 44,
    "also": [
     "move",
     "shift",
@@ -471,7 +471,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-saved_state",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 33,
+   "rank": 34,
    "plain": "Do some drawing, then put the style back as it was.",
    "also": [
     "remember",
@@ -479,6 +479,31 @@
     "keep style",
     "push pop"
    ]
+  },
+  {
+   "name": "rotate",
+   "kind": "function",
+   "signature": "rotate(degrees)",
+   "detail": "(degrees: float) -> None",
+   "summary": "Turn later drawing about the current origin.",
+   "url": "reference/api/transforms_and_the_state_stack.md#fn-rotate",
+   "star": true,
+   "section": "Transforms and the state stack",
+   "rank": 32,
+   "plain": "Turn everything you draw next, by a number of degrees.",
+   "also": [
+    "turn",
+    "spin",
+    "twist",
+    "tilt",
+    "angle",
+    "rotation"
+   ],
+   "kinds": {
+    "degrees": {
+     "kind": "angle"
+    }
+   }
   },
   {
    "name": "load_image",
@@ -502,31 +527,6 @@
    "kinds": {
     "path": {
      "kind": "file"
-    }
-   }
-  },
-  {
-   "name": "rotate",
-   "kind": "function",
-   "signature": "rotate(degrees)",
-   "detail": "(degrees: float) -> None",
-   "summary": "Turn later drawing about the current origin.",
-   "url": "reference/api/transforms_and_the_state_stack.md#fn-rotate",
-   "star": true,
-   "section": "Transforms and the state stack",
-   "rank": 31,
-   "plain": "Turn everything you draw next, by a number of degrees.",
-   "also": [
-    "turn",
-    "spin",
-    "twist",
-    "tilt",
-    "angle",
-    "rotation"
-   ],
-   "kinds": {
-    "degrees": {
-     "kind": "angle"
     }
    }
   },
@@ -607,12 +607,29 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 27,
+   "rank": 28,
    "also": [
     "bold",
     "italic",
     "font style",
     "slanted"
+   ]
+  },
+  {
+   "name": "key",
+   "kind": "value",
+   "signature": "key",
+   "detail": "str | None",
+   "summary": "The last key that was pressed or released.",
+   "url": "reference/api/live_values.md#live-key",
+   "star": true,
+   "section": "Live values",
+   "rank": 27,
+   "also": [
+    "keyboard",
+    "key pressed",
+    "letter",
+    "typed"
    ]
   },
   {
@@ -630,23 +647,6 @@
     "tall",
     "up and down",
     "screen height"
-   ]
-  },
-  {
-   "name": "key",
-   "kind": "value",
-   "signature": "key",
-   "detail": "str | None",
-   "summary": "The last key that was pressed or released.",
-   "url": "reference/api/live_values.md#live-key",
-   "star": true,
-   "section": "Live values",
-   "rank": 26,
-   "also": [
-    "keyboard",
-    "key pressed",
-    "letter",
-    "typed"
    ]
   },
   {
@@ -689,12 +689,29 @@
    "url": "reference/api/live_values.md#live-mouse_x",
    "star": true,
    "section": "Live values",
-   "rank": 23,
+   "rank": 24,
    "also": [
     "mouse",
     "cursor",
     "pointer",
     "across"
+   ]
+  },
+  {
+   "name": "mouse_y",
+   "kind": "value",
+   "signature": "mouse_y",
+   "detail": "float",
+   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
+   "url": "reference/api/live_values.md#live-mouse_y",
+   "star": true,
+   "section": "Live values",
+   "rank": 23,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "up and down"
    ]
   },
   {
@@ -734,23 +751,6 @@
    ]
   },
   {
-   "name": "mouse_y",
-   "kind": "value",
-   "signature": "mouse_y",
-   "detail": "float",
-   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
-   "url": "reference/api/live_values.md#live-mouse_y",
-   "star": true,
-   "section": "Live values",
-   "rank": 22,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "up and down"
-   ]
-  },
-  {
    "name": "path",
    "kind": "function",
    "signature": "path()",
@@ -760,7 +760,7 @@
    "returns": "PathBuilder",
    "star": true,
    "section": "Paths and clipping",
-   "rank": 21,
+   "rank": 22,
    "plain": "Make an empty path, a shape you can build and draw again.",
    "also": [
     "shape",
@@ -824,6 +824,24 @@
    ]
   },
   {
+   "name": "constrain",
+   "kind": "function",
+   "signature": "constrain(value, low, high)",
+   "detail": "(value: float, low: float, high: float) -> float",
+   "summary": "Keep a number inside a minimum and a maximum.",
+   "url": "reference/api/maths.md#fn-constrain",
+   "star": true,
+   "section": "Maths",
+   "rank": 16,
+   "plain": "Keep a number from going below a low value or above a high one.",
+   "also": [
+    "limit",
+    "clamp",
+    "keep between",
+    "stay inside"
+   ]
+  },
+  {
    "name": "draw_path",
    "kind": "function",
    "signature": "draw_path(path)",
@@ -838,24 +856,6 @@
     "paint path",
     "draw shape",
     "trace"
-   ]
-  },
-  {
-   "name": "constrain",
-   "kind": "function",
-   "signature": "constrain(value, low, high)",
-   "detail": "(value: float, low: float, high: float) -> float",
-   "summary": "Keep a number inside a minimum and a maximum.",
-   "url": "reference/api/maths.md#fn-constrain",
-   "star": true,
-   "section": "Maths",
-   "rank": 15,
-   "plain": "Keep a number from going below a low value or above a high one.",
-   "also": [
-    "limit",
-    "clamp",
-    "keep between",
-    "stay inside"
    ]
   },
   {
@@ -1066,6 +1066,25 @@
    ]
   },
   {
+   "name": "clip",
+   "kind": "function",
+   "signature": "clip(path)",
+   "detail": "(path: PathBuilder) -> None",
+   "summary": "Limit later drawing to the inside of a path.",
+   "url": "reference/api/paths_and_clipping.md#fn-clip",
+   "star": true,
+   "section": "Paths and clipping",
+   "rank": 10,
+   "plain": "Only show your drawing inside a shape you choose.",
+   "also": [
+    "cut",
+    "mask",
+    "crop",
+    "hole",
+    "window"
+   ]
+  },
+  {
    "name": "create_checkbox",
    "kind": "function",
    "signature": "create_checkbox(label, checked=False)",
@@ -1102,6 +1121,23 @@
    ]
   },
   {
+   "name": "random_choice",
+   "kind": "function",
+   "signature": "random_choice(items)",
+   "detail": "(items: Any) -> Any",
+   "summary": "Return one item picked at random.",
+   "url": "reference/api/randomness_and_noise.md#fn-random_choice",
+   "star": true,
+   "section": "Randomness and noise",
+   "rank": 10,
+   "also": [
+    "pick",
+    "choose",
+    "choose one",
+    "draw lots"
+   ]
+  },
+  {
    "name": "text_width",
    "kind": "function",
    "signature": "text_width(message)",
@@ -1118,23 +1154,38 @@
    ]
   },
   {
-   "name": "clip",
+   "name": "lerp_color",
    "kind": "function",
-   "signature": "clip(path)",
-   "detail": "(path: PathBuilder) -> None",
-   "summary": "Limit later drawing to the inside of a path.",
-   "url": "reference/api/paths_and_clipping.md#fn-clip",
+   "signature": "lerp_color(c1, c2, amount)",
+   "detail": "(c1: Color, c2: Color, amount: float) -> Color",
+   "summary": "Return a colour part of the way between two colours.",
+   "url": "reference/api/colour.md#fn-lerp_color",
+   "returns": "Color",
    "star": true,
-   "section": "Paths and clipping",
+   "section": "Colour",
    "rank": 9,
-   "plain": "Only show your drawing inside a shape you choose.",
+   "plain": "Mix two colours and give back the colour in between.",
    "also": [
-    "cut",
-    "mask",
-    "crop",
-    "hole",
-    "window"
-   ]
+    "mix",
+    "blend",
+    "between colours",
+    "gradient",
+    "fade"
+   ],
+   "kinds": {
+    "c1": {
+     "kind": "colour"
+    },
+    "c2": {
+     "kind": "colour"
+    },
+    "amount": {
+     "kind": "range",
+     "low": 0,
+     "high": 1,
+     "step": 0.01
+    }
+   }
   },
   {
    "name": "map_range",
@@ -1172,21 +1223,38 @@
    ]
   },
   {
-   "name": "random_choice",
+   "name": "text_box",
    "kind": "function",
-   "signature": "random_choice(items)",
-   "detail": "(items: Any) -> Any",
-   "summary": "Return one item picked at random.",
-   "url": "reference/api/randomness_and_noise.md#fn-random_choice",
+   "signature": "text_box(message, x, y, width, height=None, color=None)",
+   "detail": "(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString",
+   "summary": "Draw text wrapped inside a box, and return whatever did not fit.",
+   "url": "reference/api/text_and_fonts.md#fn-text_box",
    "star": true,
-   "section": "Randomness and noise",
+   "section": "Text and fonts",
    "rank": 9,
    "also": [
-    "pick",
-    "choose",
-    "choose one",
-    "draw lots"
-   ]
+    "paragraph",
+    "wrap",
+    "text area",
+    "wrap text"
+   ],
+   "kinds": {
+    "x": {
+     "kind": "pixels"
+    },
+    "y": {
+     "kind": "pixels"
+    },
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    },
+    "color": {
+     "kind": "colour"
+    }
+   }
   },
   {
    "name": "vertex",
@@ -1262,74 +1330,6 @@
     "pressed",
     "hold"
    ]
-  },
-  {
-   "name": "lerp_color",
-   "kind": "function",
-   "signature": "lerp_color(c1, c2, amount)",
-   "detail": "(c1: Color, c2: Color, amount: float) -> Color",
-   "summary": "Return a colour part of the way between two colours.",
-   "url": "reference/api/colour.md#fn-lerp_color",
-   "returns": "Color",
-   "star": true,
-   "section": "Colour",
-   "rank": 8,
-   "plain": "Mix two colours and give back the colour in between.",
-   "also": [
-    "mix",
-    "blend",
-    "between colours",
-    "gradient",
-    "fade"
-   ],
-   "kinds": {
-    "c1": {
-     "kind": "colour"
-    },
-    "c2": {
-     "kind": "colour"
-    },
-    "amount": {
-     "kind": "range",
-     "low": 0,
-     "high": 1,
-     "step": 0.01
-    }
-   }
-  },
-  {
-   "name": "text_box",
-   "kind": "function",
-   "signature": "text_box(message, x, y, width, height=None, color=None)",
-   "detail": "(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString",
-   "summary": "Draw text wrapped inside a box, and return whatever did not fit.",
-   "url": "reference/api/text_and_fonts.md#fn-text_box",
-   "star": true,
-   "section": "Text and fonts",
-   "rank": 8,
-   "also": [
-    "paragraph",
-    "wrap",
-    "text area",
-    "wrap text"
-   ],
-   "kinds": {
-    "x": {
-     "kind": "pixels"
-    },
-    "y": {
-     "kind": "pixels"
-    },
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
-    },
-    "color": {
-     "kind": "colour"
-    }
-   }
   },
   {
    "name": "Vector",
@@ -1615,6 +1615,28 @@
    "rank": 4
   },
   {
+   "name": "polygon",
+   "kind": "function",
+   "signature": "polygon(points)",
+   "detail": "(points: list[tuple[float, float]]) -> None",
+   "summary": "Draw a closed shape through a list of points.",
+   "url": "reference/api/shapes.md#fn-polygon",
+   "star": true,
+   "section": "Shapes",
+   "rank": 4
+  },
+  {
+   "name": "quad",
+   "kind": "function",
+   "signature": "quad(x1, y1, x2, y2, x3, y3, x4, y4)",
+   "detail": "(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> None",
+   "summary": "Draw a four-sided shape through four corners.",
+   "url": "reference/api/shapes.md#fn-quad",
+   "star": true,
+   "section": "Shapes",
+   "rank": 4
+  },
+  {
    "name": "reset_matrix",
    "kind": "function",
    "signature": "reset_matrix()",
@@ -1837,6 +1859,17 @@
    "rank": 3
   },
   {
+   "name": "lerp",
+   "kind": "function",
+   "signature": "lerp(start, stop, amount)",
+   "detail": "(start: float, stop: float, amount: float) -> float",
+   "summary": "Return the number that is part of the way from start to stop.",
+   "url": "reference/api/maths.md#fn-lerp",
+   "star": true,
+   "section": "Maths",
+   "rank": 3
+  },
+  {
    "name": "load_svg",
    "kind": "function",
    "signature": "load_svg(path)",
@@ -1849,25 +1882,25 @@
    "rank": 3
   },
   {
-   "name": "polygon",
+   "name": "millis",
    "kind": "function",
-   "signature": "polygon(points)",
-   "detail": "(points: list[tuple[float, float]]) -> None",
-   "summary": "Draw a closed shape through a list of points.",
-   "url": "reference/api/shapes.md#fn-polygon",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
    "star": true,
-   "section": "Shapes",
+   "section": "Time",
    "rank": 3
   },
   {
-   "name": "quad",
+   "name": "random_gaussian",
    "kind": "function",
-   "signature": "quad(x1, y1, x2, y2, x3, y3, x4, y4)",
-   "detail": "(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> None",
-   "summary": "Draw a four-sided shape through four corners.",
-   "url": "reference/api/shapes.md#fn-quad",
+   "signature": "random_gaussian(mean=0.0, sd=1.0)",
+   "detail": "(mean: float = 0.0, sd: float = 1.0) -> float",
+   "summary": "Return a random number from a bell curve.",
+   "url": "reference/api/randomness_and_noise.md#fn-random_gaussian",
    "star": true,
-   "section": "Shapes",
+   "section": "Randomness and noise",
    "rank": 3
   },
   {
@@ -1993,17 +2026,6 @@
    "rank": 2
   },
   {
-   "name": "lerp",
-   "kind": "function",
-   "signature": "lerp(start, stop, amount)",
-   "detail": "(start: float, stop: float, amount: float) -> float",
-   "summary": "Return the number that is part of the way from start to stop.",
-   "url": "reference/api/maths.md#fn-lerp",
-   "star": true,
-   "section": "Maths",
-   "rank": 2
-  },
-  {
    "name": "load_font",
    "kind": "function",
    "signature": "load_font(path, face=0, provider=None, weight=None, italic=False)",
@@ -2016,14 +2038,14 @@
    "rank": 2
   },
   {
-   "name": "millis",
+   "name": "no_dash",
    "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
+   "signature": "no_dash()",
+   "detail": "() -> None",
+   "summary": "Draw solid outlines and lines again.",
+   "url": "reference/api/fill_and_stroke.md#fn-no_dash",
    "star": true,
-   "section": "Time",
+   "section": "Fill and stroke",
    "rank": 2
   },
   {
@@ -2072,17 +2094,6 @@
    "rank": 2
   },
   {
-   "name": "random_gaussian",
-   "kind": "function",
-   "signature": "random_gaussian(mean=0.0, sd=1.0)",
-   "detail": "(mean: float = 0.0, sd: float = 1.0) -> float",
-   "summary": "Return a random number from a bell curve.",
-   "url": "reference/api/randomness_and_noise.md#fn-random_gaussian",
-   "star": true,
-   "section": "Randomness and noise",
-   "rank": 2
-  },
-  {
    "name": "rect_mode",
    "kind": "function",
    "signature": "rect_mode(mode)",
@@ -2118,6 +2129,17 @@
    "url": "reference/api/sketch_and_loop.md#fn-smooth",
    "star": true,
    "section": "Sketch and loop",
+   "rank": 2
+  },
+  {
+   "name": "stroke_dash",
+   "kind": "function",
+   "signature": "stroke_dash(pattern, offset=0)",
+   "detail": "(pattern: float | list[float], offset: float = 0) -> None",
+   "summary": "Draw outlines and lines as dashes.",
+   "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
+   "star": true,
+   "section": "Fill and stroke",
    "rank": 2
   },
   {
@@ -3280,17 +3302,6 @@
    "rank": 1
   },
   {
-   "name": "no_dash",
-   "kind": "function",
-   "signature": "no_dash()",
-   "detail": "() -> None",
-   "summary": "Draw solid outlines and lines again.",
-   "url": "reference/api/fill_and_stroke.md#fn-no_dash",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 1
-  },
-  {
    "name": "no_tint",
    "kind": "function",
    "signature": "no_tint()",
@@ -3478,17 +3489,6 @@
      "kind": "angle"
     }
    }
-  },
-  {
-   "name": "stroke_dash",
-   "kind": "function",
-   "signature": "stroke_dash(pattern, offset=0)",
-   "detail": "(pattern: float | list[float], offset: float = 0) -> None",
-   "summary": "Draw outlines and lines as dashes.",
-   "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 1
   },
   {
    "name": "stroke_join",
@@ -10498,7 +10498,7 @@
      "summary": "Add to the vector, in place.",
      "url": "reference/api/class_Vector.md#cls-Vector-add",
      "section": "Vector",
-     "rank": 5,
+     "rank": 6,
      "returns": "Vector"
     },
     {
@@ -10540,7 +10540,7 @@
      "summary": "The distance from this point to another.",
      "url": "reference/api/class_Vector.md#cls-Vector-dist",
      "section": "Vector",
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "div",
@@ -10728,7 +10728,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 31,
+     "rank": 32,
      "returns": "FormattedString"
     },
     {
@@ -10998,7 +10998,7 @@
      "summary": "Add a rectangle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rect",
      "section": "PathBuilder",
-     "rank": 16,
+     "rank": 17,
      "returns": "PathBuilder"
     },
     {
@@ -11762,7 +11762,7 @@
      "summary": "Make a new path that is one closed rectangle.",
      "url": "reference/api/class_Path.md#cls-Path-rect",
      "section": "Path",
-     "rank": 16,
+     "rank": 17,
      "returns": "Path"
     },
     {

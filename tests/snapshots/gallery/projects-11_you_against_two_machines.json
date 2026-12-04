@@ -1,0 +1,1491 @@
+[
+ {
+  "color": [
+   250,
+   247,
+   238,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 24,
+   "text_style": "bold"
+  },
+  "text": "Lemon or orange?",
+  "x": 24,
+  "y": 14
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 14
+  },
+  "text": "L or left arrow: lemon     O or right arrow: orange     space: next",
+  "x": 531.7529296875,
+  "y": 24
+ },
+ {
+  "height": 316,
+  "op": "Rect",
+  "radii": [
+   14.0,
+   14.0,
+   14.0,
+   14.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 14
+  },
+  "width": 280,
+  "x": 24,
+  "y": 64
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "Set 1 of 3   fruit 1 of 10",
+  "x": 40,
+  "y": 76
+ },
+ {
+  "diameter": 91.19999999999999,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    242,
+    162,
+    29,
+    255
+   ],
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "x": 164,
+  "y": 168
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 17
+  },
+  "text": "Size 7.6 cm",
+  "x": 40,
+  "y": 246
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 17
+  },
+  "text": "Colour 5.4 / 10",
+  "x": 162.23486328125,
+  "y": 246
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "text": "Lemon or orange?",
+  "x": 40,
+  "y": 284
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": [
+    235,
+    203,
+    59,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 120,
+  "x": 40,
+  "y": 322
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 16,
+   "text_valign": "center"
+  },
+  "text": "Lemon  (L)",
+  "x": 57.21875,
+  "y": 334.6875
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": [
+    224,
+    123,
+    42,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 16,
+   "text_valign": "center"
+  },
+  "width": 120,
+  "x": 168,
+  "y": 322
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 16,
+   "text_valign": "center"
+  },
+  "text": "Orange  (O)",
+  "x": 180.81640625,
+  "y": 334.6875
+ },
+ {
+  "height": 224,
+  "op": "Rect",
+  "radii": [
+   14.0,
+   14.0,
+   14.0,
+   14.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 16,
+   "text_valign": "center"
+  },
+  "width": 280,
+  "x": 24,
+  "y": 396
+ },
+ {
+  "height": 204,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    235,
+    240,
+    246,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 16,
+   "text_valign": "center"
+  },
+  "width": 36,
+  "x": 176,
+  "y": 406
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 13
+  },
+  "text": "Set 1",
+  "x": 177.124755859375,
+  "y": 414
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 13
+  },
+  "text": "Set 2",
+  "x": 217.124755859375,
+  "y": 414
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 13
+  },
+  "text": "Set 3",
+  "x": 257.124755859375,
+  "y": 414
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "You",
+  "x": 40,
+  "y": 441.26953125
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "0",
+  "x": 187.00146484375,
+  "y": 437.1953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "-",
+  "x": 230.03076171875,
+  "y": 437.1953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "-",
+  "x": 270.03076171875,
+  "y": 437.1953125
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Memory machine",
+  "x": 40,
+  "y": 489.26953125
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "0",
+  "x": 187.00146484375,
+  "y": 485.1953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "-",
+  "x": 230.03076171875,
+  "y": 485.1953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "-",
+  "x": 270.03076171875,
+  "y": 485.1953125
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Neuron machine",
+  "x": 40,
+  "y": 537.26953125
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "0",
+  "x": 187.00146484375,
+  "y": 533.1953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "-",
+  "x": 230.03076171875,
+  "y": 533.1953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 22,
+   "text_valign": "center"
+  },
+  "text": "-",
+  "x": 270.03076171875,
+  "y": 533.1953125
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 20,
+   "text_style": "bold"
+  },
+  "text": "Memory machine",
+  "x": 328,
+  "y": 64
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "stores every fruit, asks the 3 nearest",
+  "x": 328,
+  "y": 91
+ },
+ {
+  "height": 264,
+  "op": "Rect",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 264,
+  "x": 368,
+  "y": 118
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "0",
+  "x": 364.1826171875,
+  "y": 387
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "5",
+  "x": 496.1826171875,
+  "y": 387
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "10",
+  "x": 624.365234375,
+  "y": 387
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "size in cm",
+  "x": 469.9384765625,
+  "y": 404
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "0",
+  "x": 354.365234375,
+  "y": 375.015625
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "5",
+  "x": 354.365234375,
+  "y": 243.015625
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "10",
+  "x": 346.73046875,
+  "y": 111.015625
+ },
+ {
+  "op": "Save"
+ },
+ {
+  "op": "Concat",
+  "transform": [
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   336,
+   250.0
+  ]
+ },
+ {
+  "op": "Concat",
+  "transform": [
+   6.123233995736766e-17,
+   -1.0,
+   1.0,
+   6.123233995736766e-17,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "colour score",
+  "x": -36.6064453125,
+  "y": -6.984375
+ },
+ {
+  "op": "Restore"
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "dash": [
+    4.0,
+    3.0
+   ],
+   "fill": null,
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "x": 568.64,
+  "y": 239.44
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 16
+  },
+  "text": "It has decided, and waits for you.",
+  "x": 328,
+  "y": 430
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 13
+  },
+  "text": "Stored fruits: 0",
+  "x": 328,
+  "y": 606
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 20,
+   "text_style": "bold"
+  },
+  "text": "Neuron machine",
+  "x": 664,
+  "y": 64
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "keeps 3 numbers, which make one line",
+  "x": 664,
+  "y": 91
+ },
+ {
+  "height": 264,
+  "op": "Rect",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 264,
+  "x": 704,
+  "y": 118
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "0",
+  "x": 700.1826171875,
+  "y": 387
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "5",
+  "x": 832.1826171875,
+  "y": 387
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "10",
+  "x": 960.365234375,
+  "y": 387
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12
+  },
+  "text": "size in cm",
+  "x": 805.9384765625,
+  "y": 404
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "0",
+  "x": 690.365234375,
+  "y": 375.015625
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "5",
+  "x": 690.365234375,
+  "y": 243.015625
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "right",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "10",
+  "x": 682.73046875,
+  "y": 111.015625
+ },
+ {
+  "op": "Save"
+ },
+ {
+  "op": "Concat",
+  "transform": [
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   672,
+   250.0
+  ]
+ },
+ {
+  "op": "Concat",
+  "transform": [
+   6.123233995736766e-17,
+   -1.0,
+   1.0,
+   6.123233995736766e-17,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "text": "colour score",
+  "x": -36.6064453125,
+  "y": -6.984375
+ },
+ {
+  "op": "Restore"
+ },
+ {
+  "height": 264,
+  "op": "Rect",
+  "style": {
+   "fill": null,
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 12,
+   "text_valign": "center"
+  },
+  "width": 264,
+  "x": 704,
+  "y": 118
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "no line yet",
+  "x": 799.00390625,
+  "y": 133.8515625
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "dash": [
+    4.0,
+    3.0
+   ],
+   "fill": null,
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 904.64,
+  "y": 239.44
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 16
+  },
+  "text": "It has decided, and waits for you.",
+  "x": 664,
+  "y": 430
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    110,
+    120,
+    135,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 13
+  },
+  "text": "size 0.00 colour 0.00 cutoff 0.00",
+  "x": 664,
+  "y": 606
+ }
+]
