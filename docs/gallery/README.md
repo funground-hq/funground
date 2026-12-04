@@ -4069,6 +4069,36 @@ Six flat faces that fit together into a box, drawn at their real size for a lase
 
 Source: [`examples/gallery/projects/10_finger_box.py`](../../examples/gallery/projects/10_finger_box.py)
 
+### Lemon or orange? You against two machines
+
+![Lemon or orange? You against two machines](images/projects-11_you_against_two_machines.png)
+
+A mystery fruit appears as a plain round blob. You see its size and its colour, and nothing else. Is it a lemon or an orange? You answer, and two machines answer at the same moment. Then the fruit is shown, and all three get a point or not. There are three sets of ten fruits. Both machines start by tossing a coin, because they know nothing. Watch their scores from set 1 to set 3. Keys: L or the left arrow for lemon, O or the right arrow for orange, the space bar for the next fruit. The buttons on the screen do the same with a click or a tap.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- You and the machines get the same two numbers: the size in centimetres, and a colour score from 0 (pure yellow) to 10 (deep orange). Nobody sees the shape or the skin. That keeps the game fair. new_fruit() makes each fruit. It picks one of the twenty fruits of BASKET and moves its size and its colour a little, by JITTER. So some lemons are big and some oranges are pale, and nobody can get every fruit right.
+- The memory machine keeps every fruit it has been shown, in the list stored. memory_says() finds the NEAREST (3) stored fruits closest to the mystery fruit and takes a vote. There is no training. The chart in the middle is its memory, and it fills up as you play.
+- The neuron machine keeps no fruit. It keeps three numbers, the knobs: a weight for size, a weight for colour and a cutoff. confidence() multiplies, adds, and squeezes the result into a number from 0 to 1: how sure the neuron is that the fruit is an orange. Above a half it says orange. On the chart on the right, the three knobs make one straight line, with orange on one side and lemon on the other. The neuron measures size and colour from the middle of the chart (MIDDLE is 5), so a fruit can count as "smaller than the middle" or "paler than the middle". Change MIDDLE to 0 to see why: the neuron then gets stuck, and stays at about half right. The faded fruits on the neuron's chart are for your eyes only. The neuron does not keep them.
+- neuron_learns() runs after every fruit. The miss is the confidence minus the right answer, and the error is the miss times itself. The function finds the slope of the error for each knob, by nudging the knob by TINY, and moves each knob by STEP_SIZE times its slope, downhill. A big miss turns the knobs a lot. A small miss hardly turns them.
+- The game moves in steps after your answer. since() gives the milliseconds since you answered: the fruit is shown at once, the memory machine's answer after SHOW_MEMORY, and the neuron's after SHOW_NEURON. bank() adds each point to the score at that moment. choose() and go_on() are the only two things a player can do. The keys and the buttons call them. A push button on a board could call them too.
+- WIDE chooses the layout. True (the start) is wide, for a computer. False is tall and narrow, for a phone held upright: try it on a computer to see the same game in a narrow window. Every position is in the two blocks under WIDE, so the drawing code is the same for both.
+
+**Make it yours**
+
+- Change JITTER from 1.1 to 0.5 for an easy game, or to 1.8 for a hard one. Watch what a hard game does to each machine.
+- Change NEAREST from 3 to 1, then to 7. Which memory machine scores best in set 1? In set 3?
+- Change STEP_SIZE from 0.5 to 0.05, then to 5. Too small and the neuron learns slowly. Too big and its line jumps about.
+- Change PER_SET from 10 to 5 to see the first few fruits more closely. That is when the machines learn most.
+- Add a fourth player: a machine that always says "orange". What does it score? It is the score to beat.
+
+</details>
+
+Source: [`examples/gallery/projects/11_you_against_two_machines.py`](../../examples/gallery/projects/11_you_against_two_machines.py)
+
 ## Studios
 
 ### Placement: one mark in nine places (studio 1)
