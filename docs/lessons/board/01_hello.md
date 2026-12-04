@@ -89,4 +89,4 @@ Change `"HELLO"` to `"LED 1"` and run the sketch. What does the board say? Look 
 
 ## Next
 
-**[Board lesson 2: A light you can click →](02_light.md)**
+**[Board lesson 2: Click to switch on the board's light →](02_light.md)**

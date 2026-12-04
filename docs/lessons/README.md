@@ -40,7 +40,7 @@ adult for the first lesson.
 | # | Lesson | The new idea | You need | Minutes |
 |---|---|---|---|---|
 | 1 | [Meet the board](board/01_hello.md) | A sketch and a board send each other lines of text | The Uno and its cable | 30 |
-| 2 | [A light you can click](board/02_light.md) | The sketch asks, the board does | Nothing more | 10 |
-| 3 | [A wire is a switch](board/03_wire.md) | A circuit, and a switch that closes it | 2 wires, a push button, a breadboard | 20 |
-| 4 | [A pencil line is a knob](board/04_knob.md) | A measuring pin gives a number from 0 to 1023 | 3 wires, a soft pencil, a 1 kΩ resistor | 30 |
+| 2 | [Click to switch on the board's light](board/02_light.md) | The sketch asks, the board does | Nothing more | 10 |
+| 3 | [Make a switch from two wires](board/03_wire.md) | A circuit, and a switch that closes it | 2 wires, a push button, a breadboard | 20 |
+| 4 | [Make a knob from a pencil line](board/04_knob.md) | A measuring pin gives a number from 0 to 1023 | 3 wires, a soft pencil, a 1 kΩ resistor | 30 |
 

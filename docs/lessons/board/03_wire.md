@@ -1,4 +1,4 @@
-# Board lesson 3: A wire is a switch
+# Board lesson 3: Make a switch from two wires
 
 *Board · 20 minutes*
 
@@ -78,4 +78,4 @@ draw the number with `f.text`. Hint: you need to remember what `board.wire` was 
 
 ## Next
 
-**[Board lesson 4: A pencil line is a knob →](04_knob.md)**
+**[Board lesson 4: Make a knob from a pencil line →](04_knob.md)**

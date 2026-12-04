@@ -1,4 +1,4 @@
-# Board lesson 4: A pencil line is a knob
+# Board lesson 4: Make a knob from a pencil line
 
 *Board · 30 minutes*
 

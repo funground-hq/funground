@@ -1,4 +1,4 @@
-# A wire is a switch
+# Make a switch from two wires
 import funground as f
 import board
 

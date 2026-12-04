@@ -1,4 +1,4 @@
-# Click to switch the board's light
+# Click to switch on the board's light
 import funground as f
 import board
 

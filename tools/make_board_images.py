@@ -233,7 +233,7 @@ def two_wires() -> None:
     words("GND", ground[0], ground[1] - 45, 22, "center", bold=True, colour="white")
     words("Touch these two", 876, 396, 22, "right", bold=True)
     words("ends together", 876, 424, 22, "right", bold=True)
-    words("Two wires make a switch", 550, 40, 30, "center", bold=True)
+    words("Touch the ends: the wires work as a switch", 550, 40, 30, "center", bold=True)
     save("two_wires.png")
 
 

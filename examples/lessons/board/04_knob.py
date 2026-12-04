@@ -1,4 +1,4 @@
-# A pencil line is a knob
+# Make a knob from a pencil line
 import funground as f
 import board
 

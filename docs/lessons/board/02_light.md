@@ -1,4 +1,4 @@
-# Board lesson 2: A light you can click
+# Board lesson 2: Click to switch on the board's light
 
 *Board · 10 minutes*
 
@@ -56,4 +56,4 @@ Make the light come on only **while** the mouse button is held down, like a door
 
 ## Next
 
-**[Board lesson 3: A wire is a switch →](03_wire.md)**
+**[Board lesson 3: Make a switch from two wires →](03_wire.md)**
