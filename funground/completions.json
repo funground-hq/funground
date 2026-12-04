@@ -10498,7 +10498,7 @@
      "summary": "Add to the vector, in place.",
      "url": "reference/api/class_Vector.md#cls-Vector-add",
      "section": "Vector",
-     "rank": 4,
+     "rank": 5,
      "returns": "Vector"
     },
     {
@@ -10998,7 +10998,7 @@
      "summary": "Add a rectangle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rect",
      "section": "PathBuilder",
-     "rank": 14,
+     "rank": 15,
      "returns": "PathBuilder"
     },
     {
@@ -11762,7 +11762,7 @@
      "summary": "Make a new path that is one closed rectangle.",
      "url": "reference/api/class_Path.md#cls-Path-rect",
      "section": "Path",
-     "rank": 14,
+     "rank": 15,
      "returns": "Path"
     },
     {
