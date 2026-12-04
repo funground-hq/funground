@@ -1,14 +1,13 @@
 """box: a box for a laser cutter, written the way a funground sketch is written.
 
-A preview of funground's box library (S-396, guide project 14). Keep this file next to your sketch and write
-`import box`. It will become part of funground itself (`from funground import box`, S-409); then the sketches change
-only that one line.
+funground's box library (S-396, S-409; D-199, D-202; guide project 12; contract BX1 to BX6). A sketch asks for it
+by name, `from funground import box`: it adds nothing to `f`.
 
 setup() says what the box is: its size, its material and thickness, which faces are left out or loose, the joints
 and the hinges. draw() marks the faces (what is cut and what is engraved), then shows the sheet and saves it:
 
     import funground as f
-    import box
+    from funground import box
 
     def setup():
         f.size(840, 594)
@@ -44,10 +43,14 @@ Two letters name a side of a face: "BA" is the top face's front side, where the 
 """
 from __future__ import annotations
 
+import functools
+import inspect
 import math
+import weakref
 from contextlib import contextmanager
 
 import funground as f
+from funground import api
 
 FACES = "ABCDEF"
 NAMES = {"A": "front", "B": "top", "C": "left", "D": "right", "E": "bottom", "F": "back"}
@@ -87,7 +90,11 @@ HOLE_FROM_PIN = 0.6       # a leaf's holes sit this far across it from the pin (
 
 CUT, ENGRAVE = "red", "blue"   # the colours laser shops read: red is cut, blue is engraved
 EDGE, GAP = 8, 4               # mm around a sheet and between the parts on it
-LABEL = "saddlebrown"          # face letters, on the screen only
+LABEL = "saddlebrown"          # the letter of a face that has its own engraving, on the screen only
+# Face labels (D-205): engraved on a face with no engraving of its own, to assemble facing inside. Text heights in mm.
+LETTER_MM, EDGE_LABEL_MM = 8, 4
+LABEL_SPOTS = (0.5, 0.3, 0.7)  # where along a side its label may go, tried in turn until it misses every hole
+LABEL_INSET = (2, 5, 8, 11)    # and how far in from the joint's band, mm
 
 
 class Box:
@@ -238,8 +245,8 @@ class Box:
 
     def save(self, name: str) -> None:
         """Save each sheet at its real size as name.pdf, name.svg and name.dxf for the laser cutter (name_<material>
-        when the box uses more than one material), and print the parts list. Red is cut, blue is engraved; the files
-        have no background and no face letters."""
+        when the box uses more than one material), and name_assembly.pdf, which shows which face goes where; then
+        print the parts list. Red is cut, blue is engraved (the face labels among it, D-205); no background."""
         sheets = self._sheets()
         saved = []
         for material, letters in sheets:
@@ -250,9 +257,12 @@ class Box:
             for kind in ("pdf", "svg", "dxf"):
                 picture.save(f"{base}.{kind}")
             saved.append(base)
+        assembly = self._save_assembly(name)
         print(self.report())
         print(f"Saved {', '.join(saved)} as PDF, SVG and DXF: red is cut, blue is engraved. "
               "Print the PDF at 100 % on paper and check it before anything is cut.")
+        print(f"Saved {assembly}: which face goes where. Each face without engraving of its own has its letter "
+              "engraved, and \"to C\" by the side that meets face C: put those letters inside.")
 
     # ================================================================== reading the box
     def faces(self) -> list[str]:
@@ -499,6 +509,90 @@ class Box:
                 raise ValueError(f"box: a shape added to face {letter} reaches out past its side {letter}{other}, "
                                  f"where face {other} joins")
 
+    def _labels(self, letter: str, face: Face | None = None, always: bool = False) -> list:
+        """The face's labels as paths in its mm (D-205): its letter in the middle and "to C" by each side where another
+        face of the box meets it, each placed clear of the holes. None for a face that engraves something of its own
+        (its picture shows which face it is), unless always."""
+        if face is not None and face.engraved and not always:
+            return []
+        w, h = self.size_of(letter)
+        t = self._material_of(letter)[1]
+        holes = [hole.bounds() for hole in self._hinge_holes(letter) + (face.holes if face else [])]
+        present = self.faces()
+        wanted = [(letter, LETTER_MM, None)] + [(f"to {other}", EDGE_LABEL_MM, side)
+                                                for side, other in zip(SIDES, NEIGHBOURS[letter]) if other in present]
+        found = []
+        for message, size, side in wanted:
+            label = self._place_label(message, size, side, w, h, t, holes)
+            if label is not None:
+                found.append(label)
+        return found
+
+    @staticmethod
+    def _place_label(message: str, size: float, side: str | None, w: float, h: float, t: float, holes: list):
+        """The label's path at the first spot that keeps it inside the joints' bands and off every hole, or None."""
+        def clear(bounds) -> bool:
+            x, y, across, down = bounds
+            if x < t + 0.5 or y < t + 0.5 or x + across > w - t - 0.5 or y + down > h - t - 0.5:
+                return False
+            return all(x + across < hx - 1 or hx + hw < x - 1 or y + down < hy - 1 or hy + hh < y - 1
+                       for hx, hy, hw, hh in holes)
+        spots = [(along, 0) for along in LABEL_SPOTS] if side is None else             [(along, inset) for inset in LABEL_INSET for along in LABEL_SPOTS]
+        for along, inset in spots:
+            x, y, align_x, align_y = {
+                None: (w / 2, h / 2 + (along - 0.5) * h, "center", "center"),
+                "above": (along * w, t + inset, "center", "top"),
+                "below": (along * w, h - t - inset, "center", "bottom"),
+                "left": (t + inset, along * h, "left", "center"),
+                "right": (w - t - inset, along * h, "right", "center")}[side]
+            with f.saved_state():
+                f.reset_matrix()                      # text_path keeps the canvas's moves: show() moves to each sheet
+                f.text_size(size)
+                f.text_align(align_x, align_y)
+                path = f.text_path(message, x, y)
+            if clear(path.bounds()):
+                return path
+        return None
+
+    def _save_assembly(self, name: str) -> str:
+        """A picture of the faces laid out flat round the front, as the box unfolds (D-205): each face's outline and
+        its labels, so the reader sees which edges meet. One A4 page, landscape; not for the cutter."""
+        width, depth, height = self._outside()
+        # A row C A D F with B above A and E below it: every side that touches in the picture meets in the box.
+        cells = {"B": (depth, 0), "C": (0, depth), "A": (depth, depth), "D": (depth + width, depth),
+                 "F": (2 * depth + width, depth), "E": (depth, depth + height)}      # top-left of each, in mm
+        net_w, net_h = 2 * depth + 2 * width, 2 * depth + height
+        page_w, page_h, margin, title = 297, 210, 12, 14
+        per_mm = min((page_w - 2 * margin) / net_w, (page_h - 2 * margin - title) / net_h)
+        picture = f.create_graphics(round(f.mm(page_w)), round(f.mm(page_h)))
+        unit = f.mm(1)
+        picture.background("white")
+        picture.fill("black")
+        picture.no_stroke()
+        picture.text_size(5 * unit)
+        picture.text_align("left", "top")
+        picture.text(f"{name}: how the faces go together. Put the engraved letters inside; a face with your own "
+                     "engraving faces out.", margin * unit, margin * unit)
+        left = margin + (page_w - 2 * margin - net_w * per_mm) / 2
+        top = margin + title
+        for letter in self.faces():
+            w, h = self.size_of(letter)
+            cell_x, cell_y = cells[letter]
+            cell_w, cell_h = {"A": (width, height), "F": (width, height), "B": (width, depth), "E": (width, depth),
+                              "C": (depth, height), "D": (depth, height)}[letter]
+            x = left + (cell_x + (cell_w - w) / 2) * per_mm
+            y = top + (cell_y + (cell_h - h) / 2) * per_mm
+            picture.no_fill()
+            picture.stroke("black")
+            picture.stroke_width(1)                       # drawn at the page's scale: 1 point, as the cut lines
+            picture.draw_path(self.outline(letter).scale(per_mm).translate(x, y).scale(unit))
+            picture.no_stroke()
+            picture.fill(ENGRAVE)
+            for label in self._labels(letter, always=True):
+                picture.draw_path(label.scale(per_mm).translate(x, y).scale(unit))
+        picture.save(f"{name}_assembly.pdf")
+        return f"{name}_assembly.pdf"
+
     def _sheets(self) -> list[tuple[tuple[str, float, float], list[str]]]:
         """The faces grouped by what they are cut from: one sheet for each material, the box's own first."""
         self._ready()
@@ -545,15 +639,20 @@ class Box:
         for letter, (x, y) in self._layout(material, letters).items():
             w, h = self.size_of(letter)
             face = self._faces.get(letter) if self._frame == f.frame_count else None
+            labels = self._labels(letter, face)
             canvas.push()
             canvas.scale(per_mm)
             canvas.translate(x, y)
-            if on_screen:                                 # under the drawing, so it never hides a line
+            if on_screen and not labels:                  # under the drawing, so it never hides a line
                 canvas.no_stroke()
                 canvas.fill(LABEL)
                 canvas.text_align("center", "center")
                 canvas.text_size(min(w, h) * 0.3)
                 canvas.text(letter, w / 2, h / 2)
+            canvas.no_stroke()
+            canvas.fill(ENGRAVE)
+            for label in labels:                          # before the face's marks, which may leave the canvas moved
+                canvas.draw_path(label)
             if face is not None:
                 face._replay(canvas)
             canvas.pop()
@@ -612,6 +711,7 @@ class Face:
         self.lines: list = []                # open cut lines
         self.adds: list = []                 # closed shapes added to the face (a handle, a tab)
         self._ops: list[tuple] = []          # the engraving and its styles and transforms, replayed by show() and save()
+        self.engraved = False                # whether it engraves anything of its own (then it gets no labels, D-205)
         self._mode = "cut"
         self._moves: list[tuple] = []        # the face's translate, rotate and scale calls, so a cut can follow them
         self._saved: list[list[tuple]] = []
@@ -630,6 +730,11 @@ class Face:
 
     def _record(self, name: str, *args, **kwargs) -> None:
         self._ops.append((name, args, kwargs))
+
+    def _engrave(self, name: str, *args, **kwargs) -> None:
+        """Record a mark that is engraved (not a style or a transform)."""
+        self.engraved = True
+        self._record(name, *args, **kwargs)
 
     # ---- cut or engrave
     def cut(self) -> None:
@@ -664,25 +769,26 @@ class Face:
         if self._mode != "engrave":
             self._keep(path)
         else:
-            self._record("draw_path", path)
+            self._engrave("draw_path", path)
 
     def line(self, x1: float, y1: float, x2: float, y2: float) -> None:
         if self._mode != "engrave":
             self._keep(f.path().move_to(x1, y1).line_to(x2, y2))
         else:
-            self._record("line", x1, y1, x2, y2)
+            self._engrave("line", x1, y1, x2, y2)
 
     def text(self, message: object, x: float, y: float) -> None:
         """Text at (x, y) mm, as its letters' outlines, so the files need no font. Cut, each letter is cut out."""
         if self._mode != "engrave":
             with f.saved_state():                     # the face's text settings, to measure the letters
+                f.reset_matrix()                      # and none of the canvas's moves: text_path would keep them
                 for name, args, kwargs in self._ops:
                     if name in self.TEXT_STYLE:
                         getattr(f, name)(*args, **kwargs)
                 path = f.text_path(message, x, y)
             self._keep(path)
         else:
-            self._record("text", message, x, y)
+            self._engrave("text", message, x, y)
 
     def __getattr__(self, name: str):
         if name in self.CUTTABLE:
@@ -690,14 +796,14 @@ class Face:
                 if self._mode != "engrave":
                     self._keep(getattr(f.path(), name)(*args))
                 else:
-                    self._record(name, *args)
+                    self._engrave(name, *args)
             return shape
         if name in self.ENGRAVE_ONLY:
             def engrave_only(*args, **kwargs):
                 if self._mode != "engrave":
                     raise RuntimeError(f"face.{name}() can only be engraved for now: call face.engrave() first, "
                                        "or cut the shape with face.draw_path(f.path()...)")
-                self._record(name, *args, **kwargs)
+                self._engrave(name, *args, **kwargs)
             return engrave_only
         if name in self.STYLE:
             return lambda *args, **kwargs: self._record(name, *args, **kwargs)
@@ -769,6 +875,35 @@ def _side(side: str) -> tuple[str, str]:
 
 # ====================================================================== the sketch's box
 _box = Box()
-size, material, sheet, leave_out, loose = _box.size, _box.material, _box.sheet, _box.leave_out, _box.loose
-join, hinge, face, show, save, report = _box.join, _box.hinge, _box.face, _box.show, _box.save, _box.report
-faces, size_of, joint, outline, check = _box.faces, _box.size_of, _box.joint, _box.outline, _box.check
+_sketch: weakref.ref | None = None     # the sketch _box belongs to
+
+
+def _the_box() -> Box:
+    """The running sketch's box. Each sketch starts with a new one, so where sketches run one after another in the
+    same Python (Play, a notebook, the tests) a box takes no lid or hinge from the sketch before it."""
+    global _box, _sketch
+    sketch = api.canvas_sketch()
+    if _sketch is None or _sketch() is not sketch:
+        _box, _sketch = Box(), weakref.ref(sketch)
+    return _box
+
+
+def _for_the_sketch(name: str):
+    """A module function that calls the Box method of this name on the running sketch's box."""
+    method = getattr(Box, name)
+
+    @functools.wraps(method)
+    def call(*args, **kwargs):
+        return getattr(_the_box(), name)(*args, **kwargs)
+
+    parameters = list(inspect.signature(method).parameters.values())[1:]      # without self
+    call.__signature__ = inspect.signature(method).replace(parameters=parameters)
+    return call
+
+
+size, material, sheet, leave_out, loose = (_for_the_sketch(name) for name in
+                                           ("size", "material", "sheet", "leave_out", "loose"))
+join, hinge, face, show, save, report = (_for_the_sketch(name) for name in
+                                         ("join", "hinge", "face", "show", "save", "report"))
+faces, size_of, joint, outline, check = (_for_the_sketch(name) for name in
+                                         ("faces", "size_of", "joint", "outline", "check"))

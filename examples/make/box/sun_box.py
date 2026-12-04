@@ -2,11 +2,11 @@
 
 Twelve slots are cut round the lid's middle by turning, and a sun is engraved on the front. The lid is cut from
 acrylic, so it goes on a sheet of its own: the sketch saves sun_box_plywood and sun_box_acrylic, each as PDF, SVG
-and DXF. The parts list says which hinges, bolts and nuts to buy. Keep box.py in the same folder.
-Guide: docs/guide/projects/14_print_a_box.md.
+and DXF. The parts list says which hinges, bolts and nuts to buy.
+Guide: docs/guide/projects/12_print_a_box.md.
 """
 import funground as f
-import box
+from funground import box
 
 
 def setup():
@@ -37,6 +37,7 @@ def face_A():                                        # the front: a sun, engrave
 
 def face_B():                                        # the lid: twelve slots round the middle, cut out
     face = box.face("B")
+    face.cut()
     face.translate(face.width / 2, face.height / 2)
     for _ in range(12):
         face.rect(30, -2, 18, 4, 2)

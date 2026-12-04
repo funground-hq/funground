@@ -27,11 +27,13 @@ the models, with projects that use them (E-52).
   when the model guessed one of its ends.
 - **Fingers** (S-330): a box in `models-07` and `models-15` that finds one hand with `ml.hand()` and uses its wrist,
   more exact than the pose model's.
-- **A box for a laser cutter** (S-263, E-40, D-169): gallery `projects-10` draws six panels with fingers that lock
-  together, at true size in mm, with the kerf allowed for and your name engraved; guide project 13 explains it. Not yet
+- **A box for a laser cutter** (S-263, E-40, D-169): gallery `projects-10` makes six faces with fingers that lock
+  together, at true size in mm, with the kerf allowed for and your name engraved; guide project 12 explains it. Not yet
   cut on a real machine.
-- **A cardboard puppet that copies you** (S-322): guide project 12 turns two servos on an ESP32 from your shoulder
-  angles. Desktop only, not yet run on real hardware.
+- **Talk to a board** (S-404): four lessons with an Arduino Uno, in `docs/lessons/board/`, with pictures of the board
+  and of each wiring. A click switches the board's light; two wires, a push button and a pencil-line knob change the
+  sketch. In Play on a computer, or with pyserial. The cardboard puppet with servos (guide project 12), never run on
+  real hardware, leaves the guide.
 - **Controls in Play** (S-329): the panel of sliders and buttons shows below the canvas and answers taps, as on the
   desktop.
 - **The models' licences** (S-327): `THIRD_PARTY_LICENSES.md` lists the models funground-ml downloads, who made them,

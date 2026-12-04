@@ -1,11 +1,11 @@
 """My first box: a closed box with fingers on every side and a name engraved on the front.
 
-Keep box.py in the same folder. Run this sketch and it shows the sheet, then saves first_box.pdf, first_box.svg and
+Run this sketch and it shows the sheet, then saves first_box.pdf, first_box.svg and
 first_box.dxf at their real size for a laser cutter, and prints the parts list. Red lines are cut; blue is engraved.
-Guide: docs/guide/projects/14_print_a_box.md.
+Guide: docs/guide/projects/12_print_a_box.md.
 """
 import funground as f
-import box
+from funground import box
 
 NAME = "My box"
 
