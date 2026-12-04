@@ -11,8 +11,9 @@ How it works:
   is, and the library works out the six faces, cuts the fingers and lays the faces out on an A3 sheet.
 - The faces have letters, as the views of a technical drawing do: A front, B top, C left, D right, E bottom, F back.
 - draw() tells the library the sliders' values on every frame, so the sheet follows them as you drag.
-- box.face("A") is the front. You draw on it in millimetres from its top-left corner. What you draw is cut out,
-  and after face.engrave() it is engraved instead: that is how the name gets on the front.
+- box.face("A") is the front. You draw on it in millimetres from its top-left corner, in one of three modes:
+  face.cut() cuts a closed shape out (a hole) or cuts along a line, face.add() makes a closed shape part of the face
+  (a tab out past a free edge), and face.engrave() burns it into the surface: that is how the name gets on the front.
 - box.show() fits the sheet into the window. box.save() draws it again at its real size, without the plywood colour
   and the brown letters, because a cutter would treat a filled rectangle as one more shape to engrave.
 - A laser burns away a thin line, about KERF wide, so a piece comes out a little smaller than its line. The library
@@ -24,7 +25,8 @@ Make it yours:
   sheet is thick, or they stick out or fall short.
 - Ask what kerf your laser cutter burns, and change KERF. If the joints are loose, make it bigger; if they will not go
   together, make it smaller. Cut one corner first to test it.
-- Cut a hole in the top: box.face("B").circle(50, 40, 15) in draw() is a hole 30 mm across.
+- Cut a hole in the top: in draw(), face = box.face("B"), then face.cut() and face.circle(50, 40, 15) is a hole
+  30 mm across.
 - Set LID to False for an open tray.
 """
 import funground as f
