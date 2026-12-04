@@ -8,7 +8,7 @@ Every sketch here is a complete program: run it with `python <file>.py`.
 | [reference/](reference/) | The sketches printed in the [Quick Reference](../docs/reference/Quick_Reference.md). |
 | [studios/](studios/) | The studios of [guide chapter 19](../docs/guide/19_studios.md) written without the studio words, to compare with `gallery/studios/`. |
 | [session1/](session1/) | The first-lesson sketches, from a first window to transforms and paths. |
-| [make/box/](make/box/) | The box library preview (`box.py`) and three boxes made with it, for [guide project 14](../docs/guide/projects/14_print_a_box.md): keep `box.py` next to the sketch. |
+| [make/box/](make/box/) | Three boxes made with the box library (`from funground import box`) and a kerf test to cut first, for [guide project 12](../docs/guide/projects/12_print_a_box.md). |
 
 ## Licence: do anything you like with these
 

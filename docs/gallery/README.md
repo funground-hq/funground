@@ -4043,27 +4043,27 @@ Source: [`examples/gallery/projects/09_blow_the_words_away.py`](../../examples/g
 
 ![Finger-jointed box](images/projects-10_finger_box.png)
 
-Six flat panels that fit together into a box, drawn at their real size for a laser cutter. Each edge has teeth (fingers) that slot into the gaps of the panel it meets, so the box holds together with a dab of glue or none. Use the sliders to set the box's width, depth and height and the thickness of your sheet, in millimetres. "save" writes box.pdf and box.svg: open the PDF in the laser cutter's program. Red lines are cut; blue is engraved.
+Six flat faces that fit together into a box, drawn at their real size for a laser cutter. Each side has teeth (fingers) that slot into the gaps of the face it meets, so the box holds together with a dab of glue or none. Use the sliders to set the box's width, depth and height and the thickness of your sheet, in millimetres. "save" writes box.pdf, box.svg and box.dxf: open the PDF in the laser cutter's program. Red lines are cut; blue is engraved. Guide: docs/guide/projects/12_print_a_box.md.
 
 <details>
 <summary>How it works, and how to make it yours</summary>
 
 **How it works**
 
-- Everything is worked out in millimetres, and draw_sheet() turns millimetres into units with per_mm. On the screen per_mm is SCREEN, so an A3 sheet fits in the window. For the file it is f.mm(1), how many funground units one millimetre is, so the panels come out at their real size. A PDF keeps that size when it is printed or cut.
-- A panel is its middle, a rectangle one thickness in from each edge, joined with | (union) to the pieces of the border it owns. Along each edge the border is cut into an odd number of pieces about FINGER wide. The panel that ranks higher (RANK) owns pieces 0, 2, 4 and so on; the panel it meets owns the others, so the two edges fit exactly.
-- An odd number means both end pieces go to the same panel, so the pattern reads the same from either end.
-- Where three panels meet in a corner, the corner square goes to the one that ranks highest. Without a lid, the walls' top edges have nothing to meet and stay straight.
-- A laser burns away a thin line, about KERF wide, so a piece comes out a little smaller than its line. cut() makes each outline bigger by half of that: expand_stroke(KERF) is the shape a line KERF wide would paint around the outline, and | adds it on. join="miter" keeps the corners sharp. Holes get smaller by the same amount.
-- "save" draws the sheet again on f.create_graphics(), an off-screen picture the size of A3, and saves that picture. It starts transparent and gets no plywood background, because a cutter would treat a filled rectangle as one more shape to engrave. The brown names are left out of it too.
+- funground's box library does the work: `from funground import box`. box.size() and box.material() say what the box is, and the library works out the six faces, cuts the fingers and lays the faces out on an A3 sheet.
+- The faces have letters, as the views of a technical drawing do: A front, B top, C left, D right, E bottom, F back.
+- draw() tells the library the sliders' values on every frame, so the sheet follows them as you drag.
+- box.face("A") is the front. You draw on it in millimetres from its top-left corner, in one of three modes: face.cut() cuts a closed shape out (a hole) or cuts along a line, face.add() makes a closed shape part of the face (a tab out past a free edge), and face.engrave() burns it into the surface: that is how the name gets on the front.
+- box.show() fits the sheet into the window. box.save() draws it again at its real size, without the plywood colour and the brown letters, because a cutter would treat a filled rectangle as one more shape to engrave.
+- A laser burns away a thin line, about KERF wide, so a piece comes out a little smaller than its line. The library makes every outline bigger by half of that. Guide project 12 shows how fingers and the kerf work, by hand.
 
 **Make it yours**
 
-- Put your own name in NAME, or make it bigger with f.text_size().
+- Put your own name in NAME, or make it bigger with face.text_size().
 - Measure your sheet with a ruler or callipers and set the thickness slider to it: the fingers must be as long as the sheet is thick, or they stick out or fall short.
 - Ask what kerf your laser cutter burns, and change KERF. If the joints are loose, make it bigger; if they will not go together, make it smaller. Cut one corner first to test it.
-- Cut a hole in the lid: take f.path().circle() away from it with - (difference) in make_panels().
-- Untick "lid" for an open tray.
+- Cut a hole in the top: in draw(), face = box.face("B"), then face.cut() and face.circle(50, 40, 15) is a hole 30 mm across.
+- Set LID to False for an open tray.
 
 </details>
 

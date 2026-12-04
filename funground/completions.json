@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 233,
+   "rank": 234,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 224,
+   "rank": 223,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 219,
+   "rank": 218,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 178,
+   "rank": 177,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 161,
+   "rank": 162,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 118,
+   "rank": 117,
    "also": [
     "rectangle",
     "box",
@@ -428,7 +428,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-translate",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 43,
+   "rank": 42,
    "also": [
     "move",
     "shift",
@@ -454,7 +454,7 @@
    "url": "reference/api/live_values.md#live-frame_count",
    "star": true,
    "section": "Live values",
-   "rank": 40,
+   "rank": 39,
    "also": [
     "frames",
     "counter",
@@ -471,7 +471,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-saved_state",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 33,
+   "rank": 32,
    "plain": "Do some drawing, then put the style back as it was.",
    "also": [
     "remember",
@@ -570,7 +570,7 @@
    "url": "reference/api/live_values.md#live-width",
    "star": true,
    "section": "Live values",
-   "rank": 29,
+   "rank": 28,
    "also": [
     "canvas width",
     "wide",
@@ -616,23 +616,6 @@
    ]
   },
   {
-   "name": "height",
-   "kind": "value",
-   "signature": "height",
-   "detail": "int",
-   "summary": "The height of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-height",
-   "star": true,
-   "section": "Live values",
-   "rank": 26,
-   "also": [
-    "canvas height",
-    "tall",
-    "up and down",
-    "screen height"
-   ]
-  },
-  {
    "name": "key",
    "kind": "value",
    "signature": "key",
@@ -647,6 +630,23 @@
     "key pressed",
     "letter",
     "typed"
+   ]
+  },
+  {
+   "name": "height",
+   "kind": "value",
+   "signature": "height",
+   "detail": "int",
+   "summary": "The height of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-height",
+   "star": true,
+   "section": "Live values",
+   "rank": 25,
+   "also": [
+    "canvas height",
+    "tall",
+    "up and down",
+    "screen height"
    ]
   },
   {
@@ -760,7 +760,7 @@
    "returns": "PathBuilder",
    "star": true,
    "section": "Paths and clipping",
-   "rank": 21,
+   "rank": 20,
    "plain": "Make an empty path, a shape you can build and draw again.",
    "also": [
     "shape",
@@ -896,33 +896,6 @@
    }
   },
   {
-   "name": "create_graphics",
-   "kind": "function",
-   "signature": "create_graphics(width, height)",
-   "detail": "(width: int, height: int) -> Picture",
-   "summary": "Make a picture: an off-screen canvas.",
-   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
-   "returns": "Picture",
-   "star": true,
-   "section": "Pictures and layers",
-   "rank": 13,
-   "plain": "Make a second picture to draw on, away from the screen.",
-   "also": [
-    "new canvas",
-    "layer",
-    "off screen",
-    "buffer"
-   ],
-   "kinds": {
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
-    }
-   }
-  },
-  {
    "name": "point",
    "kind": "function",
    "signature": "point(x, y)",
@@ -943,6 +916,33 @@
      "kind": "pixels"
     },
     "y": {
+     "kind": "pixels"
+    }
+   }
+  },
+  {
+   "name": "create_graphics",
+   "kind": "function",
+   "signature": "create_graphics(width, height)",
+   "detail": "(width: int, height: int) -> Picture",
+   "summary": "Make a picture: an off-screen canvas.",
+   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
+   "returns": "Picture",
+   "star": true,
+   "section": "Pictures and layers",
+   "rank": 12,
+   "plain": "Make a second picture to draw on, away from the screen.",
+   "also": [
+    "new canvas",
+    "layer",
+    "off screen",
+    "buffer"
+   ],
+   "kinds": {
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
      "kind": "pixels"
     }
    }
@@ -1066,25 +1066,6 @@
    ]
   },
   {
-   "name": "create_checkbox",
-   "kind": "function",
-   "signature": "create_checkbox(label, checked=False)",
-   "detail": "(label: str, checked: bool = False) -> Checkbox",
-   "summary": "Make a tick box in the panel below the canvas.",
-   "url": "reference/api/interaction_and_controls.md#fn-create_checkbox",
-   "returns": "Checkbox",
-   "star": true,
-   "section": "Interaction and controls",
-   "rank": 10,
-   "also": [
-    "tick",
-    "tick box",
-    "switch",
-    "toggle",
-    "yes or no"
-   ]
-  },
-  {
    "name": "end_shape",
    "kind": "function",
    "signature": "end_shape(close=False)",
@@ -1137,6 +1118,25 @@
    ]
   },
   {
+   "name": "create_checkbox",
+   "kind": "function",
+   "signature": "create_checkbox(label, checked=False)",
+   "detail": "(label: str, checked: bool = False) -> Checkbox",
+   "summary": "Make a tick box in the panel below the canvas.",
+   "url": "reference/api/interaction_and_controls.md#fn-create_checkbox",
+   "returns": "Checkbox",
+   "star": true,
+   "section": "Interaction and controls",
+   "rank": 9,
+   "also": [
+    "tick",
+    "tick box",
+    "switch",
+    "toggle",
+    "yes or no"
+   ]
+  },
+  {
    "name": "map_range",
    "kind": "function",
    "signature": "map_range(value, start1, stop1, start2, stop2, clamp=False)",
@@ -1152,23 +1152,6 @@
     "rescale",
     "convert",
     "remap"
-   ]
-  },
-  {
-   "name": "mm",
-   "kind": "function",
-   "signature": "mm(n)",
-   "detail": "(n: float) -> float",
-   "summary": "Convert millimetres to funground units.",
-   "url": "reference/api/ground.md#fn-mm",
-   "star": true,
-   "section": "Ground",
-   "rank": 9,
-   "also": [
-    "millimetres",
-    "millimeters",
-    "print size",
-    "paper size"
    ]
   },
   {
@@ -1298,6 +1281,23 @@
    }
   },
   {
+   "name": "mm",
+   "kind": "function",
+   "signature": "mm(n)",
+   "detail": "(n: float) -> float",
+   "summary": "Convert millimetres to funground units.",
+   "url": "reference/api/ground.md#fn-mm",
+   "star": true,
+   "section": "Ground",
+   "rank": 8,
+   "also": [
+    "millimetres",
+    "millimeters",
+    "print size",
+    "paper size"
+   ]
+  },
+  {
    "name": "text_box",
    "kind": "function",
    "signature": "text_box(message, x, y, width, height=None, color=None)",
@@ -1419,6 +1419,17 @@
    }
   },
   {
+   "name": "no_loop",
+   "kind": "function",
+   "signature": "no_loop()",
+   "detail": "() -> None",
+   "summary": "Stop calling draw() every frame.",
+   "url": "reference/api/sketch_and_loop.md#fn-no_loop",
+   "star": true,
+   "section": "Sketch and loop",
+   "rank": 7
+  },
+  {
    "name": "radians",
    "kind": "function",
    "signature": "radians(degrees)",
@@ -1457,17 +1468,6 @@
     "tracing paper",
     "group"
    ]
-  },
-  {
-   "name": "no_loop",
-   "kind": "function",
-   "signature": "no_loop()",
-   "detail": "() -> None",
-   "summary": "Stop calling draw() every frame.",
-   "url": "reference/api/sketch_and_loop.md#fn-no_loop",
-   "star": true,
-   "section": "Sketch and loop",
-   "rank": 6
   },
   {
    "name": "stroke_cap",
@@ -1512,18 +1512,6 @@
     "wipe",
     "nothing"
    ]
-  },
-  {
-   "name": "text_path",
-   "kind": "function",
-   "signature": "text_path(message, x, y)",
-   "detail": "(message: object, x: float, y: float) -> PathBuilder",
-   "summary": "Return the outlines of some text as a path.",
-   "url": "reference/api/text_and_fonts.md#fn-text_path",
-   "returns": "PathBuilder",
-   "star": true,
-   "section": "Text and fonts",
-   "rank": 5
   },
   {
    "name": "text_to_points",
@@ -1645,6 +1633,18 @@
    "url": "reference/api/shapes.md#fn-square",
    "star": true,
    "section": "Shapes",
+   "rank": 4
+  },
+  {
+   "name": "text_path",
+   "kind": "function",
+   "signature": "text_path(message, x, y)",
+   "detail": "(message: object, x: float, y: float) -> PathBuilder",
+   "summary": "Return the outlines of some text as a path.",
+   "url": "reference/api/text_and_fonts.md#fn-text_path",
+   "returns": "PathBuilder",
+   "star": true,
+   "section": "Text and fonts",
    "rank": 4
   },
   {
@@ -10429,7 +10429,7 @@
      "summary": "Give the border of the part you can see as a list of points, to draw, drag and clip with.",
      "url": "reference/api/class_Picture.md#cls-Picture-outline",
      "section": "Picture",
-     "rank": 2,
+     "rank": 1,
      "since": "0.2"
     },
     {
@@ -10728,7 +10728,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 31,
+     "rank": 29,
      "returns": "FormattedString"
     },
     {
@@ -10739,7 +10739,7 @@
      "summary": "Split the text at every new line.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-lines",
      "section": "FormattedString",
-     "rank": 1
+     "rank": 0
     },
     {
      "name": "runs",
@@ -10803,7 +10803,7 @@
      "summary": "The box that exactly holds the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-bounds",
      "section": "PathBuilder",
-     "rank": 6
+     "rank": 4
     },
     {
      "name": "circle",
@@ -10813,7 +10813,7 @@
      "summary": "Add a circle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-circle",
      "section": "PathBuilder",
-     "rank": 25,
+     "rank": 24,
      "returns": "PathBuilder"
     },
     {
@@ -10889,7 +10889,7 @@
      "summary": "Make a new path that is the outline a stroke would paint, so you can fill, cut or clip with it.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-expand_stroke",
      "section": "PathBuilder",
-     "rank": 4,
+     "rank": 2,
      "returns": "PathBuilder"
     },
     {
@@ -10922,7 +10922,7 @@
      "summary": "Whether every part of the path that draws something is closed.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-is_closed",
      "section": "PathBuilder",
-     "rank": 1
+     "rank": 0
     },
     {
      "name": "is_empty",
@@ -10942,7 +10942,7 @@
      "summary": "Add a straight line from the current point to a new point.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-line_to",
      "section": "PathBuilder",
-     "rank": 6,
+     "rank": 5,
      "returns": "PathBuilder"
     },
     {
@@ -10953,7 +10953,7 @@
      "summary": "Start a new part of the path at a point, without drawing.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-move_to",
      "section": "PathBuilder",
-     "rank": 7,
+     "rank": 6,
      "returns": "PathBuilder"
     },
     {
@@ -11031,7 +11031,7 @@
      "summary": "Make a new path that is this path scaled about the point (0, 0).",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-scale",
      "section": "PathBuilder",
-     "rank": 6,
+     "rank": 5,
      "returns": "PathBuilder"
     },
     {
@@ -11054,7 +11054,7 @@
      "summary": "Make a new path that is this path moved.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-translate",
      "section": "PathBuilder",
-     "rank": 7,
+     "rank": 6,
      "returns": "PathBuilder"
     },
     {
@@ -11105,7 +11105,7 @@
      "summary": "Return the area the mark covers, in its own coordinates.",
      "url": "reference/api/class_Mark.md#cls-Mark-bounds",
      "section": "Mark",
-     "rank": 6
+     "rank": 4
     },
     {
      "name": "height",
@@ -11459,7 +11459,7 @@
      "summary": "The cell's place in the grid, counted from 0, row by row: row * column_count + col.",
      "url": "reference/api/class_Cell.md#cls-Cell-index",
      "section": "Cell",
-     "rank": 5
+     "rank": 4
     },
     {
      "name": "inset",
@@ -11646,7 +11646,7 @@
      "summary": "The box that holds every point of the path, including curve control points.",
      "url": "reference/api/class_Path.md#cls-Path-bounds",
      "section": "Path",
-     "rank": 6
+     "rank": 4
     },
     {
      "name": "close",
@@ -11699,7 +11699,7 @@
      "summary": "Whether every part that draws something ends with a close.",
      "url": "reference/api/class_Path.md#cls-Path-is_closed",
      "section": "Path",
-     "rank": 1
+     "rank": 0
     },
     {
      "name": "is_empty",
@@ -11719,7 +11719,7 @@
      "summary": "Make a new path with a straight line added.",
      "url": "reference/api/class_Path.md#cls-Path-line_to",
      "section": "Path",
-     "rank": 6,
+     "rank": 5,
      "returns": "Path"
     },
     {
@@ -11730,7 +11730,7 @@
      "summary": "Make a new path with a new part started at a point.",
      "url": "reference/api/class_Path.md#cls-Path-move_to",
      "section": "Path",
-     "rank": 7,
+     "rank": 6,
      "returns": "Path"
     },
     {
@@ -11934,7 +11934,7 @@
      "summary": "The value as the panel shows it.",
      "url": "reference/api/class_Slider.md#cls-Slider-text",
      "section": "Slider",
-     "rank": 6
+     "rank": 5
     },
     {
      "name": "value",
@@ -11970,7 +11970,7 @@
      "summary": "Read whether the box is ticked, or tick or untick it.",
      "url": "reference/api/class_Checkbox.md#cls-Checkbox-checked",
      "section": "Checkbox",
-     "rank": 10
+     "rank": 9
     },
     {
      "name": "label",
@@ -12244,7 +12244,7 @@
      "summary": "the raga's name.",
      "url": "reference/api/class_Raga.md#cls-Raga",
      "section": "Raga",
-     "rank": 8
+     "rank": 7
     },
     {
      "name": "thaat",
@@ -12360,7 +12360,7 @@
      "summary": "the tala's name.",
      "url": "reference/api/class_Tala.md#cls-Tala",
      "section": "Tala",
-     "rank": 8
+     "rank": 7
     },
     {
      "name": "beats",
@@ -13115,7 +13115,7 @@
      "summary": "what was said, with the model's own capitals and punctuation.",
      "url": "reference/api/class_Words.md#cls-Words",
      "section": "Words",
-     "rank": 6
+     "rank": 5
     },
     {
      "name": "score",
@@ -13152,7 +13152,7 @@
      "summary": "the name you taught.",
      "url": "reference/api/class_Guess.md#cls-Guess",
      "section": "Guess",
-     "rank": 8
+     "rank": 7
     },
     {
      "name": "score",
@@ -13190,7 +13190,7 @@
      "summary": "the sound's name in English, for example \"Dog\" or \"Speech\".",
      "url": "reference/api/class_Heard.md#cls-Heard",
      "section": "Heard",
-     "rank": 8
+     "rank": 7
     },
     {
      "name": "score",
