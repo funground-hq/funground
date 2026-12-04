@@ -1117,6 +1117,25 @@
    ]
   },
   {
+   "name": "create_checkbox",
+   "kind": "function",
+   "signature": "create_checkbox(label, checked=False)",
+   "detail": "(label: str, checked: bool = False) -> Checkbox",
+   "summary": "Make a tick box in the panel below the canvas.",
+   "url": "reference/API.md#fn-create_checkbox",
+   "returns": "Checkbox",
+   "star": true,
+   "section": "Interaction and controls",
+   "rank": 9,
+   "also": [
+    "tick",
+    "tick box",
+    "switch",
+    "toggle",
+    "yes or no"
+   ]
+  },
+  {
    "name": "map_range",
    "kind": "function",
    "signature": "map_range(value, start1, stop1, start2, stop2, clamp=False)",
@@ -1175,25 +1194,6 @@
      "kind": "pixels"
     }
    }
-  },
-  {
-   "name": "create_checkbox",
-   "kind": "function",
-   "signature": "create_checkbox(label, checked=False)",
-   "detail": "(label: str, checked: bool = False) -> Checkbox",
-   "summary": "Make a tick box in the panel below the canvas.",
-   "url": "reference/API.md#fn-create_checkbox",
-   "returns": "Checkbox",
-   "star": true,
-   "section": "Interaction and controls",
-   "rank": 8,
-   "also": [
-    "tick",
-    "tick box",
-    "switch",
-    "toggle",
-    "yes or no"
-   ]
   },
   {
    "name": "lerp_color",
@@ -10527,7 +10527,7 @@
      "summary": "The distance from this point to another.",
      "url": "reference/API.md#cls-Vector-dist",
      "section": "Vector",
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "div",
@@ -10601,7 +10601,7 @@
      "summary": "The length of the vector.",
      "url": "reference/API.md#cls-Vector-mag",
      "section": "Vector",
-     "rank": 2
+     "rank": 3
     },
     {
      "name": "mag_sq",
@@ -11957,7 +11957,7 @@
      "summary": "Read whether the box is ticked, or tick or untick it.",
      "url": "reference/API.md#cls-Checkbox-checked",
      "section": "Checkbox",
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "label",
@@ -12464,7 +12464,7 @@
      "summary": "a dict of every point name and how sure the model is of that point, from 0 to 1.",
      "url": "reference/API.md#cls-Body",
      "section": "Body",
-     "rank": 0
+     "rank": 2
     },
     {
      "name": "nose",
@@ -12640,7 +12640,7 @@
      "summary": "A point of the body: an f.Vector in the source's pixels.",
      "url": "reference/API.md#cls-Body",
      "section": "Body",
-     "rank": 3
+     "rank": 2
     },
     {
      "name": "right_wrist",
@@ -12651,7 +12651,7 @@
      "summary": "A point of the body: an f.Vector in the source's pixels.",
      "url": "reference/API.md#cls-Body",
      "section": "Body",
-     "rank": 4
+     "rank": 3
     },
     {
      "name": "left_pinky",
@@ -12832,7 +12832,7 @@
    ]
   },
   "Hand": {
-   "summary": "One hand found by ``ml.hand()``.",
+   "summary": "One hand found by ``ml.hand()`` or ``ml.hands()``.",
    "url": "reference/API.md#cls-Hand",
    "since": "0.2",
    "members": [
@@ -12865,7 +12865,7 @@
      "summary": "A point of the hand: an f.Vector in the source's pixels.",
      "url": "reference/API.md#cls-Hand",
      "section": "Hand",
-     "rank": 0
+     "rank": 2
     },
     {
      "name": "thumb_cmc",
@@ -13931,6 +13931,25 @@
      "recognise",
      "identify",
      "label"
+    ]
+   },
+   {
+    "name": "hands",
+    "kind": "function",
+    "signature": "hands(source)",
+    "detail": "(source) -> list[Hand]",
+    "summary": "Find up to two hands in a camera or a picture.",
+    "url": "reference/API.md#fn-ml-hands",
+    "section": "ml",
+    "rank": 2,
+    "element": "Hand",
+    "plain": "Find both hands and their fingers.",
+    "also": [
+     "two hands",
+     "both hands",
+     "hands",
+     "fingers",
+     "find hands"
     ]
    },
    {

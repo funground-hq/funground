@@ -7,7 +7,7 @@ How it works:
 - The first line of draw() chooses the picture for this frame: the camera if it has a frame ready, the photo if not. cam.is_ready() is false for the first moments, before the first frame arrives.
 - ml.pose(source) gives a body, or None when it sees no one. Always check for None before you use the body. Here the sketch writes a hint and leaves draw() early with return.
 - BONES is a list of pairs of point names. The loop looks up both points of each pair and draws a line between them. Twelve pairs make the figure. A bone is faint when the model is not sure of one of its ends: body.scores says how sure it is of each point, from 0 to 1. Tick All 33 points and MORE_BONES joins in (the face, the hands and the feet), with a dot on every point.
-- The gold and blue dots mark your left and right wrists. The camera is mirrored, but left is your own left: raise your left hand and the gold dot rises. Tick Fingers and a second model, ml.hand(), finds one hand and its 21 points. The sketch draws its fingers and gives its wrist, which is more exact, to the side whose wrist is nearer. Two models do twice the work, so the figure moves less smoothly.
+- The gold and blue dots mark your left and right wrists. The camera is mirrored, but left is your own left: raise your left hand and the gold dot rises. Tick Fingers and a second model, ml.hands(), finds up to two hands, each with 21 points. The sketch draws their fingers and gives each hand's wrist, which is more exact, to the side whose wrist is nearer. Two models do twice the work, so the figure moves less smoothly.
 - f.run(fps=24) asks for 24 frames a second. Finding a body is real work for the computer, and 24 is smooth enough.
 
 Make it yours:
@@ -67,8 +67,8 @@ def draw():
         f.text("Step back until the camera can see all of you", 20, 20)
         return
     points = dict(body.points)
-    hand = ml.hand(source) if fingers.checked() else None
-    if hand:                                            # the hand model's wrist is more exact: give it to the nearer side
+    hands = ml.hands(source) if fingers.checked() else []
+    for hand in hands:                                  # the hand model's wrist is more exact: give it to the nearer side
         side = "left" if hand.wrist.dist(points["left_wrist"]) < hand.wrist.dist(points["right_wrist"]) else "right"
         points[side + "_wrist"] = hand.wrist
     f.no_fill()
@@ -82,8 +82,8 @@ def draw():
             f.stroke("lime")
         a, b = points[first], points[second]
         f.line(a.x, a.y, b.x, b.y)
-    if hand:
-        f.stroke("orange")
+    f.stroke("orange")
+    for hand in hands:
         for finger in FINGERS:
             for first, second in zip(finger, finger[1:]):
                 a, b = hand.points[first], hand.points[second]

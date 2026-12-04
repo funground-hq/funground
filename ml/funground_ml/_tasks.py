@@ -19,7 +19,7 @@ from ._results import Body, Hand, Heard, Words
 from ._speech import MAX_SOUND_SECONDS
 
 if TYPE_CHECKING:
-    from funground.platform.browser_models import MaskResult, PointsResult
+    from funground.platform.browser_models import HandsResult, MaskResult, PointsResult
 
 
 def find_body(source: object, base_dir: str | None) -> Body | None:
@@ -74,6 +74,87 @@ def find_hand(source: object, base_dir: str | None) -> Hand | None:
         return Hand.from_points(_to_logical(frame, found.points), found.score)
 
     return _source.answer(source, "hand", who, make)
+
+
+HANDS_MOST = 2                   # ml.hands() finds this many hands at the most
+
+
+def _hand_size(points) -> float:
+    """The mean side of the box round a hand's points."""
+    import numpy as np
+
+    return float(np.mean(np.ptp(points, axis=0)))
+
+
+def _is_inside(point, points) -> bool:
+    """True when *point* is inside the box round *points*."""
+    low, high = points.min(axis=0), points.max(axis=0)
+    return bool((point >= low).all() and (point <= high).all())
+
+
+def _without_duplicates(kept: list) -> list:
+    """*kept* (tracker, landmarks) pairs without the second look at one hand: of two whose wrists are closer than half the
+    larger hand's size, the one with the higher score stays, and the other's tracker lets go."""
+    import numpy as np
+
+    result: list = []
+    for tracker, found in sorted(kept, key=lambda pair: -pair[1].score):
+        same = any(np.hypot(*(found.points[0] - other.points[0])) < 0.5 * max(_hand_size(found.points), _hand_size(other.points))
+                   for _, other in result)
+        if same:
+            tracker.forget()
+        else:
+            result.append((tracker, found))
+    return result
+
+
+def find_hands(source: object, base_dir: str | None) -> list[Hand]:
+    """The hands in *source*, up to two, left to right as drawn. *base_dir* is the sketch's folder (where ``models/`` is kept).
+
+    Each hand has its own tracker, so a hand that was found well is looked for again where it was and the palm detector runs
+    only when fewer than two hands were kept (a hand that is new, or lost). A camera with no frame yet gives no hands.
+    """
+    who = "ml.hands()"
+    if host_services.models is not None:
+        return list(_from_host(host_services.models, "hands", source, who, _hands_of) or ())
+    from . import _fetch, _glue, _runtime
+
+    def make(frame: _source.Frame, state: _source._State) -> list[Hand]:
+        paths = _fetch.ensure("hand", base_dir, who)
+        detector, landmark_model = _runtime.session(paths["detector"], "hand"), _runtime.session(paths["landmarks"], "hand")
+        image = frame.image()
+        trackers = state.hand_trackers
+
+        def landmarks(region):
+            return _glue.hand_landmarks(landmark_model, image, region)
+
+        kept = []                                                   # (tracker, Landmarks) of the hands found again
+        for tracker in trackers:
+            found = tracker.reuse(image, landmarks)
+            if found is None:
+                tracker.forget()
+            else:
+                kept.append((tracker, found))
+        kept = _without_duplicates(kept)
+        if len(kept) < HANDS_MOST:
+            for detection in _glue.detect_all(detector, image, _glue.PALM_DETECTOR, HANDS_MOST):
+                if len(kept) == HANDS_MOST:
+                    break
+                centre = detection.box[:2]
+                if any(_is_inside(centre, found.points) for _, found in kept):
+                    continue                                        # a hand that is kept already
+                region = _glue.hand_region(detection)
+                found = landmarks(region)
+                if found is None:
+                    continue
+                tracker = next(t for t in trackers if all(t is not other for other, _ in kept))
+                tracker.start(image, region, found)
+                kept.append((tracker, found))
+            kept = _without_duplicates(kept)
+        ordered = sorted((found for _, found in kept), key=lambda found: found.points[0][0])
+        return [Hand.from_points(_to_logical(frame, found.points), found.score) for found in ordered]
+
+    return list(_source.answer(source, "hands", who, make) or ())
 
 
 def find_person(source: object, base_dir: str | None) -> Picture | None:
@@ -205,6 +286,13 @@ def _points_of(build):
                      result.scores)
 
     return points_answer
+
+
+def _hands_of(frame: _source.Frame, result: HandsResult) -> list[Hand]:
+    """The hands from the page's answer, left to right as drawn, in the source's logical pixels."""
+    size = (result.width, result.height)
+    hands = [Hand.from_points([frame.to_logical(x, y, size) for x, y in points], score) for points, score in result.hands]
+    return sorted(hands, key=lambda hand: hand.wrist.x)
 
 
 def _mask_of(frame: _source.Frame, result: MaskResult) -> Picture:

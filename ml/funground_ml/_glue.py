@@ -135,11 +135,9 @@ class Detection(NamedTuple):
     key_points: np.ndarray   # (key_points, 2) in picture pixels
 
 
-def detect(session, image: Image.Image, spec: Detector) -> Detection | None:
-    """The detector's best detection in the picture, or None when its best score is under DETECTOR_MIN_SCORE.
-
-    Only the best detection is used (one body, one hand), so there is no non-maximum suppression.
-    """
+def _run_detector(session, image: Image.Image, spec: Detector):
+    """Run the detector on the whole picture: the letterboxed crop, one score for each anchor (before the sigmoid) and
+    the box and key points for each anchor (in crop pixels)."""
     crop = letterbox(image, spec.size)
     x = crop.pixels.astype(np.float32)[None] / 255
     if spec.centred:
@@ -150,16 +148,59 @@ def detect(session, image: Image.Image, spec: Detector) -> Detection | None:
     # One output has a single number for each anchor (the score), the other has the box and key points. Their order
     # is not the same in every file, so they are told apart by their shape.
     scores, regressions = sorted(outputs, key=lambda o: o.shape[-1])
-    scores, regressions = scores[0, :, 0], regressions[0]
-    best = int(np.argmax(scores))
-    if sigmoid(scores[best]) < DETECTOR_MIN_SCORE:
-        return None
-    rows = regressions[best].reshape(-1, 2)          # box centre, box size, then the key points, in crop pixels
-    anchor = _anchors_of(spec)[best]
+    return crop, scores[0, :, 0], regressions[0]
+
+
+def _detection_at(crop: Crop, spec: Detector, regressions: np.ndarray, index: int) -> Detection:
+    """The detection the anchor numbered *index* gives, in picture pixels."""
+    rows = regressions[index].reshape(-1, 2)         # box centre, box size, then the key points, in crop pixels
+    anchor = _anchors_of(spec)[index]
     centre = crop.to_picture((rows[:1] / spec.size + anchor) * spec.size)[0]
     key_points = crop.to_picture((rows[2:2 + spec.key_points] / spec.size + anchor) * spec.size)
     width, height = np.abs(rows[1]) * crop.scale
     return Detection((float(centre[0]), float(centre[1]), float(width), float(height)), key_points)
+
+
+def detect(session, image: Image.Image, spec: Detector) -> Detection | None:
+    """The detector's best detection in the picture, or None when its best score is under DETECTOR_MIN_SCORE.
+
+    Only the best detection is used (one body, one hand), so there is no non-maximum suppression.
+    """
+    crop, scores, regressions = _run_detector(session, image, spec)
+    best = int(np.argmax(scores))
+    if sigmoid(scores[best]) < DETECTOR_MIN_SCORE:
+        return None
+    return _detection_at(crop, spec, regressions, best)
+
+
+def box_overlap(a: tuple, b: tuple) -> float:
+    """How much two boxes, (centre x, centre y, width, height), overlap: the area they share over the area they cover
+    together (intersection over union), 0 to 1."""
+    shared_w = min(a[0] + a[2] / 2, b[0] + b[2] / 2) - max(a[0] - a[2] / 2, b[0] - b[2] / 2)
+    shared_h = min(a[1] + a[3] / 2, b[1] + b[3] / 2) - max(a[1] - a[3] / 2, b[1] - b[3] / 2)
+    if shared_w <= 0 or shared_h <= 0:
+        return 0.0
+    shared = shared_w * shared_h
+    return shared / (a[2] * a[3] + b[2] * b[3] - shared)
+
+
+def detect_all(session, image: Image.Image, spec: Detector, most: int, overlap: float = 0.3) -> list[Detection]:
+    """Every detection in the picture whose score reaches DETECTOR_MIN_SCORE, best first, at most *most* of them.
+
+    The detector gives many boxes for one hand, so non-maximum suppression thins them: going from the best score down, a
+    detection is dropped when its box overlaps (see box_overlap) a kept one by more than *overlap*.
+    """
+    crop, scores, regressions = _run_detector(session, image, spec)
+    chances = sigmoid(scores)
+    order = np.argsort(-chances, kind="stable")
+    kept: list[Detection] = []
+    for index in order[chances[order] >= DETECTOR_MIN_SCORE]:
+        detection = _detection_at(crop, spec, regressions, int(index))
+        if all(box_overlap(detection.box, other.box) <= overlap for other in kept):
+            kept.append(detection)
+            if len(kept) == most:
+                break
+    return kept
 
 
 # ---- the landmark models
@@ -245,31 +286,50 @@ class Tracker:
     def can_reuse(self) -> bool:
         return self.region is not None and (self.follows or self.reused < REUSE_LIMIT)
 
-    def find(self, image: Image.Image, detect_region: Callable[[], tuple | None],
-             landmarks: Callable[[tuple], Landmarks | None],
-             follow: Callable[[tuple], tuple] | None = None) -> Landmarks | None:
-        """The landmarks in *image*. *detect_region()* gives a new region (or None for nobody); *landmarks(region)* gives
-        the points in a region (or None when the score is too low); *follow(next region)*, when given, gives the region
-        to keep from the one the landmarks give."""
+    def _see(self, image: Image.Image) -> None:
+        """A picture of another size than the last one starts afresh."""
         if self.size != image.size:
             self.forget()
             self.size = image.size
+
+    def reuse(self, image: Image.Image, landmarks: Callable[[tuple], Landmarks | None],
+              follow: Callable[[tuple], tuple] | None = None) -> Landmarks | None:
+        """The landmarks in the kept region, or None when there is none to reuse or they do not score REUSE_MIN_SCORE
+        (the region is kept as it was then, for the caller to decide). A good result keeps the region as *find* does."""
+        self._see(image)
         if self.can_reuse():
             found = landmarks(self.region)
             if found is not None and found.score >= REUSE_MIN_SCORE:
                 self.reused += 1
                 self._keep(self.region, found, follow)
                 return found
-        region = detect_region()
-        if region is None:
-            self.forget()
-            return None
-        found = landmarks(region)
+        return None
+
+    def start(self, image: Image.Image, region: tuple, found: Landmarks | None,
+              follow: Callable[[tuple], tuple] | None = None) -> None:
+        """Keep a region the detector gave, with the landmarks *found* in it, when they score REUSE_MIN_SCORE; else forget."""
+        self._see(image)
         if found is not None and found.score >= REUSE_MIN_SCORE:
             self.reused = 0
             self._keep(region, found, follow)
         else:
             self.forget()
+
+    def find(self, image: Image.Image, detect_region: Callable[[], tuple | None],
+             landmarks: Callable[[tuple], Landmarks | None],
+             follow: Callable[[tuple], tuple] | None = None) -> Landmarks | None:
+        """The landmarks in *image*. *detect_region()* gives a new region (or None for nobody); *landmarks(region)* gives
+        the points in a region (or None when the score is too low); *follow(next region)*, when given, gives the region
+        to keep from the one the landmarks give."""
+        found = self.reuse(image, landmarks, follow)
+        if found is not None:
+            return found
+        region = detect_region()
+        if region is None:
+            self.forget()
+            return None
+        found = landmarks(region)
+        self.start(image, region, found, follow)
         return found
 
     def _keep(self, region, found: Landmarks, follow) -> None:

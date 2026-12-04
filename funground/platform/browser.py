@@ -84,6 +84,10 @@ class BrowserPlatform(HeadlessPlatform):
         """One result from the host's models (browser_models.py); the sketch reads the latest."""
         self.models.push(task, key, points, score, width, height, scores)
 
+    def push_models_hands(self, task: str, key: int, points, scores, width: int, height: int) -> None:
+        """One result of several hands from the host's models (browser_models.py); the sketch reads the latest."""
+        self.models.push_hands(task, key, points, scores, width, height)
+
     def push_models_mask(self, task: str, key: int, mask, mask_width: int, mask_height: int, width: int, height: int) -> None:
         """One result that is a mask from the host's models (browser_models.py); the sketch reads the latest."""
         self.models.push_mask(task, key, mask, mask_width, mask_height, width, height)

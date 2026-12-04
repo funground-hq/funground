@@ -163,7 +163,7 @@ def test_the_models_results_list_their_points_and_scores():
     classes = data()["classes"]
     body = {m["name"]: m for m in classes["Body"]["members"]}
     assert body["left_wrist"]["returns"] == "Vector" and body["score"]["detail"] == "float" and "points" in body
-    assert len(body) == 35 and len(classes["Hand"]["members"]) == 23
+    assert len(body) == 36 and len(classes["Hand"]["members"]) == 23
     assert {m["name"] for m in classes["Words"]["members"]} == {"text", "score", "is_new"}
     assert {m["name"] for m in classes["Guess"]["members"]} == {"name", "score", "next"}
     assert {m["name"] for m in classes["Heard"]["members"]} == {"name", "score", "next", "is_new"}

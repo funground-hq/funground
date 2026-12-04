@@ -225,6 +225,12 @@ class Session:
         that "request" sent (or None for nobody), `key` is the source's key from that request."""
         self._platform.push_models(task, key, points, score, width, height)
 
+    def push_models_hands(self, task: str, key: int, points, scores, width: int, height: int) -> None:
+        """One result from the host's models that is several hands (the "hands" task, S-330): `points` is x0, y0, x1, y1, ...
+        of 21 points for each hand, hand after hand, in pixels of the picture that "request" sent; `scores` is one score for
+        each hand, so there are len(scores) hands (none for nobody). `key` is the source's key from that request."""
+        self._platform.push_models_hands(task, key, points, scores, width, height)
+
     def push_models_mask(self, task: str, key: int, mask, mask_width: int, mask_height: int, width: int, height: int) -> None:
         """One result from the host's models that is a mask (the "person" task): `mask` is `mask_width * mask_height`
         bytes, row by row from the top left, 0 for not the person and 255 for the person, covering the whole picture

@@ -64,6 +64,7 @@ class _State:
         self.result: Any = None
         self.requested: tuple | None = None      # (picture, version) last sent to the page's models
         self._tracker: Any = None
+        self._hand_trackers: Any = None
         self._steadier: Any = None
 
     @property
@@ -74,6 +75,15 @@ class _State:
 
             self._tracker = Tracker()
         return self._tracker
+
+    @property
+    def hand_trackers(self):
+        """The two boxes of ``ml.hands()``, one for each hand (desktop only; made, and numpy imported, on first use)."""
+        if self._hand_trackers is None:
+            from ._glue import Tracker
+
+            self._hand_trackers = [Tracker(), Tracker()]
+        return self._hand_trackers
 
     @property
     def steadier(self):

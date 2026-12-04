@@ -221,3 +221,63 @@ def test_a_flat_picture_has_hardly_anyone_in_it():
 def test_the_person_is_made_once_for_a_frame(person_photo):
     camera = FakeCamera(person_photo, mirror=True)
     assert funground_ml.person(camera) is funground_ml.person(camera)
+
+
+# ---- two hands (S-330)
+def _woman_pixels(twice: bool, mirror: bool = True) -> tuple[tuple[int, int], bytes]:
+    """The size and pixels of the middle of the photograph, 320 x 480, as it is (her hands are small: a smaller copy has none
+    the model trusts). When *twice*, a 640 x 480 picture of it and its mirror image side by side, so there is a hand on each
+    side; without *mirror* the right half is grey instead."""
+    middle = Image.open(HAND_PHOTO).convert("RGB").crop((160, 240, 480, 720))
+    both = Image.new("RGB", (640, 480) if twice else (320, 480), (127, 127, 127))
+    both.paste(middle, (0, 0))
+    if twice and mirror:
+        both.paste(middle.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (320, 0))
+    return both.size, both.convert("RGBA").tobytes("raw", "BGRA")
+
+
+def _woman_picture(twice: bool):
+    f.size(200, 200)
+    size, pixels = _woman_pixels(twice)
+    picture = f.create_graphics(*size)
+    picture._write_pixels(pixels)
+    return picture
+
+
+def test_two_hands_are_found_left_to_right():
+    hands = funground_ml.hands(_woman_picture(twice=True))
+    assert len(hands) == 2 and all(hand.score >= 0.8 for hand in hands)
+    assert hands[0].wrist.x < hands[1].wrist.x
+    assert hands[1].wrist.x - hands[0].wrist.x > 100
+
+
+def test_one_hand_gives_a_list_of_one_with_the_points_of_ml_hand():
+    picture = _woman_picture(twice=False)
+    hands = funground_ml.hands(picture)
+    single = funground_ml.hand(picture)
+    assert len(hands) == 1 and single is not None
+    assert np.abs(_xy(hands[0].points) - _xy(single.points)).max() < 1.0
+
+
+def test_a_blank_picture_gives_no_hands():
+    f.size(200, 200)
+    empty = f.create_graphics(640, 480)
+    empty.background("#7f7f7f")
+    assert funground_ml.hands(empty) == []
+
+
+def test_two_hands_in_a_camera_are_found_again_from_frame_to_frame_and_a_lost_hand_is_dropped(monkeypatch):
+    picture = _woman_picture(twice=True)
+    camera = FakeCamera(picture, mirror=False)
+    looks = []
+    real = _glue.detect_all
+    monkeypatch.setattr(_glue, "detect_all", lambda *args, **keywords: looks.append(1) or real(*args, **keywords))
+    first = funground_ml.hands(camera)
+    assert len(first) == 2 and len(looks) == 1
+    picture._write_pixels(bytes(picture._snapshot().pixels))                    # the next frame: a new version, the same pixels
+    second = funground_ml.hands(camera)
+    assert len(second) == 2 and len(looks) == 1                                 # both boxes were reused: no new look
+    assert [h.wrist.x for h in second] == pytest.approx([h.wrist.x for h in first], abs=1.0)
+    picture._write_pixels(_woman_pixels(twice=True, mirror=False)[1])                # one hand is gone
+    third = funground_ml.hands(camera)
+    assert len(third) == 1 and third[0].wrist.x < 320 and len(looks) == 2       # the lost hand's box did not do: the detector looked

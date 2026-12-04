@@ -22,8 +22,8 @@ CODE = (ROOT / "ml" / "funground_ml")
 
 
 # ---- names and results
-def test_the_public_names_are_the_seven_calls_only():
-    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess"]
+def test_the_public_names_are_the_eight_calls_only():
+    assert funground_ml.__all__ == ["pose", "hand", "hands", "person", "words", "sound", "teach", "guess"]
     assert all(callable(getattr(funground_ml, name)) for name in funground_ml.__all__)
     assert funground_ml.Words is _results.Words and funground_ml.Body is _results.Body       # importable, like Body, not starred
 
@@ -472,7 +472,7 @@ def test_the_core_stub_passes_the_names_on():
     assert ml.words is funground_ml.words
     assert ml.sound is funground_ml.sound
     assert ml.teach is funground_ml.teach and ml.guess is funground_ml.guess
-    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess"]
+    assert ml.__all__ == ["pose", "hand", "hands", "person", "words", "sound", "teach", "guess"]
     assert "ml" not in f._PUBLIC_NAMES                                 # the naming trap: no public function is called ml
 
 
@@ -705,3 +705,76 @@ def test_after_a_gap_the_smoothing_starts_afresh():
 def test_the_steadier_gives_a_region_in_the_trackers_shape():
     steadier = _glue.Steadier(_Clock())
     assert steadier.region(((1.0, 2.0), (3.0, 4.0))) == ((1.0, 2.0), (3.0, 4.0))
+
+
+# ---- every detection, not only the best (ml.hands, S-330)
+class _Session:
+    """A detector that answers with the scores and boxes the test gives it, one row for each anchor."""
+
+    def __init__(self, scores, boxes):
+        import numpy as np
+
+        self.scores = np.array(scores, np.float32).reshape(1, -1, 1)
+        rows = [[0.0, 0.0, w, h, 0.0, 0.0] for w, h in boxes]      # box centre (at the anchor), box size, one key point
+        self.boxes = np.array(rows, np.float32).reshape(1, -1, 6)
+
+    def get_inputs(self):
+        return [type("Input", (), {"name": "x"})()]
+
+    def run(self, names, inputs):
+        return [self.boxes, self.scores]                            # the other way round from the detector's: told apart by shape
+
+
+# A 16 x 16 picture and 8 pixel cells: four cells with two anchors each, centred at (4, 4), (12, 4), (4, 12) and (12, 12).
+_SPEC = _glue.Detector(16, [8], 1, channels_first=False, centred=False)
+
+
+def _detections(scores, boxes, **keywords):
+    from PIL import Image
+
+    return _glue.detect_all(_Session(scores, boxes), Image.new("RGB", (16, 16)), _SPEC, **keywords)
+
+
+def test_detect_all_gives_the_detections_over_the_minimum_best_first():
+    boxes = [(2.0, 2.0)] * 8
+    scores = [-9.0, 1.0, -9.0, 3.0, -9.0, -0.1, -9.0, 0.1]         # 3.0, 1.0 and 0.1 are over 0.5 after the sigmoid
+    found = _detections(scores, boxes, most=9)
+    assert [tuple(round(v) for v in d.box[:2]) for d in found] == [(12, 4), (4, 4), (12, 12)]     # best first
+    assert len(_detections(scores, boxes, most=2)) == 2                                          # at most *most*
+    assert _detections([-3.0] * 8, boxes, most=2) == []                                           # nothing reaches the minimum
+
+
+def test_detect_all_drops_a_box_that_overlaps_a_better_one_and_keeps_a_box_that_does_not():
+    # Anchors 0 and 1 are both centred at (4, 4): the same hand twice, the better score second. Anchor 6 is far away.
+    boxes = [(6.0, 6.0), (6.0, 6.0), (2.0, 2.0), (2.0, 2.0), (2.0, 2.0), (2.0, 2.0), (6.0, 6.0), (2.0, 2.0)]
+    scores = [2.0, 4.0, -9.0, -9.0, -9.0, -9.0, 1.0, -9.0]
+    found = _detections(scores, boxes, most=2)
+    assert len(found) == 2
+    assert found[0].box == pytest.approx((4.0, 4.0, 6.0, 6.0)) and found[1].box == pytest.approx((12.0, 12.0, 6.0, 6.0))
+    assert len(_detections(scores, boxes, most=3, overlap=1.0)) == 3                              # nothing is dropped at 1.0
+
+
+def test_detect_all_agrees_with_detect_on_the_best_detection():
+    from PIL import Image
+
+    session = _Session([-9.0, 1.0, -9.0, 3.0, -9.0, -0.1, -9.0, 0.1], [(2.0, 2.0)] * 8)
+    best = _glue.detect(session, Image.new("RGB", (16, 16)), _SPEC)
+    assert best.box == _glue.detect_all(session, Image.new("RGB", (16, 16)), _SPEC, 3)[0].box
+
+
+def test_the_overlap_of_two_boxes_is_the_shared_area_over_the_area_together():
+    assert _glue.box_overlap((5, 5, 4, 4), (5, 5, 4, 4)) == 1.0
+    assert _glue.box_overlap((5, 5, 4, 4), (9, 5, 4, 4)) == 0.0              # they only touch
+    assert _glue.box_overlap((5, 5, 4, 4), (7, 5, 4, 4)) == pytest.approx(8 / 24)
+
+
+def test_a_tracker_reuses_and_starts_a_region_as_find_does():
+    tracker = _glue.Tracker()
+    assert tracker.reuse(_Image, lambda region: _landmarks(0.99)) is None       # nothing kept yet
+    tracker.start(_Image, "region", _landmarks(0.99))
+    looked = []
+    assert tracker.reuse(_Image, lambda region: looked.append(region) or _landmarks(0.99)).score == 0.99
+    assert looked == ["region"]
+    assert tracker.reuse(_Image, lambda region: _landmarks(0.6)) is None         # not good enough: the caller decides
+    tracker.start(_Image, "region", _landmarks(0.6))                             # a weak start is not kept
+    assert not tracker.can_reuse()

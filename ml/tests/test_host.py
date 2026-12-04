@@ -10,7 +10,7 @@ import pytest
 
 import funground_ml
 from funground import host_services
-from funground.platform.browser_models import HostModels, MaskResult, PointsResult, WordsResult
+from funground.platform.browser_models import HandsResult, HostModels, MaskResult, PointsResult, WordsResult
 from funground_ml import _results
 
 from conftest import ROOT, FakeCamera, solid_picture
@@ -176,8 +176,9 @@ def test_the_picture_is_sent_as_opaque_rgba(page):
 
 
 def test_a_cameras_frame_is_sent_as_moving_and_a_picture_is_not(page):
-    funground_ml.pose(FakeCamera(solid_picture()))
-    funground_ml.pose(solid_picture())
+    camera, picture = FakeCamera(solid_picture()), solid_picture()          # both kept: a freed source's id can be given again
+    funground_ml.pose(camera)
+    funground_ml.pose(picture)
     assert [request["moving"] for request in page.requests()] == [True, False]
 
 
@@ -400,6 +401,31 @@ def test_a_session_supplies_the_models_for_its_run_and_takes_them_away():
     assert asked[-1][0] == "close"
 
 
+
+def test_a_session_takes_several_hands_from_the_page():
+    """The page's "hands" result goes through Session.push_models_hands to the sketch's ml.hands (S-330)."""
+    from funground.web import Session
+
+    asked = []
+    session = Session(64, 48, on_models=lambda command, fields: asked.append((command, fields)))
+    session.start(
+        "import funground as f\n"
+        "from funground import ml\n"
+        "f.size(64, 48)\n"
+        "g = f.create_graphics(32, 24)\n"
+        "def draw():\n"
+        "    print('hands', len(ml.hands(g)))\n"
+        "f.run()\n"
+    )
+    session.step(0.0)
+    request = next(fields for command, fields in asked if command == "request")
+    assert request["task"] == "hands"
+    session.push_models_hands("hands", request["key"], _pairs(21) + _pairs(21), [0.9, 0.95], 32, 24)
+    session.step(1.0)
+    assert host_services.models.latest("hands", request["key"]) is not None
+    session.stop()
+
+
 # ---- ml.words on the host path (S-234)
 def _phrase(seconds=1.0, rate=8000):
     """Some speech and the quiet that ends it, as the samples a microphone would have heard."""
@@ -573,6 +599,7 @@ def test_a_vector_job_is_sent_as_a_request_and_never_dropped_for_being_busy():
     assert models.request_vector("picture_mobilenet", 2, bytes(16), 2, 2) is True       # many in flight
     assert asked[0] == ("request", {"task": "picture_mobilenet", "key": 1, "width": 2, "height": 2, "pixels": bytes(16)})
     assert [fields["key"] for _, fields in asked] == [1, 2]
+    models.request("hands", 5, bytes(16), 2, 2)
     with pytest.raises(ValueError):
         models.request_vector("picture_mobilenet", 3, bytes(15), 2, 2)
 
@@ -589,6 +616,7 @@ def test_a_vector_comes_back_as_float32_bytes_or_numbers_and_is_taken_once():
     assert models.take_vector("picture_dinov2", 1) == (0.5, -0.25, 1.0)
     assert models.take_vector("picture_dinov2", 1) is None                              # forgotten as it is given
     assert models.take_vector("picture_dinov2", 2) == (1.0, 2.0)
+    models.request("hands", 5, bytes(16), 2, 2)
     with pytest.raises(ValueError):
         models.request_vector("picture_dinov2", 3, bytes(16), 2, 2)
         models.push_vector("picture_dinov2", 3, bytes(7))
@@ -632,3 +660,77 @@ def test_a_session_passes_a_vector_to_the_models():
         assert host_services.models.take_vector("picture_mobilenet", 1) == (0.5, 0.25)
     finally:
         session.stop()
+
+
+# ---- ml.hands on the host path (S-330)
+def _two_hands(first_x=0.0, second_x=100.0):
+    """The flat points of two hands: the point numbered i of a hand is at (x + i, 2i)."""
+    return [v for x in (first_x, second_x) for i in range(21) for v in (x + i, 2.0 * i)]
+
+
+def test_two_hands_come_as_one_result_with_a_score_for_each_hand():
+    models = HostModels(lambda command, fields: None)
+    models.request("hands", 5, bytes(16), 2, 2)
+    models.push_hands("hands", 5, _two_hands(), [0.9, 0.85], 2, 2)
+    result = models.latest("hands", 5)
+    assert isinstance(result, HandsResult) and (result.width, result.height) == (2, 2)
+    assert [score for _, score in result.hands] == [0.9, 0.85]
+    assert len(result.hands[1][0]) == 21 and result.hands[1][0][3] == (103.0, 6.0)
+    assert models.generation == 1
+
+
+def test_no_hands_is_a_result_too_and_a_wrong_length_is_refused():
+    models = HostModels(lambda command, fields: None)
+    models.request("hands", 5, bytes(16), 2, 2)
+    models.push_hands("hands", 5, [], [], 2, 2)
+    assert models.latest("hands", 5).hands == ()
+    models.request("hands", 5, bytes(16), 2, 2)
+    with pytest.raises(ValueError, match="42 numbers"):
+        models.push_hands("hands", 5, _two_hands(), [0.9], 2, 2)               # two hands of points, one score
+    models.request("hands", 5, bytes(16), 2, 2)
+    with pytest.raises(ValueError):
+        models.push_hands("hands", 5, _two_hands()[:-1], [0.9, 0.9], 2, 2)
+
+
+def test_a_hands_result_nobody_asked_for_is_ignored():
+    models = HostModels(lambda command, fields: None)
+    models.push_hands("hands", 5, [], [], 2, 2)
+    assert models.latest("hands", 5) is None and models.generation == 0
+
+
+def test_hands_is_empty_until_the_first_result_arrives_and_the_hands_come_left_to_right(page):
+    camera = FakeCamera(solid_picture(), mirror=False)
+    assert funground_ml.hands(camera) == []
+    request = page.requests()[0]
+    assert (request["task"], request["moving"]) == ("hands", True)
+    assert funground_ml.hands(camera) == [] and len(page.requests()) == 1       # still waiting: no second request
+    page.models.push_hands("hands", request["key"], _two_hands(first_x=50.0, second_x=10.0), [0.95, 0.9], 64, 48)
+    found = funground_ml.hands(camera)
+    assert [type(hand) for hand in found] == [_results.Hand, _results.Hand]
+    assert [hand.wrist.x for hand in found] == [10.0, 50.0] and [hand.score for hand in found] == [0.9, 0.95]
+    assert len(page.requests()) == 1
+    assert funground_ml.hands(camera) is not funground_ml.hands(camera)         # each call has a list of its own
+
+
+def test_hands_scales_the_points_from_the_size_the_page_used_and_none_found_gives_an_empty_list(page):
+    picture = solid_picture(64, 48)
+    funground_ml.hands(picture)
+    page.models.push_hands("hands", page.requests()[0]["key"], _two_hands(0.0, 40.0), [0.9, 0.9], 128, 96)
+    first, second = funground_ml.hands(picture)
+    assert (first.index_finger_tip.x, first.index_finger_tip.y) == (8.0 * 64 / 128, 16.0 * 48 / 96) and second.wrist.x == 20.0
+    camera = FakeCamera(solid_picture(), mirror=False)
+    funground_ml.hands(camera)
+    page.models.push_hands("hands", page.requests()[1]["key"], [], [], 64, 48)
+    assert funground_ml.hands(camera) == []
+
+
+def test_hands_and_hand_are_separate_tasks_with_their_own_requests(page):
+    camera = FakeCamera(solid_picture(), mirror=False)
+    funground_ml.hand(camera)
+    funground_ml.hands(camera)
+    assert [request["task"] for request in page.requests()] == ["hand", "hands"]
+
+
+def test_hands_still_refuses_a_source_that_is_not_a_camera_or_picture(page):
+    with pytest.raises(TypeError, match=r"ml\.hands\(\) needs a camera"):
+        funground_ml.hands("not a picture")

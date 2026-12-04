@@ -37,7 +37,7 @@ from funground.api import _sketch_folder
 from . import _tasks, _teach
 from ._results import Body, Guess, Hand, Heard, Words
 
-__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess"]
+__all__ = ["pose", "hand", "hands", "person", "words", "sound", "teach", "guess"]
 
 
 def pose(source) -> Body | None:
@@ -118,9 +118,47 @@ def hand(source) -> Hand | None:
         plain: Find a hand and its fingers.
         also: fingers, palm, wrist, gesture, find hand
 
-    See also: pose
+    See also: pose, hands
     """
     return _tasks.find_hand(source, _sketch_folder())
+
+
+def hands(source) -> list[Hand]:
+    """Find up to two hands in a camera or a picture.
+
+    You get a list of 0, 1 or 2 hands, so ``for hand in ml.hands(cam):`` works with no check. They come left to right as
+    they are drawn: the first has the smaller ``wrist.x``. If there is no hand, or the camera has no frame yet, the list is
+    empty. Calling it twice in one frame on the same camera gives the same hands, and does the work once. The first call
+    downloads the hand model (about 8 MB, the same as ``ml.hand()``) and keeps it in a ``models/`` folder beside your sketch;
+    it prints one line when it does. In Play the browser keeps the copy, and the answer can be one frame behind the picture.
+
+    Each hand is the same Hand that ``ml.hand()`` gives: 21 named points, each an f.Vector in pixels on the source as drawn at
+    (0, 0), and a ``score`` (0 to 1). A hand with a score under 0.8 is not given. A hand still has no side (left or right). If
+    you need to know which is which, match each hand to the body's nearer wrist from ``ml.pose()``.
+
+    It runs the hand model once for each hand, so it is slower than ``ml.hand()``. When one hand is enough, use ``ml.hand()``.
+
+    Arguments:
+        source: a camera from camera.open(), or a picture from f.load_image() or f.create_graphics().
+
+    Returns:
+        a list of Hands, from none to two, left to right.
+
+    Raises:
+        TypeError: if source is not a camera or a picture.
+        ConnectionError: if the model has to be downloaded and there is no connection.
+
+    Example:
+        for palm in ml.hands(cam):
+            f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+
+    Blocks:
+        plain: Find both hands and their fingers.
+        also: two hands, both hands, hands, fingers, find hands
+
+    See also: hand, pose
+    """
+    return _tasks.find_hands(source, _sketch_folder())
 
 
 def person(source):

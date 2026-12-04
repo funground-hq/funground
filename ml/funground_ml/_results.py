@@ -108,7 +108,7 @@ class Body(_Points):
 
 
 class Hand(_Points):
-    """One hand found by ``ml.hand()``.
+    """One hand found by ``ml.hand()`` or ``ml.hands()``.
 
     It has 21 named points, each an ``f.Vector`` in the source's pixels: ``hand.wrist``, ``hand.thumb_tip``,
     ``hand.index_finger_tip`` and so on (the list is in ``ml.hand``). ``hand.points`` is a dict of every name and point, in

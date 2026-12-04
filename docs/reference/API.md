@@ -33,7 +33,7 @@ In the examples, `import funground as f` is understood. A library's examples als
 - [The sound library](#the-sound-library): [`load`](#fn-sound-load), [`create`](#fn-sound-create), [`tone`](#fn-sound-tone), [`note`](#fn-sound-note), [`pluck`](#fn-sound-pluck), [`melody`](#fn-sound-melody), [`sequence`](#fn-sound-sequence), [`mix`](#fn-sound-mix), [`drone`](#fn-sound-drone), [`note_to_frequency`](#fn-sound-note_to_frequency), [`frequency_to_note`](#fn-sound-frequency_to_note), [`chord_notes`](#fn-sound-chord_notes), [`microphone`](#fn-sound-microphone), [`microphones`](#fn-sound-microphones), [`draw_wave`](#fn-sound-draw_wave), [`draw_spectrum`](#fn-sound-draw_spectrum), [`spectrogram`](#fn-sound-spectrogram), [`draw_pitch_line`](#fn-sound-draw_pitch_line)
 - [The sangeet library](#the-sangeet-library): [`ragas`](#fn-sangeet-ragas), [`raga`](#fn-sangeet-raga), [`talas`](#fn-sangeet-talas), [`tala_info`](#fn-sangeet-tala_info), [`tala`](#fn-sangeet-tala), [`match_ragas`](#fn-sangeet-match_ragas)
 - [The camera library](#the-camera-library): [`open`](#fn-camera-open), [`names`](#fn-camera-names), [`load_clip`](#fn-camera-load_clip)
-- [The models library](#the-models-library): [`pose`](#fn-ml-pose), [`hand`](#fn-ml-hand), [`person`](#fn-ml-person), [`words`](#fn-ml-words), [`sound`](#fn-ml-sound), [`teach`](#fn-ml-teach), [`guess`](#fn-ml-guess)
+- [The models library](#the-models-library): [`pose`](#fn-ml-pose), [`hand`](#fn-ml-hand), [`hands`](#fn-ml-hands), [`person`](#fn-ml-person), [`words`](#fn-ml-words), [`sound`](#fn-ml-sound), [`teach`](#fn-ml-teach), [`guess`](#fn-ml-guess)
 - [Live values](#live-values): [`delta_time`](#live-delta_time), [`frame_count`](#live-frame_count), [`ground`](#live-ground), [`height`](#live-height), [`is_key_pressed`](#live-is_key_pressed), [`is_mouse_pressed`](#live-is_mouse_pressed), [`key`](#live-key), [`key_code`](#live-key_code), [`mouse_button`](#live-mouse_button), [`mouse_x`](#live-mouse_x), [`mouse_y`](#live-mouse_y), [`pixels`](#live-pixels), [`pmouse_x`](#live-pmouse_x), [`pmouse_y`](#live-pmouse_y), [`width`](#live-width)
 - [Classes in detail](#classes-in-detail): [`Sound`](#cls-Sound), [`Microphone`](#cls-Microphone), [`Camera`](#cls-Camera), [`Clip`](#cls-Clip), [`Picture`](#cls-Picture), [`Vector`](#cls-Vector), [`FormattedString`](#cls-FormattedString), [`Run`](#cls-Run), [`PathBuilder`](#cls-PathBuilder), [`Mark`](#cls-Mark), [`Area`](#cls-Area), [`Ground`](#cls-Ground), [`Cell`](#cls-Cell), [`Grid`](#cls-Grid), [`Path`](#cls-Path), [`Font`](#cls-Font), [`Control`](#cls-Control), [`Slider`](#cls-Slider), [`Checkbox`](#cls-Checkbox), [`Button`](#cls-Button), [`Color`](#cls-Color), [`Gradient`](#cls-Gradient), [`Raga`](#cls-Raga), [`Tala`](#cls-Tala), [`Body`](#cls-Body), [`Hand`](#cls-Hand), [`Words`](#cls-Words), [`Guess`](#cls-Guess), [`Heard`](#cls-Heard)
 - [Constants and reference tables](#constants-and-reference-tables)
@@ -5180,7 +5180,46 @@ if palm:
     f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
 ```
 
-See also: [`pose`](#fn-ml-pose).
+See also: [`pose`](#fn-ml-pose), [`hands`](#fn-ml-hands).
+
+<a id="fn-ml-hands"></a>
+### `ml.hands`
+
+```py
+ml.hands(source) -> 'list[Hand]'
+```
+
+Find up to two hands in a camera or a picture.
+
+You get a list of 0, 1 or 2 hands, so ``for hand in ml.hands(cam):`` works with no check. They come left to right as
+they are drawn: the first has the smaller ``wrist.x``. If there is no hand, or the camera has no frame yet, the list is
+empty. Calling it twice in one frame on the same camera gives the same hands, and does the work once. The first call
+downloads the hand model (about 8 MB, the same as ``ml.hand()``) and keeps it in a ``models/`` folder beside your sketch;
+it prints one line when it does. In Play the browser keeps the copy, and the answer can be one frame behind the picture.
+
+Each hand is the same Hand that ``ml.hand()`` gives: 21 named points, each an f.Vector in pixels on the source as drawn at
+(0, 0), and a ``score`` (0 to 1). A hand with a score under 0.8 is not given. A hand still has no side (left or right). If
+you need to know which is which, match each hand to the body's nearer wrist from ``ml.pose()``.
+
+It runs the hand model once for each hand, so it is slower than ``ml.hand()``. When one hand is enough, use ``ml.hand()``.
+
+| Argument | Meaning |
+|---|---|
+| `source` | a camera from camera.open(), or a picture from f.load_image() or f.create_graphics(). |
+
+**Returns.** a list of Hands, from none to two, left to right.
+
+**Raises.**
+
+- `TypeError`: if source is not a camera or a picture.
+- `ConnectionError`: if the model has to be downloaded and there is no connection.
+
+```py
+for palm in ml.hands(cam):
+    f.circle(palm.index_finger_tip.x, palm.index_finger_tip.y, 12)
+```
+
+See also: [`hand`](#fn-ml-hand), [`pose`](#fn-ml-pose).
 
 <a id="fn-ml-person"></a>
 ### `ml.person`
@@ -10798,7 +10837,7 @@ wherever it shows on the screen.
 Hand
 ```
 
-One hand found by ``ml.hand()``.
+One hand found by ``ml.hand()`` or ``ml.hands()``.
 
 It has 21 named points, each an ``f.Vector`` in the source's pixels: ``hand.wrist``, ``hand.thumb_tip``,
 ``hand.index_finger_tip`` and so on (the list is in ``ml.hand``). ``hand.points`` is a dict of every name and point, in

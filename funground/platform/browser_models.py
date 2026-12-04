@@ -3,15 +3,21 @@
 On a computer `funground_ml` runs the ONNX files itself. In a web page the runner runs them in a worker of its own,
 so inference never blocks the sketch's step. The two halves meet here, in the way the camera's do (browser_camera.py).
 
-**Pictures** (the "pose", "hand" and "person" tasks):
+**Pictures** (the "pose", "hand", "hands" and "person" tasks):
 
 * `request(task, key, rgba, width, height)` sends one picture to the page. At most one is in flight for each task and
   source; a picture that comes while one is being worked on is dropped, never queued.
 * `push(task, key, points, score, width, height, scores=None)` is what the page calls with a result of points (the "pose"
   and "hand" tasks; `scores`, one for each point, is how sure the pose model is of it, S-328), and `push_mask(task, key, mask, mask_width, mask_height, width, height)` with a result that is a mask (the "person"
   task). The host delivers either between two steps, so the sketch never sees a result appear half way through a frame.
-* `latest(task, key)` is what funground_ml reads: the newest result for that task and source, a `PointsResult` or a
-  `MaskResult`, or None before the first.
+* `push_hands(task, key, points, scores, width, height)` is what the page calls with the result of the "hands" task (S-330,
+  up to two hands, `ml.hands()`): `points` is a flat sequence x0, y0, x1, y1, ... of the 21 points of each hand, hand after
+  hand, so it has 42 numbers for each hand; `scores` is one score for each hand, so the number of hands is `len(scores)` (0 for
+  none, and then `points` is empty). The order of the hands does not matter: Python puts them left to right. The same rules as
+  `push`: delivered between two steps, ignored if nothing is in flight for that source. A `points` that is not 42 numbers for
+  each score is a ValueError.
+* `latest(task, key)` is what funground_ml reads: the newest result for that task and source, a `PointsResult`, a `HandsResult`
+  or a `MaskResult`, or None before the first.
 
 **Sound** (the "words" task, S-234, and the "sound" task, S-250):
 
@@ -64,7 +70,7 @@ out as NCHW; run the task's model. MobileNetV4: output 0, row 0 (1280 numbers). 
 vector length 1 and push it as float32 bytes.
 
 `key` says which source a request came from (funground_ml uses `id()` of the camera, picture, microphone or sound). `task` is
-"pose", "hand", "person", "words", "sound", "picture_mobilenet" or "picture_dinov2". A result can be one frame behind, which is what `ml.pose(cam)` gives in a page
+"pose", "hand", "hands", "person", "words", "sound", "picture_mobilenet" or "picture_dinov2". A result can be one frame behind, which is what `ml.pose(cam)` gives in a page
 (contract ML3), and a phrase's answer arrives a second or two after the speaker pauses.
 
 `on_models(command, fields)` is told what the sketch wants:
@@ -101,6 +107,13 @@ class PointsResult(NamedTuple):
     scores: tuple | None = None     # how sure the model is of each point, 0 to 1, when the page sends it (pose)
 
 
+class HandsResult(NamedTuple):
+    """One answer of up to two hands from the page (the "hands" task), for the pixels it was sent."""
+    hands: tuple                # (((x, y) * 21, score), ...) in pixels of the picture that was sent; () when no hand was found
+    width: int                  # the size of the picture that was sent
+    height: int
+
+
 class MaskResult(NamedTuple):
     """One answer that is a mask from the page (the "person" task), for the pixels it was sent."""
     mask: bytes                 # mask_width * mask_height bytes, row by row from the top left: 0 is not the person, 255 is
@@ -121,7 +134,7 @@ class SoundResult(NamedTuple):
     scores: tuple               # the model's 521 scores (floats, 0 to 1), the mean over the windows heard
 
 
-ModelResult = PointsResult | MaskResult | WordsResult | SoundResult
+ModelResult = PointsResult | HandsResult | MaskResult | WordsResult | SoundResult
 
 
 class HostModels:
@@ -220,6 +233,23 @@ class HostModels:
             if len(sure) != len(found):
                 raise ValueError("a model result must have one score for each point")
         self._latest[(task, key)] = PointsResult(found, float(score), int(width), int(height), sure)
+        self.generation += 1
+
+    def push_hands(self, task: str, key: int, points, scores, width: int, height: int) -> None:
+        """A result of the "hands" task from the page: `points` is a flat sequence x0, y0, x1, y1, ... of 21 points for each
+        hand, hand after hand, in pixels of the picture that was sent; `scores` is one score for each hand, so the number of
+        hands is `len(scores)` (0 for none). A result for a source the run has forgotten is ignored."""
+        if (task, key) not in self._in_flight:
+            return
+        self._in_flight.discard((task, key))
+        flat = [float(v) for v in points]
+        sure = [float(v) for v in scores]
+        if len(flat) != 42 * len(sure):
+            raise ValueError(f"a hands result must have 42 numbers (21 points) for each score; got {len(flat)} numbers "
+                             f"for {len(sure)} scores")
+        hands = tuple((tuple(zip(flat[i * 42:(i + 1) * 42:2], flat[i * 42 + 1:(i + 1) * 42:2])), score)
+                      for i, score in enumerate(sure))
+        self._latest[(task, key)] = HandsResult(hands, int(width), int(height))
         self.generation += 1
 
     def push_mask(self, task: str, key: int, mask, mask_width: int, mask_height: int, width: int, height: int) -> None:
