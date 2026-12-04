@@ -9,12 +9,14 @@ governs that component.
 
 ## Example code
 
-The sketches in `examples/` and the code blocks in the User Guide and Quick Reference are **not**
-under the LGPL: they are dedicated to the public domain under **CC0 1.0**
-([examples/LICENSE](examples/LICENSE)), so learners can reuse them freely. They are original to
-funground; see [docs/qa/Example_Provenance.md](docs/qa/Example_Provenance.md).
+The sketches in `examples/` and the code in the User Guide, lessons and Quick Reference are **not** under the LGPL:
+they are under the **Mozilla Public License 2.0** ([examples/LICENSE](examples/LICENSE)). Learners may use them in any
+work under any licence; a shared copy of one of these files keeps the MPL. The data files funground made for them are
+CC0. The text and pictures of the documentation are under **CC BY 4.0** ([docs/LICENSE](docs/LICENSE)). They are
+original to funground; see [docs/qa/Example_Provenance.md](docs/qa/Example_Provenance.md). Before 5 December 2026 the
+examples were CC0, and copies taken then stay so (D-206).
 
-One file the examples use is not CC0: the photograph `examples/gallery/models/data/kumar_sangakkara_640.jpg`, by Sampath s
+One file the examples use is under neither: the photograph `examples/gallery/models/data/kumar_sangakkara_640.jpg`, by Sampath s
 on Wikimedia Commons, is under **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>). Credit the author
 when you share it, and share a picture made from it under the same licence, as the gallery's pictures of
 `models/01_stick_figure.py` and `models/06_teach_by_example.py` are. Where it comes from:

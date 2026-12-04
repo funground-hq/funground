@@ -243,7 +243,7 @@ Each card changes one thing. Do them one at a time and look at what changes, and
 The ideas here are the common ground of graphic design teaching: the grid (Josef Müller-Brockmann's
 *Grid Systems in Graphic Design* is the classic book), colour relationships on the colour wheel, and
 generative series as in many design studios. The poster that started this project was a DrawBot
-sketch, rewritten for funground. The code is written for funground (CC0). See
+sketch, rewritten for funground. The code is written for funground (MPL-2.0). See
 [CREDITS.md](../../../CREDITS.md#ideas-the-examples-build-on).
 
 **Back to:** [18. Projects](../18_projects.md)

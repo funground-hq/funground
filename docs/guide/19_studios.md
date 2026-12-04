@@ -841,6 +841,6 @@ placement and proximity studios build on the grid tradition of Swiss graphic des
 Müller-Brockmann's *Grid Systems in Graphic Design* (1981)
 ([Josef Müller-Brockmann](https://en.wikipedia.org/wiki/Josef_M%C3%BCller-Brockmann)), and on the
 Gestalt principle of proximity ([Principles of grouping](https://en.wikipedia.org/wiki/Principles_of_grouping)).
-The code is written for funground (CC0). See [CREDITS.md](../../CREDITS.md#ideas-the-examples-build-on).
+The code is written for funground (MPL-2.0). See [CREDITS.md](../../CREDITS.md#ideas-the-examples-build-on).
 
 **Previous:** [18. Projects](18_projects.md) · **Next:** [20. Models: bodies, hands, words and sounds](20_models.md)

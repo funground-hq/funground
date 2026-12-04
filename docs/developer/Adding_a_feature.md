@@ -83,7 +83,7 @@ name in `funground._PUBLIC_NAMES`, and every `sound.<name>`, `picture.<name>`, `
 `microphone.<name>` must be a real method of that kind of object. Write it in plain English. The
 gallery browser and `docs/gallery/README.md` show these parts, so a missing part fails the test.
 
-**It must be original, and it is published as CC0** (D-026).
+**It must be original, and it is published under the MPL-2.0** (D-026, D-206).
 Never copy or translate an example, in whole or in part, from p5.js, Processing, DrawBot, py5, a
 website, a book or a tutorial, whatever its licence. Write it from the feature it shows. Ideas and
 standard algorithms are free. Their written expression is not.
@@ -159,7 +159,7 @@ in prose, American spelling in names.
   `f.show(`. `tests/test_guide.py` runs every one for three frames, exactly as printed.
 - Use a ```` ```py ```` fence for a fragment that is shown but not run.
 - Links must resolve. The test checks relative links and images.
-- Code blocks are CC0 and original, like examples.
+- Code blocks are MPL-2.0 and original, like examples; the prose is CC BY 4.0.
 - If the feature matches a p5.js or DrawBot name, add or update the row in chapter 14
   (`14_coming_from_p5_processing.md`) or 15 (`15_coming_from_drawbot.md`).
 
@@ -230,7 +230,7 @@ over, and expect it afterwards.
 - [ ] Backend imports are only in their provider; `tests/test_boundaries.py` passes.
 - [ ] `_PUBLIC_NAMES` and `tests/test_api_contract.py` agree; `tests/test_global_style.py` passes (no built-in in `__all__`).
 - [ ] Unit tests cover each clause of the contract row, including errors.
-- [ ] The gallery example is original, CC0, and has a golden and a snapshot. Its docstring follows
+- [ ] The gallery example is original, MPL-2.0, and has a golden and a snapshot. Its docstring follows
   the standard (`tests/test_example_docs.py`). The originality check
   was run, and the result is in `docs/qa/Example_Provenance.md`.
 - [ ] `tools/make_gallery.py` was run without `--force`; the images and the index are current, and

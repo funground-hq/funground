@@ -53,7 +53,7 @@ packages = ["funground", "funground.platform", "funground.renderers", "funground
 # The gallery examples ship without moving (S-103, D-049): the build maps the repository's
 # own folders into the package. `funground/examples/` holds <area>/NN_name.py with its data/
 # and fonts/ folders; `funground/gallery_images/` holds the pictures the browser shows. The
-# examples' CC0 licence (examples/LICENSE) travels with the other licences (license-files above).
+# examples' MPL-2.0 licence (examples/LICENSE) travels with the other licences (license-files above).
 # setuptools prints a "package would be ignored" warning for each area folder: they are data
 # folders, not packages, and the globs below put their files in the wheel.
 [tool.setuptools.package-dir]

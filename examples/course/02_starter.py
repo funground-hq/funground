@@ -1,4 +1,4 @@
-# Original Funground course sketch. CC0; see ../LICENSE.
+# Original Funground course sketch. MPL-2.0; see ../LICENSE.
 import funground as f
 
 LARGE_X, LARGE_Y, LARGE_SIZE = 110, 150, 110

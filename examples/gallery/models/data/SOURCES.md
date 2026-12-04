@@ -36,6 +36,6 @@ The photograph is used by `01_stick_figure.py`, and by `06_teach_by_example.py` 
   off-white paper with a soft corner shadow and grain, like a phone photograph.
 - **Where from:** made for funground (S-321) by `tools/make_puppet_drawings.py`, with funground itself. They are original
   (D-026); no picture was traced or copied. Run the tool again to remake them; it prints each drawing's JOINTS line.
-- **Licence:** CC0, like the examples (`examples/LICENSE`).
+- **Licence:** CC0 (public domain), like the other data files funground made (`examples/README.md`).
 
 The drawings are used by the puppet examples `14_mark_the_joints.py` to `18_print_a_flipbook.py`.

@@ -1,6 +1,6 @@
 """check_originality.py -- an originality check for funground's example code (D-026).
 
-funground's examples are published as CC0 (public domain). That is only honest if the
+funground's examples are published as its own work (MPL-2.0; CC0 before D-206). That is only honest if the
 examples are our own written expression, not a copy or translation of an example from
 another project. This tool compares our example code against a corpus of files pulled
 from well-known creative-coding collections (p5.js, Processing, DrawBot, py5, pygame,

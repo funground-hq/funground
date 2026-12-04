@@ -60,7 +60,7 @@ def test_the_extend_sketches_use_the_studio_vocabulary():
     for extension in extensions():
         code = (COURSE / extension["sketch"]).read_text(encoding="utf-8")
         assert "f.variations(" in code or "f.mark(" in code, extension["sketch"]
-        assert code.startswith("# Original Funground course sketch. CC0; see ../LICENSE."), extension["sketch"]
+        assert code.startswith("# Original Funground course sketch. MPL-2.0; see ../LICENSE."), extension["sketch"]
 
 
 def test_the_course_readme_lists_every_sketch_in_play_json():

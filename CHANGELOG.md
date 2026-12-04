@@ -4,6 +4,13 @@ What changed in funground, newest first. Release numbers follow the
 roadmap. Decisions are cited as D-nnn from the
 maintainer's decision log.
 
+## Unreleased
+
+- **New licences for the examples and the documentation (D-206).** The example code (`examples/`, and the code in the
+  guide, lessons and Quick Reference) is under the Mozilla Public License 2.0 instead of CC0: use it in any work, and
+  a shared copy of one of its files keeps the MPL. The documentation's text and pictures are under CC BY 4.0
+  (`docs/LICENSE`): credit funground. Copies taken before this change stay CC0. The library stays LGPL-2.1-only.
+
 ## 0.2.0rc1 — 27 November 2026 (release candidate)
 
 The release candidate for 0.2 (D-176). Its [release notes](docs/releases/0.2.0rc1.md) say what has not yet been tried

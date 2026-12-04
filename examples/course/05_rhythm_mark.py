@@ -1,4 +1,4 @@
-# Original Funground course sketch. CC0; see ../LICENSE.
+# Original Funground course sketch. MPL-2.0; see ../LICENSE.
 # Extend: the same experiment as 05_rhythms.py, with one mark placed along each rhythm.
 
 import funground as f

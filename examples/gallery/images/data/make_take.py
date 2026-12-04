@@ -5,7 +5,7 @@ This is a funground script (no window, no draw()). Run it from this folder:
     python make_take.py
 
 Every page is one frame of the GIF: a paper boat rocking on waves under a moving sun, two seconds at 12 frames a
-second. It stands in for a take saved by the photo booth. Everything here is original and free to use (CC0).
+second. It stands in for a take saved by the photo booth. The take is original and free to use (CC0); this script is MPL-2.0 like the examples.
 """
 import math
 
