@@ -245,6 +245,6 @@ def cut(shape):
   the real parts against the paper print first.
 - **Patterns.** Engrave a rangoli from [project 2](02_rangoli.md) on the lid. Turn and repeat, as `sun_box.py` does.
 
-**This is new.** The library makes exactly the same tray and lid as the hand-written script it replaces, line for
-line, but nothing made with the library has been cut yet. If something does not fit, measure it, change the numbers,
-and print on paper again.
+**This is new, and under testing.** The library makes exactly the same tray and lid as the hand-written script it
+replaces, line for line. We printed a box made with it and found problems with the kerf, the thin line the laser burns
+away, and are working on them. If something does not fit, measure it, change the numbers, and print on paper again.
