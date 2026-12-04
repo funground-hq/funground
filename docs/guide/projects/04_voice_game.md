@@ -318,6 +318,6 @@ same.
 
 ## Credits and ideas
 
-This project builds on the idea of [Flappy Bird](https://en.wikipedia.org/wiki/Flappy_Bird) (Dong Nguyen, 2013): a bird, one control and gaps to fly through. Here the control is your voice instead of a tap. The code is written for funground (CC0); the loudness and microphone methods are credited in [CREDITS.md](../../../CREDITS.md#sound).
+This project builds on the idea of [Flappy Bird](https://en.wikipedia.org/wiki/Flappy_Bird) (Dong Nguyen, 2013): a bird, one control and gaps to fly through. Here the control is your voice instead of a tap. The code is written for funground (MPL-2.0); the loudness and microphone methods are credited in [CREDITS.md](../../../CREDITS.md#sound).
 
 **Back to:** [18. Projects](../18_projects.md)

@@ -105,7 +105,7 @@ Read the nearest one to your question. Each line says when.
 
 - Plain English in anything a learner reads. British spelling in prose (colour), American spelling
   in names (`color=`).
-- Examples are original and CC0. Never copy or translate from other projects (D-026).
+- Examples are original and MPL-2.0 (D-206). Never copy or translate from other projects (D-026).
 - Golden images and IR snapshots are evidence. Never edit or regenerate an existing one to make a
   test pass.
 - Backend libraries are imported only by their provider (see [Code_Layout.md](Code_Layout.md)).

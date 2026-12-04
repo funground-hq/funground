@@ -7,7 +7,7 @@ Run it from this folder with plain Python (it needs nothing else):
 It writes three seconds of sound at 44 100 samples a second, one channel, 16-bit: a rising run of
 six notes, then a chord. Each note is a "soft" voice, a pitch and three quieter overtones, like the
 one funground's melody() uses. The notes swell in and fade out smoothly, and each one rings on a
-little into the next. The tune is original and free to use (CC0).
+little into the next. The tune is original and free to use (CC0); this script is MPL-2.0 like the examples.
 """
 import math
 import struct

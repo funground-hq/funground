@@ -1,6 +1,6 @@
 # Creative practice with funground: the sketches
 
-These are original CC0 examples; see [the examples licence](../LICENSE).
+These are original examples under the MPL-2.0; see [the examples licence](../LICENSE).
 They support the course [Creative practice with funground](../../docs/course/README.md).
 
 Download a Python file and run it in the environment where Funground is installed.

@@ -3,7 +3,7 @@
 ## What is claimed
 
 Every example in funground is original to this project, and every example is published
-as CC0 (public domain) — see `examples/LICENSE` and D-026. That is only honest if the
+under the MPL-2.0 (CC0 before 5 December 2026) — see `examples/LICENSE`, D-026 and D-206. That is only honest if the
 examples really are our own written expression. This page states where they came from
 and how that claim was checked.
 
@@ -24,7 +24,7 @@ and how that claim was checked.
   **Resolved by the main session, 30 Sept 2026:** that snippet (and the p5.js snippet in
   chapter 14) is ours too. It was written for the guide in DrawBot's (or p5's) syntax to show
   what porting looks like, not taken from their documentation. Function names are not
-  copyrightable, so the snippets are original and CC0 like the rest.
+  copyrightable, so the snippets are original and licensed like the rest.
 - **The check catches real copies.** As a control, a DrawBot example and a Processing example
   were copied verbatim from the corpora and checked as if they were ours: both were flagged.
 

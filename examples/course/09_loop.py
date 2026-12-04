@@ -1,4 +1,4 @@
-# Original Funground course sketch. CC0; see ../LICENSE.
+# Original Funground course sketch. MPL-2.0; see ../LICENSE.
 
 # Optional GIF export: install funground[extras] if Pillow is not available.
 import math

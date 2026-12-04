@@ -54,7 +54,7 @@ def bundle(name, sketches, label):
             "Files ending in _exercise.py are assignment starters.\n\n"
             "Source: https://github.com/funground-hq/funground\n"
             "Course pages: docs/course/README.md in that repository.\n"
-            "All sketches are CC0; LICENSE gives the terms.\n"
+            "All sketches are MPL-2.0; LICENSE gives the terms.\n"
         ))
 
 

@@ -8,7 +8,7 @@ It draws a small scene and saves photo.png. To get the JPEG, let pygame re-save 
 
     python -c "import pygame; pygame.image.save(pygame.image.load('photo.png'), 'photo.jpg')"
 
-Then delete photo.png. Everything here is original and free to use (CC0).
+Then delete photo.png. The picture is original and free to use (CC0); this script is MPL-2.0 like the examples.
 """
 import funground as f
 

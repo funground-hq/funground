@@ -339,6 +339,6 @@ pages writes one file for each page, numbered after your file name: `events_1.pn
 
 ## Credits and ideas
 
-Event posters are an everyday kind of design, and this project has no single source or inspiration to credit. The code is written for funground (CC0). See [CREDITS.md](../../../CREDITS.md#ideas-the-examples-build-on).
+Event posters are an everyday kind of design, and this project has no single source or inspiration to credit. The code is written for funground (MPL-2.0). See [CREDITS.md](../../../CREDITS.md#ideas-the-examples-build-on).
 
 **Back to:** [18. Projects](../18_projects.md)

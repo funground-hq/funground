@@ -205,7 +205,7 @@ idea of": we do not claim a particular author's sketch was the model, because it
 | `studios/01_placement.py`, `studios/02_proximity.py` | Composing on a grid with margins and gutters, in the tradition of Swiss graphic design, as in Josef Müller-Brockmann's *Grid Systems in Graphic Design* (1981) | [Josef Müller-Brockmann](https://en.wikipedia.org/wiki/Josef_M%C3%BCller-Brockmann) |
 | `studios/02_proximity.py` | The Gestalt principle of proximity: things close together are seen as a group | [Principles of grouping](https://en.wikipedia.org/wiki/Principles_of_grouping) |
 
-**The code of every example was written for funground and is CC0;
+**The code of every example was written for funground and is under the MPL-2.0;
 [Example_Provenance](docs/qa/Example_Provenance.md) shows how originality was checked.** The check
 found no copied code, compared against nine collections of well-known sketches, and it cannot rule
 out every similarity (the page says so). The check looks at written expression, not at ideas; this

@@ -1,4 +1,4 @@
-# Original Funground course sketch. CC0; see ../LICENSE.
+# Original Funground course sketch. MPL-2.0; see ../LICENSE.
 # Extend: the same experiment as 03_palettes.py, with funground laying out the versions.
 
 import funground as f

@@ -142,5 +142,6 @@ After this part you can find any function, understand any message and look up an
 | 20 | [Models: bodies, hands, words and sounds](20_models.md) |
 | 21 | [Converting with an AI assistant](21_converting_with_an_ai_assistant.md) |
 
-**Using the code.** Every code example in this guide is free to copy, change and use in any way,
-with no conditions ([CC0](../../examples/LICENSE)).
+**Using the code.** Every code example in this guide is free to copy, change and use in any work, under the
+Mozilla Public License 2.0 ([MPL-2.0](../../examples/LICENSE)): a copy you pass on keeps the licence, and your own
+files are yours. The guide's text and pictures are under [CC BY 4.0](../LICENSE): share them, crediting funground.

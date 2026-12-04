@@ -89,8 +89,11 @@ funground is licensed under the **GNU Lesser General Public License, version 2.1
 [LICENSE](https://github.com/funground-hq/funground/blob/v0.2.0rc1/LICENSE). In short: you may use funground in any project, under any licence. If you
 change funground itself and share the result, share those changes under the LGPL too.
 
-**Example code is freer still.** The sketches in [examples/](https://github.com/funground-hq/funground/blob/v0.2.0rc1/examples/README.md) and the code in the
-guide are public domain (CC0): copy them into your own work with no conditions.
+**Example code** (the sketches in [examples/](https://github.com/funground-hq/funground/blob/main/examples/README.md)
+and the code in the guide) is under the **Mozilla Public License 2.0** (`MPL-2.0`): use them in any project, under any
+licence. If you share a copy of one of their files, changed or not, keep it under the MPL with its notice; files you
+write yourself are yours. **The documentation** (the text and pictures of the guide and lessons) is under **Creative
+Commons Attribution 4.0** (`CC BY 4.0`): share and change it, crediting funground.
 
 funground's dependencies and the bundled DejaVu fonts **keep their own licences**. They are listed
 in [THIRD_PARTY_LICENSES.md](https://github.com/funground-hq/funground/blob/v0.2.0rc1/THIRD_PARTY_LICENSES.md).

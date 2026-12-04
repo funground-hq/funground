@@ -5,7 +5,7 @@ funground, read [llms.txt](llms.txt) instead.
 
 funground is a Python library for drawing, animation, typography, print and sound, made for learning.
 `import funground as f`; every public name is in `funground._PUBLIC_NAMES` and documented in
-[docs/reference/API.md](docs/reference/API.md). Licence: LGPL-2.1-only; example code is CC0.
+[docs/reference/API.md](docs/reference/API.md). Licence: LGPL-2.1-only; example code is MPL-2.0; docs text CC BY 4.0.
 
 ## Set up and test
 
