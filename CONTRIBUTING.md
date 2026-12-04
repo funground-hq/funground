@@ -30,7 +30,10 @@ A contribution is under the licence of the file it changes:
 
 - **The library** (`funground/`, `ml/`): the GNU Lesser General Public License, version 2.1 only (`LGPL-2.1-only`),
   as in [LICENSE](LICENSE).
-- **The examples** (`examples/`) **and the code in the guide**: public domain, [CC0 1.0](examples/LICENSE).
+- **The examples** (`examples/`) **and the code in the guide, lessons and Quick Reference**: the Mozilla Public
+  License 2.0 (`MPL-2.0`), as in [examples/LICENSE](examples/LICENSE).
+- **The documentation's text and pictures** (`docs/`, and the website's own pages): Creative Commons Attribution 4.0
+  (`CC BY 4.0`), as in [docs/LICENSE](docs/LICENSE).
 - The bundled fonts and the dependencies keep their own licences, listed in
   [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
