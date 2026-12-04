@@ -274,3 +274,14 @@ woodworking joint, and box makers for laser cutters exist; none was read or used
 own: each is its middle joined with `|` to the border pieces it owns, an edge's pieces go to the higher-ranked panel
 by parity, and a corner square to the highest of the three panels that meet there. `tools/check_originality.py`
 against the corpus files in `C:\Projects\funground-corpora`: nothing flagged (closest combined score 0.17).
+
+## Talk to a board — 3 December 2026
+
+The board lessons (`docs/lessons/board/`, story S-404), their sketches and helper in `examples/lessons/board/`
+(`01_hello.py` to `04_knob.py`, `board.py`, `line_link/line_link.ino`) and their pictures
+(`tools/make_board_images.py`) are original CC0 work, written for funground. The text-line protocol (HELLO, LED, READ,
+WIRE) is our own. Blinking a light, reading a button and reading a potentiometer are the usual first steps with any
+board; no tutorial's code or wording was read or used. The pictures are drawn by funground from the Uno's published
+measurements (68.6 by 53.4 mm, pins 2.54 mm apart, the order of its pins), not traced from a photo or from another
+drawing. `line_link.ino` and the listening code in `board.py` come from the maintainer's own hardware notes, where
+they ran on an Uno R3 on 1 December 2026.
