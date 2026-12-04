@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 237,
+   "rank": 238,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 221,
+   "rank": 222,
    "also": [
     "paper",
     "wipe",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 165,
+   "rank": 166,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -751,6 +751,26 @@
    ]
   },
   {
+   "name": "path",
+   "kind": "function",
+   "signature": "path()",
+   "detail": "() -> PathBuilder",
+   "summary": "Make a new, empty path that you can reuse.",
+   "url": "reference/api/paths_and_clipping.md#fn-path",
+   "returns": "PathBuilder",
+   "star": true,
+   "section": "Paths and clipping",
+   "rank": 20,
+   "plain": "Make an empty path, a shape you can build and draw again.",
+   "also": [
+    "shape",
+    "outline",
+    "curve",
+    "route",
+    "trace"
+   ]
+  },
+  {
    "name": "random",
    "kind": "function",
    "signature": "random(low=1.0, high=None)",
@@ -765,26 +785,6 @@
     "chance",
     "roll",
     "any number"
-   ]
-  },
-  {
-   "name": "path",
-   "kind": "function",
-   "signature": "path()",
-   "detail": "() -> PathBuilder",
-   "summary": "Make a new, empty path that you can reuse.",
-   "url": "reference/api/paths_and_clipping.md#fn-path",
-   "returns": "PathBuilder",
-   "star": true,
-   "section": "Paths and clipping",
-   "rank": 19,
-   "plain": "Make an empty path, a shape you can build and draw again.",
-   "also": [
-    "shape",
-    "outline",
-    "curve",
-    "route",
-    "trace"
    ]
   },
   {
@@ -921,6 +921,33 @@
    }
   },
   {
+   "name": "create_graphics",
+   "kind": "function",
+   "signature": "create_graphics(width, height)",
+   "detail": "(width: int, height: int) -> Picture",
+   "summary": "Make a picture: an off-screen canvas.",
+   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
+   "returns": "Picture",
+   "star": true,
+   "section": "Pictures and layers",
+   "rank": 12,
+   "plain": "Make a second picture to draw on, away from the screen.",
+   "also": [
+    "new canvas",
+    "layer",
+    "off screen",
+    "buffer"
+   ],
+   "kinds": {
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    }
+   }
+  },
+  {
    "name": "create_slider",
    "kind": "function",
    "signature": "create_slider(low, high, value=None, step=None, label=None)",
@@ -997,33 +1024,6 @@
      "low": 0,
      "high": 255,
      "step": 1
-    }
-   }
-  },
-  {
-   "name": "create_graphics",
-   "kind": "function",
-   "signature": "create_graphics(width, height)",
-   "detail": "(width: int, height: int) -> Picture",
-   "summary": "Make a picture: an off-screen canvas.",
-   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
-   "returns": "Picture",
-   "star": true,
-   "section": "Pictures and layers",
-   "rank": 11,
-   "plain": "Make a second picture to draw on, away from the screen.",
-   "also": [
-    "new canvas",
-    "layer",
-    "off screen",
-    "buffer"
-   ],
-   "kinds": {
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
     }
    }
   },
@@ -1298,6 +1298,23 @@
    }
   },
   {
+   "name": "mm",
+   "kind": "function",
+   "signature": "mm(n)",
+   "detail": "(n: float) -> float",
+   "summary": "Convert millimetres to funground units.",
+   "url": "reference/api/ground.md#fn-mm",
+   "star": true,
+   "section": "Ground",
+   "rank": 8,
+   "also": [
+    "millimetres",
+    "millimeters",
+    "print size",
+    "paper size"
+   ]
+  },
+  {
    "name": "text_box",
    "kind": "function",
    "signature": "text_box(message, x, y, width, height=None, color=None)",
@@ -1402,21 +1419,15 @@
    }
   },
   {
-   "name": "mm",
+   "name": "no_loop",
    "kind": "function",
-   "signature": "mm(n)",
-   "detail": "(n: float) -> float",
-   "summary": "Convert millimetres to funground units.",
-   "url": "reference/api/ground.md#fn-mm",
+   "signature": "no_loop()",
+   "detail": "() -> None",
+   "summary": "Stop calling draw() every frame.",
+   "url": "reference/api/sketch_and_loop.md#fn-no_loop",
    "star": true,
-   "section": "Ground",
-   "rank": 7,
-   "also": [
-    "millimetres",
-    "millimeters",
-    "print size",
-    "paper size"
-   ]
+   "section": "Sketch and loop",
+   "rank": 7
   },
   {
    "name": "radians",
@@ -1457,17 +1468,6 @@
     "tracing paper",
     "group"
    ]
-  },
-  {
-   "name": "no_loop",
-   "kind": "function",
-   "signature": "no_loop()",
-   "detail": "() -> None",
-   "summary": "Stop calling draw() every frame.",
-   "url": "reference/api/sketch_and_loop.md#fn-no_loop",
-   "star": true,
-   "section": "Sketch and loop",
-   "rank": 6
   },
   {
    "name": "stroke_cap",
@@ -9941,7 +9941,7 @@
      "summary": "Write the sound to a 16-bit WAV file.",
      "url": "reference/api/class_Sound.md#cls-Sound-save",
      "section": "Sound",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "set_volume",
@@ -10241,7 +10241,7 @@
      "summary": "Save the latest frame as a photo.",
      "url": "reference/api/class_Camera.md#cls-Camera-save",
      "section": "Camera",
-     "rank": 9,
+     "rank": 10,
      "since": "0.2"
     },
     {
@@ -10359,7 +10359,7 @@
      "summary": "Write the frames kept so far to a file.",
      "url": "reference/api/class_Clip.md#cls-Clip-save",
      "section": "Clip",
-     "rank": 9,
+     "rank": 10,
      "since": "0.2"
     },
     {
@@ -10482,7 +10482,7 @@
      "summary": "Write the picture to a file straight away.",
      "url": "reference/api/class_Picture.md#cls-Picture-save",
      "section": "Picture",
-     "rank": 9
+     "rank": 10
     }
    ]
   },
@@ -10998,7 +10998,7 @@
      "summary": "Add a rectangle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rect",
      "section": "PathBuilder",
-     "rank": 15,
+     "rank": 16,
      "returns": "PathBuilder"
     },
     {
@@ -11031,7 +11031,7 @@
      "summary": "Make a new path that is this path scaled about the point (0, 0).",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-scale",
      "section": "PathBuilder",
-     "rank": 4,
+     "rank": 5,
      "returns": "PathBuilder"
     },
     {
@@ -11054,7 +11054,7 @@
      "summary": "Make a new path that is this path moved.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-translate",
      "section": "PathBuilder",
-     "rank": 5,
+     "rank": 6,
      "returns": "PathBuilder"
     },
     {
@@ -11762,7 +11762,7 @@
      "summary": "Make a new path that is one closed rectangle.",
      "url": "reference/api/class_Path.md#cls-Path-rect",
      "section": "Path",
-     "rank": 15,
+     "rank": 16,
      "returns": "Path"
     },
     {

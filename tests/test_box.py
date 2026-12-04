@@ -15,7 +15,8 @@ from funground.box import CLEARANCE, NEIGHBOURS, Box
 
 FOLDER = ROOT / "examples" / "make" / "box"
 SKETCHES = {"first_box.py": ["first_box"], "sun_box.py": ["sun_box_plywood", "sun_box_acrylic"],
-            "pencil_box.py": ["pencil_box"]}
+            "pencil_box.py": ["pencil_box"], "kerf_test.py": ["kerf_test"]}
+ASSEMBLY = {"first_box.py": "first_box", "sun_box.py": "sun_box", "pencil_box.py": "pencil_box"}   # D-205
 
 
 def area(builder) -> float:
@@ -312,7 +313,41 @@ def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
     for base in SKETCHES[name]:
         for kind in ("pdf", "svg", "dxf"):
             assert (tmp_path / f"{base}.{kind}").stat().st_size > 0, f"{base}.{kind}"
+    if name in ASSEMBLY:
+        assert (tmp_path / f"{ASSEMBLY[name]}_assembly.pdf").stat().st_size > 0
     assert "Saved" in capsys.readouterr().out
+
+
+def label_texts(b, letter, face=None):
+    """The labels a face gets, each as its bounds, with the face's size and thickness."""
+    return [label.bounds() for label in b._labels(letter, face)]
+
+
+def test_a_plain_face_is_labelled_with_its_letter_and_the_faces_it_meets():
+    """D-205: its letter and "to X" for each side where a face of the box meets it, inside the joints' bands."""
+    f.size(400, 300)
+    b = make()
+    w, h = b.size_of("A")
+    labels = label_texts(b, "A")
+    assert len(labels) == 5                                       # A, to B, to D, to E, to C
+    for x, y, across, down in labels:
+        assert 3 < x and x + across < w - 3 and 3 < y and y + down < h - 3
+    b.leave_out("B")
+    assert len(label_texts(b, "A")) == 4                          # no "to B" once B is left out
+
+
+def test_a_face_that_engraves_gets_no_labels_but_one_that_only_cuts_does():
+    f.size(400, 300)
+    b = make()
+    face = b.face("A")
+    face.circle(50, 30, 10)                                       # a hole in the middle: the letter moves off it
+    hx, hy, hw, hh = face.holes[0].bounds()
+    assert all(x + across < hx or x > hx + hw or y + down < hy or y > hy + hh
+               for x, y, across, down in label_texts(b, "A", face))
+    assert len(label_texts(b, "A", face)) == 5
+    face.engrave()
+    face.text("hi", 50, 45)
+    assert face.engraved and label_texts(b, "A", face) == []
 
 
 def test_the_pencil_box_lid_has_a_tab_over_the_front_notch(tmp_path, monkeypatch):

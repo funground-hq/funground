@@ -28,8 +28,11 @@ Three boxes to start from:
 - [`sun_box.py`](../../../examples/make/box/sun_box.py): a clear lid on two hinges, slots in the lid, a sun on the front.
 - [`pencil_box.py`](../../../examples/make/box/pencil_box.py): a lid held by an elastic cord.
 
-Run `first_box.py`. It shows the sheet, saves `first_box.pdf`, `first_box.svg` and `first_box.dxf`, and prints a
-parts list.
+And one to cut before any of them: [`kerf_test.py`](../../../examples/make/box/kerf_test.py), seven tabs and seven
+notches that find your laser's kerf (see [Send it to a laser cutter](#send-it-to-a-laser-cutter)).
+
+Run `first_box.py`. It shows the sheet, saves `first_box.pdf`, `first_box.svg`, `first_box.dxf` and
+`first_box_assembly.pdf`, and prints a parts list.
 
 ## The faces have letters
 
@@ -130,16 +133,20 @@ into the fingers), if an added shape reaches out past such an edge, or if the fa
 
 ## What you get
 
-`box.save("first_box")` writes three files at the sheet's real size:
+`box.save("first_box")` writes three files at the sheet's real size, and a picture to put the box together by:
 
 | File | For |
 |---|---|
 | `first_box.pdf` | printing on paper, and most laser shops |
 | `first_box.dxf` | laser and drawing programs such as CorelDraw, LightBurn and Inkscape; in millimetres, with a RED layer to cut and a BLUE layer to engrave |
 | `first_box.svg` | the web and Inkscape; check its size when you open it, because some programs read an SVG at 3/4 size |
+| `first_box_assembly.pdf` | you, not the cutter: the faces laid out flat round the front, as the box unfolds, so you see which edges meet |
 
-Red lines are cut. Blue is engraved. There is no background and no face letters in the files, because a cutter treats
-everything in the file as something to do. A box of two materials saves one set of files for each, such as
+Red lines are cut. Blue is engraved. There is no background, because a cutter treats everything in the file as
+something to do. **The faces are labelled, so you know which goes where.** A face with no engraving of your own gets
+its letter engraved small in the middle, and "to C" by the side that meets face C. Put those letters on the inside
+when you put the box together. A face that you engrave yourself, with a name or a picture, gets no letters: your
+picture shows which face it is, and it faces out. A box of two materials saves one set of files for each, such as
 `sun_box_plywood.pdf` and `sun_box_acrylic.pdf`. The parts list in the window says each face's size and joints, and
 the hinges, bolts and nuts to buy.
 
@@ -165,25 +172,33 @@ Tell them:
 - **The material and its thickness**, for example "3 mm plywood", "3 mm MDF" or "3 mm cast acrylic". Never cut PVC or
   vinyl: burning them gives off a poisonous gas.
 - **Red is cut, blue is engraved.** In the DXF these are the layers RED and BLUE.
-- **The kerf you used**, and ask whether it matches their machine.
+- **Cut on the lines, with no offset of your own.** The library has already allowed for the kerf. Some programs, such
+  as RDWorks or LightBurn, can move the lines out or in; that must be off.
 - **The sheet size**, A3 or A4.
 - **The lines are 1 point thin.** Some machines cut only "hairline" lines. The shop can set the red lines to hairline
   in its program.
 
-**Why do the lines overlap?** If someone lines up two faces on the screen, edge to edge, the way the fingers will meet,
-the outlines overlap a little, about 0.2 mm. That is the kerf allowance, half the kerf on each face, and it is meant to
-be there: the laser burns it away.
+**Why don't the edges match?** If someone lines up two faces on the screen, edge to edge, the way the fingers will
+meet, each finger is a little wider than the gap it goes into: with `kerf=0.2`, about 0.4 mm. That is meant to be
+there. The laser burns half a kerf off each side of every line, so the finger shrinks and the gap grows, and they meet.
+But only if the kerf is right: with too big a number, nothing fits.
 
-**Cut a test first.** Ask for two small faces from your box, or one corner. Push them together. If they are loose,
-make `kerf` bigger. If they will not go together, make it smaller. Then cut the whole box.
+**Cut the kerf test first.** Run [`kerf_test.py`](../../../examples/make/box/kerf_test.py), set `THICKNESS` to your
+sheet, and send its file before the box. It is seven small tabs and a strip of seven notches, each pair drawn for one
+kerf from 0 to 0.3 mm, with the number engraved. Push each tab into the notch with its number, at right angles. The
+one that goes in by hand and holds is your kerf: write it in `box.material()`. If every tab is loose, try the test
+again with bigger numbers in `KERFS`. Then cut the whole box.
 
 ## Put it together
 
-1. **Dry fit.** Push all the faces together without glue. Each face's fingers go into the gaps of the next.
-2. **Glue.** For wood and MDF, use wood glue (white PVA). Put a thin line in the gaps, push the faces together and hold
+1. **Lay it out.** Open `first_box_assembly.pdf` and lay the faces out as it shows, the engraved letters up. Each
+   "to C" side goes to face C.
+2. **Dry fit.** Fold the faces up, letters inside, and push them together without glue. Each face's fingers go into
+   the gaps of the next.
+3. **Glue.** For wood and MDF, use wood glue (white PVA). Put a thin line in the gaps, push the faces together and hold
    them with tape or rubber bands until it dries. Wipe off what squeezes out.
-3. **Hinges.** Put each bolt through the hinge's leaf and the face, from outside, and tighten a nut on the inside.
-4. **Thread hinge.** Lace the cord through the first hole in the lid, down through the first hole in the back wall,
+4. **Hinges.** Put each bolt through the hinge's leaf and the face, from outside, and tighten a nut on the inside.
+5. **Thread hinge.** Lace the cord through the first hole in the lid, down through the first hole in the back wall,
    back up round the outside to the next hole in the lid, and so on. Tie a knot at each end.
 
 ## No laser cutter?
@@ -272,5 +287,6 @@ def cut(shape):
 - **Patterns.** Engrave a rangoli from [project 2](02_rangoli.md) on the lid. Turn and repeat, as `sun_box.py` does.
 
 **This is new, and under testing.** The library makes exactly the same tray and lid as the hand-written script it
-replaces, line for line. We printed a box made with it and found problems with the kerf, the thin line the laser burns
-away, and are working on them. If something does not fit, measure it, change the numbers, and print on paper again.
+replaces, line for line. We had a box cut with it: it was too tight, and none of the sides went in. The fingers were
+right; the kerf was too big for that laser, and nobody had cut a test. So cut the kerf test first. If something does
+not fit, measure it, change the numbers, and print on paper again.
