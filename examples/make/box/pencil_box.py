@@ -9,7 +9,7 @@ A face has three modes, and each part below says which one it uses before it dra
 - face.cut(): a closed shape is cut out of the face (a hole, or a notch where it crosses an edge); a line is cut along.
 - face.add(): a closed shape becomes part of the face, so it is cut round, not out: the tab.
 - face.engrave(): what follows is burnt into the surface: the name.
-Guide: docs/guide/projects/14_print_a_box.md.
+Guide: docs/guide/projects/12_print_a_box.md.
 """
 import funground as f
 from funground import box

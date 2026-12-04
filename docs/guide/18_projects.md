@@ -36,7 +36,7 @@ You do not have to do the projects in order. Pick the one that sounds like fun.
 | 9 | [Generative posters](projects/09_generative_posters.md) | An A3 poster series from a grid of glowing shapes and a fitted headline, with the design ideas behind it: format, grid, variation, palette, hierarchy, space, type | `size("A3", margin=)`, `mm`, `grid`, `color_mode("hsb")`, `blend_mode`, `fit_text_size`, `new_page`, PDF | Beginner+ |
 | 10 | [From pixels to marks](projects/10_pixels_to_marks.md) | A photo, then your camera, redrawn as squares, dots, letters, lines and words, in six steps that open in Play | `get`, `map_range`, `camera`, `lerp_color`, `save_gif` | Beginner |
 | 11 | [Moving the paper](projects/11_moving_the_paper.md) | A flower, built in eight steps that open in Play, to see what `translate`, `rotate`, `push` and `pop` do to the paper you draw on; with exercises and answers | `translate`, `rotate`, `push`, `pop`, `saved_state`, `ellipse_mode`, `reset_matrix` | Beginner |
-| 14 | [Print and cut a box](projects/14_print_a_box.md) | A box from its size and material with the box library: holes, engraving, lids and hinges drawn on lettered faces, then printed on paper, cut by a laser shop and put together | `from funground import box`, `translate`, `rotate`, PDF, DXF | Beginner+ |
+| 12 | [Print and cut a box](projects/12_print_a_box.md) | A box from its size and material with the box library: holes, engraving, lids and hinges drawn on lettered faces, then printed on paper, cut by a laser shop and put together | `from funground import box`, `translate`, `rotate`, PDF, DXF | Beginner+ |
 
 **Previous:** [17. Ragas and talas](17_ragas_and_talas.md)
 

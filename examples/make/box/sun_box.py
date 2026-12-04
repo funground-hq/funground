@@ -3,7 +3,7 @@
 Twelve slots are cut round the lid's middle by turning, and a sun is engraved on the front. The lid is cut from
 acrylic, so it goes on a sheet of its own: the sketch saves sun_box_plywood and sun_box_acrylic, each as PDF, SVG
 and DXF. The parts list says which hinges, bolts and nuts to buy.
-Guide: docs/guide/projects/14_print_a_box.md.
+Guide: docs/guide/projects/12_print_a_box.md.
 """
 import funground as f
 from funground import box
