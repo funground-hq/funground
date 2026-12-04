@@ -4043,7 +4043,7 @@ Source: [`examples/gallery/projects/09_blow_the_words_away.py`](../../examples/g
 
 ![Finger-jointed box](images/projects-10_finger_box.png)
 
-Six flat faces that fit together into a box, drawn at their real size for a laser cutter. Each side has teeth (fingers) that slot into the gaps of the face it meets, so the box holds together with a dab of glue or none. Use the sliders to set the box's width, depth and height and the thickness of your sheet, in millimetres. "save" writes box.pdf, box.svg and box.dxf: open the PDF in the laser cutter's program. Red lines are cut; blue is engraved. Guide: docs/guide/projects/14_print_a_box.md.
+Six flat faces that fit together into a box, drawn at their real size for a laser cutter. Each side has teeth (fingers) that slot into the gaps of the face it meets, so the box holds together with a dab of glue or none. Use the sliders to set the box's width, depth and height and the thickness of your sheet, in millimetres. "save" writes box.pdf, box.svg and box.dxf: open the PDF in the laser cutter's program. Red lines are cut; blue is engraved. Guide: docs/guide/projects/12_print_a_box.md.
 
 <details>
 <summary>How it works, and how to make it yours</summary>
@@ -4053,16 +4053,16 @@ Six flat faces that fit together into a box, drawn at their real size for a lase
 - funground's box library does the work: `from funground import box`. box.size() and box.material() say what the box is, and the library works out the six faces, cuts the fingers and lays the faces out on an A3 sheet.
 - The faces have letters, as the views of a technical drawing do: A front, B top, C left, D right, E bottom, F back.
 - draw() tells the library the sliders' values on every frame, so the sheet follows them as you drag.
-- box.face("A") is the front. You draw on it in millimetres from its top-left corner. What you draw is cut out, and after face.engrave() it is engraved instead: that is how the name gets on the front.
+- box.face("A") is the front. You draw on it in millimetres from its top-left corner, in one of three modes: face.cut() cuts a closed shape out (a hole) or cuts along a line, face.add() makes a closed shape part of the face (a tab out past a free edge), and face.engrave() burns it into the surface: that is how the name gets on the front.
 - box.show() fits the sheet into the window. box.save() draws it again at its real size, without the plywood colour and the brown letters, because a cutter would treat a filled rectangle as one more shape to engrave.
-- A laser burns away a thin line, about KERF wide, so a piece comes out a little smaller than its line. The library makes every outline bigger by half of that. Guide project 14 shows how fingers and the kerf work, by hand.
+- A laser burns away a thin line, about KERF wide, so a piece comes out a little smaller than its line. The library makes every outline bigger by half of that. Guide project 12 shows how fingers and the kerf work, by hand.
 
 **Make it yours**
 
 - Put your own name in NAME, or make it bigger with face.text_size().
 - Measure your sheet with a ruler or callipers and set the thickness slider to it: the fingers must be as long as the sheet is thick, or they stick out or fall short.
 - Ask what kerf your laser cutter burns, and change KERF. If the joints are loose, make it bigger; if they will not go together, make it smaller. Cut one corner first to test it.
-- Cut a hole in the top: box.face("B").circle(50, 40, 15) in draw() is a hole 30 mm across.
+- Cut a hole in the top: in draw(), face = box.face("B"), then face.cut() and face.circle(50, 40, 15) is a hole 30 mm across.
 - Set LID to False for an open tray.
 
 </details>

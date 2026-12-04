@@ -216,7 +216,7 @@ only the stub `funground/ml`. Tests: `ml/tests/`.
 ## The box library (S-396, S-409; D-199, D-202)
 
 `from funground import box` (`funground/box.py`): a box for a laser cutter from its size and material, written as a
-sketch. It adds no name to `f`. Guide: project 14. Tests: `tests/test_box.py`.
+sketch. It adds no name to `f`. Guide: project 12. Tests: `tests/test_box.py`.
 
 | ID | Topic | Contract | Status |
 |---|---|---|---|

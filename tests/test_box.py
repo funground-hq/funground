@@ -1,4 +1,4 @@
-"""The box library (S-396, S-409; contract BX1 to BX6; guide project 14): `from funground import box`.
+"""The box library (S-396, S-409; contract BX1 to BX6; guide project 12): `from funground import box`.
 
 Joints, loose faces, hinges, holes and engraving on lettered faces, the files it saves, and the three sketches of
 examples/make/box/ run as printed. Brought from spike 37, where the same faces matched gallery projects/10 and the

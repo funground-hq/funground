@@ -4,7 +4,7 @@ Six flat faces that fit together into a box, drawn at their real size for a lase
 (fingers) that slot into the gaps of the face it meets, so the box holds together with a dab of glue or none. Use the
 sliders to set the box's width, depth and height and the thickness of your sheet, in millimetres. "save" writes
 box.pdf, box.svg and box.dxf: open the PDF in the laser cutter's program. Red lines are cut; blue is engraved.
-Guide: docs/guide/projects/14_print_a_box.md.
+Guide: docs/guide/projects/12_print_a_box.md.
 
 How it works:
 - funground's box library does the work: `from funground import box`. box.size() and box.material() say what the box
@@ -17,7 +17,7 @@ How it works:
 - box.show() fits the sheet into the window. box.save() draws it again at its real size, without the plywood colour
   and the brown letters, because a cutter would treat a filled rectangle as one more shape to engrave.
 - A laser burns away a thin line, about KERF wide, so a piece comes out a little smaller than its line. The library
-  makes every outline bigger by half of that. Guide project 14 shows how fingers and the kerf work, by hand.
+  makes every outline bigger by half of that. Guide project 12 shows how fingers and the kerf work, by hand.
 
 Make it yours:
 - Put your own name in NAME, or make it bigger with face.text_size().

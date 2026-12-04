@@ -1,6 +1,6 @@
 """box: a box for a laser cutter, written the way a funground sketch is written.
 
-funground's box library (S-396, S-409; D-199, D-202; guide project 14; contract BX1 to BX6). A sketch asks for it
+funground's box library (S-396, S-409; D-199, D-202; guide project 12; contract BX1 to BX6). A sketch asks for it
 by name, `from funground import box`: it adds nothing to `f`.
 
 setup() says what the box is: its size, its material and thickness, which faces are left out or loose, the joints
