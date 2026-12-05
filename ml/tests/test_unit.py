@@ -23,7 +23,7 @@ CODE = (ROOT / "ml" / "funground_ml")
 
 # ---- names and results
 def test_the_public_names_are_the_seven_calls_only():
-    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle"]
+    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"]
     assert all(callable(getattr(funground_ml, name)) for name in funground_ml.__all__)
     assert funground_ml.Words is _results.Words and funground_ml.Body is _results.Body       # importable, like Body, not starred
 
@@ -258,9 +258,9 @@ def test_a_picture_of_another_size_starts_again():
 
 
 # ---- the model table and the download
-def test_the_table_has_twelve_pinned_files_from_the_hub():
+def test_the_table_has_thirteen_pinned_files_from_the_hub():
     # Fails until the doodle file is published on the Hub and its commit is in the table (S-414): it must not ship unpinned.
-    assert len(_models.MODELS) == 12
+    assert len(_models.MODELS) == 13
     for model in _models.MODELS.values():
         assert re.fullmatch(r"https://huggingface\.co/(opencv|onnx-community|funground-hq)/[a-z0-9_.-]+/resolve/[0-9a-f]{40}/[\w./]+\.(onnx|json)", model.url), model.url
         assert "/main/" not in model.url
@@ -474,7 +474,7 @@ def test_the_core_stub_passes_the_names_on():
     assert ml.words is funground_ml.words
     assert ml.sound is funground_ml.sound
     assert ml.teach is funground_ml.teach and ml.guess is funground_ml.guess
-    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle"]
+    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"]
     assert "ml" not in f._PUBLIC_NAMES                                 # the naming trap: no public function is called ml
 
 

@@ -160,7 +160,7 @@ LIBRARIES: dict[str, dict] = {
         "module": _ml,
         "title": "The models library",
         "about": "A body, a hand and the outline of a person in a camera or a picture, and the words and sounds in a microphone, the things you teach it from pictures, and 15 things in a drawing, found on your own computer (a separate install, funground-ml).",
-        "names": ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle"],
+        "names": ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"],
         "renamed": None,           # new in 0.2
         "history": "New in 0.2.",
         "install": "The models library is a separate install: run `python -m pip install funground-ml`",

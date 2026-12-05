@@ -145,7 +145,7 @@ Names: `camera.open`, `camera.names`, `camera.load_clip`.
 
 `from funground import ml`. A body, a hand and the outline of a person in a camera or a picture, and the words and sounds in a microphone, the things you teach it from pictures, and 15 things in a drawing, found on your own computer (a separate install, funground-ml). New in 0.2.
 
-Names: `ml.pose`, `ml.hand`, `ml.person`, `ml.words`, `ml.sound`, `ml.teach`, `ml.guess`, `ml.doodle`.
+Names: `ml.pose`, `ml.hand`, `ml.person`, `ml.words`, `ml.sound`, `ml.teach`, `ml.guess`, `ml.doodle`, `ml.shape`.
 
 [Reference](https://github.com/funground-hq/funground/blob/main/docs/reference/api/the_models_library.md#the-models-library)
 

@@ -125,7 +125,7 @@ class BrowserPlatform(HeadlessPlatform):
         self.models.push_sound_scores(task, key, scores)
 
     def push_models_scores(self, task: str, key: int, scores) -> None:
-        """One result that is scores (the "sound" or "doodle" task) from the host's models (browser_models.py)."""
+        """One result that is scores (the "sound", "doodle" or "shape" task) from the host's models (browser_models.py)."""
         self.models.push_scores(task, key, scores)
 
     def push_models_vector(self, task: str, key: int, vector) -> None:

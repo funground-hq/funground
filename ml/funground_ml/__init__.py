@@ -31,7 +31,8 @@ thing a new picture is most like. You teach it your own things, such as "thumbs 
 each, and nothing leaves your computer.
 
 ``ml.doodle(picture)`` names a drawing as one of 15 things, such as "apple", "clock" or "spider". Its model learnt from
-drawings people made in Google's game Quick, Draw!.
+drawings people made in Google's game Quick, Draw!. ``ml.shape(picture)`` does the same for 9 simple shapes, such as
+"circle", "square" or "star".
 """
 from __future__ import annotations
 
@@ -40,7 +41,7 @@ from funground.api import _sketch_folder
 from . import _doodle, _tasks, _teach
 from ._results import Body, Guess, Hand, Heard, Words
 
-__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle"]
+__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"]
 
 
 def pose(source) -> Body | None:
@@ -509,3 +510,77 @@ def doodle(source, k=1) -> Guess | None:
     (name, score), rest = ranked[0], ranked[1:k]
     return Guess(name, score, tuple(Guess(n, s) for n, s in rest))
 
+
+
+# PROVISIONAL (spike 39, twist 3): the name ml.shape and this second model wait for the maintainer's decision.
+def shape(source, k=1) -> Guess | None:
+    """Say which of 9 simple shapes a drawing is.
+
+    Draw with dark lines on a light picture, or light lines on a dark one, and pass the picture. The model names it as
+    one of the 9 shapes it knows: circle, square, triangle, line, star, diamond, zigzag, squiggle and rectangle. It knows
+    nothing else, so a drawing of anything else still gets the nearest of these. Where the drawing is on the picture, and
+    how big, does not matter: it is fitted first.
+
+    You get a Guess. ``guess.name`` is the shape. ``guess.score`` (0 to 1) is how likely the model thinks it is; the 9
+    scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest shapes, each a Guess with its own name
+    and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
+
+    You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
+    answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
+    then the newest one, which can be a frame or two behind the drawing. A camera works too: hold a drawing on paper up to
+    it.
+
+    The model learnt from drawings made in Quick, Draw! (8 shapes, CC BY 4.0, by Google's players). Quick, Draw! has no
+    rectangle, so the rectangles were made from its squares, squeezed along one side. Its first guess was right for 82 of
+    100 drawings it had never seen. It sees only the finished picture, made very small (28 x 28 pixels), never the order of
+    your strokes. A thin pen works best. The first call downloads the model (1.5 MB, once) and keeps it in a ``models/``
+    folder beside your sketch; it prints one line when it does. The drawing never leaves your computer.
+
+    Arguments:
+        source: a picture from f.create_graphics() or f.load_image(), or a camera from camera.open().
+        k: how many shapes to give, as a whole number from 1 to 9. The default is 1.
+
+    Returns:
+        a Guess, or None if nothing is drawn or no answer has come yet.
+
+    Raises:
+        TypeError: if source is not a picture or a camera, or k is not a whole number.
+        ValueError: if k is less than 1 or more than 9.
+        ConnectionError: if the model has to be downloaded and there is no connection.
+
+    Example:
+        import funground as f
+        from funground import ml
+
+        f.size(400, 300)
+        pad = f.create_graphics(400, 300)
+        pad.background("white")
+
+        def mouse_dragged():
+            pad.stroke("black")
+            pad.stroke_width(4)
+            pad.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+
+        def draw():
+            f.image(pad, 0, 0)
+            guess = ml.shape(pad)
+            f.fill("black")
+            f.text(guess.name if guess else "Draw a shape", 20, 280)
+
+        f.run()
+
+    Blocks:
+        plain: Say which of 9 simple shapes a drawing is.
+        also: shape, circle, square, triangle, classify drawing
+
+    See also: doodle, guess
+    """
+    if isinstance(k, bool) or not isinstance(k, int):
+        raise TypeError(f"ml.shape(): k must be a whole number from 1 to {len(_doodle.SHAPE_WORDS)}, not {k!r}.")
+    if not 1 <= k <= len(_doodle.SHAPE_WORDS):
+        raise ValueError(f"ml.shape(): k must be from 1 to {len(_doodle.SHAPE_WORDS)}; it is {k}.")
+    ranked = _tasks.find_shape(source, _sketch_folder())
+    if ranked is None:
+        return None
+    (name, score), rest = ranked[0], ranked[1:k]
+    return Guess(name, score, tuple(Guess(n, s) for n, s in rest))

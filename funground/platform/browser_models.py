@@ -52,6 +52,11 @@ the model's 15 scores as float32 bytes, or 15 zeros when nothing is drawn. `late
 28 x 28 drawing (ink, the drawing's box, fitting, softening); none (no ink) gives 15 zeros; else run the doodle model (input
 `drawing`, 1 x 1 x 28 x 28 float32) and push its 15 scores (output 0, row 0). The Python side chooses the answer.
 
+**A shape's scores** (the "shape" task, PROVISIONAL, spike 39 twist 3) are the doodle's in every way, with the second model file
+(`doodle_9_shapes.onnx`, same input `drawing`, output `chances`): the picture goes out as a "shape" request, the page makes the
+28 x 28 drawing with a longer side of 27 model pixels (not 24), and pushes the model's 9 scores as float32 bytes with
+`push_scores`, or 9 zeros when nothing is drawn.
+
 **Vectors** (the "picture_mobilenet" and "picture_dinov2" tasks, S-235, ML8):
 
 * `request_vector(task, job, rgba, width, height)` sends one picture to be turned into a vector, as the same "request" message
@@ -72,13 +77,13 @@ out as NCHW; run the task's model. MobileNetV4: output 0, row 0 (1280 numbers). 
 vector length 1 and push it as float32 bytes.
 
 `key` says which source a request came from (funground_ml uses `id()` of the camera, picture, microphone or sound). `task` is
-"pose", "hand", "person", "words", "sound", "doodle", "picture_mobilenet" or "picture_dinov2". A result can be one frame behind, which is what `ml.pose(cam)` gives in a page
+"pose", "hand", "person", "words", "sound", "doodle", "shape", "picture_mobilenet" or "picture_dinov2". A result can be one frame behind, which is what `ml.pose(cam)` gives in a page
 (contract ML3), and a phrase's answer arrives a second or two after the speaker pauses.
 
 `on_models(command, fields)` is told what the sketch wants:
 
-    request   {"task", "key", "width", "height", "pixels"}   find the body or hand in these RGBA bytes, or ("doodle") the
-                                                              scores of the drawing in them
+    request   {"task", "key", "width", "height", "pixels"}   find the body or hand in these RGBA bytes, or ("doodle", "shape")
+                                                              the scores of the drawing in them
     request   {"task", "key", "rate", "samples"}             hear the words ("words") or name the sound ("sound") in these
                                                               samples (float32 bytes)
     request   {"task", "key", "width", "height", "pixels"}   make the vector of these RGBA bytes ("picture_mobilenet",
@@ -127,7 +132,7 @@ class WordsResult(NamedTuple):
 
 class ScoresResult(NamedTuple):
     """One answer of scores from the page: the sound model's 521 (the "sound" task, the mean over the windows heard) or the
-    doodle model's 15 (the "doodle" task; all 0 when nothing is drawn)."""
+    doodle model's 15 (the "doodle" task) or the shape model's 9 (the "shape" task); all 0 when nothing is drawn."""
     scores: tuple               # floats, 0 to 1
 
 
@@ -258,7 +263,7 @@ class HostModels:
         self.generation += 1
 
     def push_scores(self, task: str, key: int, scores) -> None:
-        """A result that is scores from the page (the "sound" and "doodle" tasks): `scores` is the model's scores as float32
+        """A result that is scores from the page (the "sound", "doodle" and "shape" tasks): `scores` is the model's scores as float32
         bytes (4 bytes each, little endian), or a sequence of numbers. A result for a source the run has forgotten is ignored."""
         if (task, key) not in self._in_flight:
             return

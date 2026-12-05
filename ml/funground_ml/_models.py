@@ -26,6 +26,9 @@ The doodle file (S-414) is funground's own: a small network (Conv, MaxPool, Gemm
 15 things from Google's Quick, Draw! (the drawings CC BY 4.0, by Google). It gives 15 scores for a 28 x 28 drawing; the model file's
 metadata names the things, how the drawings were made, and how often its first guess was right on 7,500 drawings it had not seen (87 %).
 ``ml.doodle`` uses it (``_doodle.py``).
+
+The shape file (PROVISIONAL, spike 39) is the same kind of network for 9 simple shapes (1.5 MB): Quick, Draw! drawings of 8 shapes and
+"rectangle", made from its squares squeezed along one side. Its metadata says the same things. ``ml.shape`` uses it (``_doodle.py``).
 """
 from __future__ import annotations
 
@@ -99,6 +102,10 @@ MODELS: dict[str, Model] = {m.name: m for m in (
     Model("doodle", "funground-hq/quickdraw-doodle-onnx", "UNPUBLISHED",
           "doodle_15_things.onnx", 1501242,
           "fa5ab320c64f2c9a9aae05f7e6ba5f165cb668b1a2f1a114d6db71f45452eb8f", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
+    # PROVISIONAL (spike 39, twist 3): ml.shape's file, 9 simple shapes; unpublished like the doodle file.
+    Model("shape", "funground-hq/quickdraw-doodle-onnx", "UNPUBLISHED",
+          "doodle_9_shapes.onnx", 1488910,
+          "804115a4dabffa620e08a59ffbdf8496de15e3adf26d955d59e0f4c402b6b6e7", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
 )}
 
 # What each task needs: a finder, then the landmark model (pose and hand); one model for the person's mask; the two halves of
@@ -112,6 +119,7 @@ TASKS: dict[str, tuple[str, ...]] = {
     "picture_mobilenet": ("picture_mobilenet",),
     "picture_dinov2": ("picture_dinov2",),
     "doodle": ("doodle",),
+    "shape": ("shape",),
 }
 
 # The name each file of a task goes by in the paths ``_fetch.ensure`` gives back, in the order of TASKS.
@@ -124,6 +132,7 @@ ROLES: dict[str, tuple[str, ...]] = {
     "picture_mobilenet": ("model",),
     "picture_dinov2": ("model",),
     "doodle": ("model",),
+    "shape": ("model",),
 }
 
 # What the download line calls a task, when its key says too little ("Downloading the picture model, ...").

@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 242,
+   "rank": 243,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 230,
+   "rank": 231,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 226,
+   "rank": 227,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 181,
+   "rank": 182,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 170,
+   "rank": 171,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 154,
+   "rank": 155,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 145,
+   "rank": 146,
    "also": [
     "font size",
     "bigger text",
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 121,
+   "rank": 122,
    "also": [
     "rectangle",
     "box",
@@ -233,7 +233,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 110,
+   "rank": 111,
    "also": [
     "outline",
     "border",
@@ -256,7 +256,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_width",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 96,
+   "rank": 97,
    "also": [
     "thickness",
     "thick",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 94,
+   "rank": 95,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -344,6 +344,24 @@
     "display",
     "view",
     "preview"
+   ]
+  },
+  {
+   "name": "no_fill",
+   "kind": "function",
+   "signature": "no_fill()",
+   "detail": "() -> None",
+   "summary": "Do not fill shapes drawn after this.",
+   "url": "reference/api/fill_and_stroke.md#fn-no_fill",
+   "star": true,
+   "section": "Fill and stroke",
+   "rank": 58,
+   "plain": "Draw shapes with nothing inside, only their outlines.",
+   "also": [
+    "empty",
+    "hollow",
+    "see-through",
+    "outline only"
    ]
   },
   {
@@ -376,24 +394,6 @@
      "kind": "pixels"
     }
    }
-  },
-  {
-   "name": "no_fill",
-   "kind": "function",
-   "signature": "no_fill()",
-   "detail": "() -> None",
-   "summary": "Do not fill shapes drawn after this.",
-   "url": "reference/api/fill_and_stroke.md#fn-no_fill",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 57,
-   "plain": "Draw shapes with nothing inside, only their outlines.",
-   "also": [
-    "empty",
-    "hollow",
-    "see-through",
-    "outline only"
-   ]
   },
   {
    "name": "save",
@@ -463,24 +463,6 @@
    ]
   },
   {
-   "name": "saved_state",
-   "kind": "function",
-   "signature": "saved_state()",
-   "detail": "() -> AbstractContextManager[None]",
-   "summary": "Return a ``with`` block that saves and restores the transform and style.",
-   "url": "reference/api/transforms_and_the_state_stack.md#fn-saved_state",
-   "star": true,
-   "section": "Transforms and the state stack",
-   "rank": 33,
-   "plain": "Do some drawing, then put the style back as it was.",
-   "also": [
-    "remember",
-    "restore",
-    "keep style",
-    "push pop"
-   ]
-  },
-  {
    "name": "image",
    "kind": "function",
    "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
@@ -489,7 +471,7 @@
    "url": "reference/api/images_and_svg.md#fn-image",
    "star": true,
    "section": "Images and SVG",
-   "rank": 32,
+   "rank": 33,
    "also": [
     "picture",
     "photo",
@@ -510,6 +492,24 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "saved_state",
+   "kind": "function",
+   "signature": "saved_state()",
+   "detail": "() -> AbstractContextManager[None]",
+   "summary": "Return a ``with`` block that saves and restores the transform and style.",
+   "url": "reference/api/transforms_and_the_state_stack.md#fn-saved_state",
+   "star": true,
+   "section": "Transforms and the state stack",
+   "rank": 33,
+   "plain": "Do some drawing, then put the style back as it was.",
+   "also": [
+    "remember",
+    "restore",
+    "keep style",
+    "push pop"
+   ]
   },
   {
    "name": "rotate",
@@ -533,31 +533,6 @@
    "kinds": {
     "degrees": {
      "kind": "angle"
-    }
-   }
-  },
-  {
-   "name": "load_image",
-   "kind": "function",
-   "signature": "load_image(path)",
-   "detail": "(path: str) -> Picture",
-   "summary": "Read an image file and return it as a picture.",
-   "url": "reference/api/images_and_svg.md#fn-load_image",
-   "returns": "Picture",
-   "star": true,
-   "section": "Images and SVG",
-   "rank": 31,
-   "plain": "Open a picture file so you can draw it.",
-   "also": [
-    "open picture",
-    "photo",
-    "read picture",
-    "import",
-    "png"
-   ],
-   "kinds": {
-    "path": {
-     "kind": "file"
     }
    }
   },
@@ -590,7 +565,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 31,
+   "rank": 32,
    "also": [
     "bold",
     "italic",
@@ -607,12 +582,54 @@
    "url": "reference/api/live_values.md#live-key",
    "star": true,
    "section": "Live values",
-   "rank": 30,
+   "rank": 31,
    "also": [
     "keyboard",
     "key pressed",
     "letter",
     "typed"
+   ]
+  },
+  {
+   "name": "load_image",
+   "kind": "function",
+   "signature": "load_image(path)",
+   "detail": "(path: str) -> Picture",
+   "summary": "Read an image file and return it as a picture.",
+   "url": "reference/api/images_and_svg.md#fn-load_image",
+   "returns": "Picture",
+   "star": true,
+   "section": "Images and SVG",
+   "rank": 31,
+   "plain": "Open a picture file so you can draw it.",
+   "also": [
+    "open picture",
+    "photo",
+    "read picture",
+    "import",
+    "png"
+   ],
+   "kinds": {
+    "path": {
+     "kind": "file"
+    }
+   }
+  },
+  {
+   "name": "mouse_x",
+   "kind": "value",
+   "signature": "mouse_x",
+   "detail": "float",
+   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
+   "url": "reference/api/live_values.md#live-mouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 29,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "across"
    ]
   },
   {
@@ -633,23 +650,6 @@
    ]
   },
   {
-   "name": "mouse_x",
-   "kind": "value",
-   "signature": "mouse_x",
-   "detail": "float",
-   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
-   "url": "reference/api/live_values.md#live-mouse_x",
-   "star": true,
-   "section": "Live values",
-   "rank": 28,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "across"
-   ]
-  },
-  {
    "name": "mouse_y",
    "kind": "value",
    "signature": "mouse_y",
@@ -658,7 +658,7 @@
    "url": "reference/api/live_values.md#live-mouse_y",
    "star": true,
    "section": "Live values",
-   "rank": 26,
+   "rank": 27,
    "also": [
     "mouse",
     "cursor",
@@ -842,23 +842,6 @@
    ]
   },
   {
-   "name": "draw_path",
-   "kind": "function",
-   "signature": "draw_path(path)",
-   "detail": "(path: PathBuilder) -> None",
-   "summary": "Draw a path made with path().",
-   "url": "reference/api/paths_and_clipping.md#fn-draw_path",
-   "star": true,
-   "section": "Paths and clipping",
-   "rank": 16,
-   "also": [
-    "show path",
-    "paint path",
-    "draw shape",
-    "trace"
-   ]
-  },
-  {
    "name": "create_graphics",
    "kind": "function",
    "signature": "create_graphics(width, height)",
@@ -868,7 +851,7 @@
    "returns": "Picture",
    "star": true,
    "section": "Pictures and layers",
-   "rank": 15,
+   "rank": 16,
    "plain": "Make a second picture to draw on, away from the screen.",
    "also": [
     "new canvas",
@@ -884,6 +867,23 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "draw_path",
+   "kind": "function",
+   "signature": "draw_path(path)",
+   "detail": "(path: PathBuilder) -> None",
+   "summary": "Draw a path made with path().",
+   "url": "reference/api/paths_and_clipping.md#fn-draw_path",
+   "star": true,
+   "section": "Paths and clipping",
+   "rank": 16,
+   "also": [
+    "show path",
+    "paint path",
+    "draw shape",
+    "trace"
+   ]
   },
   {
    "name": "triangle",
@@ -944,6 +944,57 @@
     },
     "y": {
      "kind": "pixels"
+    }
+   }
+  },
+  {
+   "name": "random_choice",
+   "kind": "function",
+   "signature": "random_choice(items)",
+   "detail": "(items: Any) -> Any",
+   "summary": "Return one item picked at random.",
+   "url": "reference/api/randomness_and_noise.md#fn-random_choice",
+   "star": true,
+   "section": "Randomness and noise",
+   "rank": 13,
+   "also": [
+    "pick",
+    "choose",
+    "choose one",
+    "draw lots"
+   ]
+  },
+  {
+   "name": "text_box",
+   "kind": "function",
+   "signature": "text_box(message, x, y, width, height=None, color=None)",
+   "detail": "(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString",
+   "summary": "Draw text wrapped inside a box, and return whatever did not fit.",
+   "url": "reference/api/text_and_fonts.md#fn-text_box",
+   "star": true,
+   "section": "Text and fonts",
+   "rank": 13,
+   "also": [
+    "paragraph",
+    "wrap",
+    "text area",
+    "wrap text"
+   ],
+   "kinds": {
+    "x": {
+     "kind": "pixels"
+    },
+    "y": {
+     "kind": "pixels"
+    },
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    },
+    "color": {
+     "kind": "colour"
     }
    }
   },
@@ -1028,57 +1079,6 @@
    }
   },
   {
-   "name": "random_choice",
-   "kind": "function",
-   "signature": "random_choice(items)",
-   "detail": "(items: Any) -> Any",
-   "summary": "Return one item picked at random.",
-   "url": "reference/api/randomness_and_noise.md#fn-random_choice",
-   "star": true,
-   "section": "Randomness and noise",
-   "rank": 12,
-   "also": [
-    "pick",
-    "choose",
-    "choose one",
-    "draw lots"
-   ]
-  },
-  {
-   "name": "text_box",
-   "kind": "function",
-   "signature": "text_box(message, x, y, width, height=None, color=None)",
-   "detail": "(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString",
-   "summary": "Draw text wrapped inside a box, and return whatever did not fit.",
-   "url": "reference/api/text_and_fonts.md#fn-text_box",
-   "star": true,
-   "section": "Text and fonts",
-   "rank": 12,
-   "also": [
-    "paragraph",
-    "wrap",
-    "text area",
-    "wrap text"
-   ],
-   "kinds": {
-    "x": {
-     "kind": "pixels"
-    },
-    "y": {
-     "kind": "pixels"
-    },
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
-    },
-    "color": {
-     "kind": "colour"
-    }
-   }
-  },
-  {
    "name": "scale",
    "kind": "function",
    "signature": "scale(sx, sy=None)",
@@ -1096,6 +1096,22 @@
     "bigger",
     "smaller",
     "resize"
+   ]
+  },
+  {
+   "name": "text_width",
+   "kind": "function",
+   "signature": "text_width(message)",
+   "detail": "(message: object) -> float",
+   "summary": "Return how wide some text will be, in pixels.",
+   "url": "reference/api/text_and_fonts.md#fn-text_width",
+   "star": true,
+   "section": "Text and fonts",
+   "rank": 11,
+   "also": [
+    "measure text",
+    "how wide",
+    "text length"
    ]
   },
   {
@@ -1168,22 +1184,6 @@
     "rescale",
     "convert",
     "remap"
-   ]
-  },
-  {
-   "name": "text_width",
-   "kind": "function",
-   "signature": "text_width(message)",
-   "detail": "(message: object) -> float",
-   "summary": "Return how wide some text will be, in pixels.",
-   "url": "reference/api/text_and_fonts.md#fn-text_width",
-   "star": true,
-   "section": "Text and fonts",
-   "rank": 10,
-   "also": [
-    "measure text",
-    "how wide",
-    "text length"
    ]
   },
   {
@@ -1419,6 +1419,17 @@
    }
   },
   {
+   "name": "millis",
+   "kind": "function",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
+   "star": true,
+   "section": "Time",
+   "rank": 7
+  },
+  {
    "name": "no_loop",
    "kind": "function",
    "signature": "no_loop()",
@@ -1470,17 +1481,6 @@
    ]
   },
   {
-   "name": "millis",
-   "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
-   "star": true,
-   "section": "Time",
-   "rank": 6
-  },
-  {
    "name": "stroke_cap",
    "kind": "function",
    "signature": "stroke_cap(cap)",
@@ -1523,6 +1523,28 @@
     "wipe",
     "nothing"
    ]
+  },
+  {
+   "name": "pmouse_x",
+   "kind": "value",
+   "signature": "pmouse_x",
+   "detail": "float",
+   "summary": "Where the mouse's x was in the previous frame, in pixels.",
+   "url": "reference/api/live_values.md#live-pmouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 5
+  },
+  {
+   "name": "pmouse_y",
+   "kind": "value",
+   "signature": "pmouse_y",
+   "detail": "float",
+   "summary": "Where the mouse's y was in the previous frame, in pixels.",
+   "url": "reference/api/live_values.md#live-pmouse_y",
+   "star": true,
+   "section": "Live values",
+   "rank": 5
   },
   {
    "name": "text_to_points",
@@ -1623,28 +1645,6 @@
    "url": "reference/api/randomness_and_noise.md#fn-noise_seed",
    "star": true,
    "section": "Randomness and noise",
-   "rank": 4
-  },
-  {
-   "name": "pmouse_x",
-   "kind": "value",
-   "signature": "pmouse_x",
-   "detail": "float",
-   "summary": "Where the mouse's x was in the previous frame, in pixels.",
-   "url": "reference/api/live_values.md#live-pmouse_x",
-   "star": true,
-   "section": "Live values",
-   "rank": 4
-  },
-  {
-   "name": "pmouse_y",
-   "kind": "value",
-   "signature": "pmouse_y",
-   "detail": "float",
-   "summary": "Where the mouse's y was in the previous frame, in pixels.",
-   "url": "reference/api/live_values.md#live-pmouse_y",
-   "star": true,
-   "section": "Live values",
    "rank": 4
   },
   {
@@ -1915,6 +1915,17 @@
    "rank": 3
   },
   {
+   "name": "no_dash",
+   "kind": "function",
+   "signature": "no_dash()",
+   "detail": "() -> None",
+   "summary": "Draw solid outlines and lines again.",
+   "url": "reference/api/fill_and_stroke.md#fn-no_dash",
+   "star": true,
+   "section": "Fill and stroke",
+   "rank": 3
+  },
+  {
    "name": "random_gaussian",
    "kind": "function",
    "signature": "random_gaussian(mean=0.0, sd=1.0)",
@@ -1945,6 +1956,17 @@
    "url": "reference/api/sketch_and_loop.md#fn-stop",
    "star": true,
    "section": "Sketch and loop",
+   "rank": 3
+  },
+  {
+   "name": "stroke_dash",
+   "kind": "function",
+   "signature": "stroke_dash(pattern, offset=0)",
+   "detail": "(pattern: float | list[float], offset: float = 0) -> None",
+   "summary": "Draw outlines and lines as dashes.",
+   "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
+   "star": true,
+   "section": "Fill and stroke",
    "rank": 3
   },
   {
@@ -2060,17 +2082,6 @@
    "rank": 2
   },
   {
-   "name": "no_dash",
-   "kind": "function",
-   "signature": "no_dash()",
-   "detail": "() -> None",
-   "summary": "Draw solid outlines and lines again.",
-   "url": "reference/api/fill_and_stroke.md#fn-no_dash",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 2
-  },
-  {
    "name": "no_shadow",
    "kind": "function",
    "signature": "no_shadow()",
@@ -2151,17 +2162,6 @@
    "url": "reference/api/sketch_and_loop.md#fn-smooth",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 2
-  },
-  {
-   "name": "stroke_dash",
-   "kind": "function",
-   "signature": "stroke_dash(pattern, offset=0)",
-   "detail": "(pattern: float | list[float], offset: float = 0) -> None",
-   "summary": "Draw outlines and lines as dashes.",
-   "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
-   "star": true,
-   "section": "Fill and stroke",
    "rank": 2
   },
   {
@@ -10540,7 +10540,7 @@
      "summary": "The distance from this point to another.",
      "url": "reference/api/class_Vector.md#cls-Vector-dist",
      "section": "Vector",
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "div",
@@ -10728,7 +10728,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 33,
+     "rank": 34,
      "returns": "FormattedString"
     },
     {
@@ -12244,7 +12244,7 @@
      "summary": "the raga's name.",
      "url": "reference/api/class_Raga.md#cls-Raga",
      "section": "Raga",
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "thaat",
@@ -12360,7 +12360,7 @@
      "summary": "the tala's name.",
      "url": "reference/api/class_Tala.md#cls-Tala",
      "section": "Tala",
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "beats",
@@ -13152,7 +13152,7 @@
      "summary": "the name you taught.",
      "url": "reference/api/class_Guess.md#cls-Guess",
      "section": "Guess",
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "score",
@@ -13190,7 +13190,7 @@
      "summary": "the sound's name in English, for example \"Dog\" or \"Speech\".",
      "url": "reference/api/class_Heard.md#cls-Heard",
      "section": "Heard",
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "score",
@@ -14019,6 +14019,25 @@
      "remove background",
      "body shape",
      "outline"
+    ]
+   },
+   {
+    "name": "shape",
+    "kind": "function",
+    "signature": "shape(source, k=1)",
+    "detail": "(source, k=1) -> Guess | None",
+    "summary": "Say which of 9 simple shapes a drawing is.",
+    "url": "reference/api/the_models_library.md#fn-ml-shape",
+    "section": "ml",
+    "rank": 1,
+    "returns": "Guess",
+    "plain": "Say which of 9 simple shapes a drawing is.",
+    "also": [
+     "shape",
+     "circle",
+     "square",
+     "triangle",
+     "classify drawing"
     ]
    },
    {

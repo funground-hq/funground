@@ -33,13 +33,17 @@ WORDS = ("apple", "baseball bat", "basketball", "clock", "compass", "cookie", "d
          "rabbit", "soccer ball", "spider", "t-shirt", "wheel")
 SIZE = 28            # the model reads a drawing 28 x 28 pixels
 FIT = 24             # the drawing's longer side takes this many of them
+# ml.shape's model (PROVISIONAL, spike 39): 9 simple shapes, in the order of its scores, read with a longer side of 27 pixels.
+SHAPE_WORDS = ("circle", "square", "triangle", "line", "star", "diamond", "zigzag", "squiggle", "rectangle")
+SHAPE_FIT = 27
 INK = 0.2            # a pixel darker than this belongs to the drawing's box
 
 
-def ink_picture(rgba: bytes, width: int, height: int):
+def ink_picture(rgba: bytes, width: int, height: int, fit: int = FIT):
     """The 28 x 28 drawing the model reads (a float32 numpy array, 0 paper to 1 ink), or None when nothing is drawn.
 
-    *rgba* is opaque RGBA bytes, row by row from the top left (``Frame.rgba()``). Steps 1 to 4 of the module's text.
+    *rgba* is opaque RGBA bytes, row by row from the top left (``Frame.rgba()``). Steps 1 to 4 of the module's text; *fit* is
+    the model's own ``FIT`` (the doodle's 24, the shapes' 27).
     """
     import numpy as np
 
@@ -51,7 +55,7 @@ def ink_picture(rgba: bytes, width: int, height: int):
     if len(columns) == 0:
         return None
     left, right, top, bottom = columns.min(), columns.max() + 1, rows.min(), rows.max() + 1
-    cell = max(right - left, bottom - top) / FIT
+    cell = max(right - left, bottom - top) / fit
     step = max(1, math.ceil(cell))
     offsets = (np.arange(SIZE * step) + 0.5) / step - SIZE / 2
     xs = np.floor((left + right) / 2 + offsets * cell).astype(np.int64)
@@ -64,13 +68,13 @@ def ink_picture(rgba: bytes, width: int, height: int):
     return np.maximum(most, 0.5 * neighbours).astype(np.float32)
 
 
-def choose(scores, k: int) -> list[tuple[str, float]] | None:
-    """The *k* likeliest things for the model's 15 *scores* (0 to 1, adding up to 1), likeliest first (a tie keeps the
-    order of ``WORDS``): a list of (thing, score). None when every score is 0, which is how a page says nothing is drawn."""
-    if len(scores) != len(WORDS):
-        raise ValueError(f"the doodle model gives {len(WORDS)} scores, not {len(scores)}")
+def choose(scores, k: int, words=WORDS) -> list[tuple[str, float]] | None:
+    """The *k* likeliest things for the model's *scores* (0 to 1, adding up to 1; 15 for ``WORDS``, or one for each of the
+    *words* given), likeliest first (a tie keeps the order of *words*): a list of (thing, score). None when every score is 0, which is how a page says nothing is drawn."""
+    if len(scores) != len(words):
+        raise ValueError(f"the doodle model gives {len(words)} scores, not {len(scores)}")
     values = [float(v) for v in scores]
     if not any(values):
         return None
-    ranked = sorted(range(len(WORDS)), key=lambda i: (-values[i], i))
-    return [(WORDS[i], values[i]) for i in ranked[:k]]
+    ranked = sorted(range(len(words)), key=lambda i: (-values[i], i))
+    return [(words[i], values[i]) for i in ranked[:k]]

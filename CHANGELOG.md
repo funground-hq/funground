@@ -10,6 +10,10 @@ maintainer's decision log.
   more), on a computer and in Play, with a small model funground trained on 52,500 Quick, Draw! drawings (CC BY 4.0;
   1.5 MB, downloaded once, in Play only after you agree). The gallery's *Guess my doodle*, *Doodle cards* and *Three small apples* are games built on it.
   (S-414, contract ML9, D-207)
+- **Name a shape** (provisional: the name waits for the maintainer). `ml.shape(picture)` says which of 9 simple shapes a
+  drawing is: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle, with a second small model funground
+  trained on Quick, Draw! drawings (CC BY 4.0). The gallery's *Shapes and rules* names each shape with it, and your rules, in
+  plain Python, say what the shapes make together. (Spike 39, contract ML10)
 - **New licences for the examples and the documentation (D-206).** The example code (`examples/`, and the code in the
   guide, lessons and Quick Reference) is under the Mozilla Public License 2.0 instead of CC0: use it in any work, and
   a shared copy of one of its files keeps the MPL. The documentation's text and pictures are under CC BY 4.0
