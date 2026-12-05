@@ -3432,7 +3432,7 @@ Draw a thing made of simple shapes: a house is a triangle on top of a square. A 
 - A part is one shape. Draw each shape in one go, or go round it side after side: join_strokes() adds a stroke to the shape being drawn when one of its ends is within JOIN pixels of one of the shape's open ends. When the shape's own two ends meet, it is closed, and the next stroke starts a new part. So the roof of a house does not swallow its walls.
 - Each part is drawn again on a picture of its own (f.create_graphics), and ml.shape looks at that picture. Its word is written on the pad beside the part, so you can see what the network said before any rule runs. One more line of plain Python: a "square" much longer than it is tall is called a rectangle.
 - Naming the simple shapes first, and then writing rules for what they make together, is an old idea from sketch recognition: Tracy Hammond and Randall Davis's LADDER (2003) built an arrow out of three lines, and Kevin Ellis and others (2018) had a network find the shapes in a hand drawing before a program found how they fit. Here it is small enough for you to write the rules yourself.
-- In Play each answer comes a moment after you draw, and the first time it asks to download the model (2 MB). The drawing never leaves your computer.
+- In Play each answer comes a moment after you draw, and the first time it asks to download the shape model (1.5 MB). The drawing never leaves your computer.
 
 **Make it yours**
 

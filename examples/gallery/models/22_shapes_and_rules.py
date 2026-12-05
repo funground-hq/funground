@@ -21,8 +21,8 @@ How it works:
   recognition: Tracy Hammond and Randall Davis's LADDER (2003) built an arrow out of three lines, and Kevin Ellis and others
   (2018) had a network find the shapes in a hand drawing before a program found how they fit. Here it is small enough for you
   to write the rules yourself.
-- In Play each answer comes a moment after you draw, and the first time it asks to download the model (2 MB). The drawing
-  never leaves your computer.
+- In Play each answer comes a moment after you draw, and the first time it asks to download the shape model (1.5 MB). The
+  drawing never leaves your computer.
 
 Make it yours:
 - Add a rule of your own: an ice cream is a circle above a triangle. Write the function, then put it in RULES.
