@@ -1,0 +1,343 @@
+[
+ {
+  "color": [
+   245,
+   243,
+   236,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "height": 560,
+  "op": "Image",
+  "source": "graphics-1",
+  "version": 1,
+  "width": 560,
+  "x": 20.0,
+  "y": 20.0
+ },
+ {
+  "height": 560,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": null,
+   "stroke": [
+    190,
+    190,
+    190,
+    255
+   ],
+   "stroke_width": 2,
+   "text_size": 15
+  },
+  "width": 560,
+  "x": 20,
+  "y": 20
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "Card 1 of 5     Score 0",
+  "x": 610,
+  "y": 30
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 26,
+   "text_style": "bold"
+  },
+  "text": "Draw a car. 30",
+  "x": 610,
+  "y": 70
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 26,
+   "text_style": "bold"
+  },
+  "text": "seconds.",
+  "x": 610,
+  "y": 102.5
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "30 seconds left",
+  "x": 610,
+  "y": 160
+ },
+ {
+  "height": 12,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 250,
+  "x": 610,
+  "y": 190
+ },
+ {
+  "height": 12,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 250.0,
+  "x": 610,
+  "y": 190
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 18
+  },
+  "text": "Draw it on the pad",
+  "x": 610,
+  "y": 230
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "Draw each shape in one go, or go",
+  "x": 610,
+  "y": 440
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "round it side after side.",
+  "x": 610,
+  "y": 457.5
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    190,
+    185,
+    170,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 120,
+  "x": 610,
+  "y": 520
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Clear  (C)",
+  "x": 634.52880859375,
+  "y": 533.26953125
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    190,
+    185,
+    170,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 120,
+  "x": 740,
+  "y": 520
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Free  (F)",
+  "x": 769.150390625,
+  "y": 533.26953125
+ }
+]
