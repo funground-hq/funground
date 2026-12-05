@@ -30,8 +30,6 @@ Not under the MPL:
   `friend.png`) are public domain (CC0): no conditions.
 - **The photograph** `gallery/models/data/kumar_sangakkara_640.jpg` is under CC BY-SA 3.0; see its `SOURCES.md`.
 
-Before 5 December 2026 the examples were public domain (CC0). Copies taken before then stay CC0 (D-206).
-
 ## Where the examples come from
 
 Every example was written for funground. None is copied from p5.js, Processing, DrawBot or any
