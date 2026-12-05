@@ -560,7 +560,7 @@ f.run()
 You get a Guess, as from `ml.guess`: `guess.name`, `guess.score` (0 to 1; the 15 scores add up to 1) and, with `k=3`, the
 next two in `guess.next`. Nothing drawn gives `None`. The drawing is made very small first, 28 pixels wide and 28 tall, and
 fitted, so where you draw and how big does not matter. Draw anything else, a house or a cat, and you still get one of the
-15: the model knows nothing else. A thin pen works best. The gallery's *Guess my doodle* is a whole game built on it.
+15: the model knows nothing else. A thin pen works best. The gallery's *Guess my doodle* is a whole game built on it, and *Doodle cards* is a card game.
 
 ## One call a frame
 

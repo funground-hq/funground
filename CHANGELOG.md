@@ -8,7 +8,7 @@ maintainer's decision log.
 
 - **Name a doodle.** `ml.doodle(picture)` says which of 15 things a drawing is (apple, clock, ladder, spider and 11
   more), on a computer and in Play, with a small model funground trained on 52,500 Quick, Draw! drawings (CC BY 4.0;
-  1.5 MB, downloaded once, in Play only after you agree). The gallery's *Guess my doodle* is a game built on it.
+  1.5 MB, downloaded once, in Play only after you agree). The gallery's *Guess my doodle* and *Doodle cards* are games built on it.
   (S-414, contract ML9, D-207)
 - **New licences for the examples and the documentation (D-206).** The example code (`examples/`, and the code in the
   guide, lessons and Quick Reference) is under the Mozilla Public License 2.0 instead of CC0: use it in any work, and

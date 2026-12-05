@@ -3350,6 +3350,38 @@ Draw with the mouse on the white pad, and a model names your drawing while you d
 
 Source: [`examples/gallery/models/19_guess_my_doodle.py`](../../examples/gallery/models/19_guess_my_doodle.py)
 
+### Doodle cards
+
+![Doodle cards](images/models-20_doodle_cards.png)
+
+A card game against a model. The machine deals a card, such as "Draw a ladder. 20 seconds." Draw it on the white pad with the mouse. If the model's first guess is the thing on the card before the time runs out, you win a point. A round is five cards. Press C, or the Clear button, to wipe the pad and start the card's drawing again. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- The pad is a picture of its own (f.create_graphics). Each time the mouse is dragged, a short line is drawn on it from where the mouse was to where it is.
+- ml.doodle(pad) looks at the picture and gives a Guess: guess.name is the thing it thinks you drew. It knows 15 things, and THINGS lists them. With nothing drawn yet, or while the answer is still on its way, there is no Guess to read: it is None.
+- deal() makes the round's five cards. It picks from THINGS at random and takes each pick out of the list, so a card never comes twice in a round.
+- state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!") or "over" (the round has ended). The sketch looks at the clock, f.millis(), to know how long the card has been on.
+- The model learnt from 52,500 drawings that people made in Google's game Quick, Draw!. Before it looks, your drawing is fitted to a tiny picture, 28 pixels wide and 28 tall, so where you draw on the pad, and how big, does not matter.
+- In Play the guess comes a moment after you draw, and the first time it asks to download the model (2 MB). On a computer it downloads the model once into a models folder beside the sketch. The drawing never leaves your computer.
+
+**Make it yours**
+
+- Change SECONDS from 20 to 10. Is the game fair? Which things are hard to draw fast?
+- Change CARDS from 5 to 3, or to 15 to play every card once.
+- Change PAUSE to 3000. You get more time to see "Got it!".
+- Make a point worth more when you draw quickly: use seconds_left() when you win.
+- Make the model a little surer: win only when the first guess is the card and guess.score is above 0.5.
+
+</details>
+
+Source: [`examples/gallery/models/20_doodle_cards.py`](../../examples/gallery/models/20_doodle_cards.py)
+
 ## Sound
 
 ### Sound: play a tune and watch it
