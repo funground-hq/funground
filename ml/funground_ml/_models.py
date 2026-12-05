@@ -21,6 +21,11 @@ The picture files (S-235) are two. MobileNetV4-small (Google; weights by timm; A
 file from timm's weights and cut off the classifier, so it gives a vector of 1,280 numbers; the derivation script is in its Hub
 repository, ``funground-hq/mobilenetv4-small-vector-onnx``. DINOv2-small is Meta AI's (Apache-2.0), converted to ONNX and quantized to
 8 bits by the ``onnx-community`` organisation; it gives a vector of 384 numbers. ``ml.teach`` and ``ml.guess`` use them (``_pictures.py``).
+
+The doodle file (S-414) is funground's own: a small network (Conv, MaxPool, Gemm; 374,911 numbers, 1.5 MB) trained on 52,500 drawings of
+15 things from Google's Quick, Draw! (the drawings CC BY 4.0, by Google). It gives 15 scores for a 28 x 28 drawing; the model file's
+metadata names the things, how the drawings were made, and how often its first guess was right on 7,500 drawings it had not seen (87 %).
+``ml.doodle`` uses it (``_doodle.py``).
 """
 from __future__ import annotations
 
@@ -90,6 +95,10 @@ MODELS: dict[str, Model] = {m.name: m for m in (
           "onnx/model_quantized.onnx", 24446700,
           "c179f8f7f592449c4c1bca4cd124a7538021428c5ffb89afde9503935b197efb", "Apache-2.0",
           kept_as="dinov2_small_q8.onnx"),
+    # S-414: the repository and commit are set when the file is published (the maintainer's step); the size and SHA-256 are the file's.
+    Model("doodle", "funground-hq/quickdraw-doodle-onnx", "UNPUBLISHED",
+          "doodle_15_things.onnx", 1501242,
+          "fa5ab320c64f2c9a9aae05f7e6ba5f165cb668b1a2f1a114d6db71f45452eb8f", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
 )}
 
 # What each task needs: a finder, then the landmark model (pose and hand); one model for the person's mask; the two halves of
@@ -102,6 +111,7 @@ TASKS: dict[str, tuple[str, ...]] = {
     "sound": ("sound_model",),
     "picture_mobilenet": ("picture_mobilenet",),
     "picture_dinov2": ("picture_dinov2",),
+    "doodle": ("doodle",),
 }
 
 # The name each file of a task goes by in the paths ``_fetch.ensure`` gives back, in the order of TASKS.
@@ -113,6 +123,7 @@ ROLES: dict[str, tuple[str, ...]] = {
     "sound": ("model",),
     "picture_mobilenet": ("model",),
     "picture_dinov2": ("model",),
+    "doodle": ("model",),
 }
 
 # What the download line calls a task, when its key says too little ("Downloading the picture model, ...").

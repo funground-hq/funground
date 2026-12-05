@@ -525,10 +525,47 @@ Then try it fairly:
   worse? Teach a few more examples of that, and test again.
 - **Compare the score with how often it is right.** If it says 0.9 and is right 9 times in 10, the score is honest.
 
+## Name a doodle
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+`ml.doodle(picture)` says which of 15 things a drawing is: apple, baseball bat, basketball, clock, compass, cookie, donut,
+ladder, mountain, pizza, rabbit, soccer ball, spider, t-shirt or wheel. You do not teach it: it learnt from 52,500 drawings
+that people made in Google's game Quick, Draw!. Draw on a picture of your own, with dark lines on a light background, and
+pass it:
+
+```python
+import funground as f
+from funground import ml
+
+f.size(400, 300)
+pad = f.create_graphics(400, 300)
+pad.background("white")
+
+def mouse_dragged():
+    pad.stroke("black")
+    pad.stroke_width(4)
+    pad.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+
+def draw():
+    f.image(pad, 0, 0)
+    guess = ml.doodle(pad, k=3)
+    f.fill("black")
+    if guess:
+        f.text(guess.name + "  " + str(round(guess.score * 100)) + "%", 20, 280)
+
+f.run()
+```
+
+You get a Guess, as from `ml.guess`: `guess.name`, `guess.score` (0 to 1; the 15 scores add up to 1) and, with `k=3`, the
+next two in `guess.next`. Nothing drawn gives `None`. The drawing is made very small first, 28 pixels wide and 28 tall, and
+fitted, so where you draw and how big does not matter. Draw anything else, a house or a cat, and you still get one of the
+15: the model knows nothing else. A thin pen works best. The gallery's *Guess my doodle* is a whole game built on it.
+
 ## One call a frame
 
 If you call `ml.pose(cam)` twice in one frame, you get the same body, and the work is done once. So you can ask for the
-body in two places in your code without slowing it down. `ml.hand(cam)`, `ml.person(cam)`, `ml.words(mic)`, `ml.sound(mic)` and `ml.guess(cam)` do the same.
+body in two places in your code without slowing it down. `ml.hand(cam)`, `ml.person(cam)`, `ml.words(mic)`, `ml.sound(mic)`, `ml.guess(cam)` and `ml.doodle(pad)` do the same.
 
 Until the camera has sent its first picture, `ml.pose(cam)` gives `None`. You never need to wait on purpose.
 
@@ -567,9 +604,10 @@ Each model was made by someone else, from their own examples. funground uses the
 | Person (`ml.person`) | MediaPipe selfie segmentation, by Google. | Phone photos of people, taken with their consent, in real rooms and streets, in all kinds of light. Google tested it on people from 17 parts of the world: it did about as well for every skin tone (within about 1 in 100). |
 | Words (`ml.words`) | Whisper tiny.en, by OpenAI. It hears English only. | 680,000 hours of speech from the internet, with what was said. About two thirds of it was English. |
 | Pictures you teach (`ml.teach`, `ml.guess`) | MobileNetV4, by Google; the weights were trained with timm, a library by Ross Wightman, now kept by Hugging Face. funground cut off its last layer, which names 1,000 kinds of thing, and uses the numbers just before it. The other choice, `model="dinov2"`, is DINOv2 by Meta AI. | MobileNetV4: ImageNet, about 1.3 million photos of 1,000 kinds of thing (animals, objects, foods), each labelled by people. DINOv2: 142 million pictures with no labels at all; it learnt which pictures look alike by itself. Neither learnt your names: those come from your examples. |
+| Doodles (`ml.doodle`) | A small network made by funground: three layers that look at small patches of the drawing, then two that decide. | 52,500 drawings from Google's Quick, Draw!, 3,500 of each of the 15 things, drawn by players all over the world in 20 seconds each. Its first guess was right for 87 of 100 drawings it had not seen. |
 | Sound (`ml.sound`) | YAMNet, by Google. The 521 sound names are from the AudioSet ontology, also by Google. | AudioSet: about 2 million ten-second sound clips from YouTube videos, each one named by people who listened to it. Google left out 6 of AudioSet's 527 names, so that the model could not give an offensive name by mistake. |
 
-All the model files are free to use (the Apache-2.0 licence). The sound names are free to use with a credit (CC BY 4.0).
+All the model files are free to use: Apache-2.0, or for the doodle model CC BY 4.0, the licence of the drawings it learnt from. The sound names and the Quick, Draw! drawings are free to use with a credit (CC BY 4.0).
 
 Where these facts come from: Google's notes on the [body](https://research.google/blog/on-device-real-time-body-pose-tracking-with-mediapipe-blazepose/),
 [hand](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker) and
@@ -649,5 +687,7 @@ answer can be **one frame behind** the picture. Your sketch does not change.
    words? Does the `score` change?
 7. Teach three things on your desk with 3 examples each, then with 10 each. Which guesses get better? Then teach it
    only from one side of the desk, and guess from the other side.
+8. Draw a clock in three ways: a round face only, a face with hands, a face with numbers. When does `ml.doodle` say
+   clock? What does it call a square face?
 
 **Previous:** [19. Studios: the same picture, twice](19_studios.md)

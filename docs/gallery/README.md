@@ -3319,6 +3319,37 @@ Your dance on paper: eight frames of it on one A4 page, saved as flipbook.pdf. P
 
 Source: [`examples/gallery/models/18_print_a_flipbook.py`](../../examples/gallery/models/18_print_a_flipbook.py)
 
+### Guess my doodle
+
+![Guess my doodle](images/models-19_guess_my_doodle.png)
+
+Draw with the mouse on the white pad, and a model names your drawing while you draw: its three best guesses, with how sure it is of each. It knows 15 things, listed at the side. It starts with a clock already drawn; press C, or the Clear button, to draw your own. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- The pad is a picture of its own (f.create_graphics). Each time the mouse is dragged, a short line is drawn on it from where the mouse was to where it is.
+- ml.doodle(pad, k=3) looks at the picture and gives a Guess: guess.name is the likeliest thing, guess.score how likely (0 to 1), and guess.next the next two.
+- The model learnt from 52,500 drawings that people made in Google's game Quick, Draw!. It has seen nobody's drawings but those, and it knows only its 15 things: draw anything else and it gives the nearest of them.
+- Before it looks, the drawing is fitted to a tiny picture, 28 pixels wide and 28 tall. So where you draw on the pad, and how big, does not matter.
+- SURE is how big the best score must be before the sketch says "It is a ...". Under it, it says "Maybe a ...".
+- In Play the guess comes a moment after you draw, and the first time it asks to download the model (2 MB). On a computer it downloads the model once into a models folder beside the sketch. The drawing never leaves your computer.
+
+**Make it yours**
+
+- Change SURE from 0.6 to 0.9. The sketch says "Maybe" more often. Is it wrong less often when it does not?
+- Draw a thing that is not on the list. What does it call it, and how sure is it?
+- Change PEN to 20. Does the model still know your drawing?
+- Turn it into a game: show one of THINGS at random, and give a point when the first guess is that thing.
+
+</details>
+
+Source: [`examples/gallery/models/19_guess_my_doodle.py`](../../examples/gallery/models/19_guess_my_doodle.py)
+
 ## Sound
 
 ### Sound: play a tune and watch it

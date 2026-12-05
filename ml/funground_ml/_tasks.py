@@ -1,5 +1,5 @@
-"""The five tasks, from a source to a Body, a Hand, a Picture, some Words or a Heard: the work behind ``ml.pose()``, ``ml.hand()``,
-``ml.person()``, ``ml.words()`` and ``ml.sound()`` (D-125, D-126).
+"""The six tasks, from a source to a Body, a Hand, a Picture, some Words, a Heard or a doodle's guesses: the work behind
+``ml.pose()``, ``ml.hand()``, ``ml.person()``, ``ml.words()``, ``ml.sound()`` and ``ml.doodle()`` (D-125, D-126, D-207).
 
 There are two paths. On a computer the models run here, with onnxruntime. In a web page the host runs them (``host_services.models``,
 S-232) and this module only sends it pictures and reads the newest answer. The desktop modules (``_fetch``, ``_glue``,
@@ -14,7 +14,7 @@ from funground import host_services
 from funground.api import canvas_sketch
 from funground.picture import Picture
 
-from . import _hearing, _listen, _source
+from . import _doodle, _hearing, _listen, _source
 from ._results import Body, Hand, Heard, Words
 from ._speech import MAX_SOUND_SECONDS
 
@@ -188,6 +188,30 @@ def find_sound(source: object, base_dir: str | None) -> Heard | None:
             ear.close()
         ear = _sound_ears[source] = _hearing.SoundEar(context, source, make_sink())
     return ear.heard(_frame(), source)
+
+
+def find_doodle(source: object, base_dir: str | None) -> list[tuple[str, float]] | None:
+    """Every thing the doodle model knows, likeliest first, as (thing, score), for the drawing in *source*; or None when
+    nothing is drawn, a camera has no frame yet, or (in a web page) no answer has come. *base_dir* is the sketch's folder
+    (where ``models/`` is kept), or None.
+
+    The whole list is kept for the frame, so asking again in the same frame for more or fewer guesses costs nothing.
+    """
+    who = "ml.doodle()"
+    if host_services.models is not None:
+        return _from_host(host_services.models, "doodle", source, who,
+                          lambda frame, result: _doodle.choose(result.scores, len(_doodle.WORDS)))
+    from . import _fetch, _runtime
+
+    def make(frame: _source.Frame, state: _source._State):
+        session = _runtime.session(_fetch.ensure("doodle", base_dir, who)["model"], "doodle")
+        drawing = _doodle.ink_picture(*frame.rgba())
+        if drawing is None:
+            return None
+        scores = session.run(None, {session.get_inputs()[0].name: drawing.reshape(1, 1, _doodle.SIZE, _doodle.SIZE)})[0][0]
+        return _doodle.choose(scores, len(_doodle.WORDS))
+
+    return _source.answer(source, "doodle", who, make)
 
 
 def _to_logical(frame: _source.Frame, points):

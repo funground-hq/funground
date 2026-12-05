@@ -150,7 +150,7 @@ In the examples, `import funground as f` is understood. A library's examples als
 - The sound library: `load`, `create`, `tone`, `note`, `pluck`, `melody`, `sequence`, `mix`, `drone`, `note_to_frequency`, `frequency_to_note`, `chord_notes`, `microphone`, `microphones`, `draw_wave`, `draw_spectrum`, `spectrogram`, `draw_pitch_line`
 - The sangeet library: `ragas`, `raga`, `talas`, `tala_info`, `tala`, `match_ragas`
 - The camera library: `open`, `names`, `load_clip`
-- The models library: `pose`, `hand`, `person`, `words`, `sound`, `teach`, `guess`
+- The models library: `pose`, `hand`, `person`, `words`, `sound`, `teach`, `guess`, `doodle`
 - Live values: `delta_time`, `frame_count`, `ground`, `height`, `is_key_pressed`, `is_mouse_pressed`, `key`, `key_code`, `mouse_button`, `mouse_x`, `mouse_y`, `pixels`, `pmouse_x`, `pmouse_y`, `width`
 - Classes in detail: `Sound`, `Microphone`, `Camera`, `Clip`, `Picture`, `Vector`, `FormattedString`, `Run`, `PathBuilder`, `Mark`, `Area`, `Ground`, `Cell`, `Grid`, `Path`, `Font`, `Control`, `Slider`, `Checkbox`, `Button`, `Color`, `Gradient`, `Raga`, `Tala`, `Body`, `Hand`, `Words`, `Guess`, `Heard`
 - Constants and reference tables
@@ -6211,6 +6211,71 @@ f.run()
 ```
 
 See also: `teach`.
+
+#### `ml.doodle`
+
+```py
+ml.doodle(source, k=1) -> 'Guess | None'
+```
+
+Say which of 15 things a drawing is.
+
+Draw with dark lines on a light picture, or light lines on a dark one, and pass the picture. The model names it as
+one of the 15 things it knows: apple, baseball bat, basketball, clock, compass, cookie, donut, ladder, mountain, pizza,
+rabbit, soccer ball, spider, t-shirt and wheel. It knows nothing else, so a drawing of anything else still gets the
+nearest of these. Where the drawing is on the picture, and how big, does not matter: it is fitted first.
+
+You get a Guess. ``guess.name`` is the thing. ``guess.score`` (0 to 1) is how likely the model thinks it is; the 15
+scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest things, each a Guess with its own name
+and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
+
+You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
+answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
+then the newest one, which can be a frame or two behind the drawing. A camera works too: hold a drawing on paper up to
+it.
+
+The model learnt from 52,500 drawings made in Quick, Draw!, and its first guess was right for 87 of 100 drawings it had
+never seen. It sees only the finished picture, made very small (28 x 28 pixels), never the order of your strokes. A
+thin pen works best. The first call downloads the model (2 MB, once) and keeps it in a ``models/`` folder beside your
+sketch; it prints one line when it does. The drawing never leaves your computer. The drawings it learnt from are by
+Google's Quick, Draw! players (CC BY 4.0).
+
+| Argument | Meaning |
+|---|---|
+| `source` | a picture from f.create_graphics() or f.load_image(), or a camera from camera.open(). |
+| `k` | how many things to give, as a whole number from 1 to 15. The default is 1. |
+
+**Returns.** a Guess, or None if nothing is drawn or no answer has come yet.
+
+**Raises.**
+
+- `TypeError`: if source is not a picture or a camera, or k is not a whole number.
+- `ValueError`: if k is less than 1 or more than 15.
+- `ConnectionError`: if the model has to be downloaded and there is no connection.
+
+```py
+import funground as f
+from funground import ml
+
+f.size(400, 300)
+pad = f.create_graphics(400, 300)
+pad.background("white")
+
+def mouse_dragged():
+    pad.stroke("black")
+    pad.stroke_width(4)
+    pad.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+
+def draw():
+    f.image(pad, 0, 0)
+    guess = ml.doodle(pad)
+    f.fill("black")
+    f.text(guess.name if guess else "Draw something", 20, 280)
+
+f.run()
+```
+
+See also: `guess`, `teach`.
 
 ### Live values
 
@@ -12361,9 +12426,9 @@ is how sure the model is. ``words.is_new`` is True in the frame the answer first
 Guess
 ```
 
-The name given by ``ml.guess()``: the thing taught that a picture is nearest to.
+The name given by ``ml.guess()``, the thing taught that a picture is nearest to, or by ``ml.doodle()``, the thing a drawing is likeliest to be.
 
-``guess.name`` is the name you taught. ``guess.score`` (0 to 1) says how sure it is: 1 is fairly sure, 0.5 is a guess between
+``guess.name`` is the name you taught (or, for ``ml.doodle()``, one of the 15 things it knows). ``guess.score`` (0 to 1) says how sure it is: 1 is fairly sure, 0.5 is a guess between
 two. It is not how often the guess is right. ``guess.next`` is the next guesses when you ask for more than one (``k``), the
 nearest first; each is a Guess too, with its own name and score and no guesses of its own. ``str(guess)`` is the name.
 

@@ -29,15 +29,18 @@ more guesses. It also works beside the sketch.
 ``ml.teach(name, picture)`` shows the computer a picture and what to call it, and ``ml.guess(picture)`` then names the taught
 thing a new picture is most like. You teach it your own things, such as "thumbs up" and "thumbs down", with a few pictures of
 each, and nothing leaves your computer.
+
+``ml.doodle(picture)`` names a drawing as one of 15 things, such as "apple", "clock" or "spider". Its model learnt from
+drawings people made in Google's game Quick, Draw!.
 """
 from __future__ import annotations
 
 from funground.api import _sketch_folder
 
-from . import _tasks, _teach
+from . import _doodle, _tasks, _teach
 from ._results import Body, Guess, Hand, Heard, Words
 
-__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess"]
+__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle"]
 
 
 def pose(source) -> Body | None:
@@ -432,3 +435,77 @@ def guess(source, k=1) -> Guess | None:
     See also: teach
     """
     return _teach.guess(source, k)
+
+
+def doodle(source, k=1) -> Guess | None:
+    """Say which of 15 things a drawing is.
+
+    Draw with dark lines on a light picture, or light lines on a dark one, and pass the picture. The model names it as
+    one of the 15 things it knows: apple, baseball bat, basketball, clock, compass, cookie, donut, ladder, mountain, pizza,
+    rabbit, soccer ball, spider, t-shirt and wheel. It knows nothing else, so a drawing of anything else still gets the
+    nearest of these. Where the drawing is on the picture, and how big, does not matter: it is fitted first.
+
+    You get a Guess. ``guess.name`` is the thing. ``guess.score`` (0 to 1) is how likely the model thinks it is; the 15
+    scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest things, each a Guess with its own name
+    and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
+
+    You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
+    answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
+    then the newest one, which can be a frame or two behind the drawing. A camera works too: hold a drawing on paper up to
+    it.
+
+    The model learnt from 52,500 drawings made in Quick, Draw!, and its first guess was right for 87 of 100 drawings it had
+    never seen. It sees only the finished picture, made very small (28 x 28 pixels), never the order of your strokes. A
+    thin pen works best. The first call downloads the model (2 MB, once) and keeps it in a ``models/`` folder beside your
+    sketch; it prints one line when it does. The drawing never leaves your computer. The drawings it learnt from are by
+    Google's Quick, Draw! players (CC BY 4.0).
+
+    Arguments:
+        source: a picture from f.create_graphics() or f.load_image(), or a camera from camera.open().
+        k: how many things to give, as a whole number from 1 to 15. The default is 1.
+
+    Returns:
+        a Guess, or None if nothing is drawn or no answer has come yet.
+
+    Raises:
+        TypeError: if source is not a picture or a camera, or k is not a whole number.
+        ValueError: if k is less than 1 or more than 15.
+        ConnectionError: if the model has to be downloaded and there is no connection.
+
+    Example:
+        import funground as f
+        from funground import ml
+
+        f.size(400, 300)
+        pad = f.create_graphics(400, 300)
+        pad.background("white")
+
+        def mouse_dragged():
+            pad.stroke("black")
+            pad.stroke_width(4)
+            pad.line(f.pmouse_x, f.pmouse_y, f.mouse_x, f.mouse_y)
+
+        def draw():
+            f.image(pad, 0, 0)
+            guess = ml.doodle(pad)
+            f.fill("black")
+            f.text(guess.name if guess else "Draw something", 20, 280)
+
+        f.run()
+
+    Blocks:
+        plain: Say which of 15 things a drawing is.
+        also: doodle, sketch, recognise drawing, quick draw, classify drawing
+
+    See also: guess, teach
+    """
+    if isinstance(k, bool) or not isinstance(k, int):
+        raise TypeError(f"ml.doodle(): k must be a whole number from 1 to {len(_doodle.WORDS)}, not {k!r}.")
+    if not 1 <= k <= len(_doodle.WORDS):
+        raise ValueError(f"ml.doodle(): k must be from 1 to {len(_doodle.WORDS)}; it is {k}.")
+    ranked = _tasks.find_doodle(source, _sketch_folder())
+    if ranked is None:
+        return None
+    (name, score), rest = ranked[0], ranked[1:k]
+    return Guess(name, score, tuple(Guess(n, s) for n, s in rest))
+
