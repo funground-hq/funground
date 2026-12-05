@@ -13,7 +13,8 @@ How it works:
 - deal() makes the round's five cards. It picks from THINGS at random and takes each pick out of the list, so a card never
   comes twice in a round.
 - state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!") or
-  "over" (the round has ended). The sketch looks at the clock, f.millis(), to know how long the card has been on.
+  "over" (the round has ended). The sketch looks at the clock, f.millis(), to know how long the card has been on. The clock
+  starts with your first stroke, so time spent reading the card, or waiting for the model to download, does not count.
 - The model learnt from 52,500 drawings that people made in Google's game Quick, Draw!. Before it looks, your drawing is fitted
   to a tiny picture, 28 pixels wide and 28 tall, so where you draw on the pad, and how big, does not matter.
 - In Play the guess comes a moment after you draw, and the first time it asks to download the model (2 MB). On a computer it
@@ -47,7 +48,7 @@ cards = []                          # this round's cards
 number = 0                          # which card is on, counting from 0
 score = 0                           # the points so far
 state = "play"                      # "play", "got", "time" or "over"
-since = 0                           # the time, in thousandths of a second, when this card or this message began
+since = None                        # when this card's clock began (None until the first stroke) or this message began, in thousandths of a second
 
 
 def inside(box):
@@ -90,10 +91,12 @@ def show_card():
     global state, since
     clear()
     state = "play"
-    since = f.millis()
+    since = None                    # the clock starts with the first stroke
 
 
 def seconds_left():
+    if since is None:
+        return SECONDS
     return max(0, math.ceil(SECONDS - (f.millis() - since) / 1000))
 
 
@@ -129,8 +132,10 @@ def mouse_pressed():
 
 
 def mouse_dragged():
-    global drawn
+    global drawn, since
     if state == "play" and inside(PAD):
+        if since is None:
+            since = f.millis()
         x, y = PAD[0], PAD[1]
         pad.stroke(30)
         pad.stroke_width(PEN)

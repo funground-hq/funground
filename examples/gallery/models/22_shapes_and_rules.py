@@ -94,7 +94,7 @@ cards = []                          # this round's cards: the names of rules
 number = 0                          # which card is on, counting from 0
 score = 0                           # the points so far
 state = "play"                      # "play", "got", "time" or "over"
-since = 0                           # the time, in thousandths of a second, when this card or this message began
+since = None                        # when this card's clock began (None until the first stroke) or this message began, in thousandths of a second
 
 
 # ---- The words the rules use. A part is a dictionary; its "box" is (left, top, right, bottom) on the pad.
@@ -283,10 +283,12 @@ def show_card():
     global state, since
     clear()
     state = "play"
-    since = f.millis()
+    since = None                    # the clock starts with the first stroke
 
 
 def seconds_left():
+    if since is None:
+        return SECONDS
     return max(0, math.ceil(SECONDS - (f.millis() - since) / 1000))
 
 
@@ -324,13 +326,15 @@ def change_mode():
 
 
 def mouse_pressed():
-    global drawing
+    global drawing, since
     if mouse_in(CLEAR):
         clear()
     elif mouse_in(MODE):
         change_mode()
     elif mouse_in(PAD) and (mode == "free" or state == "play"):
         drawing = True
+        if since is None:
+            since = f.millis()
         strokes.append([(f.mouse_x - PAD[0], f.mouse_y - PAD[1])])
 
 
