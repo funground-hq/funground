@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 241,
+   "rank": 242,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 229,
+   "rank": 230,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 225,
+   "rank": 226,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 180,
+   "rank": 181,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 169,
+   "rank": 170,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 153,
+   "rank": 154,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 144,
+   "rank": 145,
    "also": [
     "font size",
     "bigger text",
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 120,
+   "rank": 121,
    "also": [
     "rectangle",
     "box",
@@ -233,7 +233,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 109,
+   "rank": 110,
    "also": [
     "outline",
     "border",
@@ -256,7 +256,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_width",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 95,
+   "rank": 96,
    "also": [
     "thickness",
     "thick",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 93,
+   "rank": 94,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -378,6 +378,24 @@
    }
   },
   {
+   "name": "no_fill",
+   "kind": "function",
+   "signature": "no_fill()",
+   "detail": "() -> None",
+   "summary": "Do not fill shapes drawn after this.",
+   "url": "reference/api/fill_and_stroke.md#fn-no_fill",
+   "star": true,
+   "section": "Fill and stroke",
+   "rank": 57,
+   "plain": "Draw shapes with nothing inside, only their outlines.",
+   "also": [
+    "empty",
+    "hollow",
+    "see-through",
+    "outline only"
+   ]
+  },
+  {
    "name": "save",
    "kind": "function",
    "signature": "save(path, text='live', bleed=0, marks=False, dpi=None)",
@@ -400,24 +418,6 @@
      "kind": "file"
     }
    }
-  },
-  {
-   "name": "no_fill",
-   "kind": "function",
-   "signature": "no_fill()",
-   "detail": "() -> None",
-   "summary": "Do not fill shapes drawn after this.",
-   "url": "reference/api/fill_and_stroke.md#fn-no_fill",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 56,
-   "plain": "Draw shapes with nothing inside, only their outlines.",
-   "also": [
-    "empty",
-    "hollow",
-    "see-through",
-    "outline only"
-   ]
   },
   {
    "name": "translate",
@@ -481,6 +481,37 @@
    ]
   },
   {
+   "name": "image",
+   "kind": "function",
+   "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
+   "detail": "(picture: Picture | FrameSource, x: float, y: float, width: float | None = None, height: float | None = None, sx: float | None = None, sy: float | None = None, sw: float | None = None, sh: float | None = None) -> None",
+   "summary": "Draw a picture.",
+   "url": "reference/api/images_and_svg.md#fn-image",
+   "star": true,
+   "section": "Images and SVG",
+   "rank": 32,
+   "also": [
+    "picture",
+    "photo",
+    "show picture",
+    "paste"
+   ],
+   "kinds": {
+    "x": {
+     "kind": "pixels"
+    },
+    "y": {
+     "kind": "pixels"
+    },
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    }
+   }
+  },
+  {
    "name": "rotate",
    "kind": "function",
    "signature": "rotate(degrees)",
@@ -502,37 +533,6 @@
    "kinds": {
     "degrees": {
      "kind": "angle"
-    }
-   }
-  },
-  {
-   "name": "image",
-   "kind": "function",
-   "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
-   "detail": "(picture: Picture | FrameSource, x: float, y: float, width: float | None = None, height: float | None = None, sx: float | None = None, sy: float | None = None, sw: float | None = None, sh: float | None = None) -> None",
-   "summary": "Draw a picture.",
-   "url": "reference/api/images_and_svg.md#fn-image",
-   "star": true,
-   "section": "Images and SVG",
-   "rank": 31,
-   "also": [
-    "picture",
-    "photo",
-    "show picture",
-    "paste"
-   ],
-   "kinds": {
-    "x": {
-     "kind": "pixels"
-    },
-    "y": {
-     "kind": "pixels"
-    },
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
     }
    }
   },
@@ -590,7 +590,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 30,
+   "rank": 31,
    "also": [
     "bold",
     "italic",
@@ -607,7 +607,7 @@
    "url": "reference/api/live_values.md#live-key",
    "star": true,
    "section": "Live values",
-   "rank": 29,
+   "rank": 30,
    "also": [
     "keyboard",
     "key pressed",
@@ -641,12 +641,29 @@
    "url": "reference/api/live_values.md#live-mouse_x",
    "star": true,
    "section": "Live values",
-   "rank": 27,
+   "rank": 28,
    "also": [
     "mouse",
     "cursor",
     "pointer",
     "across"
+   ]
+  },
+  {
+   "name": "mouse_y",
+   "kind": "value",
+   "signature": "mouse_y",
+   "detail": "float",
+   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
+   "url": "reference/api/live_values.md#live-mouse_y",
+   "star": true,
+   "section": "Live values",
+   "rank": 26,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "up and down"
    ]
   },
   {
@@ -664,23 +681,6 @@
     "tall",
     "up and down",
     "screen height"
-   ]
-  },
-  {
-   "name": "mouse_y",
-   "kind": "value",
-   "signature": "mouse_y",
-   "detail": "float",
-   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
-   "url": "reference/api/live_values.md#live-mouse_y",
-   "star": true,
-   "section": "Live values",
-   "rank": 25,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "up and down"
    ]
   },
   {
@@ -868,7 +868,7 @@
    "returns": "Picture",
    "star": true,
    "section": "Pictures and layers",
-   "rank": 14,
+   "rank": 15,
    "plain": "Make a second picture to draw on, away from the screen.",
    "also": [
     "new canvas",
@@ -1036,32 +1036,12 @@
    "url": "reference/api/randomness_and_noise.md#fn-random_choice",
    "star": true,
    "section": "Randomness and noise",
-   "rank": 11,
+   "rank": 12,
    "also": [
     "pick",
     "choose",
     "choose one",
     "draw lots"
-   ]
-  },
-  {
-   "name": "scale",
-   "kind": "function",
-   "signature": "scale(sx, sy=None)",
-   "detail": "(sx: float, sy: float | None = None) -> None",
-   "summary": "Grow or shrink later drawing about the origin.",
-   "url": "reference/api/transforms_and_the_state_stack.md#fn-scale",
-   "star": true,
-   "section": "Transforms and the state stack",
-   "rank": 11,
-   "plain": "Make everything you draw next bigger or smaller.",
-   "also": [
-    "grow",
-    "shrink",
-    "zoom",
-    "bigger",
-    "smaller",
-    "resize"
    ]
   },
   {
@@ -1073,7 +1053,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_box",
    "star": true,
    "section": "Text and fonts",
-   "rank": 11,
+   "rank": 12,
    "also": [
     "paragraph",
     "wrap",
@@ -1097,6 +1077,26 @@
      "kind": "colour"
     }
    }
+  },
+  {
+   "name": "scale",
+   "kind": "function",
+   "signature": "scale(sx, sy=None)",
+   "detail": "(sx: float, sy: float | None = None) -> None",
+   "summary": "Grow or shrink later drawing about the origin.",
+   "url": "reference/api/transforms_and_the_state_stack.md#fn-scale",
+   "star": true,
+   "section": "Transforms and the state stack",
+   "rank": 11,
+   "plain": "Make everything you draw next bigger or smaller.",
+   "also": [
+    "grow",
+    "shrink",
+    "zoom",
+    "bigger",
+    "smaller",
+    "resize"
+   ]
   },
   {
    "name": "begin_shape",
@@ -1470,6 +1470,17 @@
    ]
   },
   {
+   "name": "millis",
+   "kind": "function",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
+   "star": true,
+   "section": "Time",
+   "rank": 6
+  },
+  {
    "name": "stroke_cap",
    "kind": "function",
    "signature": "stroke_cap(cap)",
@@ -1512,17 +1523,6 @@
     "wipe",
     "nothing"
    ]
-  },
-  {
-   "name": "millis",
-   "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
-   "star": true,
-   "section": "Time",
-   "rank": 5
   },
   {
    "name": "text_to_points",
@@ -1623,6 +1623,28 @@
    "url": "reference/api/randomness_and_noise.md#fn-noise_seed",
    "star": true,
    "section": "Randomness and noise",
+   "rank": 4
+  },
+  {
+   "name": "pmouse_x",
+   "kind": "value",
+   "signature": "pmouse_x",
+   "detail": "float",
+   "summary": "Where the mouse's x was in the previous frame, in pixels.",
+   "url": "reference/api/live_values.md#live-pmouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 4
+  },
+  {
+   "name": "pmouse_y",
+   "kind": "value",
+   "signature": "pmouse_y",
+   "detail": "float",
+   "summary": "Where the mouse's y was in the previous frame, in pixels.",
+   "url": "reference/api/live_values.md#live-pmouse_y",
+   "star": true,
+   "section": "Live values",
    "rank": 4
   },
   {
@@ -1890,28 +1912,6 @@
    "returns": "Picture",
    "star": true,
    "section": "Images and SVG",
-   "rank": 3
-  },
-  {
-   "name": "pmouse_x",
-   "kind": "value",
-   "signature": "pmouse_x",
-   "detail": "float",
-   "summary": "Where the mouse's x was in the previous frame, in pixels.",
-   "url": "reference/api/live_values.md#live-pmouse_x",
-   "star": true,
-   "section": "Live values",
-   "rank": 3
-  },
-  {
-   "name": "pmouse_y",
-   "kind": "value",
-   "signature": "pmouse_y",
-   "detail": "float",
-   "summary": "Where the mouse's y was in the previous frame, in pixels.",
-   "url": "reference/api/live_values.md#live-pmouse_y",
-   "star": true,
-   "section": "Live values",
    "rank": 3
   },
   {
@@ -10540,7 +10540,7 @@
      "summary": "The distance from this point to another.",
      "url": "reference/api/class_Vector.md#cls-Vector-dist",
      "section": "Vector",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "div",
@@ -10728,7 +10728,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 32,
+     "rank": 33,
      "returns": "FormattedString"
     },
     {
@@ -12244,7 +12244,7 @@
      "summary": "the raga's name.",
      "url": "reference/api/class_Raga.md#cls-Raga",
      "section": "Raga",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "thaat",
@@ -12360,7 +12360,7 @@
      "summary": "the tala's name.",
      "url": "reference/api/class_Tala.md#cls-Tala",
      "section": "Tala",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "beats",
@@ -13152,7 +13152,7 @@
      "summary": "the name you taught.",
      "url": "reference/api/class_Guess.md#cls-Guess",
      "section": "Guess",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "score",
@@ -13190,7 +13190,7 @@
      "summary": "the sound's name in English, for example \"Dog\" or \"Speech\".",
      "url": "reference/api/class_Heard.md#cls-Heard",
      "section": "Heard",
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "score",
@@ -13928,6 +13928,25 @@
     ]
    },
    {
+    "name": "doodle",
+    "kind": "function",
+    "signature": "doodle(source, k=1)",
+    "detail": "(source, k=1) -> Guess | None",
+    "summary": "Say which of 15 things a drawing is.",
+    "url": "reference/api/the_models_library.md#fn-ml-doodle",
+    "section": "ml",
+    "rank": 3,
+    "returns": "Guess",
+    "plain": "Say which of 15 things a drawing is.",
+    "also": [
+     "doodle",
+     "sketch",
+     "recognise drawing",
+     "quick draw",
+     "classify drawing"
+    ]
+   },
+   {
     "name": "hand",
     "kind": "function",
     "signature": "hand(source)",
@@ -13944,25 +13963,6 @@
      "wrist",
      "gesture",
      "find hand"
-    ]
-   },
-   {
-    "name": "doodle",
-    "kind": "function",
-    "signature": "doodle(source, k=1)",
-    "detail": "(source, k=1) -> Guess | None",
-    "summary": "Say which of 15 things a drawing is.",
-    "url": "reference/api/the_models_library.md#fn-ml-doodle",
-    "section": "ml",
-    "rank": 2,
-    "returns": "Guess",
-    "plain": "Say which of 15 things a drawing is.",
-    "also": [
-     "doodle",
-     "sketch",
-     "recognise drawing",
-     "quick draw",
-     "classify drawing"
     ]
    },
    {

@@ -3382,6 +3382,38 @@ A card game against a model. The machine deals a card, such as "Draw a ladder. 2
 
 Source: [`examples/gallery/models/20_doodle_cards.py`](../../examples/gallery/models/20_doodle_cards.py)
 
+### Three small apples
+
+![Three small apples](images/models-21_three_small_apples.png)
+
+A card game with harder cards. The machine deals a card such as "Draw three small red apples. 30 seconds." Draw it on the white pad with the mouse, and pick the pen colour with the buttons. You win the card when everything on it is true: how many drawings, how big they are, what colour they are, and what they are. A round is five cards. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- Only one part is the neural network: the noun. ml.doodle(picture) looks at ONE drawing and says which of its 15 things it is. It knows nothing about numbers, sizes or colours. Everything else is plain Python, with no model.
+- The pen path is kept as a list of strokes. Each stroke is a dictionary: its colour, and a list of points.
+- HOW MANY: group_strokes() puts strokes together when their boxes touch, after the boxes are made a little bigger (GAP). Each group is one drawing, so the number of groups is how many things you drew. Three apples with gaps between them are three groups. Two apples touching are one group.
+- HOW BIG and WHAT COLOUR: size_of() compares the group's longer side with the pad: under a quarter is "small", over a half is "big", and in between has no size word, so a card with no size word takes any size. color_of() adds up the length of ink of each colour in the group, and the colour with the most ink wins.
+- The model only learnt black drawings, so each group is painted again, in black, on a picture of its own (f.create_graphics), and ml.doodle looks at that picture. A few pictures are made once and used again. This happens when you lift the pen.
+- In Play each answer comes a moment after you draw, and the first time it asks to download the model (2 MB). The drawing never leaves your computer.
+
+**Make it yours**
+
+- Change GAP from 28 to 5. Do two apples drawn close together count as two now? What goes wrong with a big GAP?
+- Change SECONDS from 30 to 15. Which cards are too hard?
+- Add a pen colour: a name and an RGB number in PENS, and a place for it in the buttons.
+- Add a new size word: "tiny" for a group under a tenth of the pad.
+- Add a card rule of your own, such as "all the drawings must be in a row".
+
+</details>
+
+Source: [`examples/gallery/models/21_three_small_apples.py`](../../examples/gallery/models/21_three_small_apples.py)
+
 ## Sound
 
 ### Sound: play a tune and watch it

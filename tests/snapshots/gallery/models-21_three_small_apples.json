@@ -1,0 +1,470 @@
+[
+ {
+  "color": [
+   245,
+   243,
+   236,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "height": 560,
+  "op": "Image",
+  "source": "graphics-1",
+  "version": 1,
+  "width": 560,
+  "x": 20.0,
+  "y": 20.0
+ },
+ {
+  "height": 560,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": null,
+   "stroke": [
+    190,
+    190,
+    190,
+    255
+   ],
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 560,
+  "x": 20,
+  "y": 20
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "Card 1 of 5     Score 0",
+  "x": 610,
+  "y": 30
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 22,
+   "text_style": "bold"
+  },
+  "text": "Draw two small",
+  "x": 610,
+  "y": 62
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 22,
+   "text_style": "bold"
+  },
+  "text": "t-shirts. 30",
+  "x": 610,
+  "y": 89.5
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 22,
+   "text_style": "bold"
+  },
+  "text": "seconds.",
+  "x": 610,
+  "y": 117.0
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "30 seconds left",
+  "x": 610,
+  "y": 180
+ },
+ {
+  "height": 12,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 250,
+  "x": 610,
+  "y": 205
+ },
+ {
+  "height": 12,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 250.0,
+  "x": 610,
+  "y": 205
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "Draw it on the pad",
+  "x": 610,
+  "y": 235
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 13
+  },
+  "text": "The model names each drawing. Plain",
+  "x": 610,
+  "y": 350
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 13
+  },
+  "text": "Python counts them and checks size",
+  "x": 610,
+  "y": 366.25
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 13
+  },
+  "text": "and colour.",
+  "x": 610,
+  "y": 382.5
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "Pen colour",
+  "x": 610,
+  "y": 425
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    210,
+    50,
+    50,
+    255
+   ],
+   "stroke": [
+    200,
+    195,
+    185,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 16
+  },
+  "width": 52,
+  "x": 610,
+  "y": 455
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    40,
+    90,
+    200,
+    255
+   ],
+   "stroke": [
+    200,
+    195,
+    185,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 16
+  },
+  "width": 52,
+  "x": 674,
+  "y": 455
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    40,
+    150,
+    70,
+    255
+   ],
+   "stroke": [
+    200,
+    195,
+    185,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 16
+  },
+  "width": 52,
+  "x": 738,
+  "y": 455
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    30,
+    30,
+    30,
+    255
+   ],
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 4,
+   "text_size": 16
+  },
+  "width": 52,
+  "x": 802,
+  "y": 455
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    190,
+    185,
+    170,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 16
+  },
+  "width": 250,
+  "x": 610,
+  "y": 520
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 16,
+   "text_valign": "center"
+  },
+  "text": "Clear  (C)",
+  "x": 697.1640625,
+  "y": 532.6875
+ }
+]
