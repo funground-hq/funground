@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 159,
+   "rank": 160,
    "also": [
     "round",
     "ball",
@@ -1079,6 +1079,22 @@
    }
   },
   {
+   "name": "text_width",
+   "kind": "function",
+   "signature": "text_width(message)",
+   "detail": "(message: object) -> float",
+   "summary": "Return how wide some text will be, in pixels.",
+   "url": "reference/api/text_and_fonts.md#fn-text_width",
+   "star": true,
+   "section": "Text and fonts",
+   "rank": 12,
+   "also": [
+    "measure text",
+    "how wide",
+    "text length"
+   ]
+  },
+  {
    "name": "scale",
    "kind": "function",
    "signature": "scale(sx, sy=None)",
@@ -1096,22 +1112,6 @@
     "bigger",
     "smaller",
     "resize"
-   ]
-  },
-  {
-   "name": "text_width",
-   "kind": "function",
-   "signature": "text_width(message)",
-   "detail": "(message: object) -> float",
-   "summary": "Return how wide some text will be, in pixels.",
-   "url": "reference/api/text_and_fonts.md#fn-text_width",
-   "star": true,
-   "section": "Text and fonts",
-   "rank": 11,
-   "also": [
-    "measure text",
-    "how wide",
-    "text length"
    ]
   },
   {
@@ -1626,6 +1626,17 @@
    "rank": 4
   },
   {
+   "name": "no_dash",
+   "kind": "function",
+   "signature": "no_dash()",
+   "detail": "() -> None",
+   "summary": "Draw solid outlines and lines again.",
+   "url": "reference/api/fill_and_stroke.md#fn-no_dash",
+   "star": true,
+   "section": "Fill and stroke",
+   "rank": 4
+  },
+  {
    "name": "noise",
    "kind": "function",
    "signature": "noise(x, y=0.0, z=0.0)",
@@ -1700,6 +1711,17 @@
    "url": "reference/api/shapes.md#fn-square",
    "star": true,
    "section": "Shapes",
+   "rank": 4
+  },
+  {
+   "name": "stroke_dash",
+   "kind": "function",
+   "signature": "stroke_dash(pattern, offset=0)",
+   "detail": "(pattern: float | list[float], offset: float = 0) -> None",
+   "summary": "Draw outlines and lines as dashes.",
+   "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
+   "star": true,
+   "section": "Fill and stroke",
    "rank": 4
   },
   {
@@ -1915,17 +1937,6 @@
    "rank": 3
   },
   {
-   "name": "no_dash",
-   "kind": "function",
-   "signature": "no_dash()",
-   "detail": "() -> None",
-   "summary": "Draw solid outlines and lines again.",
-   "url": "reference/api/fill_and_stroke.md#fn-no_dash",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 3
-  },
-  {
    "name": "random_gaussian",
    "kind": "function",
    "signature": "random_gaussian(mean=0.0, sd=1.0)",
@@ -1956,17 +1967,6 @@
    "url": "reference/api/sketch_and_loop.md#fn-stop",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 3
-  },
-  {
-   "name": "stroke_dash",
-   "kind": "function",
-   "signature": "stroke_dash(pattern, offset=0)",
-   "detail": "(pattern: float | list[float], offset: float = 0) -> None",
-   "summary": "Draw outlines and lines as dashes.",
-   "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
-   "star": true,
-   "section": "Fill and stroke",
    "rank": 3
   },
   {
@@ -10540,7 +10540,7 @@
      "summary": "The distance from this point to another.",
      "url": "reference/api/class_Vector.md#cls-Vector-dist",
      "section": "Vector",
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "div",
@@ -13966,6 +13966,25 @@
     ]
    },
    {
+    "name": "doodle_shape",
+    "kind": "function",
+    "signature": "doodle_shape(source, k=1)",
+    "detail": "(source, k=1) -> Guess | None",
+    "summary": "Say which of 9 simple shapes a drawing is.",
+    "url": "reference/api/the_models_library.md#fn-ml-doodle_shape",
+    "section": "ml",
+    "rank": 2,
+    "returns": "Guess",
+    "plain": "Say which of 9 simple shapes a drawing is.",
+    "also": [
+     "shape",
+     "circle",
+     "square",
+     "triangle",
+     "classify drawing"
+    ]
+   },
+   {
     "name": "guess",
     "kind": "function",
     "signature": "guess(source, k=1)",
@@ -14000,25 +14019,6 @@
      "show examples",
      "model",
      "label"
-    ]
-   },
-   {
-    "name": "doodle_shape",
-    "kind": "function",
-    "signature": "doodle_shape(source, k=1)",
-    "detail": "(source, k=1) -> Guess | None",
-    "summary": "Say which of 9 simple shapes a drawing is.",
-    "url": "reference/api/the_models_library.md#fn-ml-doodle_shape",
-    "section": "ml",
-    "rank": 1,
-    "returns": "Guess",
-    "plain": "Say which of 9 simple shapes a drawing is.",
-    "also": [
-     "shape",
-     "circle",
-     "square",
-     "triangle",
-     "classify drawing"
     ]
    },
    {

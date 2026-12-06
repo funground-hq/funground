@@ -35,11 +35,30 @@
     255
    ],
    "stroke_width": 2,
-   "text_size": 16
+   "text_size": 14
   },
   "width": 560,
   "x": 20,
   "y": 20
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 15,
+   "text_style": "bold"
+  },
+  "text": "Level 1: Fifteen things",
+  "x": 610,
+  "y": 8
  },
  {
   "color": [
@@ -53,11 +72,11 @@
    "fill": null,
    "stroke": null,
    "stroke_width": 2,
-   "text_size": 16
+   "text_size": 15
   },
   "text": "Card 1 of 5     Score 0",
   "x": 610,
-  "y": 30
+  "y": 52
  },
  {
   "color": [
@@ -71,12 +90,12 @@
    "fill": null,
    "stroke": null,
    "stroke_width": 2,
-   "text_size": 26,
+   "text_size": 22,
    "text_style": "bold"
   },
-  "text": "Draw a t-shirt.",
+  "text": "Draw a t-shirt. 20",
   "x": 610,
-  "y": 70
+  "y": 80
  },
  {
   "color": [
@@ -90,12 +109,12 @@
    "fill": null,
    "stroke": null,
    "stroke_width": 2,
-   "text_size": 26,
+   "text_size": 22,
    "text_style": "bold"
   },
-  "text": "20 seconds.",
+  "text": "seconds.",
   "x": 610,
-  "y": 102.5
+  "y": 107.5
  },
  {
   "color": [
@@ -113,7 +132,7 @@
   },
   "text": "20 seconds left",
   "x": 610,
-  "y": 160
+  "y": 180
  },
  {
   "height": 12,
@@ -137,7 +156,7 @@
   },
   "width": 250,
   "x": 610,
-  "y": 190
+  "y": 205
  },
  {
   "height": 12,
@@ -161,7 +180,7 @@
   },
   "width": 250.0,
   "x": 610,
-  "y": 190
+  "y": 205
  },
  {
   "color": [
@@ -184,7 +203,53 @@
   },
   "text": "Draw it on the pad",
   "x": 610,
-  "y": 230
+  "y": 235
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "The model looks at the whole pad",
+  "x": 610,
+  "y": 350
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "and names it.",
+  "x": 610,
+  "y": 367.5
  },
  {
   "height": 44,
@@ -209,7 +274,7 @@
     255
    ],
    "stroke_width": 1.5,
-   "text_size": 16
+   "text_size": 14
   },
   "width": 250,
   "x": 610,
@@ -239,5 +304,165 @@
   "text": "Clear  (C)",
   "x": 697.1640625,
   "y": 532.6875
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "Levels",
+  "x": 610,
+  "y": 574
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 700,
+  "y": 583
+ },
+ {
+  "color": [
+   255,
+   255,
+   255,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "1",
+  "x": 695.54638671875,
+  "y": 574.8515625
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 736,
+  "y": 583
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "2",
+  "x": 731.54638671875,
+  "y": 574.8515625
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 772,
+  "y": 583
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "3",
+  "x": 767.54638671875,
+  "y": 574.8515625
  }
 ]

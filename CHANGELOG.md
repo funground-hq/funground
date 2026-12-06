@@ -8,7 +8,7 @@ maintainer's decision log.
 
 - **Name a doodle.** `ml.doodle(picture)` says which of 15 things a drawing is (apple, clock, ladder, spider and 11
   more), on a computer and in Play, with a small model funground trained on 52,500 Quick, Draw! drawings (CC BY 4.0;
-  1.5 MB, downloaded once, in Play only after you agree). The gallery's *Guess my doodle*, *Doodle cards* and *Three small apples* are games built on it.
+  1.5 MB, downloaded once, in Play only after you agree). The gallery's *Guess my doodle*, *Doodle cards* (a card game with three levels) and *Three small apples* are games built on it.
   (S-414, contract ML9, D-207)
 - **Name a shape.** `ml.doodle_shape(picture)` says which of 9 simple shapes a
   drawing is: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle, with a second small model funground

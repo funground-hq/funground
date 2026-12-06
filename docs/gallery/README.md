@@ -3354,7 +3354,7 @@ Source: [`examples/gallery/models/19_guess_my_doodle.py`](../../examples/gallery
 
 ![Doodle cards](images/models-20_doodle_cards.png)
 
-A card game against a model. The machine deals a card, such as "Draw a ladder. 20 seconds." Draw it on the white pad with the mouse. If the model's first guess is the thing on the card before the time runs out, you win a point. A round is five cards. Press C, or the Clear button, to wipe the pad and start the card's drawing again. It needs the models library, which is a separate install: funground-ml.
+A card game against a model, with three levels. The machine deals a card such as "Draw a ladder. 20 seconds." Draw it on the white pad with the mouse. A round is five cards. Win 3 of the 5 and the next level opens. Level 1 names one thing. Level 2 adds how many, how big and what colour. Level 3 draws a thing from shapes, and your rules say what the shapes make. Press C, or the Clear button, to wipe the pad and start the card's drawing again. It needs the models library, which is a separate install: funground-ml.
 
 > **Since 0.2.** In Play now; on your computer with funground 0.2.
 
@@ -3363,20 +3363,20 @@ A card game against a model. The machine deals a card, such as "Draw a ladder. 2
 
 **How it works**
 
-- The pad is a picture of its own (f.create_graphics). Each time the mouse is dragged, a short line is drawn on it from where the mouse was to where it is.
-- ml.doodle(pad) looks at the picture and gives a Guess: guess.name is the thing it thinks you drew. It knows 15 things, and THINGS lists them. With nothing drawn yet, or while the answer is still on its way, there is no Guess to read: it is None.
-- deal() makes the round's five cards. It picks from THINGS at random and takes each pick out of the list, so a card never comes twice in a round.
-- state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!") or "over" (the round has ended). The sketch looks at the clock, f.millis(), to know how long the card has been on. The clock starts with your first stroke, so time spent reading the card, or waiting for the model to download, does not count.
-- The model learnt from 52,500 drawings that people made in Google's game Quick, Draw!. Before it looks, your drawing is fitted to a tiny picture, 28 pixels wide and 28 tall, so where you draw on the pad, and how big, does not matter.
-- In Play the guess comes a moment after you draw, and the first time it asks to download the model (2 MB). On a computer it downloads the model once into a models folder beside the sketch. The drawing never leaves your computer.
+- The game starts at level 1, the only one open. At the end of a round, 3 points or more open the next level, and Space plays it. Fewer points: Space plays the same level again. Keys 1, 2 and 3 start a round of any level that is open. LEVELS lists the three levels: each has its name, its seconds, and small functions that deal the cards, look at your drawing, and decide if the card is won. Gallery 21, Three small apples, and gallery 22, Shapes and rules, are these levels as games on their own.
+- Level 1, Fifteen things: the pad is a picture of its own (f.create_graphics). ml.doodle(pad) looks at it and gives a Guess: guess.name is the thing it thinks you drew, from the 15 in THINGS. With nothing drawn yet, or while the answer is still on its way, there is no Guess: it is None. You win the card when the first guess is the card's thing.
+- Level 2, How many, how big, what colour: only the noun is the network. Plain Python puts your strokes together into drawings (group_strokes), counts them, and measures each one: size_of says small or big, color_of says which colour has the most ink. Each drawing is painted again in black on a picture of its own, and ml.doodle names it. Pen colour buttons appear on this level only.
+- Level 3, Shapes and rules: each stroke is one shape, so draw each shape in one go. ml.doodle_shape names each one: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses. Your rules, plain Python functions in RULES, say what the shapes make together: a triangle above a square is a house.
+- state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!") or "over" (the round has ended). The clock, f.millis(), starts with your first stroke, so time spent reading the card, or waiting for the model to download, does not count.
+- The models learnt from drawings that people made in Google's game Quick, Draw!. In Play the answer comes a moment after you draw, and the first time it asks to download the model (2 MB; 1.5 MB for the shapes). The drawing never leaves your computer. A series on the website, Doodle cards: how a machine names your drawing, under How machines learn, explains how it works.
 
 **Make it yours**
 
-- Change SECONDS from 20 to 10. Is the game fair? Which things are hard to draw fast?
-- Change CARDS from 5 to 3, or to 15 to play every card once.
-- Change PAUSE to 3000. You get more time to see "Got it!".
+- Change the seconds of level 1 in LEVELS from 20 to 10. Is the game fair? Which things are hard to draw fast?
+- Change NEEDED from 3 to 5. Now a level opens only when you win every card.
+- Add a rule of your own for level 3: an ice cream is a circle above a triangle. Write the function, then put it in RULES.
+- Change GAP from 28 to 5. Do two apples drawn close together count as two now in level 2? What goes wrong with a big GAP?
 - Make a point worth more when you draw quickly: use seconds_left() when you win.
-- Make the model a little surer: win only when the first guess is the card and guess.score is above 0.5.
 
 </details>
 
