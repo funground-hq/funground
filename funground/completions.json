@@ -13174,6 +13174,17 @@
      "section": "Guess",
      "rank": 3,
      "element": "Guess"
+    },
+    {
+     "name": "drawing",
+     "kind": "property",
+     "signature": "drawing",
+     "detail": "Picture | None",
+     "summary": "for ml.doodle() and ml.doodle_shape(), the 28 x 28 picture the model looked at; otherwise None.",
+     "url": "reference/api/class_Guess.md#cls-Guess",
+     "section": "Guess",
+     "rank": 1,
+     "returns": "Picture"
     }
    ]
   },

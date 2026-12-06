@@ -50,7 +50,9 @@ the model's 15 scores as float32 bytes, or 15 zeros when nothing is drawn. `late
 `push_scores` is the general name of `push_sound_scores`: the two are one method. What the page does with the picture
 (funground_ml expects exactly this; the desktop does the same in `funground_ml/_doodle.py`, whose text gives the steps): make the
 28 x 28 drawing (ink, the drawing's box, fitting, softening); none (no ink) gives 15 zeros; else run the doodle model (input
-`drawing`, 1 x 1 x 28 x 28 float32) and push its 15 scores (output 0, row 0). The Python side chooses the answer.
+`drawing`, 1 x 1 x 28 x 28 float32) and push its 15 scores (output 0, row 0) with `push_scores(task, key, scores, drawing)`:
+`drawing` is that 28 x 28 as 784 float32 numbers, row by row (None when nothing is drawn), which becomes `guess.drawing`
+(spike 39). The Python side chooses the answer.
 
 **A shape's scores** (the "doodle_shape" task, spike 39 twist 3) are the doodle's in every way, with the second model file
 (`doodle_9_shapes.onnx`, same input `drawing`, output `chances`): the picture goes out as a "doodle_shape" request, the page makes the
@@ -132,11 +134,24 @@ class WordsResult(NamedTuple):
 
 class ScoresResult(NamedTuple):
     """One answer of scores from the page: the sound model's 521 (the "sound" task, the mean over the windows heard) or the
-    doodle model's 15 (the "doodle" task) or the shape model's 9 (the "doodle_shape" task); all 0 when nothing is drawn."""
+    doodle model's 15 (the "doodle" task) or the shape model's 9 (the "doodle_shape" task); all 0 when nothing is drawn.
+    A doodle's result also has the 28 x 28 drawing the model read, row by row (spike 39), or None."""
     scores: tuple               # floats, 0 to 1
+    drawing: tuple | None = None    # the doodle tasks: 784 floats, 0 paper to 1 ink; None when nothing is drawn or none was sent
 
 
 SoundResult = ScoresResult      # its name before the doodle task (S-414)
+DRAWING_SIZE = 28               # a doodle's drawing is 28 x 28 (funground_ml/_doodle.py's SIZE)
+
+
+def _floats(values, what: str) -> tuple:
+    """Numbers from the page: float32 bytes (4 bytes each, little endian), or a sequence of numbers."""
+    if isinstance(values, (bytes, bytearray, memoryview)):
+        data = bytes(values)
+        if len(data) == 0 or len(data) % 4:
+            raise ValueError(f"{what} must be float32 bytes (4 for each number); got {len(data)} bytes")
+        return struct.unpack(f"<{len(data) // 4}f", data)
+    return tuple(float(v) for v in values)
 
 ModelResult = PointsResult | MaskResult | WordsResult | ScoresResult
 
@@ -262,20 +277,20 @@ class HostModels:
         self._latest[(task, key)] = WordsResult(str(text), float(score))
         self.generation += 1
 
-    def push_scores(self, task: str, key: int, scores) -> None:
+    def push_scores(self, task: str, key: int, scores, drawing=None) -> None:
         """A result that is scores from the page (the "sound", "doodle" and "doodle_shape" tasks): `scores` is the model's scores as float32
-        bytes (4 bytes each, little endian), or a sequence of numbers. A result for a source the run has forgotten is ignored."""
+        bytes (4 bytes each, little endian), or a sequence of numbers. `drawing`, for the doodle tasks, is the 28 x 28 the model read,
+        in the same form (784 numbers), or None when nothing is drawn (spike 39). A result for a source the run has forgotten is
+        ignored."""
         if (task, key) not in self._in_flight:
             return
         self._in_flight.discard((task, key))
-        if isinstance(scores, (bytes, bytearray, memoryview)):
-            data = bytes(scores)
-            if len(data) == 0 or len(data) % 4:
-                raise ValueError(f"sound scores must be float32 bytes (4 for each score); got {len(data)} bytes")
-            numbers = struct.unpack(f"<{len(data) // 4}f", data)
-        else:
-            numbers = tuple(float(v) for v in scores)
-        self._latest[(task, key)] = ScoresResult(numbers)
+        numbers = _floats(scores, "scores")
+        if drawing is not None:
+            drawing = _floats(drawing, "drawing")
+            if len(drawing) != DRAWING_SIZE * DRAWING_SIZE:
+                raise ValueError(f"a doodle's drawing must be {DRAWING_SIZE} x {DRAWING_SIZE} numbers; got {len(drawing)}")
+        self._latest[(task, key)] = ScoresResult(numbers, drawing)
         self.generation += 1
 
     push_sound_scores = push_scores     # the name the sound task's hosts call (S-250)

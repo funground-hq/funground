@@ -429,6 +429,9 @@ You get a Guess. ``guess.name`` is the thing. ``guess.score`` (0 to 1) is how li
 scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest things, each a Guess with its own name
 and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
 
+``guess.drawing`` is what the model looked at: your drawing made 28 x 28 pixels, the way the model reads it, as a picture
+you can show with ``f.image(guess.drawing, x, y, w, h)``. Dark is ink, as on your pad.
+
 You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
 answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
 then the newest one, which can be a frame or two behind the drawing. A camera works too: hold a drawing on paper up to
@@ -471,6 +474,8 @@ def draw():
     guess = ml.doodle(pad)
     f.fill("black")
     f.text(guess.name if guess else "Draw something", 20, 280)
+    if guess:
+        f.image(guess.drawing, 320, 20, 56, 56)     # what the model looked at
 
 f.run()
 ```
@@ -494,6 +499,9 @@ how big, does not matter: it is fitted first.
 You get a Guess. ``guess.name`` is the shape. ``guess.score`` (0 to 1) is how likely the model thinks it is; the 9
 scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest shapes, each a Guess with its own name
 and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
+
+``guess.drawing`` is what the model looked at: your drawing made 28 x 28 pixels, the way the model reads it, as a picture
+you can show with ``f.image(guess.drawing, x, y, w, h)``. Dark is ink, as on your pad.
 
 You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
 answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and

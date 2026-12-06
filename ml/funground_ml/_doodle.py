@@ -68,6 +68,17 @@ def ink_picture(rgba: bytes, width: int, height: int, fit: int = FIT):
     return np.maximum(most, 0.5 * neighbours).astype(np.float32)
 
 
+def drawing_pixels(drawing) -> bytes:
+    """The 28 x 28 drawing the model read, as a picture's pixels for ``guess.drawing`` (spike 39): BGRA bytes, opaque, dark ink
+    on white like the pad, each pixel grey ``round(255 * (1 - ink))``. *drawing* is its 784 numbers row by row (0 paper to 1
+    ink), from ``ink_picture`` on a computer or from the page in Play."""
+    pixels = bytearray()
+    for ink in drawing:
+        grey = round(255 * (1 - min(1.0, max(0.0, float(ink)))))
+        pixels += bytes((grey, grey, grey, 255))
+    return bytes(pixels)
+
+
 def choose(scores, k: int, words=WORDS) -> list[tuple[str, float]] | None:
     """The *k* likeliest things for the model's *scores* (0 to 1, adding up to 1; 15 for ``WORDS``, or one for each of the
     *words* given), likeliest first (a tie keeps the order of *words*): a list of (thing, score). None when every score is 0, which is how a page says nothing is drawn."""

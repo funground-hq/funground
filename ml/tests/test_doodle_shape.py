@@ -127,3 +127,19 @@ def test_a_drawn_shape_is_named(shape_model, name, strokes):
 @pytest.mark.model
 def test_a_blank_picture_gives_none(shape_model):
     assert funground_ml.doodle_shape(drawn(100, 100, [])) is None
+
+
+@pytest.mark.model
+def test_guess_drawing_is_the_shape_model_s_own_28_by_28_at_a_fit_of_27(shape_model):
+    from funground_ml._source import Frame
+
+    picture = drawn(400, 320, [ring(200, 160, 110)], pen=6)
+    read = _doodle.ink_picture(*Frame(picture, mirrored=False).rgba(), fit=_doodle.SHAPE_FIT)
+    assert funground_ml.doodle_shape(picture).drawing._snapshot().pixels == _doodle.drawing_pixels(read.ravel().tolist())
+
+
+def test_in_a_page_a_shape_s_drawing_comes_back_too(page):
+    picture = drawn(80, 80, [ring(40, 40, 30)])
+    funground_ml.doodle_shape(picture)
+    page.models.push_scores("doodle_shape", id(picture), struct.pack("<9f", 1, 0, 0, 0, 0, 0, 0, 0, 0), bytes(4 * 784))
+    assert (funground_ml.doodle_shape(picture).drawing.width, funground_ml.doodle_shape(picture).drawing.height) == (28, 28)

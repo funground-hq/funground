@@ -6229,6 +6229,9 @@ You get a Guess. ``guess.name`` is the thing. ``guess.score`` (0 to 1) is how li
 scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest things, each a Guess with its own name
 and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
 
+``guess.drawing`` is what the model looked at: your drawing made 28 x 28 pixels, the way the model reads it, as a picture
+you can show with ``f.image(guess.drawing, x, y, w, h)``. Dark is ink, as on your pad.
+
 You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
 answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
 then the newest one, which can be a frame or two behind the drawing. A camera works too: hold a drawing on paper up to
@@ -6271,6 +6274,8 @@ def draw():
     guess = ml.doodle(pad)
     f.fill("black")
     f.text(guess.name if guess else "Draw something", 20, 280)
+    if guess:
+        f.image(guess.drawing, 320, 20, 56, 56)     # what the model looked at
 
 f.run()
 ```
@@ -6293,6 +6298,9 @@ how big, does not matter: it is fitted first.
 You get a Guess. ``guess.name`` is the shape. ``guess.score`` (0 to 1) is how likely the model thinks it is; the 9
 scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest shapes, each a Guess with its own name
 and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
+
+``guess.drawing`` is what the model looked at: your drawing made 28 x 28 pixels, the way the model reads it, as a picture
+you can show with ``f.image(guess.drawing, x, y, w, h)``. Dark is ink, as on your pad.
 
 You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
 answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
@@ -12496,12 +12504,16 @@ The name given by ``ml.guess()``, the thing taught that a picture is nearest to,
 ``guess.name`` is the name you taught (or, for ``ml.doodle()``, one of the 15 things it knows). ``guess.score`` (0 to 1) says how sure it is: 1 is fairly sure, 0.5 is a guess between
 two. It is not how often the guess is right. ``guess.next`` is the next guesses when you ask for more than one (``k``), the
 nearest first; each is a Guess too, with its own name and score and no guesses of its own. ``str(guess)`` is the name.
+``guess.drawing``, for ``ml.doodle()`` and ``ml.doodle_shape()``, is what the model looked at: the drawing made 28 x 28
+pixels, dark ink on white, as a picture to show with ``f.image()``. It is None for ``ml.guess()`` and for each Guess
+in ``next``.
 
 | Attribute | Meaning |
 |---|---|
 | `name` | the name you taught. |
 | `score` | how sure it is, from 0 to 1. It is not how often the guess is right. |
 | `next` | the next guesses when you ask for more than one, the nearest first. Each is a Guess with no guesses of its own. |
+| `drawing` | for ml.doodle() and ml.doodle_shape(), the 28 x 28 picture the model looked at; otherwise None. |
 
 #### `Heard`
 

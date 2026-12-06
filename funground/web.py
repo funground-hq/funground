@@ -250,12 +250,13 @@ class Session:
         (4 bytes each). `key` is the source's key from the "request" that sent the window."""
         self._platform.push_models_sound(task, key, scores)
 
-    def push_models_scores(self, task: str, key: int, scores) -> None:
+    def push_models_scores(self, task: str, key: int, scores, drawing=None) -> None:
         """One result from the host's models that is scores: the sound model's 521 (the "sound" task, as `push_models_sound`),
         the doodle model's 15 (the "doodle" task, S-414) or the shape model's 9 (the "doodle_shape" task; all 0 when nothing is drawn),
         as float32 bytes (4 bytes each).
-        `key` is the source's key from the "request" that sent the window or the picture."""
-        self._platform.push_models_scores(task, key, scores)
+        `key` is the source's key from the "request" that sent the window or the picture. `drawing` comes with the doodle
+        tasks only: the 28 x 28 numbers the model read (ink 1, paper 0), as float32 bytes, or None (contract ML9, ML10)."""
+        self._platform.push_models_scores(task, key, scores, drawing)
 
     def push_models_vector(self, task: str, key: int, vector) -> None:
         """One result from the host's models that is a picture's vector (the "picture_mobilenet" and "picture_dinov2" tasks):

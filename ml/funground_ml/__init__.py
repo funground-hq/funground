@@ -450,6 +450,9 @@ def doodle(source, k=1) -> Guess | None:
     scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest things, each a Guess with its own name
     and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
 
+    ``guess.drawing`` is what the model looked at: your drawing made 28 x 28 pixels, the way the model reads it, as a picture
+    you can show with ``f.image(guess.drawing, x, y, w, h)``. Dark is ink, as on your pad.
+
     You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
     answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
     then the newest one, which can be a frame or two behind the drawing. A camera works too: hold a drawing on paper up to
@@ -491,6 +494,8 @@ def doodle(source, k=1) -> Guess | None:
             guess = ml.doodle(pad)
             f.fill("black")
             f.text(guess.name if guess else "Draw something", 20, 280)
+            if guess:
+                f.image(guess.drawing, 320, 20, 56, 56)     # what the model looked at
 
         f.run()
 
@@ -504,11 +509,7 @@ def doodle(source, k=1) -> Guess | None:
         raise TypeError(f"ml.doodle(): k must be a whole number from 1 to {len(_doodle.WORDS)}, not {k!r}.")
     if not 1 <= k <= len(_doodle.WORDS):
         raise ValueError(f"ml.doodle(): k must be from 1 to {len(_doodle.WORDS)}; it is {k}.")
-    ranked = _tasks.find_doodle(source, _sketch_folder())
-    if ranked is None:
-        return None
-    (name, score), rest = ranked[0], ranked[1:k]
-    return Guess(name, score, tuple(Guess(n, s) for n, s in rest))
+    return _doodle_guess(_tasks.find_doodle(source, _sketch_folder()), k)
 
 
 
@@ -524,6 +525,9 @@ def doodle_shape(source, k=1) -> Guess | None:
     You get a Guess. ``guess.name`` is the shape. ``guess.score`` (0 to 1) is how likely the model thinks it is; the 9
     scores add up to 1. With ``k`` of 2 or more, ``guess.next`` is the next likeliest shapes, each a Guess with its own name
     and score. ``str(guess)`` is the name. Calling it twice in one frame on the same picture gives the same answer.
+
+    ``guess.drawing`` is what the model looked at: your drawing made 28 x 28 pixels, the way the model reads it, as a picture
+    you can show with ``f.image(guess.drawing, x, y, w, h)``. Dark is ink, as on your pad.
 
     You get None when nothing is drawn. On a computer the call waits for the answer (a few milliseconds). In Play the
     answer is worked out beside your sketch, so ``draw()`` never waits: you get None until the first answer arrives, and
@@ -579,8 +583,14 @@ def doodle_shape(source, k=1) -> Guess | None:
         raise TypeError(f"ml.doodle_shape(): k must be a whole number from 1 to {len(_doodle.SHAPE_WORDS)}, not {k!r}.")
     if not 1 <= k <= len(_doodle.SHAPE_WORDS):
         raise ValueError(f"ml.doodle_shape(): k must be from 1 to {len(_doodle.SHAPE_WORDS)}; it is {k}.")
-    ranked = _tasks.find_doodle_shape(source, _sketch_folder())
-    if ranked is None:
+    return _doodle_guess(_tasks.find_doodle_shape(source, _sketch_folder()), k)
+
+
+def _doodle_guess(found, k: int) -> Guess | None:
+    """The Guess of ``doodle()`` or ``doodle_shape()`` from the task's (ranked, drawing): the first *k* things, and the drawing
+    the model read on the first Guess only."""
+    if found is None:
         return None
+    ranked, drawing = found
     (name, score), rest = ranked[0], ranked[1:k]
-    return Guess(name, score, tuple(Guess(n, s) for n, s in rest))
+    return Guess(name, score, tuple(Guess(n, s) for n, s in rest), drawing=drawing)

@@ -158,6 +158,44 @@ def test_in_a_page_fifteen_zeros_give_none_and_a_changed_picture_is_sent_again(p
     assert len(page.requests()) == 2
 
 
+def grey_levels(picture) -> list[int]:
+    """The red of each pixel of a grey picture, row by row (BGRA, so byte 2 of 4)."""
+    return list(picture._snapshot().pixels[2::4])
+
+
+def test_in_a_page_the_drawing_the_page_read_comes_back_as_guess_drawing(page):
+    picture = drawn(120, 90, clock(60, 45, 30))
+    funground_ml.doodle(picture)
+    ink = [0.0] * 784
+    ink[0], ink[29], ink[783] = 1.0, 0.5, 0.25                   # row 0 column 0, row 1 column 1, the last pixel
+    page.models.push_scores("doodle", id(picture), scores(clock=0.7, wheel=0.3), struct.pack("<784f", *ink))
+    found = funground_ml.doodle(picture, 2)
+    assert (found.drawing.width, found.drawing.height) == (28, 28)
+    greys = grey_levels(found.drawing)
+    assert (greys[0], greys[29], greys[783], greys[1]) == (0, 128, 191, 255)      # dark ink on white: 255 x (1 - ink)
+    assert found.next[0].drawing is None
+    assert funground_ml.doodle(picture).drawing is found.drawing          # the same frame: the same picture, not a new one
+
+
+def test_in_a_page_with_no_drawing_sent_the_guess_has_none(page):
+    picture = drawn(120, 90, clock(60, 45, 30))
+    funground_ml.doodle(picture)
+    page.models.push_scores("doodle", id(picture), scores(clock=1.0))
+    assert funground_ml.doodle(picture).drawing is None
+
+
+def test_a_drawing_from_the_page_must_be_28_by_28(page):
+    picture = drawn(60, 60, clock(30, 30, 20))
+    funground_ml.doodle(picture)
+    with pytest.raises(ValueError, match="28 x 28"):
+        page.models.push_scores("doodle", id(picture), scores(clock=1.0), bytes(4 * 783))
+
+
+def test_drawing_pixels_is_dark_ink_on_white_and_opaque():
+    assert _doodle.drawing_pixels([0.0, 1.0, 0.5, 2.0, -1.0]) == bytes([255, 255, 255, 255, 0, 0, 0, 255, 128, 128, 128, 255,
+                                                                         0, 0, 0, 255, 255, 255, 255, 255])
+
+
 def test_push_sound_scores_is_the_older_name_of_push_scores():
     assert HostModels.push_sound_scores is HostModels.push_scores and SoundResult is ScoresResult
 
@@ -194,6 +232,14 @@ def test_a_drawn_thing_is_named_in_the_first_three(doodle_model, name, strokes):
     found = funground_ml.doodle(drawn(400, 320, strokes), 3)
     assert name in [found.name] + [g.name for g in found.next]
     assert sum([found.score] + [g.score for g in found.next]) <= 1.0 + 1e-6
+
+
+@pytest.mark.model
+def test_guess_drawing_is_exactly_what_the_model_read(doodle_model):
+    picture = drawn(400, 320, clock(200, 160, 110))
+    found = funground_ml.doodle(picture, 3)
+    assert found.drawing._snapshot().pixels == _doodle.drawing_pixels(model_input(picture).ravel().tolist())
+    assert all(g.drawing is None for g in found.next)
 
 
 @pytest.mark.model

@@ -14,6 +14,9 @@ maintainer's decision log.
   drawing is: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle, with a second small model funground
   trained on Quick, Draw! drawings (CC BY 4.0). The gallery's *Shapes and rules* names each shape with it, and your rules, in
   plain Python, say what the shapes make together. (Spike 39, contract ML10)
+- **See what the doodle model saw.** The Guess from `ml.doodle()` and `ml.doodle_shape()` has `guess.drawing`: your
+  drawing made 28 x 28 pixels, exactly as the model read it, as a picture to show with `f.image()` (dark ink on white).
+  *Doodle cards* shows it beside the model's scores. (Spike 39, contracts ML8 to ML10)
 - **New licences for the examples and the documentation (D-206).** The example code (`examples/`, and the code in the
   guide, lessons and Quick Reference) is under the Mozilla Public License 2.0 instead of CC0: use it in any work, and
   a shared copy of one of its files keeps the MPL. The documentation's text and pictures are under CC BY 4.0
