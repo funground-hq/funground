@@ -3,7 +3,8 @@
 Draw a thing made of simple shapes: a house is a triangle on top of a square. A network names each shape, and your rules, in
 plain Python, say what the shapes make together. As a card game, the machine deals a card such as "Draw a house. 30 seconds."
 and you win it when the house rule holds. In free drawing there is no card and no clock: draw anything, and read which rule
-fits. Press F, or the button, to change between them. It needs the models library, which is a separate install: funground-ml.
+fits. Press F, or the button, to change between them. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back
+your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
 
 How it works:
 - Only one part is the network: naming each shape. ml.doodle_shape(picture) looks at ONE shape and says which of 9 simple shapes it
@@ -12,7 +13,8 @@ How it works:
   near the top: each is a small function that looks at the parts and says True or False. RULES lists them, in order, and the
   first one that holds names the whole thing.
 - A part is one stroke: draw each shape in one go, without lifting the pen. So a square drawn side after side is four parts,
-  and no rule will fit it.
+  and no rule will fit it. A stroke, or Clear, puts the strokes so far on the list past, and Undo and Redo move the strokes
+  between past and future. The pad and the parts are made again from them, so even Clear can be undone.
 - Each part is drawn again on a picture of its own (f.create_graphics), and ml.doodle_shape looks at that picture. Its word is
   written on the pad beside the part, so you can see what the network said before any rule runs. One more line of plain
   Python: a "square" much longer than it is tall is called a rectangle.
@@ -79,12 +81,13 @@ PAUSE = 1500                        # how long "Got it!" or "Time!" stays, in th
 PEN = 6                             # how wide the pen is
 LONG = 1.5                          # a "square" this many times longer than it is tall is a rectangle
 MOST = 5                            # the most parts the network is asked about
-CLEAR = (SIDE, 520, 120, 44)        # the Clear button
-MODE = (SIDE + 130, 520, 120, 44)   # the button that changes between cards and free drawing
+MODE = (SIDE, 466, 250, 44)         # the button that changes between cards and free drawing
 
 pad = None                          # the picture you draw on
 pictures = []                       # one picture for each part, used again and again
 strokes = []                        # the pen path: each stroke is a list of points (x, y) on the pad
+past = []                           # the strokes as they were before each change, oldest first: Undo goes back to the last
+future = []                         # the strokes as they were after the changes that Undo took back: Redo goes forward to the last
 parts = []                          # the shapes: each is {"points", "box"}, and "name" once the network has named it
 drawing = False                     # is the mouse down on the pad?
 mode = "cards"                      # "cards" or "free"
@@ -220,11 +223,70 @@ def list_of(words):
     return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
 
 
-def clear():
-    global strokes
+def can_draw():
+    """You can draw, and use Clear, Undo and Redo, in free drawing and while a card is on."""
+    return mode == "free" or state == "play"
+
+
+def paint_pad():
+    """Paint the pad again from the strokes."""
     pad.background(255)
-    strokes = []
+    pad.stroke(30)
+    pad.stroke_width(PEN)
+    for stroke in strokes:
+        for p, q in zip(stroke, stroke[1:]):
+            pad.line(p[0], p[1], q[0], q[1])
+
+
+def show_strokes(these):
+    """Make these the strokes on the pad: paint it again, and find the parts again (so the network is asked again)."""
+    global strokes
+    strokes = these
+    paint_pad()
     refresh()
+
+
+def empty_pad():
+    """An empty pad, with nothing to undo or redo."""
+    past.clear()
+    future.clear()
+    show_strokes([])
+
+
+def remember(before):
+    """A change is coming: keep the strokes as they are now, for Undo. Redo has nothing to bring back after a new change."""
+    past.append(before)
+    future.clear()
+
+
+def clear():
+    """Wipe the pad. Clear is a change like a stroke, so Undo brings the drawing back."""
+    if strokes:
+        remember(strokes)
+        show_strokes([])
+
+
+def undo():
+    """Go back one change: the strokes now go to the future, and the last of the past comes back."""
+    if past:
+        future.append(strokes)
+        show_strokes(past.pop())
+
+
+def redo():
+    """Go forward one change: the strokes now go to the past, and the last of the future comes back."""
+    if future:
+        past.append(strokes)
+        show_strokes(future.pop())
+
+
+# Each button: its words, what it does, and the list that must have something in it for it to work
+BUTTONS = [("Clear (C)", clear, lambda: strokes), ("Undo (Z)", undo, lambda: past), ("Redo (Y)", redo, lambda: future)]
+
+
+def button_box(i):
+    """The box of the i-th button of the bottom row."""
+    return (SIDE + i * 86, 520, 78, 44)
 
 
 def deal():
@@ -249,7 +311,7 @@ def new_round():
 
 def show_card():
     global state, since
-    clear()
+    empty_pad()
     state = "play"
     since = None                    # the clock starts with the first stroke
 
@@ -290,16 +352,17 @@ def change_mode():
     if mode == "cards":
         new_round()
     else:
-        clear()
+        empty_pad()
 
 
 def mouse_pressed():
     global drawing, since
-    if mouse_in(CLEAR):
-        clear()
-    elif mouse_in(MODE):
+    for i, (label, action, ready) in enumerate(BUTTONS):
+        if can_draw() and ready() and mouse_in(button_box(i)):
+            action()
+    if mouse_in(MODE):
         change_mode()
-    elif mouse_in(PAD) and (mode == "free" or state == "play"):
+    elif mouse_in(PAD) and can_draw():
         drawing = True
         if since is None:
             since = f.millis()
@@ -316,16 +379,24 @@ def mouse_dragged():
 
 
 def mouse_released():
-    global drawing, strokes
+    global drawing
     if drawing:
         drawing = False
-        strokes = [s for s in strokes if len(s) > 1]        # a click that did not move is not a stroke
-        refresh()
+        if len(strokes[-1]) > 1:
+            remember(strokes[:-1])              # the strokes from before this one
+            refresh()
+        else:
+            strokes.pop()                       # a click that did not move is not a stroke
 
 
 def key_pressed():
-    if f.key in ("c", "C"):
+    editing = can_draw() and not drawing
+    if f.key in ("c", "C") and editing:
         clear()
+    elif f.key in ("z", "Z") and editing:
+        undo()
+    elif f.key in ("y", "Y") and editing:
+        redo()
     elif f.key in ("f", "F"):
         change_mode()
     elif f.key == " " and mode == "cards" and state == "over":
@@ -355,16 +426,21 @@ def draw_labels():
     f.text_align("left", "top")
 
 
-def draw_button(box, words):
+def draw_button(box, words, ready=True):
+    """A button: dull and grey when it cannot do anything now."""
     x, y, w, h = box
-    f.stroke(190, 185, 170)
     f.stroke_width(1.5)
-    f.fill(255)
+    if ready:
+        f.stroke(190, 185, 170)
+        f.fill(255)
+    else:
+        f.stroke(225, 222, 215)
+        f.fill(238, 236, 230)
     f.rect(x, y, w, h, 8)
     f.no_stroke()
     f.text_align("center", "center")
     f.text_size(15)
-    f.text(words, x + w / 2, y + h / 2, (40, 50, 70))
+    f.text(words, x + w / 2, y + h / 2, (40, 50, 70) if ready else (150, 155, 165))
     f.text_align("left", "top")
 
 
@@ -436,7 +512,8 @@ def draw_side(whole):
         f.text_size(18)
         f.text("press Space to play again", SIDE, 170, soft)
     draw_tip()
-    draw_button(CLEAR, "Clear  (C)")
+    for i, (label, action, ready) in enumerate(BUTTONS):
+        draw_button(button_box(i), label, can_draw() and bool(ready()))
     draw_button(MODE, "Cards  (F)" if mode == "free" else "Free  (F)")
 
 

@@ -3386,7 +3386,7 @@ Source: [`examples/gallery/models/20_doodle_cards.py`](../../examples/gallery/mo
 
 ![Three small apples](images/models-21_three_small_apples.png)
 
-A card game with harder cards. The machine deals a card such as "Draw three small red apples. 30 seconds." Draw it on the white pad with the mouse, and pick the pen colour with the buttons. You win the card when everything on it is true: how many drawings, how big they are, what colour they are, and what they are. A round is five cards. It needs the models library, which is a separate install: funground-ml.
+A card game with harder cards. The machine deals a card such as "Draw three small red apples. 30 seconds." Draw it on the white pad with the mouse, and pick the pen colour with the buttons. You win the card when everything on it is true: how many drawings, how big they are, what colour they are, and what they are. A round is five cards. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
 
 > **Since 0.2.** In Play now; on your computer with funground 0.2.
 
@@ -3396,10 +3396,10 @@ A card game with harder cards. The machine deals a card such as "Draw three smal
 **How it works**
 
 - Only one part is the neural network: the noun. ml.doodle(picture) looks at ONE drawing and says which of its 15 things it is. It knows nothing about numbers, sizes or colours. Everything else is plain Python, with no model.
-- The pen path is kept as a list of strokes. Each stroke is a dictionary: its colour, and a list of points.
+- The pen path is kept as a list of strokes. Each stroke is a dictionary: its colour, and a list of points. A stroke, or Clear, puts the strokes so far on the list past, and Undo and Redo move the strokes between past and future. The pad is painted again from them, so even Clear can be undone.
 - HOW MANY: group_strokes() puts strokes together when their boxes touch, after the boxes are made a little bigger (GAP). Each group is one drawing, so the number of groups is how many things you drew. Three apples with gaps between them are three groups. Two apples touching are one group.
 - HOW BIG and WHAT COLOUR: size_of() compares the group's longer side with the pad: under a quarter is "small", over a half is "big", and in between has no size word, so a card with no size word takes any size. color_of() adds up the length of ink of each colour in the group, and the colour with the most ink wins.
-- The model only learnt black drawings, so each group is painted again, in black, on a picture of its own (f.create_graphics), and ml.doodle looks at that picture. A few pictures are made once and used again. This happens when you lift the pen.
+- The model only learnt black drawings, so each group is painted again, in black, on a picture of its own (f.create_graphics), and ml.doodle looks at that picture. A few pictures are made once and used again. This happens when you lift the pen, and again after Clear, Undo or Redo.
 - In Play each answer comes a moment after you draw, and the first time it asks to download the model (2 MB). The drawing never leaves your computer.
 
 **Make it yours**
@@ -3418,7 +3418,7 @@ Source: [`examples/gallery/models/21_three_small_apples.py`](../../examples/gall
 
 ![Shapes and rules](images/models-22_shapes_and_rules.png)
 
-Draw a thing made of simple shapes: a house is a triangle on top of a square. A network names each shape, and your rules, in plain Python, say what the shapes make together. As a card game, the machine deals a card such as "Draw a house. 30 seconds." and you win it when the house rule holds. In free drawing there is no card and no clock: draw anything, and read which rule fits. Press F, or the button, to change between them. It needs the models library, which is a separate install: funground-ml.
+Draw a thing made of simple shapes: a house is a triangle on top of a square. A network names each shape, and your rules, in plain Python, say what the shapes make together. As a card game, the machine deals a card such as "Draw a house. 30 seconds." and you win it when the house rule holds. In free drawing there is no card and no clock: draw anything, and read which rule fits. Press F, or the button, to change between them. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
 
 > **Since 0.2.** In Play now; on your computer with funground 0.2.
 
@@ -3429,7 +3429,7 @@ Draw a thing made of simple shapes: a house is a triangle on top of a square. A 
 
 - Only one part is the network: naming each shape. ml.doodle_shape(picture) looks at ONE shape and says which of 9 simple shapes it is: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses or cars.
 - Everything else is plain Python: where the shapes are, and which rule holds. The rules are near the top: each is a small function that looks at the parts and says True or False. RULES lists them, in order, and the first one that holds names the whole thing.
-- A part is one stroke: draw each shape in one go, without lifting the pen. So a square drawn side after side is four parts, and no rule will fit it.
+- A part is one stroke: draw each shape in one go, without lifting the pen. So a square drawn side after side is four parts, and no rule will fit it. A stroke, or Clear, puts the strokes so far on the list past, and Undo and Redo move the strokes between past and future. The pad and the parts are made again from them, so even Clear can be undone.
 - Each part is drawn again on a picture of its own (f.create_graphics), and ml.doodle_shape looks at that picture. Its word is written on the pad beside the part, so you can see what the network said before any rule runs. One more line of plain Python: a "square" much longer than it is tall is called a rectangle.
 - Naming the simple shapes first, and then writing rules for what they make together, is an old idea from sketch recognition: Tracy Hammond and Randall Davis's LADDER (2003) built an arrow out of three lines, and Kevin Ellis and others (2018) had a network find the shapes in a hand drawing before a program found how they fit. Here it is small enough for you to write the rules yourself.
 - In Play each answer comes a moment after you draw, and the first time it asks to download the shape model (1.5 MB). The drawing never leaves your computer.

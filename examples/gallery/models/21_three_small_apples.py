@@ -2,13 +2,16 @@
 
 A card game with harder cards. The machine deals a card such as "Draw three small red apples. 30 seconds." Draw it on the
 white pad with the mouse, and pick the pen colour with the buttons. You win the card when everything on it is true: how many
-drawings, how big they are, what colour they are, and what they are. A round is five cards. It needs the models library, which
-is a separate install: funground-ml.
+drawings, how big they are, what colour they are, and what they are. A round is five cards. Press C, or the Clear button, to
+wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a
+separate install: funground-ml.
 
 How it works:
 - Only one part is the neural network: the noun. ml.doodle(picture) looks at ONE drawing and says which of its 15 things it is.
   It knows nothing about numbers, sizes or colours. Everything else is plain Python, with no model.
-- The pen path is kept as a list of strokes. Each stroke is a dictionary: its colour, and a list of points.
+- The pen path is kept as a list of strokes. Each stroke is a dictionary: its colour, and a list of points. A stroke, or Clear,
+  puts the strokes so far on the list past, and Undo and Redo move the strokes between past and future. The pad is painted
+  again from them, so even Clear can be undone.
 - HOW MANY: group_strokes() puts strokes together when their boxes touch, after the boxes are made a little bigger (GAP). Each
   group is one drawing, so the number of groups is how many things you drew. Three apples with gaps between them are three
   groups. Two apples touching are one group.
@@ -16,7 +19,8 @@ How it works:
   "big", and in between has no size word, so a card with no size word takes any size. color_of() adds up the length of ink of
   each colour in the group, and the colour with the most ink wins.
 - The model only learnt black drawings, so each group is painted again, in black, on a picture of its own (f.create_graphics),
-  and ml.doodle looks at that picture. A few pictures are made once and used again. This happens when you lift the pen.
+  and ml.doodle looks at that picture. A few pictures are made once and used again. This happens when you lift the pen, and
+  again after Clear, Undo or Redo.
 - In Play each answer comes a moment after you draw, and the first time it asks to download the model (2 MB). The drawing never
   leaves your computer.
 
@@ -45,11 +49,12 @@ PAUSE = 1200                        # how long "Got it!" or "Time!" stays, in th
 PEN = 6                             # how wide the pen is
 GAP = 28                            # strokes this close, in pixels, belong to the same drawing
 MOST = 3                            # the most drawings a card asks for
-CLEAR = (SIDE, 520, 250, 44)        # the Clear button
 
 pad = None                          # the picture you draw on
 pictures = []                       # one picture for each drawing in the group, used again and again
 strokes = []                        # the pen path: each stroke is {"color": name, "points": [(x, y), ...]}
+past = []                           # the strokes as they were before each change, oldest first: Undo goes back to the last
+future = []                         # the strokes as they were after the changes that Undo took back: Redo goes forward to the last
 groups = []                         # the drawings: each is {"strokes", "box", "size", "color"}
 pen = "black"                       # the colour the pen draws in now
 drawing = False                     # is the mouse down on the pad?
@@ -206,11 +211,58 @@ def card_is_won(guesses, card):
 
 # ---- The game
 
-def clear():
-    global strokes
+def paint_pad():
+    """Paint the pad again from the strokes, each in its own colour."""
     pad.background(255)
-    strokes = []
+    pad.stroke_width(PEN)
+    for stroke in strokes:
+        pad.stroke(PENS[stroke["color"]])
+        for p, q in zip(stroke["points"], stroke["points"][1:]):
+            pad.line(p[0], p[1], q[0], q[1])
+
+
+def show_strokes(these):
+    """Make these the strokes on the pad: paint it again, and find the drawings again (so the model is asked again)."""
+    global strokes
+    strokes = these
+    paint_pad()
     refresh()
+
+
+def remember(before):
+    """A change is coming: keep the strokes as they are now, for Undo. Redo has nothing to bring back after a new change."""
+    past.append(before)
+    future.clear()
+
+
+def clear():
+    """Wipe the pad. Clear is a change like a stroke, so Undo brings the drawing back."""
+    if strokes:
+        remember(strokes)
+        show_strokes([])
+
+
+def undo():
+    """Go back one change: the strokes now go to the future, and the last of the past comes back."""
+    if past:
+        future.append(strokes)
+        show_strokes(past.pop())
+
+
+def redo():
+    """Go forward one change: the strokes now go to the past, and the last of the future comes back."""
+    if future:
+        past.append(strokes)
+        show_strokes(future.pop())
+
+
+# Each button: its words, what it does, and the list that must have something in it for it to work
+BUTTONS = [("Clear (C)", clear, lambda: strokes), ("Undo (Z)", undo, lambda: past), ("Redo (Y)", redo, lambda: future)]
+
+
+def button_box(i):
+    """The box of the i-th button of the bottom row."""
+    return (SIDE + i * 86, 520, 78, 44)
 
 
 def new_round():
@@ -222,8 +274,11 @@ def new_round():
 
 
 def show_card():
+    """Put the card on: an empty pad, nothing to undo or redo, and a full clock."""
     global state, since
-    clear()
+    past.clear()
+    future.clear()
+    show_strokes([])
     state = "play"
     since = None                    # the clock starts with the first stroke
 
@@ -263,9 +318,10 @@ def mouse_pressed():
     for i, name in enumerate(PENS):
         if inside(pen_button(i)):
             pen = name
-    if inside(CLEAR):
-        clear()
-    elif state == "play" and inside(PAD):
+    for i, (label, action, ready) in enumerate(BUTTONS):
+        if state == "play" and ready() and inside(button_box(i)):
+            action()
+    if state == "play" and inside(PAD):
         drawing = True
         if since is None:
             since = f.millis()
@@ -282,33 +338,52 @@ def mouse_dragged():
 
 
 def mouse_released():
-    global drawing, strokes
+    global drawing
     if drawing:
         drawing = False
-        strokes = [s for s in strokes if len(s["points"]) > 1]        # a click that did not move is not a stroke
-        refresh()
+        if len(strokes[-1]["points"]) > 1:
+            remember(strokes[:-1])              # the strokes from before this one
+            refresh()
+        else:
+            strokes.pop()                       # a click that did not move is not a stroke
 
 
 def key_pressed():
-    if f.key in ("c", "C"):
+    editing = state == "play" and not drawing
+    if f.key in ("c", "C") and editing:
         clear()
+    elif f.key in ("z", "Z") and editing:
+        undo()
+    elif f.key in ("y", "Y") and editing:
+        redo()
     elif f.key == " " and state == "over":
         new_round()
 
 
 # ---- The screen
 
-def draw_button():
-    x, y, w, h = CLEAR
-    f.stroke(190, 185, 170)
+def draw_button(box, label, ready=True):
+    """A button: dull and grey when it cannot do anything now."""
+    x, y, w, h = box
     f.stroke_width(1.5)
-    f.fill(255)
+    if ready:
+        f.stroke(190, 185, 170)
+        f.fill(255)
+    else:
+        f.stroke(225, 222, 215)
+        f.fill(238, 236, 230)
     f.rect(x, y, w, h, 8)
     f.no_stroke()
     f.text_align("center", "center")
-    f.text_size(16)
-    f.text("Clear  (C)", x + w / 2, y + h / 2, (40, 50, 70))
+    f.text_size(15)
+    f.text(label, x + w / 2, y + h / 2, (40, 50, 70) if ready else (150, 155, 165))
     f.text_align("left", "top")
+
+
+def draw_buttons():
+    """The bottom row of Clear, Undo and Redo: grey when there is nothing for them to do."""
+    for i, (label, action, ready) in enumerate(BUTTONS):
+        draw_button(button_box(i), label, state == "play" and bool(ready()))
 
 
 def draw_pens():
@@ -389,7 +464,7 @@ def draw_side(guesses):
         draw_message("Time!", (190, 120, 20))
     else:
         draw_over()
-    draw_button()
+    draw_buttons()
 
 
 def setup():
