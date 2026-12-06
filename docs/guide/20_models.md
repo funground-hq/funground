@@ -534,7 +534,7 @@ ladder, mountain, pizza, rabbit, soccer ball, spider, t-shirt or wheel. You do n
 that people made in Google's game Quick, Draw!. Draw on a picture of your own, with dark lines on a light background, and
 pass it:
 
-```python
+```py
 import funground as f
 from funground import ml
 
@@ -559,8 +559,13 @@ f.run()
 
 You get a Guess, as from `ml.guess`: `guess.name`, `guess.score` (0 to 1; the 15 scores add up to 1) and, with `k=3`, the
 next two in `guess.next`. Nothing drawn gives `None`. The drawing is made very small first, 28 pixels wide and 28 tall, and
-fitted, so where you draw and how big does not matter. Draw anything else, a house or a cat, and you still get one of the
-15: the model knows nothing else. A thin pen works best. The gallery's *Guess my doodle* is a whole game built on it, *Doodle cards* is a card game with three levels, and two of its levels are games of their own: *Three small apples* counts, sizes and colours your drawings in plain Python while the model names each one. *Shapes and rules* uses a second model, `ml.doodle_shape`, which names simple shapes (circle, square, triangle...); rules you write in plain Python say what they make together: a triangle above a square is a house.
+fitted, so where you draw and how big does not matter. `guess.drawing` is the 28 x 28 picture the model looked at, dark on
+white: show it with `f.image(guess.drawing, x, y, w, h)` to see your drawing as the model sees it. Draw anything else, a
+house or a cat, and you still get one of the 15: the model knows nothing else. A thin pen works best. The gallery's *Guess
+my doodle* is a whole game built on it, *Doodle cards* is a card game with three levels, and two of its levels are games of
+their own: *Three small apples* counts, sizes and colours your drawings in plain Python while the model names each one.
+*Shapes and rules* uses a second model, `ml.doodle_shape`, which names simple shapes (circle, square, triangle...); rules
+you write in plain Python say what they make together: a triangle above a square is a house.
 
 ## One call a frame
 
