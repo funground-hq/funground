@@ -226,7 +226,7 @@
   },
   "text": "The model looks at the whole pad",
   "x": 610,
-  "y": 350
+  "y": 342
  },
  {
   "color": [
@@ -249,7 +249,61 @@
   },
   "text": "and names it.",
   "x": 610,
-  "y": 367.5
+  "y": 359.5
+ },
+ {
+  "height": 42,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 250,
+  "x": 610,
+  "y": 466
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Done  (Enter)",
+  "x": 684.517822265625,
+  "y": 478.26953125
  },
  {
   "height": 44,
@@ -274,7 +328,7 @@
     255
    ],
    "stroke_width": 1.5,
-   "text_size": 14
+   "text_size": 15
   },
   "width": 78,
   "x": 610,

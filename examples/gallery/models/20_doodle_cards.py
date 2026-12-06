@@ -1,10 +1,11 @@
 """Doodle cards
 
 A card game against a model, with three levels. The machine deals a card such as "Draw a ladder. 20 seconds." Draw it on the
-white pad with the mouse. A round is five cards. Win 3 of the 5 and the next level opens. Level 1 names one thing. Level 2
-adds how many, how big and what colour. Level 3 draws a thing from shapes, and your rules say what the shapes make. Press C,
-or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the
-models library, which is a separate install: funground-ml.
+white pad with the mouse. The model says what it sees as you draw, but it judges your drawing only at the end: when the time
+runs out, or when you press Done (or Enter) because you have finished. A round is five cards. Win 3 of the 5 and the next
+level opens. Level 1 names one thing. Level 2 adds how many, how big and what colour. Level 3 draws a thing from shapes, and
+your rules say what the shapes make. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke,
+and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
 
 How it works:
 - The game starts at level 1, the only one open. At the end of a round, 3 points or more open the next level, and Space plays
@@ -14,7 +15,7 @@ How it works:
   Shapes and rules, are these levels as games on their own.
 - Level 1, Fifteen things: the pad is a picture of its own (f.create_graphics). ml.doodle(pad) looks at it and gives a Guess:
   guess.name is the thing it thinks you drew, from the 15 in THINGS. With nothing drawn yet, or while the answer is still on
-  its way, there is no Guess: it is None. You win the card when the first guess is the card's thing.
+  its way, there is no Guess: it is None. You win the card when, at the end, the first guess is the card's thing.
 - Level 2, How many, how big, what colour: only the noun is the network. Plain Python puts your strokes together into
   drawings (group_strokes), counts them, and measures each one: size_of says small or big, color_of says which colour has
   the most ink. Each drawing is painted again in black on a picture of its own, and ml.doodle names it. Pen colour buttons
@@ -23,10 +24,11 @@ How it works:
   square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses. Your rules, plain Python
   functions in RULES, say what the shapes make together: a triangle above a square is a house. A rule's docstring says it in
   words, and EXAMPLES_OF_RULES holds a picture of it.
-- state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!",
-  with a drawing from doodle_examples.py, or the rule, to show how it could look, until Space) or "over" (the round has
-  ended). The clock, f.millis(), starts with your first stroke, so time spent reading the card, or waiting for the model to
-  download, does not count. strokes is every stroke on the pad. A stroke, or Clear, puts the strokes so far on the list past,
+- state says what the game is doing: "play" (a card is on: you draw), "look" (the card has stopped: the time ran out or you
+  pressed Done, and the model takes a last look, SETTLE long, so its answer is about your last stroke), "got" (you won it:
+  "Got it!"), "time" (you missed it: "Time!", or "Not quite!" after Done, with a drawing from doodle_examples.py, or the rule,
+  to show how it could look, until Space) or "over" (the round has ended). The clock, f.millis(), starts with your first
+  stroke, so time spent reading the card, or waiting for the model to download, does not count. strokes is every stroke on the pad. A stroke, or Clear, puts the strokes so far on the list past,
   and Undo and Redo move the strokes between past and future. The pad is painted again from them, so even Clear can be undone.
 - The models learnt from drawings that people made in Google's game Quick, Draw!. In Play the answer comes a moment after you
   draw, and the first time it asks to download the model (2 MB; 1.5 MB for the shapes). The drawing never leaves your computer.
@@ -58,6 +60,7 @@ SIDE = 610                          # where the side's text begins
 CARDS = 5                           # how many cards in a round
 NEEDED = 3                          # the points that open the next level
 PAUSE = 1200                        # how long "Got it!" stays, in thousandths of a second
+SETTLE = 600                        # how long the model takes a last look when a card stops, in thousandths of a second
 PEN = 6                             # how wide the pen is
 GAP = 28                            # level 2: strokes this close, in pixels, belong to the same drawing
 MOST_DRAWINGS = 3                   # level 2: the most drawings a card asks for
@@ -65,6 +68,7 @@ LONG = 1.5                          # level 3: a "square" this many times longer
 MOST_PARTS = 5                      # level 3: the most parts the network is asked about
 BOX = 200                           # the side of the box that shows how a missed card could look
 NEXT = (SIDE, 520, 250, 44)         # the Next card button, where "Time!" is shown
+DONE = (SIDE, 466, 250, 42)         # the Done button: you have finished your drawing
 GOOD = (30, 140, 90)                # the colours of a tick and a cross
 BAD = (200, 70, 60)
 INK = (40, 50, 70)                  # the colours of the side's text
@@ -85,9 +89,10 @@ newly_opened = False                # did this round open a level?
 cards = []                          # this round's cards
 number = 0                          # which card is on, counting from 0
 score = 0                           # the points so far
-state = "play"                      # "play", "got", "time" or "over"
-since = None                        # when this card's clock began (None until the first stroke) or "Got it!" began, in thousandths of a second
-seen_at_end = None                  # what the network and the rules saw when the time ran out
+state = "play"                      # "play", "look", "got", "time" or "over"
+since = None                        # when this card's clock began (None until the first stroke), or the last look or "Got it!" began, in thousandths of a second
+ran_out = False                     # did the card stop because the time ran out (not because you pressed Done)?
+seen_at_end = None                  # what the network and the rules saw at the end of the card
 
 
 # ---- Level 1, Fifteen things: the network looks at the whole pad
@@ -499,9 +504,9 @@ def level3_missed(card, whole):
 #   words(card)     says the card in words, after "Draw "
 #   find()          finds what is on the pad again (when the pen is lifted, the pad is cleared or a stroke is undone)
 #   look()          asks the network, and the rules, about the pad: "what I see"
-#   won(card, seen) says if what I see wins the card
-#   show(seen)      writes what I see on the side
-#   missed(card, seen)  after "Time!": shows how the card could look, and what was missing in what I saw
+#   won(card, seen) says if what I see at the end wins the card
+#   show(seen)      writes what I see on the side, as you draw
+#   missed(card, seen)  after a miss: shows how the card could look, and what was missing in what I saw
 
 LEVELS = [
     {"name": "Fifteen things", "seconds": 20, "pens": False, "labels": False,
@@ -509,7 +514,7 @@ LEVELS = [
      "deal": pick_things, "words": lambda card: a(card), "find": level1_find, "look": level1_look,
      "won": level1_won, "show": level1_show, "missed": level1_missed},
     {"name": "How many, how big, what colour", "seconds": 30, "pens": True, "labels": False,
-     "tip": "The model names each drawing. Plain Python counts them and checks size and colour.",
+     "tip": "The model names each drawing. Plain Python counts and measures.",
      "deal": level2_deal, "words": phrase, "find": level2_find, "look": level2_look,
      "won": level2_won, "show": level2_show, "missed": level2_missed},
     {"name": "Shapes and rules", "seconds": 30, "pens": False, "labels": True,
@@ -533,7 +538,7 @@ def mouse_in(box):
 
 def pen_button(i):
     """The box of the i-th colour button."""
-    return (SIDE + i * 64, 455, 52, 40)
+    return (SIDE + i * 64, 412, 52, 40)
 
 
 def a(word):
@@ -656,15 +661,31 @@ def next_card():
         opened = next_level() + 1
 
 
-def check(seen):
-    """Win the card when what I see wins it; lose it when the time is up, keeping what I saw."""
+def stop(time_is_up):
+    """The card stops, when the time runs out or you press Done. A stroke still being drawn is finished first. Then the
+    model takes a last look, SETTLE long: in Play its answer comes a moment after you draw, and the last stroke counts too."""
+    global state, since, ran_out
+    if drawing:
+        mouse_released()
+    ran_out = time_is_up
+    state = "look"
+    since = f.millis()
+
+
+def judge(seen):
+    """After the last look: win the card when what I see wins it, or miss it, keeping what I saw."""
     global score, seen_at_end
     if current()["won"](cards[number], seen):
         score += 1
         end_card("got")
-    elif seconds_left() == 0:
+    else:
         seen_at_end = seen
         end_card("time")
+
+
+def can_finish():
+    """Done works while a card is on and something is drawn."""
+    return state == "play" and has_ink()
 
 
 # ---- The mouse and the keys
@@ -682,6 +703,8 @@ def mouse_pressed():
     for i, (label, action, ready) in enumerate(BUTTONS):
         if state == "play" and ready() and mouse_in(button_box(i)):
             action()
+    if can_finish() and mouse_in(DONE):
+        stop(False)
     if state == "play" and mouse_in(PAD):
         drawing = True
         if since is None:
@@ -717,6 +740,8 @@ def key_pressed():
         undo()
     elif f.key in ("y", "Y") and editing:
         redo()
+    elif f.key == "enter" and editing and can_finish():
+        stop(False)
     elif f.key in ("1", "2", "3"):
         if int(f.key) <= opened:                    # a level that is not open yet does nothing
             start_round(int(f.key) - 1)
@@ -747,17 +772,19 @@ def draw_button(box, label, ready=True):
 
 
 def draw_buttons():
-    """The bottom row: Clear, Undo and Redo while a card is on, and Next card after "Time!"."""
+    """Done, and the bottom row of Clear, Undo and Redo, while a card is on; Next card after a miss."""
     if state == "time":
         draw_button(NEXT, "Next card  (Space)")
         return
+    if state in ("play", "look"):
+        draw_button(DONE, "Done  (Enter)", can_finish())
     for i, (label, action, ready) in enumerate(BUTTONS):
         draw_button(button_box(i), label, state == "play" and bool(ready()))
 
 
 def draw_pens():
     f.text_size(16)
-    f.text("Pen colour", SIDE, 425, SOFT)
+    f.text("Pen colour", SIDE, 390, SOFT)
     for i, name in enumerate(PENS):
         x, y, w, h = pen_button(i)
         f.stroke(INK if name == pen else (200, 195, 185))
@@ -831,11 +858,14 @@ def draw_playing(seen):
                color=INK)
     f.text_style("normal")
     f.text_size(16)
+    if state == "look":
+        f.text("Let me look at your drawing...", SIDE, 180, INK)
+        return
     f.text(str(seconds_left()) + " seconds left", SIDE, 180, SOFT)
     draw_clock()
     current()["show"](seen)
     f.text_size(14)
-    f.text_box(current()["tip"], SIDE, 350, 250, 60, color=SOFT)
+    f.text_box(current()["tip"], SIDE, 342, 250, 40, color=SOFT)
     if current()["pens"]:
         draw_pens()
 
@@ -917,7 +947,7 @@ def draw_time():
     """The side after a miss: how the card could have looked, and what your drawing was missing. It stays until Space or Next card."""
     f.text_size(34)
     f.text_style("bold")
-    f.text("Time!", SIDE, 52, (190, 120, 20))
+    f.text("Time!" if ran_out else "Not quite!", SIDE, 52, (190, 120, 20))
     f.text_style("normal")
     f.text_size(15)
     f.text_box("The card was " + current()["words"](cards[number]) + ".", SIDE, 96, 250, 40, color=SOFT)
@@ -952,7 +982,7 @@ def draw_side(seen):
     f.no_stroke()
     f.text_align("left", "top")
     draw_header()
-    if state == "play":
+    if state in ("play", "look"):
         draw_playing(seen)
     elif state == "got":
         draw_got()
@@ -981,9 +1011,12 @@ def draw():
     f.stroke_width(2)
     f.rect(x, y, w, h, 10)
     seen = None
-    if state == "play":
-        seen = current()["look"]()
-        check(seen)
+    if state in ("play", "look"):
+        seen = current()["look"]()            # the model's answer shows as you draw, but it is judged only at the end
+    if state == "play" and seconds_left() == 0:
+        stop(True)
+    elif state == "look" and f.millis() - since > SETTLE:
+        judge(seen)
     elif state == "got" and f.millis() - since > PAUSE:
         next_card()
     if current()["labels"]:
