@@ -98,12 +98,12 @@ MODELS: dict[str, Model] = {m.name: m for m in (
           "onnx/model_quantized.onnx", 24446700,
           "c179f8f7f592449c4c1bca4cd124a7538021428c5ffb89afde9503935b197efb", "Apache-2.0",
           kept_as="dinov2_small_q8.onnx"),
-    # S-414: the repository and commit are set when the file is published (the maintainer's step); the size and SHA-256 are the file's.
-    Model("doodle", "funground-hq/quickdraw-doodle-onnx", "UNPUBLISHED",
+    # S-414: funground's own repository on the Hub (6 Dec 2026), with the scripts that trained both doodle files.
+    Model("doodle", "funground-hq/quickdraw-doodle-onnx", "06b07cf4313fb6dbc874e3121f94756e4b27af59",
           "doodle_15_things.onnx", 1501242,
           "fa5ab320c64f2c9a9aae05f7e6ba5f165cb668b1a2f1a114d6db71f45452eb8f", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
-    # Spike 39, twist 3: ml.doodle_shape's file, 9 simple shapes; unpublished like the doodle file.
-    Model("doodle_shape", "funground-hq/quickdraw-doodle-onnx", "UNPUBLISHED",
+    # Spike 39, twist 3: ml.doodle_shape's file, 9 simple shapes, in the same repository and commit.
+    Model("doodle_shape", "funground-hq/quickdraw-doodle-onnx", "06b07cf4313fb6dbc874e3121f94756e4b27af59",
           "doodle_9_shapes.onnx", 1488910,
           "804115a4dabffa620e08a59ffbdf8496de15e3adf26d955d59e0f4c402b6b6e7", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
 )}

@@ -512,7 +512,7 @@ def doodle(source, k=1) -> Guess | None:
 
 
 
-# Spike 39, twist 3: the second model file is not yet published on the Hub.
+# Spike 39, twist 3: the twin of doodle() with the 9-shape model file.
 def doodle_shape(source, k=1) -> Guess | None:
     """Say which of 9 simple shapes a drawing is.
 

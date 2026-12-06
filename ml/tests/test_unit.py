@@ -259,7 +259,7 @@ def test_a_picture_of_another_size_starts_again():
 
 # ---- the model table and the download
 def test_the_table_has_thirteen_pinned_files_from_the_hub():
-    # Fails until the doodle file is published on the Hub and its commit is in the table (S-414): it must not ship unpinned.
+    # Every file is pinned to a commit, the doodle files too (S-414): none may ship unpinned.
     assert len(_models.MODELS) == 13
     for model in _models.MODELS.values():
         assert re.fullmatch(r"https://huggingface\.co/(opencv|onnx-community|funground-hq)/[a-z0-9_.-]+/resolve/[0-9a-f]{40}/[\w./]+\.(onnx|json)", model.url), model.url
