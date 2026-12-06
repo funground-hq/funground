@@ -3319,6 +3319,133 @@ Your dance on paper: eight frames of it on one A4 page, saved as flipbook.pdf. P
 
 Source: [`examples/gallery/models/18_print_a_flipbook.py`](../../examples/gallery/models/18_print_a_flipbook.py)
 
+### Guess my doodle
+
+![Guess my doodle](images/models-19_guess_my_doodle.png)
+
+Draw with the mouse on the white pad, and a model names your drawing while you draw: its three best guesses, with how sure it is of each. It knows 15 things, listed at the side. It starts with a clock already drawn; press C, or the Clear button, to draw your own. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- The pad is a picture of its own (f.create_graphics). Each time the mouse is dragged, a short line is drawn on it from where the mouse was to where it is.
+- ml.doodle(pad, k=3) looks at the picture and gives a Guess: guess.name is the likeliest thing, guess.score how likely (0 to 1), and guess.next the next two.
+- The model learnt from 52,500 drawings that people made in Google's game Quick, Draw!. It has seen nobody's drawings but those, and it knows only its 15 things: draw anything else and it gives the nearest of them.
+- Before it looks, the drawing is fitted to a tiny picture, 28 pixels wide and 28 tall. So where you draw on the pad, and how big, does not matter.
+- SURE is how big the best score must be before the sketch says "It is a ...". Under it, it says "Maybe a ...".
+- In Play the guess comes a moment after you draw, and the first time it asks to download the model (2 MB). On a computer it downloads the model once into a models folder beside the sketch. The drawing never leaves your computer.
+
+**Make it yours**
+
+- Change SURE from 0.6 to 0.9. The sketch says "Maybe" more often. Is it wrong less often when it does not?
+- Draw a thing that is not on the list. What does it call it, and how sure is it?
+- Change PEN to 20. Does the model still know your drawing?
+- Turn it into a game: show one of THINGS at random, and give a point when the first guess is that thing.
+
+</details>
+
+Source: [`examples/gallery/models/19_guess_my_doodle.py`](../../examples/gallery/models/19_guess_my_doodle.py)
+
+### Doodle cards
+
+![Doodle cards](images/models-20_doodle_cards.png)
+
+A card game against a model, with three levels. The machine deals a card such as "Draw a ladder. 20 seconds." Draw it on the white pad with the mouse. The model says what it sees as you draw, but it judges your drawing only at the end: when the time runs out, or when you press Done (or Enter) because you have finished. A round is five cards. Win 3 of the 5 and the next level opens. The side shows what the model sees: your drawing made 28 x 28, and how sure it is of each thing. Level 1 names one thing. Level 2 adds how many, how big and what colour. Level 3 draws a thing from shapes, and your rules say what the shapes make. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- The game starts at level 1, the only one open. At the end of a round, 3 points or more open the next level, and Space plays it. Fewer points: Space plays the same level again. Keys 1, 2 and 3 start a round of any level that is open. LEVELS lists the three levels: each has its name, its seconds, and small functions that deal the cards, look at your drawing, decide if the card is won, and show what a missed card could have looked like. Gallery 21, Three small apples, and gallery 22, Shapes and rules, are these levels as games on their own.
+- Level 1, Fifteen things: the pad is a picture of its own (f.create_graphics). ml.doodle(pad, 15) looks at it and gives a Guess: guess.name is the thing it thinks you drew, from the 15 in THINGS, and guess.next holds the other 14, so the card's thing always has a score for the bars. guess.drawing is what the model looked at: your drawing made 28 x 28, shown with f.image(guess.drawing, x, y, w, h). With nothing drawn yet, or while the answer is still on its way, there is no Guess: it is None. You win the card when, at the end, the first guess is the card's thing.
+- Level 2, How many, how big, what colour: only the noun is the network. Plain Python puts your strokes together into drawings (group_strokes), counts them, and measures each one: size_of says small or big, color_of says which colour has the most ink. Each drawing is painted again in black on a picture of its own, and ml.doodle names it. Pen colour buttons appear on this level only.
+- Level 3, Shapes and rules: each stroke is one shape, so draw each shape in one go. ml.doodle_shape names each one: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses. Your rules, plain Python functions in RULES, say what the shapes make together: a triangle above a square is a house. A rule's docstring says it in words, and EXAMPLES_OF_RULES holds a picture of it.
+- state says what the game is doing: "play" (a card is on: you draw), "look" (the card has stopped: the time ran out or you pressed Done, and the model takes a last look, SETTLE long, so its answer is about your last stroke), "got" (you won it: "Got it!"), "time" (you missed it: "Time!", or "Not quite!" after Done, with a drawing from doodle_examples.py, or the rule, to show how it could look, until Space) or "over" (the round has ended). The clock, f.millis(), starts with your first stroke, so time spent reading the card, or waiting for the model to download, does not count. strokes is every stroke on the pad. A stroke, or Clear, puts the strokes so far on the list past, and Undo and Redo move the strokes between past and future. The pad is painted again from them, so even Clear can be undone.
+- The models learnt from drawings that people made in Google's game Quick, Draw!. In Play the answer comes a moment after you draw, and the first time it asks to download the model (2 MB; 1.5 MB for the shapes). The drawing never leaves your computer. A series on the website, Doodle cards: how a machine names your drawing, under How machines learn, explains how it works.
+
+**Make it yours**
+
+- Change the seconds of level 1 in LEVELS from 20 to 10. Is the game fair? Which things are hard to draw fast?
+- Change NEEDED from 3 to 5. Now a level opens only when you win every card.
+- Add a rule of your own for level 3: an ice cream is a circle above a triangle. Write the function and its docstring, give it a picture in EXAMPLES_OF_RULES, then put it in RULES.
+- Change GAP from 28 to 5. Do two apples drawn close together count as two now in level 2? What goes wrong with a big GAP?
+- Draw your own example for a thing in doodle_examples.py. Does the model still name it? Run a card of that thing, and miss it.
+
+</details>
+
+Source: [`examples/gallery/models/20_doodle_cards.py`](../../examples/gallery/models/20_doodle_cards.py)
+
+### Three small apples
+
+![Three small apples](images/models-21_three_small_apples.png)
+
+A card game with harder cards. The machine deals a card such as "Draw three small red apples. 30 seconds." Draw it on the white pad with the mouse, and pick the pen colour with the buttons. You win the card when everything on it is true: how many drawings, how big they are, what colour they are, and what they are. A round is five cards. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- Only one part is the neural network: the noun. ml.doodle(picture) looks at ONE drawing and says which of its 15 things it is. It knows nothing about numbers, sizes or colours. Everything else is plain Python, with no model.
+- The pen path is kept as a list of strokes. Each stroke is a dictionary: its colour, and a list of points. A stroke, or Clear, puts the strokes so far on the list past, and Undo and Redo move the strokes between past and future. The pad is painted again from them, so even Clear can be undone.
+- HOW MANY: group_strokes() puts strokes together when their boxes touch, after the boxes are made a little bigger (GAP). Each group is one drawing, so the number of groups is how many things you drew. Three apples with gaps between them are three groups. Two apples touching are one group.
+- HOW BIG and WHAT COLOUR: size_of() compares the group's longer side with the pad: under a quarter is "small", over a half is "big", and in between has no size word, so a card with no size word takes any size. color_of() adds up the length of ink of each colour in the group, and the colour with the most ink wins.
+- The model only learnt black drawings, so each group is painted again, in black, on a picture of its own (f.create_graphics), and ml.doodle looks at that picture. A few pictures are made once and used again. This happens when you lift the pen, and again after Clear, Undo or Redo.
+- In Play each answer comes a moment after you draw, and the first time it asks to download the model (2 MB). The drawing never leaves your computer.
+
+**Make it yours**
+
+- Change GAP from 28 to 5. Do two apples drawn close together count as two now? What goes wrong with a big GAP?
+- Change SECONDS from 30 to 15. Which cards are too hard?
+- Add a pen colour: a name and an RGB number in PENS, and a place for it in the buttons.
+- Add a new size word: "tiny" for a group under a tenth of the pad.
+- Add a card rule of your own, such as "all the drawings must be in a row".
+
+</details>
+
+Source: [`examples/gallery/models/21_three_small_apples.py`](../../examples/gallery/models/21_three_small_apples.py)
+
+### Shapes and rules
+
+![Shapes and rules](images/models-22_shapes_and_rules.png)
+
+Draw a thing made of simple shapes: a house is a triangle on top of a square. A network names each shape, and your rules, in plain Python, say what the shapes make together. As a card game, the machine deals a card such as "Draw a house. 30 seconds." and you win it when the house rule holds. In free drawing there is no card and no clock: draw anything, and read which rule fits. Press F, or the button, to change between them. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
+
+> **Since 0.2.** In Play now; on your computer with funground 0.2.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- Only one part is the network: naming each shape. ml.doodle_shape(picture) looks at ONE shape and says which of 9 simple shapes it is: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses or cars.
+- Everything else is plain Python: where the shapes are, and which rule holds. The rules are near the top: each is a small function that looks at the parts and says True or False. RULES lists them, in order, and the first one that holds names the whole thing.
+- A part is one stroke: draw each shape in one go, without lifting the pen. So a square drawn side after side is four parts, and no rule will fit it. A stroke, or Clear, puts the strokes so far on the list past, and Undo and Redo move the strokes between past and future. The pad and the parts are made again from them, so even Clear can be undone.
+- Each part is drawn again on a picture of its own (f.create_graphics), and ml.doodle_shape looks at that picture. Its word is written on the pad beside the part, so you can see what the network said before any rule runs. One more line of plain Python: a "square" much longer than it is tall is called a rectangle.
+- Naming the simple shapes first, and then writing rules for what they make together, is an old idea from sketch recognition: Tracy Hammond and Randall Davis's LADDER (2003) built an arrow out of three lines, and Kevin Ellis and others (2018) had a network find the shapes in a hand drawing before a program found how they fit. Here it is small enough for you to write the rules yourself.
+- In Play each answer comes a moment after you draw, and the first time it asks to download the shape model (1.5 MB). The drawing never leaves your computer.
+
+**Make it yours**
+
+- Add a rule of your own: an ice cream is a circle above a triangle. Write the function, then put it in RULES.
+- Add a flag: a rectangle beside a line.
+- Change the house rule so it needs the triangle BELOW the square. Does a house still win?
+- Draw a thing no rule fits, and read what the parts were called.
+- Draw a square side after side, in four strokes. What does each stroke get called?
+
+</details>
+
+Source: [`examples/gallery/models/22_shapes_and_rules.py`](../../examples/gallery/models/22_shapes_and_rules.py)
+
 ## Sound
 
 ### Sound: play a tune and watch it

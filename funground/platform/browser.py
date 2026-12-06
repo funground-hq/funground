@@ -124,6 +124,11 @@ class BrowserPlatform(HeadlessPlatform):
         """One result that is sound scores from the host's models (browser_models.py); the sketch reads the latest."""
         self.models.push_sound_scores(task, key, scores)
 
+    def push_models_scores(self, task: str, key: int, scores, drawing=None) -> None:
+        """One result that is scores (the "sound", "doodle" or "doodle_shape" task) from the host's models (browser_models.py), with
+        the doodle model's 28 x 28 drawing for the doodle tasks (spike 39)."""
+        self.models.push_scores(task, key, scores, drawing)
+
     def push_models_vector(self, task: str, key: int, vector) -> None:
         """One result that is a picture's vector from the host's models (browser_models.py); the sketch reads it once."""
         self.models.push_vector(task, key, vector)

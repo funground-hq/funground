@@ -26,7 +26,7 @@ so inference never blocks the sketch's step. The two halves meet here, in the wa
 * `latest(task, key)` gives the `WordsResult`, or None before the first.
 * `push_sound_scores(task, key, scores)` is what the page calls for the "sound" task: `scores` is the 521 scores of the sound
   model as float32 bytes (4 bytes for each score, little-endian; a Float32Array's `to_bytes()` in Pyodide gives them), and
-  `latest` then gives a `SoundResult`. Float32 bytes keep the numbers exactly as the model made them. The Python side chooses the
+  `latest` then gives a `ScoresResult` (`SoundResult` is its older name). Float32 bytes keep the numbers exactly as the model made them. The Python side chooses the
   names; the page sends none.
 
 What the page does with a phrase (funground_ml expects exactly this; the desktop does the same in `funground_ml/_whisper.py`):
@@ -43,6 +43,21 @@ this; the desktop does the same in `funground_ml/_yamnet.py`): resample to 16 kH
 each 0.96 s of sound; take the mean of the rows, column by column (a microphone's window of 0.96 s is one row; a whole Sound is
 several); push the 521 mean scores as float32 bytes with `push_sound_scores`. The quiet-window rule and the choosing of names
 are done in Python before and after, never on the page. A window of a microphone comes about twice a second.
+
+**A doodle's scores** (the "doodle" task, S-414): the picture goes out with `request` as a picture does (one in flight
+for each source; a newer one waits for funground_ml to send it), and the answer comes back with `push_scores(task, key, scores)`:
+the model's 15 scores as float32 bytes, or 15 zeros when nothing is drawn. `latest` then gives a `ScoresResult`.
+`push_scores` is the general name of `push_sound_scores`: the two are one method. What the page does with the picture
+(funground_ml expects exactly this; the desktop does the same in `funground_ml/_doodle.py`, whose text gives the steps): make the
+28 x 28 drawing (ink, the drawing's box, fitting, softening); none (no ink) gives 15 zeros; else run the doodle model (input
+`drawing`, 1 x 1 x 28 x 28 float32) and push its 15 scores (output 0, row 0) with `push_scores(task, key, scores, drawing)`:
+`drawing` is that 28 x 28 as 784 float32 numbers, row by row (None when nothing is drawn), which becomes `guess.drawing`
+(spike 39). The Python side chooses the answer.
+
+**A shape's scores** (the "doodle_shape" task, spike 39 twist 3) are the doodle's in every way, with the second model file
+(`doodle_9_shapes.onnx`, same input `drawing`, output `chances`): the picture goes out as a "doodle_shape" request, the page makes the
+28 x 28 drawing with a longer side of 27 model pixels (not 24), and pushes the model's 9 scores as float32 bytes with
+`push_scores`, or 9 zeros when nothing is drawn.
 
 **Vectors** (the "picture_mobilenet" and "picture_dinov2" tasks, S-235, ML8):
 
@@ -64,12 +79,13 @@ out as NCHW; run the task's model. MobileNetV4: output 0, row 0 (1280 numbers). 
 vector length 1 and push it as float32 bytes.
 
 `key` says which source a request came from (funground_ml uses `id()` of the camera, picture, microphone or sound). `task` is
-"pose", "hand", "person", "words", "sound", "picture_mobilenet" or "picture_dinov2". A result can be one frame behind, which is what `ml.pose(cam)` gives in a page
+"pose", "hand", "person", "words", "sound", "doodle", "doodle_shape", "picture_mobilenet" or "picture_dinov2". A result can be one frame behind, which is what `ml.pose(cam)` gives in a page
 (contract ML3), and a phrase's answer arrives a second or two after the speaker pauses.
 
 `on_models(command, fields)` is told what the sketch wants:
 
-    request   {"task", "key", "width", "height", "pixels"}   find the body or hand in these RGBA bytes
+    request   {"task", "key", "width", "height", "pixels"}   find the body or hand in these RGBA bytes, or ("doodle", "doodle_shape")
+                                                              the scores of the drawing in them
     request   {"task", "key", "rate", "samples"}             hear the words ("words") or name the sound ("sound") in these
                                                               samples (float32 bytes)
     request   {"task", "key", "width", "height", "pixels"}   make the vector of these RGBA bytes ("picture_mobilenet",
@@ -116,12 +132,28 @@ class WordsResult(NamedTuple):
     score: float                # 0 to 1: the mean probability of the pieces of words the model chose
 
 
-class SoundResult(NamedTuple):
-    """One answer of sound scores from the page (the "sound" task)."""
-    scores: tuple               # the model's 521 scores (floats, 0 to 1), the mean over the windows heard
+class ScoresResult(NamedTuple):
+    """One answer of scores from the page: the sound model's 521 (the "sound" task, the mean over the windows heard) or the
+    doodle model's 15 (the "doodle" task) or the shape model's 9 (the "doodle_shape" task); all 0 when nothing is drawn.
+    A doodle's result also has the 28 x 28 drawing the model read, row by row (spike 39), or None."""
+    scores: tuple               # floats, 0 to 1
+    drawing: tuple | None = None    # the doodle tasks: 784 floats, 0 paper to 1 ink; None when nothing is drawn or none was sent
 
 
-ModelResult = PointsResult | MaskResult | WordsResult | SoundResult
+SoundResult = ScoresResult      # its name before the doodle task (S-414)
+DRAWING_SIZE = 28               # a doodle's drawing is 28 x 28 (funground_ml/_doodle.py's SIZE)
+
+
+def _floats(values, what: str) -> tuple:
+    """Numbers from the page: float32 bytes (4 bytes each, little endian), or a sequence of numbers."""
+    if isinstance(values, (bytes, bytearray, memoryview)):
+        data = bytes(values)
+        if len(data) == 0 or len(data) % 4:
+            raise ValueError(f"{what} must be float32 bytes (4 for each number); got {len(data)} bytes")
+        return struct.unpack(f"<{len(data) // 4}f", data)
+    return tuple(float(v) for v in values)
+
+ModelResult = PointsResult | MaskResult | WordsResult | ScoresResult
 
 
 class HostModels:
@@ -245,21 +277,23 @@ class HostModels:
         self._latest[(task, key)] = WordsResult(str(text), float(score))
         self.generation += 1
 
-    def push_sound_scores(self, task: str, key: int, scores) -> None:
-        """A result that is sound scores from the page: `scores` is the model's scores as float32 bytes (4 bytes each, little
-        endian), or a sequence of numbers. A result for a source the run has forgotten is ignored."""
+    def push_scores(self, task: str, key: int, scores, drawing=None) -> None:
+        """A result that is scores from the page (the "sound", "doodle" and "doodle_shape" tasks): `scores` is the model's scores as float32
+        bytes (4 bytes each, little endian), or a sequence of numbers. `drawing`, for the doodle tasks, is the 28 x 28 the model read,
+        in the same form (784 numbers), or None when nothing is drawn (spike 39). A result for a source the run has forgotten is
+        ignored."""
         if (task, key) not in self._in_flight:
             return
         self._in_flight.discard((task, key))
-        if isinstance(scores, (bytes, bytearray, memoryview)):
-            data = bytes(scores)
-            if len(data) == 0 or len(data) % 4:
-                raise ValueError(f"sound scores must be float32 bytes (4 for each score); got {len(data)} bytes")
-            numbers = struct.unpack(f"<{len(data) // 4}f", data)
-        else:
-            numbers = tuple(float(v) for v in scores)
-        self._latest[(task, key)] = SoundResult(numbers)
+        numbers = _floats(scores, "scores")
+        if drawing is not None:
+            drawing = _floats(drawing, "drawing")
+            if len(drawing) != DRAWING_SIZE * DRAWING_SIZE:
+                raise ValueError(f"a doodle's drawing must be {DRAWING_SIZE} x {DRAWING_SIZE} numbers; got {len(drawing)}")
+        self._latest[(task, key)] = ScoresResult(numbers, drawing)
         self.generation += 1
+
+    push_sound_scores = push_scores     # the name the sound task's hosts call (S-250)
 
     def push_vector(self, task: str, job: int, vector) -> None:
         """A result that is a vector from the page: float32 bytes (4 bytes each, little-endian), or a sequence of numbers. It is

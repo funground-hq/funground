@@ -23,7 +23,7 @@ CODE = (ROOT / "ml" / "funground_ml")
 
 # ---- names and results
 def test_the_public_names_are_the_seven_calls_only():
-    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess"]
+    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "doodle_shape"]
     assert all(callable(getattr(funground_ml, name)) for name in funground_ml.__all__)
     assert funground_ml.Words is _results.Words and funground_ml.Body is _results.Body       # importable, like Body, not starred
 
@@ -258,13 +258,15 @@ def test_a_picture_of_another_size_starts_again():
 
 
 # ---- the model table and the download
-def test_the_table_has_eleven_pinned_files_from_the_hub():
-    assert len(_models.MODELS) == 11
+def test_the_table_has_thirteen_pinned_files_from_the_hub():
+    # Every file is pinned to a commit, the doodle files too (S-414): none may ship unpinned.
+    assert len(_models.MODELS) == 13
     for model in _models.MODELS.values():
         assert re.fullmatch(r"https://huggingface\.co/(opencv|onnx-community|funground-hq)/[a-z0-9_.-]+/resolve/[0-9a-f]{40}/[\w./]+\.(onnx|json)", model.url), model.url
         assert "/main/" not in model.url
         assert re.fullmatch(r"[0-9a-f]{64}", model.sha256) and model.size > 100_000
-        assert model.licence == ("MIT OR Apache-2.0" if model.repo.endswith("whisper-tiny.en") else "Apache-2.0")
+        assert model.licence == {"whisper-tiny.en": "MIT OR Apache-2.0", "quickdraw-doodle-onnx": "CC BY 4.0 (the drawings: Quick, Draw! by Google)"}.get(
+            model.repo.split("/")[1], "Apache-2.0")
         assert "/" not in model.local_name                                  # a copy is kept straight in models/
     assert set(name for names in _models.TASKS.values() for name in names) == set(_models.MODELS)
 
@@ -472,7 +474,7 @@ def test_the_core_stub_passes_the_names_on():
     assert ml.words is funground_ml.words
     assert ml.sound is funground_ml.sound
     assert ml.teach is funground_ml.teach and ml.guess is funground_ml.guess
-    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess"]
+    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "doodle_shape"]
     assert "ml" not in f._PUBLIC_NAMES                                 # the naming trap: no public function is called ml
 
 

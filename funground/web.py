@@ -96,7 +96,8 @@ class Session:
     "request" with `rate` and float32 `samples` (the "words" task, S-234), and its words come through
     `push_models_words(task, key, text, score)`. A window of sound for naming (the "sound" task, S-250) goes out the same
     way and its 521 scores come back through `push_models_sound(task, key, scores)` (float32 bytes). A picture for teaching goes out the same way (the "picture_mobilenet" and "picture_dinov2" tasks, S-235) and its
-    vector comes back through `push_models_vector(task, key, vector)`. `models_unavailable(task, reason)` tells
+    vector comes back through `push_models_vector(task, key, vector)`. A drawing for `ml.doodle()` goes out as a picture (the "doodle" task,
+    S-414) and its 15 scores come back through `push_models_scores(task, key, scores)`, the general name of `push_models_sound`. A drawing for `ml.doodle_shape()` is the same with the "doodle_shape" task and 9 scores. `models_unavailable(task, reason)` tells
     the Session that the page cannot run a model: it prints the reason once. Without `on_models` there is never a result.
 
     The bundled fonts are not in the browser's package (S-211, D-114): `fetch_font(file name)` is called the first
@@ -248,6 +249,14 @@ class Session:
         """One result from the host's models that is sound scores (the "sound" task): the model's 521 scores as float32 bytes
         (4 bytes each). `key` is the source's key from the "request" that sent the window."""
         self._platform.push_models_sound(task, key, scores)
+
+    def push_models_scores(self, task: str, key: int, scores, drawing=None) -> None:
+        """One result from the host's models that is scores: the sound model's 521 (the "sound" task, as `push_models_sound`),
+        the doodle model's 15 (the "doodle" task, S-414) or the shape model's 9 (the "doodle_shape" task; all 0 when nothing is drawn),
+        as float32 bytes (4 bytes each).
+        `key` is the source's key from the "request" that sent the window or the picture. `drawing` comes with the doodle
+        tasks only: the 28 x 28 numbers the model read (ink 1, paper 0), as float32 bytes, or None (contract ML9, ML10)."""
+        self._platform.push_models_scores(task, key, scores, drawing)
 
     def push_models_vector(self, task: str, key: int, vector) -> None:
         """One result from the host's models that is a picture's vector (the "picture_mobilenet" and "picture_dinov2" tasks):

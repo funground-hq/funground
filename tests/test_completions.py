@@ -168,7 +168,7 @@ def test_the_models_results_list_their_points_and_scores():
     assert body["scores"]["detail"] == "dict[str, float]"         # how sure the model is of each point (S-328, D-165)
     assert len(body) == 36 and len(classes["Hand"]["members"]) == 23
     assert {m["name"] for m in classes["Words"]["members"]} == {"text", "score", "is_new"}
-    assert {m["name"] for m in classes["Guess"]["members"]} == {"name", "score", "next"}
+    assert {m["name"] for m in classes["Guess"]["members"]} == {"name", "score", "next", "drawing"}   # drawing: spike 39
     assert {m["name"] for m in classes["Heard"]["members"]} == {"name", "score", "next", "is_new"}
 
 

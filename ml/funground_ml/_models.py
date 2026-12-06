@@ -21,6 +21,14 @@ The picture files (S-235) are two. MobileNetV4-small (Google; weights by timm; A
 file from timm's weights and cut off the classifier, so it gives a vector of 1,280 numbers; the derivation script is in its Hub
 repository, ``funground-hq/mobilenetv4-small-vector-onnx``. DINOv2-small is Meta AI's (Apache-2.0), converted to ONNX and quantized to
 8 bits by the ``onnx-community`` organisation; it gives a vector of 384 numbers. ``ml.teach`` and ``ml.guess`` use them (``_pictures.py``).
+
+The doodle file (S-414) is funground's own: a small network (Conv, MaxPool, Gemm; 374,911 numbers, 1.5 MB) trained on 52,500 drawings of
+15 things from Google's Quick, Draw! (the drawings CC BY 4.0, by Google). It gives 15 scores for a 28 x 28 drawing; the model file's
+metadata names the things, how the drawings were made, and how often its first guess was right on 7,500 drawings it had not seen (87 %).
+``ml.doodle`` uses it (``_doodle.py``).
+
+The shape file (spike 39) is the same kind of network for 9 simple shapes (1.5 MB): Quick, Draw! drawings of 8 shapes and
+"rectangle", made from its squares squeezed along one side. Its metadata says the same things. ``ml.doodle_shape`` uses it (``_doodle.py``).
 """
 from __future__ import annotations
 
@@ -90,6 +98,14 @@ MODELS: dict[str, Model] = {m.name: m for m in (
           "onnx/model_quantized.onnx", 24446700,
           "c179f8f7f592449c4c1bca4cd124a7538021428c5ffb89afde9503935b197efb", "Apache-2.0",
           kept_as="dinov2_small_q8.onnx"),
+    # S-414: funground's own repository on the Hub (6 Dec 2026), with the scripts that trained both doodle files.
+    Model("doodle", "funground-hq/quickdraw-doodle-onnx", "06b07cf4313fb6dbc874e3121f94756e4b27af59",
+          "doodle_15_things.onnx", 1501242,
+          "fa5ab320c64f2c9a9aae05f7e6ba5f165cb668b1a2f1a114d6db71f45452eb8f", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
+    # Spike 39, twist 3: ml.doodle_shape's file, 9 simple shapes, in the same repository and commit.
+    Model("doodle_shape", "funground-hq/quickdraw-doodle-onnx", "06b07cf4313fb6dbc874e3121f94756e4b27af59",
+          "doodle_9_shapes.onnx", 1488910,
+          "804115a4dabffa620e08a59ffbdf8496de15e3adf26d955d59e0f4c402b6b6e7", "CC BY 4.0 (the drawings: Quick, Draw! by Google)"),
 )}
 
 # What each task needs: a finder, then the landmark model (pose and hand); one model for the person's mask; the two halves of
@@ -102,6 +118,8 @@ TASKS: dict[str, tuple[str, ...]] = {
     "sound": ("sound_model",),
     "picture_mobilenet": ("picture_mobilenet",),
     "picture_dinov2": ("picture_dinov2",),
+    "doodle": ("doodle",),
+    "doodle_shape": ("doodle_shape",),
 }
 
 # The name each file of a task goes by in the paths ``_fetch.ensure`` gives back, in the order of TASKS.
@@ -113,7 +131,9 @@ ROLES: dict[str, tuple[str, ...]] = {
     "sound": ("model",),
     "picture_mobilenet": ("model",),
     "picture_dinov2": ("model",),
+    "doodle": ("model",),
+    "doodle_shape": ("model",),
 }
 
 # What the download line calls a task, when its key says too little ("Downloading the picture model, ...").
-SAYS: dict[str, str] = {"picture_mobilenet": "picture", "picture_dinov2": "picture"}
+SAYS: dict[str, str] = {"picture_mobilenet": "picture", "picture_dinov2": "picture", "doodle_shape": "shape"}

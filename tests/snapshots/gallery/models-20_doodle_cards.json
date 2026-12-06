@@ -1,0 +1,630 @@
+[
+ {
+  "color": [
+   245,
+   243,
+   236,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "height": 560,
+  "op": "Image",
+  "source": "graphics-1",
+  "version": 1,
+  "width": 560,
+  "x": 20.0,
+  "y": 20.0
+ },
+ {
+  "height": 560,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": null,
+   "stroke": [
+    190,
+    190,
+    190,
+    255
+   ],
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "width": 560,
+  "x": 20,
+  "y": 20
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 15,
+   "text_style": "bold"
+  },
+  "text": "Level 1: Fifteen things",
+  "x": 610,
+  "y": 8
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 15
+  },
+  "text": "Card 1 of 5     Score 0",
+  "x": 610,
+  "y": 52
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 22,
+   "text_style": "bold"
+  },
+  "text": "Draw a t-shirt. 20",
+  "x": 610,
+  "y": 80
+ },
+ {
+  "color": [
+   40,
+   50,
+   70,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 22,
+   "text_style": "bold"
+  },
+  "text": "seconds.",
+  "x": 610,
+  "y": 107.5
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": null,
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "20 seconds left",
+  "x": 610,
+  "y": 180
+ },
+ {
+  "height": 12,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 250,
+  "x": 610,
+  "y": 205
+ },
+ {
+  "height": 12,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 250.0,
+  "x": 610,
+  "y": 205
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "Draw it on the pad",
+  "x": 610,
+  "y": 235
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "The model looks at the whole pad",
+  "x": 610,
+  "y": 358
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "and names it.",
+  "x": 610,
+  "y": 375.5
+ },
+ {
+  "height": 42,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 250,
+  "x": 610,
+  "y": 466
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Done  (Enter)",
+  "x": 684.517822265625,
+  "y": 478.26953125
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 78,
+  "x": 610,
+  "y": 520
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Clear (C)",
+  "x": 615.912841796875,
+  "y": 533.26953125
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 78,
+  "x": 696,
+  "y": 520
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Undo (Z)",
+  "x": 702.03369140625,
+  "y": 533.26953125
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 78,
+  "x": 782,
+  "y": 520
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Redo (Y)",
+  "x": 789.3447265625,
+  "y": 533.26953125
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "Levels",
+  "x": 610,
+  "y": 574
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": [
+    40,
+    50,
+    70,
+    255
+   ],
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 700,
+  "y": 583
+ },
+ {
+  "color": [
+   255,
+   255,
+   255,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    30,
+    140,
+    90,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "1",
+  "x": 695.54638671875,
+  "y": 574.8515625
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 736,
+  "y": 583
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "2",
+  "x": 731.54638671875,
+  "y": 574.8515625
+ },
+ {
+  "diameter": 24,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "x": 772,
+  "y": 583
+ },
+ {
+  "color": [
+   110,
+   120,
+   135,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    225,
+    228,
+    235,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_align": "center",
+   "text_size": 14,
+   "text_valign": "center"
+  },
+  "text": "3",
+  "x": 767.54638671875,
+  "y": 574.8515625
+ }
+]

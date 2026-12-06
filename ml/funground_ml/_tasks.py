@@ -1,5 +1,5 @@
-"""The five tasks, from a source to a Body, a Hand, a Picture, some Words or a Heard: the work behind ``ml.pose()``, ``ml.hand()``,
-``ml.person()``, ``ml.words()`` and ``ml.sound()`` (D-125, D-126).
+"""The six tasks, from a source to a Body, a Hand, a Picture, some Words, a Heard or a doodle's guesses: the work behind
+``ml.pose()``, ``ml.hand()``, ``ml.person()``, ``ml.words()``, ``ml.sound()`` and ``ml.doodle()`` (D-125, D-126, D-207).
 
 There are two paths. On a computer the models run here, with onnxruntime. In a web page the host runs them (``host_services.models``,
 S-232) and this module only sends it pictures and reads the newest answer. The desktop modules (``_fetch``, ``_glue``,
@@ -14,7 +14,7 @@ from funground import host_services
 from funground.api import canvas_sketch
 from funground.picture import Picture
 
-from . import _hearing, _listen, _source
+from . import _doodle, _hearing, _listen, _source
 from ._results import Body, Hand, Heard, Words
 from ._speech import MAX_SOUND_SECONDS
 
@@ -188,6 +188,60 @@ def find_sound(source: object, base_dir: str | None) -> Heard | None:
             ear.close()
         ear = _sound_ears[source] = _hearing.SoundEar(context, source, make_sink())
     return ear.heard(_frame(), source)
+
+
+Ranked = list[tuple[str, float]]
+
+
+def find_doodle(source: object, base_dir: str | None) -> tuple[Ranked, Picture | None] | None:
+    """Every thing the doodle model knows, likeliest first, as (thing, score), for the drawing in *source*, and the 28 x 28
+    Picture the model read (``guess.drawing``; None only from a page that sent no drawing); or None when nothing is drawn, a
+    camera has no frame yet, or (in a web page) no answer has come. *base_dir* is the sketch's folder (where ``models/`` is
+    kept), or None.
+
+    The whole list and the picture are kept for the frame, so asking again in the same frame for more or fewer guesses costs
+    nothing and gives the same picture.
+    """
+    return _find_doodle(source, base_dir, "doodle", "ml.doodle()", _doodle.WORDS, _doodle.FIT)
+
+
+def find_doodle_shape(source: object, base_dir: str | None) -> tuple[Ranked, Picture | None] | None:
+    """Every shape the shape model knows, likeliest first, and the drawing it read; or None, as ``find_doodle`` (spike 39,
+    twist 3). The same work with the second model file, 9 scores and a fit of 27."""
+    return _find_doodle(source, base_dir, "doodle_shape", "ml.doodle_shape()", _doodle.SHAPE_WORDS, _doodle.SHAPE_FIT)
+
+
+def _find_doodle(source: object, base_dir: str | None, task: str, who: str, words: tuple[str, ...], fit: int):
+    """The work of ``find_doodle`` and ``find_doodle_shape``: *task* is also the model's name in ``_models.py``."""
+    def answer(frame: _source.Frame, scores, drawing):
+        ranked = _doodle.choose(scores, len(words), words)
+        if ranked is None:
+            return None
+        return ranked, None if drawing is None else _drawing_picture(frame, drawing)
+
+    if host_services.models is not None:
+        return _from_host(host_services.models, task, source, who,
+                          lambda frame, result: answer(frame, result.scores, result.drawing))
+    from . import _fetch, _runtime
+
+    def make(frame: _source.Frame, state: _source._State):
+        session = _runtime.session(_fetch.ensure(task, base_dir, who)["model"], task)
+        drawing = _doodle.ink_picture(*frame.rgba(), fit=fit)
+        if drawing is None:
+            return None
+        scores = session.run(None, {session.get_inputs()[0].name: drawing.reshape(1, 1, _doodle.SIZE, _doodle.SIZE)})[0][0]
+        return answer(frame, scores, drawing.ravel().tolist())
+
+    return _source.answer(source, task, who, make)
+
+
+def _drawing_picture(frame: _source.Frame, drawing) -> Picture:
+    """A new 28 x 28 Picture of the *drawing* the model read (784 numbers, 0 paper to 1 ink), dark on white, named in the
+    sketch the source belongs to, as a copy of its picture would be."""
+    owner = frame.picture._sketch
+    picture = Picture.from_pixels(_doodle.SIZE, _doodle.SIZE, _doodle.drawing_pixels(drawing), owner._next_graphics_name())
+    picture._sketch._name_root = owner._name_root
+    return picture
 
 
 def _to_logical(frame: _source.Frame, points):

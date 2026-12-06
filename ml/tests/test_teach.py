@@ -141,7 +141,7 @@ def teach_three(count: int = 5) -> None:
 
 # ---- the names
 def test_teach_and_guess_are_public_and_guess_is_a_result_class():
-    assert funground_ml.__all__[-2:] == ["teach", "guess"]
+    assert funground_ml.__all__[-4:-2] == ["teach", "guess"]
     assert funground_ml.Guess is _results.Guess
 
 
