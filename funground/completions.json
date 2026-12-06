@@ -1937,6 +1937,17 @@
    "rank": 3
   },
   {
+   "name": "no_smooth",
+   "kind": "function",
+   "signature": "no_smooth()",
+   "detail": "() -> None",
+   "summary": "Draw hard, pixel-sharp edges from now on.",
+   "url": "reference/api/sketch_and_loop.md#fn-no_smooth",
+   "star": true,
+   "section": "Sketch and loop",
+   "rank": 3
+  },
+  {
    "name": "random_gaussian",
    "kind": "function",
    "signature": "random_gaussian(mean=0.0, sd=1.0)",
@@ -1956,6 +1967,17 @@
    "url": "reference/api/pictures_and_layers.md#fn-show_layer",
    "star": true,
    "section": "Pictures and layers",
+   "rank": 3
+  },
+  {
+   "name": "smooth",
+   "kind": "function",
+   "signature": "smooth()",
+   "detail": "() -> None",
+   "summary": "Draw smooth (anti-aliased) edges again.",
+   "url": "reference/api/sketch_and_loop.md#fn-smooth",
+   "star": true,
+   "section": "Sketch and loop",
    "rank": 3
   },
   {
@@ -2093,17 +2115,6 @@
    "rank": 2
   },
   {
-   "name": "no_smooth",
-   "kind": "function",
-   "signature": "no_smooth()",
-   "detail": "() -> None",
-   "summary": "Draw hard, pixel-sharp edges from now on.",
-   "url": "reference/api/sketch_and_loop.md#fn-no_smooth",
-   "star": true,
-   "section": "Sketch and loop",
-   "rank": 2
-  },
-  {
    "name": "page_size",
    "kind": "function",
    "signature": "page_size(name, landscape=False)",
@@ -2152,17 +2163,6 @@
      "kind": "colour"
     }
    }
-  },
-  {
-   "name": "smooth",
-   "kind": "function",
-   "signature": "smooth()",
-   "detail": "() -> None",
-   "summary": "Draw smooth (anti-aliased) edges again.",
-   "url": "reference/api/sketch_and_loop.md#fn-smooth",
-   "star": true,
-   "section": "Sketch and loop",
-   "rank": 2
   },
   {
    "name": "text_ascent",
@@ -12467,7 +12467,7 @@
      "summary": "how sure the model is that there is a body, from 0 to 1.",
      "url": "reference/api/class_Body.md#cls-Body",
      "section": "Body",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "scores",
@@ -12867,7 +12867,7 @@
      "summary": "how sure the model is, from 0 to 1.",
      "url": "reference/api/class_Hand.md#cls-Hand",
      "section": "Hand",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "wrist",
@@ -13125,7 +13125,7 @@
      "summary": "how sure the model is, from 0 to 1.",
      "url": "reference/api/class_Words.md#cls-Words",
      "section": "Words",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "is_new",
@@ -13162,7 +13162,7 @@
      "summary": "how sure it is, from 0 to 1.",
      "url": "reference/api/class_Guess.md#cls-Guess",
      "section": "Guess",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "next",
@@ -13172,7 +13172,7 @@
      "summary": "the next guesses when you ask for more than one, the nearest first.",
      "url": "reference/api/class_Guess.md#cls-Guess",
      "section": "Guess",
-     "rank": 3,
+     "rank": 4,
      "element": "Guess"
     },
     {
@@ -13183,7 +13183,7 @@
      "summary": "for ml.doodle() and ml.doodle_shape(), the 28 x 28 picture the model looked at; otherwise None.",
      "url": "reference/api/class_Guess.md#cls-Guess",
      "section": "Guess",
-     "rank": 1,
+     "rank": 2,
      "returns": "Picture"
     }
    ]
@@ -13211,7 +13211,7 @@
      "summary": "how sure the model is of that name, from 0 to 1.",
      "url": "reference/api/class_Heard.md#cls-Heard",
      "section": "Heard",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "next",
@@ -13221,7 +13221,7 @@
      "summary": "up to four more guesses, the likeliest first.",
      "url": "reference/api/class_Heard.md#cls-Heard",
      "section": "Heard",
-     "rank": 3,
+     "rank": 4,
      "element": "Heard"
     },
     {

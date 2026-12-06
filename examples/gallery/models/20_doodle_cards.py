@@ -3,9 +3,10 @@
 A card game against a model, with three levels. The machine deals a card such as "Draw a ladder. 20 seconds." Draw it on the
 white pad with the mouse. The model says what it sees as you draw, but it judges your drawing only at the end: when the time
 runs out, or when you press Done (or Enter) because you have finished. A round is five cards. Win 3 of the 5 and the next
-level opens. Level 1 names one thing. Level 2 adds how many, how big and what colour. Level 3 draws a thing from shapes, and
-your rules say what the shapes make. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke,
-and Y, or Redo, brings it back. It needs the models library, which is a separate install: funground-ml.
+level opens. The side shows what the model sees: your drawing made 28 x 28, and how sure it is of each thing. Level 1 names
+one thing. Level 2 adds how many, how big and what colour. Level 3 draws a thing from shapes, and your rules say what the
+shapes make. Press C, or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings
+it back. It needs the models library, which is a separate install: funground-ml.
 
 How it works:
 - The game starts at level 1, the only one open. At the end of a round, 3 points or more open the next level, and Space plays
@@ -13,9 +14,11 @@ How it works:
   the three levels: each has its name, its seconds, and small functions that deal the cards, look at your drawing, decide
   if the card is won, and show what a missed card could have looked like. Gallery 21, Three small apples, and gallery 22,
   Shapes and rules, are these levels as games on their own.
-- Level 1, Fifteen things: the pad is a picture of its own (f.create_graphics). ml.doodle(pad) looks at it and gives a Guess:
-  guess.name is the thing it thinks you drew, from the 15 in THINGS. With nothing drawn yet, or while the answer is still on
-  its way, there is no Guess: it is None. You win the card when, at the end, the first guess is the card's thing.
+- Level 1, Fifteen things: the pad is a picture of its own (f.create_graphics). ml.doodle(pad, 15) looks at it and gives a
+  Guess: guess.name is the thing it thinks you drew, from the 15 in THINGS, and guess.next holds the other 14, so the card's
+  thing always has a score for the bars. guess.drawing is what the model looked at: your drawing made 28 x 28, shown with
+  f.image(guess.drawing, x, y, w, h). With nothing drawn yet, or while the answer is still on its way, there is no Guess: it
+  is None. You win the card when, at the end, the first guess is the card's thing.
 - Level 2, How many, how big, what colour: only the noun is the network. Plain Python puts your strokes together into
   drawings (group_strokes), counts them, and measures each one: size_of says small or big, color_of says which colour has
   the most ink. Each drawing is painted again in black on a picture of its own, and ml.doodle names it. Pen colour buttons
@@ -66,7 +69,12 @@ GAP = 28                            # level 2: strokes this close, in pixels, be
 MOST_DRAWINGS = 3                   # level 2: the most drawings a card asks for
 LONG = 1.5                          # level 3: a "square" this many times longer than it is tall is a rectangle
 MOST_PARTS = 5                      # level 3: the most parts the network is asked about
-BOX = 200                           # the side of the box that shows how a missed card could look
+BOX = 120                           # the side of the box that shows how a missed card could look
+SEE_ALL = 15                        # level 1: ask the model for all 15 things, so the card's thing always has a score
+SEE_LIVE = 84                       # the model's view while you draw: 28 x 28 made 3 times bigger, in pixels
+SEE_END = 110                       # the model's view on "Got it!"
+SEE_SMALL = 56                      # the biggest of the small views, one for each drawing or part (levels 2 and 3)
+BAR = (120, 150, 210)               # the colour of a score bar
 NEXT = (SIDE, 520, 250, 44)         # the Next card button, where "Time!" is shown
 DONE = (SIDE, 466, 250, 42)         # the Done button: you have finished your drawing
 GOOD = (30, 140, 90)                # the colours of a tick and a cross
@@ -92,7 +100,7 @@ score = 0                           # the points so far
 state = "play"                      # "play", "look", "got", "time" or "over"
 since = None                        # when this card's clock began (None until the first stroke), or the last look or "Got it!" began, in thousandths of a second
 ran_out = False                     # did the card stop because the time ran out (not because you pressed Done)?
-seen_at_end = None                  # what the network and the rules saw at the end of the card
+seen_at_end = None                  # what the network and the rules saw at the end of the card, won or missed
 
 
 # ---- Level 1, Fifteen things: the network looks at the whole pad
@@ -114,27 +122,55 @@ def level1_find():
 
 def level1_look():
     """Ask the network about the whole pad. The Guess is None until something is drawn and the answer arrives."""
-    return ml.doodle(pad) if has_ink() else None
+    return ml.doodle(pad, SEE_ALL) if has_ink() else None
 
 
 def level1_won(card, guess):
     return guess is not None and guess.name == card
 
 
+def score_rows(guess, word):
+    """The bars to show: the model's best 3 things, and the card's word too if it is not one of them. Each row is
+    (name, score, is_the_card)."""
+    everything = [guess] + list(guess.next)
+    rows = [(one.name, one.score, one.name == word) for one in everything[:3]]
+    if not any(row[2] for row in rows):
+        rows += [(one.name, one.score, True) for one in everything[3:] if one.name == word]
+    return rows
+
+
 def level1_show(guess):
+    """As you draw: what the model thinks, the 28 x 28 picture it looked at, and its scores."""
     if not has_ink():
         f.text("Draw it on the pad", SIDE, 235, SOFT)
     elif guess is None:
         f.text("Let me look...", SIDE, 235, SOFT)
     else:
-        f.text("I see " + a(guess.name) + "?", SIDE, 235, INK)
+        f.text("I see " + a(guess.name) + "?", SIDE, 224, INK)
+        f.text_size(13)
+        f.text("The model sees:", SIDE, 247, SOFT)
+        draw_guess(guess, cards[number], SIDE, 266, SEE_LIVE)
+
+
+def level1_saw(card, seen):
+    """On "Got it!": the model's last look, and its scores."""
+    f.text("The model saw:", SIDE, 232, SOFT)
+    draw_guess(seen, card, SIDE, 256, SEE_END)
 
 
 def level1_missed(card, seen):
-    """After a miss: a drawing of the card's thing, from doodle_examples.py."""
-    f.text("It could look like this:", SIDE, 140, SOFT)
-    left = example_box(168)
-    draw_strokes(EXAMPLES[card], left + 10, 178, BOX - 20, INK)
+    """After a miss: a drawing of the card's thing, from doodle_examples.py, beside what the model saw, and its scores."""
+    f.text_size(13)
+    f.text_box("It could look like this:", SIDE, 138, BOX, 36, color=SOFT)
+    f.text_box("The model saw:", SIDE + BOX + 10, 138, BOX, 36, color=SOFT)
+    example_box(SIDE, 176)
+    draw_strokes(EXAMPLES[card], SIDE + 10, 186, BOX - 20, INK)
+    if seen is None:
+        draw_view(None, SIDE + BOX + 10, 176, BOX)
+        f.text("It saw nothing.", SIDE, 310, SOFT)
+    else:
+        draw_view(seen.drawing, SIDE + BOX + 10, 176, BOX)
+        draw_bars(score_rows(seen, card), SIDE, 310, 250, 24)
 
 
 # ---- Level 2, How many, how big, what colour: plain Python, and the network names each drawing
@@ -287,15 +323,27 @@ def level2_marks(card, guesses):
 def level2_missed(card, guesses):
     """After a miss: the card's drawings as the card asks (how many, how big, what colour), then a tick or a cross for each word."""
     f.text("It could look like this:", SIDE, 140, SOFT)
-    left = example_box(168)
+    left = example_box(SIDE + (250 - BOX) / 2, 162)
     count = card["count"]
-    size = min({"small": 54, "": 100, "big": 170}[card["size"]], (BOX - 12 * (count - 1)) / count)
-    start = left + (BOX - size * count - 12 * (count - 1)) / 2
+    size = min({"small": 0.3, "": 0.55, "big": 0.85}[card["size"]] * BOX, (BOX - 8 * (count - 1)) / count)
+    start = left + (BOX - size * count - 8 * (count - 1)) / 2
     for i in range(count):
-        draw_strokes(EXAMPLES[card["noun"]], start + i * (size + 12), 168 + (BOX - size) / 2, size,
+        draw_strokes(EXAMPLES[card["noun"]], start + i * (size + 8), 162 + (BOX - size) / 2, size,
                      PENS[card["color"]] if card["color"] else INK)
-    f.text("Your drawing had:", SIDE, 382, SOFT)
-    draw_marks(level2_marks(card, guesses), SIDE, 406)
+    f.text("Your drawing had:", SIDE, 292, SOFT)
+    draw_marks(level2_marks(card, guesses), SIDE, 316)
+    level2_saw(card, guesses, 404)
+
+
+def level2_saw(card, guesses, y=232):
+    """The model's last look at each drawing, and the name it gave it."""
+    f.text_size(16)
+    f.text("The model saw:", SIDE, y, SOFT)
+    if len(groups) > MOST_DRAWINGS:
+        f.text_size(14)
+        f.text("Too many drawings to look at.", SIDE, y + 24, SOFT)
+        return
+    draw_views([(guess.drawing if guess else None, guess.name if guess else "...") for guess in guesses], y + 24)
 
 
 # ---- Level 3, Shapes and rules: the network names each shape, and your rules name the whole
@@ -442,6 +490,7 @@ def name_parts():
     for part, picture in zip(parts[:MOST_PARTS], pictures):
         guess = ml.doodle_shape(picture)
         part["name"] = None if guess is None else guess.name
+        part["drawing"] = None if guess is None else guess.drawing      # what the network looked at
         left, top, right, bottom = part["box"]
         long_side, short_side = max(right - left, bottom - top), max(1, min(right - left, bottom - top))
         if part["name"] == "square" and long_side / short_side >= LONG:
@@ -493,10 +542,18 @@ def level3_missed(card, whole):
         saw = list_of(p.get("name") or "shape" for p in parts) if parts else "nothing"
     f.text_box("I saw: " + saw, SIDE, 226, 250, 40, color=SOFT)
     if card in EXAMPLES_OF_RULES:
-        left = example_box(272)
+        left = example_box(SIDE + (250 - BOX) / 2, 272)
         for name, shape_left, top, right, bottom in EXAMPLES_OF_RULES[card]:
             draw_shape(name, left + 10 + shape_left * (BOX - 20) / 100, 282 + top * (BOX - 20) / 100,
                        left + 10 + right * (BOX - 20) / 100, 282 + bottom * (BOX - 20) / 100)
+    level3_saw(card, whole, 402)
+
+
+def level3_saw(card, whole, y=232):
+    """The model's last look at each part, and the name it gave it. The parts keep their pictures from the last look."""
+    f.text_size(16)
+    f.text("The model saw:", SIDE, y, SOFT)
+    draw_views([(part.get("drawing"), part.get("name") or "...") for part in parts[:MOST_PARTS]], y + 24)
 
 
 # ---- The levels: each one's name and seconds, and the jobs the game gives it
@@ -506,21 +563,22 @@ def level3_missed(card, whole):
 #   look()          asks the network, and the rules, about the pad: "what I see"
 #   won(card, seen) says if what I see at the end wins the card
 #   show(seen)      writes what I see on the side, as you draw
-#   missed(card, seen)  after a miss: shows how the card could look, and what was missing in what I saw
+#   saw(card, seen) on "Got it!": shows what the model looked at
+#   missed(card, seen)  after a miss: shows how the card could look, what the model looked at, and what was missing
 
 LEVELS = [
     {"name": "Fifteen things", "seconds": 20, "pens": False, "labels": False,
      "tip": "The model looks at the whole pad and names it.",
      "deal": pick_things, "words": lambda card: a(card), "find": level1_find, "look": level1_look,
-     "won": level1_won, "show": level1_show, "missed": level1_missed},
+     "won": level1_won, "show": level1_show, "saw": level1_saw, "missed": level1_missed, "tip_y": 358},
     {"name": "How many, how big, what colour", "seconds": 30, "pens": True, "labels": False,
      "tip": "The model names each drawing. Plain Python counts and measures.",
      "deal": level2_deal, "words": phrase, "find": level2_find, "look": level2_look,
-     "won": level2_won, "show": level2_show, "missed": level2_missed},
+     "won": level2_won, "show": level2_show, "saw": level2_saw, "missed": level2_missed, "tip_y": 342},
     {"name": "Shapes and rules", "seconds": 30, "pens": False, "labels": True,
      "tip": "Draw each shape in one go.",
      "deal": level3_deal, "words": lambda card: a(card), "find": level3_find, "look": level3_look,
-     "won": level3_won, "show": level3_show, "missed": level3_missed},
+     "won": level3_won, "show": level3_show, "saw": level3_saw, "missed": level3_missed, "tip_y": 342},
 ]
 
 
@@ -673,13 +731,13 @@ def stop(time_is_up):
 
 
 def judge(seen):
-    """After the last look: win the card when what I see wins it, or miss it, keeping what I saw."""
+    """After the last look: keep what I saw, then win the card when it wins it, or miss it."""
     global score, seen_at_end
+    seen_at_end = seen
     if current()["won"](cards[number], seen):
         score += 1
         end_card("got")
     else:
-        seen_at_end = seen
         end_card("time")
 
 
@@ -865,7 +923,7 @@ def draw_playing(seen):
     draw_clock()
     current()["show"](seen)
     f.text_size(14)
-    f.text_box(current()["tip"], SIDE, 342, 250, 40, color=SOFT)
+    f.text_box(current()["tip"], SIDE, current()["tip_y"], 250, 40, color=SOFT)
     if current()["pens"]:
         draw_pens()
 
@@ -876,12 +934,12 @@ def draw_got():
     f.text("Got it!", SIDE, 100, GOOD)
     f.text_style("normal")
     f.text_size(16)
-    f.text_box("The card was " + current()["words"](cards[number]) + ".", SIDE, 170, 250, 60, color=SOFT)
+    f.text_box("The card was " + current()["words"](cards[number]) + ".", SIDE, 164, 250, 60, color=SOFT)
+    current()["saw"](cards[number], seen_at_end)
 
 
-def example_box(y):
-    """Draw the white box that shows an example, BOX pixels each way and in the middle of the side. Gives its left side."""
-    left = SIDE + (250 - BOX) / 2
+def example_box(left, y):
+    """Draw the white box that shows an example, BOX pixels each way, with its top left corner at left, y. Gives its left side."""
     f.stroke(190)
     f.stroke_width(2)
     f.fill(255)
@@ -914,6 +972,64 @@ def draw_shape(name, left, top, right, bottom):
     else:
         f.rect(left, top, right - left, bottom - top)
     f.no_stroke()
+
+
+def draw_view(drawing_of, x, y, size):
+    """The 28 x 28 picture the model looked at (guess.drawing), size pixels wide, with a thin frame. Each of its pixels is a
+    square: no_smooth() stops the big picture from going soft. None draws an empty frame."""
+    if drawing_of is not None:
+        f.no_smooth()
+        f.image(drawing_of, x, y, size, size)
+        f.smooth()
+    f.no_fill()
+    f.stroke(190)
+    f.stroke_width(1)
+    f.rect(x, y, size, size)
+    f.no_stroke()
+
+
+def draw_bars(rows, x, y, width, step):
+    """One score bar for each row of score_rows: the name, how sure the model is as a percent, and a bar as long as
+    that. The card's word is bold and green, with a small arrow."""
+    f.text_size(13)
+    for i, (name, sure, is_the_card) in enumerate(rows):
+        top = y + i * step
+        f.text_style("bold" if is_the_card else "normal")
+        f.text(name, x + 11, top, GOOD if is_the_card else INK)
+        f.text_align("right", "top")
+        f.text(str(round(sure * 100)) + "%", x + width, top, GOOD if is_the_card else SOFT)
+        f.text_align("left", "top")
+        f.text_style("normal")
+        f.fill(225, 228, 235)
+        f.rect(x + 11, top + 16, width - 11, 4, 2)
+        f.fill(GOOD if is_the_card else BAR)
+        f.rect(x + 11, top + 16, max(2, (width - 11) * sure), 4, 2)
+        if is_the_card:
+            f.triangle(x, top + 2, x, top + 12, x + 7, top + 7)
+    f.no_fill()
+
+
+def draw_guess(guess, word, x, y, size):
+    """The model's view, size pixels wide, with its scores to the right of it."""
+    draw_view(guess.drawing, x, y, size)
+    draw_bars(score_rows(guess, word), x + size + 14, y, 250 - size - 14, size / 4)
+
+
+def draw_views(pairs, y):
+    """A row of small views, one for each (picture, name), with the name under it, in the middle of the side."""
+    if not pairs:
+        f.text_size(14)
+        f.text("Nothing was drawn.", SIDE, y, SOFT)
+        return
+    size = min(SEE_SMALL, (250 - 8 * (len(pairs) - 1)) / len(pairs))
+    x = SIDE + (250 - size * len(pairs) - 8 * (len(pairs) - 1)) / 2
+    for drawing_of, name in pairs:
+        draw_view(drawing_of, x, y, size)
+        f.text_size(12)
+        f.text_align("center", "top")
+        f.text(name, x + size / 2, y + size + 3, INK)
+        f.text_align("left", "top")
+        x += size + 8
 
 
 def draw_mark(ok, x, y):

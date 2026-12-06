@@ -226,7 +226,7 @@
   },
   "text": "The model looks at the whole pad",
   "x": 610,
-  "y": 342
+  "y": 358
  },
  {
   "color": [
@@ -249,7 +249,7 @@
   },
   "text": "and names it.",
   "x": 610,
-  "y": 359.5
+  "y": 375.5
  },
  {
   "height": 42,
