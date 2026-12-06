@@ -214,25 +214,25 @@ def find_doodle(source: object, base_dir: str | None) -> list[tuple[str, float]]
     return _source.answer(source, "doodle", who, make)
 
 
-def find_shape(source: object, base_dir: str | None) -> list[tuple[str, float]] | None:
+def find_doodle_shape(source: object, base_dir: str | None) -> list[tuple[str, float]] | None:
     """Every shape the shape model knows, likeliest first, as (shape, score), for the drawing in *source*; or None, as
-    ``find_doodle`` (PROVISIONAL, spike 39, twist 3). The same work with the second model file, 9 scores and a fit of 27."""
-    who = "ml.shape()"
+    ``find_doodle`` (spike 39, twist 3). The same work with the second model file, 9 scores and a fit of 27."""
+    who = "ml.doodle_shape()"
     words = _doodle.SHAPE_WORDS
     if host_services.models is not None:
-        return _from_host(host_services.models, "shape", source, who,
+        return _from_host(host_services.models, "doodle_shape", source, who,
                           lambda frame, result: _doodle.choose(result.scores, len(words), words))
     from . import _fetch, _runtime
 
     def make(frame: _source.Frame, state: _source._State):
-        session = _runtime.session(_fetch.ensure("shape", base_dir, who)["model"], "shape")
+        session = _runtime.session(_fetch.ensure("doodle_shape", base_dir, who)["model"], "doodle_shape")
         drawing = _doodle.ink_picture(*frame.rgba(), fit=_doodle.SHAPE_FIT)
         if drawing is None:
             return None
         scores = session.run(None, {session.get_inputs()[0].name: drawing.reshape(1, 1, _doodle.SIZE, _doodle.SIZE)})[0][0]
         return _doodle.choose(scores, len(words), words)
 
-    return _source.answer(source, "shape", who, make)
+    return _source.answer(source, "doodle_shape", who, make)
 
 
 def _to_logical(frame: _source.Frame, points):

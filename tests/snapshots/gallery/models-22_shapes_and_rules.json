@@ -205,32 +205,9 @@
    "stroke_width": 2,
    "text_size": 14
   },
-  "text": "Draw each shape in one go, or go",
+  "text": "Draw each shape in one go.",
   "x": 610,
   "y": 440
- },
- {
-  "color": [
-   110,
-   120,
-   135,
-   255
-  ],
-  "op": "Text",
-  "style": {
-   "fill": [
-    30,
-    140,
-    90,
-    255
-   ],
-   "stroke": null,
-   "stroke_width": 2,
-   "text_size": 14
-  },
-  "text": "round it side after side.",
-  "x": 610,
-  "y": 457.5
  },
  {
   "height": 44,

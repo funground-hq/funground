@@ -10540,7 +10540,7 @@
      "summary": "The distance from this point to another.",
      "url": "reference/api/class_Vector.md#cls-Vector-dist",
      "section": "Vector",
-     "rank": 11
+     "rank": 10
     },
     {
      "name": "div",
@@ -14003,6 +14003,25 @@
     ]
    },
    {
+    "name": "doodle_shape",
+    "kind": "function",
+    "signature": "doodle_shape(source, k=1)",
+    "detail": "(source, k=1) -> Guess | None",
+    "summary": "Say which of 9 simple shapes a drawing is.",
+    "url": "reference/api/the_models_library.md#fn-ml-doodle_shape",
+    "section": "ml",
+    "rank": 1,
+    "returns": "Guess",
+    "plain": "Say which of 9 simple shapes a drawing is.",
+    "also": [
+     "shape",
+     "circle",
+     "square",
+     "triangle",
+     "classify drawing"
+    ]
+   },
+   {
     "name": "person",
     "kind": "function",
     "signature": "person(source)",
@@ -14019,25 +14038,6 @@
      "remove background",
      "body shape",
      "outline"
-    ]
-   },
-   {
-    "name": "shape",
-    "kind": "function",
-    "signature": "shape(source, k=1)",
-    "detail": "(source, k=1) -> Guess | None",
-    "summary": "Say which of 9 simple shapes a drawing is.",
-    "url": "reference/api/the_models_library.md#fn-ml-shape",
-    "section": "ml",
-    "rank": 1,
-    "returns": "Guess",
-    "plain": "Say which of 9 simple shapes a drawing is.",
-    "also": [
-     "shape",
-     "circle",
-     "square",
-     "triangle",
-     "classify drawing"
     ]
    },
    {

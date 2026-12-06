@@ -23,7 +23,7 @@ CODE = (ROOT / "ml" / "funground_ml")
 
 # ---- names and results
 def test_the_public_names_are_the_seven_calls_only():
-    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"]
+    assert funground_ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "doodle_shape"]
     assert all(callable(getattr(funground_ml, name)) for name in funground_ml.__all__)
     assert funground_ml.Words is _results.Words and funground_ml.Body is _results.Body       # importable, like Body, not starred
 
@@ -474,7 +474,7 @@ def test_the_core_stub_passes_the_names_on():
     assert ml.words is funground_ml.words
     assert ml.sound is funground_ml.sound
     assert ml.teach is funground_ml.teach and ml.guess is funground_ml.guess
-    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"]
+    assert ml.__all__ == ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "doodle_shape"]
     assert "ml" not in f._PUBLIC_NAMES                                 # the naming trap: no public function is called ml
 
 

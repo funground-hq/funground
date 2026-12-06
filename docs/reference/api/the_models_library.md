@@ -477,11 +477,11 @@ f.run()
 
 See also: [`guess`](#fn-ml-guess), [`teach`](#fn-ml-teach).
 
-<a id="fn-ml-shape"></a>
-## `ml.shape`
+<a id="fn-ml-doodle_shape"></a>
+## `ml.doodle_shape`
 
 ```py
-ml.shape(source, k=1) -> 'Guess | None'
+ml.doodle_shape(source, k=1) -> 'Guess | None'
 ```
 
 Say which of 9 simple shapes a drawing is.
@@ -534,7 +534,7 @@ def mouse_dragged():
 
 def draw():
     f.image(pad, 0, 0)
-    guess = ml.shape(pad)
+    guess = ml.doodle_shape(pad)
     f.fill("black")
     f.text(guess.name if guess else "Draw a shape", 20, 280)
 

@@ -31,7 +31,7 @@ thing a new picture is most like. You teach it your own things, such as "thumbs 
 each, and nothing leaves your computer.
 
 ``ml.doodle(picture)`` names a drawing as one of 15 things, such as "apple", "clock" or "spider". Its model learnt from
-drawings people made in Google's game Quick, Draw!. ``ml.shape(picture)`` does the same for 9 simple shapes, such as
+drawings people made in Google's game Quick, Draw!. ``ml.doodle_shape(picture)`` does the same for 9 simple shapes, such as
 "circle", "square" or "star".
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ from funground.api import _sketch_folder
 from . import _doodle, _tasks, _teach
 from ._results import Body, Guess, Hand, Heard, Words
 
-__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "shape"]
+__all__ = ["pose", "hand", "person", "words", "sound", "teach", "guess", "doodle", "doodle_shape"]
 
 
 def pose(source) -> Body | None:
@@ -512,8 +512,8 @@ def doodle(source, k=1) -> Guess | None:
 
 
 
-# PROVISIONAL (spike 39, twist 3): the name ml.shape and this second model wait for the maintainer's decision.
-def shape(source, k=1) -> Guess | None:
+# Spike 39, twist 3: the second model file is not yet published on the Hub.
+def doodle_shape(source, k=1) -> Guess | None:
     """Say which of 9 simple shapes a drawing is.
 
     Draw with dark lines on a light picture, or light lines on a dark one, and pass the picture. The model names it as
@@ -563,7 +563,7 @@ def shape(source, k=1) -> Guess | None:
 
         def draw():
             f.image(pad, 0, 0)
-            guess = ml.shape(pad)
+            guess = ml.doodle_shape(pad)
             f.fill("black")
             f.text(guess.name if guess else "Draw a shape", 20, 280)
 
@@ -576,10 +576,10 @@ def shape(source, k=1) -> Guess | None:
     See also: doodle, guess
     """
     if isinstance(k, bool) or not isinstance(k, int):
-        raise TypeError(f"ml.shape(): k must be a whole number from 1 to {len(_doodle.SHAPE_WORDS)}, not {k!r}.")
+        raise TypeError(f"ml.doodle_shape(): k must be a whole number from 1 to {len(_doodle.SHAPE_WORDS)}, not {k!r}.")
     if not 1 <= k <= len(_doodle.SHAPE_WORDS):
-        raise ValueError(f"ml.shape(): k must be from 1 to {len(_doodle.SHAPE_WORDS)}; it is {k}.")
-    ranked = _tasks.find_shape(source, _sketch_folder())
+        raise ValueError(f"ml.doodle_shape(): k must be from 1 to {len(_doodle.SHAPE_WORDS)}; it is {k}.")
+    ranked = _tasks.find_doodle_shape(source, _sketch_folder())
     if ranked is None:
         return None
     (name, score), rest = ranked[0], ranked[1:k]

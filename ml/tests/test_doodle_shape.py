@@ -1,4 +1,4 @@
-"""Tests of ``ml.shape()`` (PROVISIONAL, spike 39, twist 3): the doodle's twin with a second model file of 9 simple shapes.
+"""Tests of ``ml.doodle_shape()`` (spike 39, twist 3): the doodle's twin with a second model file of 9 simple shapes.
 
 The real-model tests use ``doodle_9_shapes.onnx`` in ml/tests/.models/ (FUNGROUND_ML_MODELS); a run without it skips them.
 """
@@ -57,12 +57,12 @@ def test_a_longer_side_of_27_takes_27_of_28_pixels_and_the_doodle_fit_is_unchang
 @pytest.mark.parametrize("k, error", [(0, ValueError), (10, ValueError), (2.0, TypeError), (True, TypeError), ("2", TypeError)])
 def test_k_must_be_a_whole_number_from_1_to_9(k, error):
     with pytest.raises(error, match="k must be"):
-        funground_ml.shape(drawn(40, 40, []), k)
+        funground_ml.doodle_shape(drawn(40, 40, []), k)
 
 
 def test_a_source_that_is_not_a_picture_or_camera_is_refused():
     with pytest.raises(TypeError):
-        funground_ml.shape("a drawing")
+        funground_ml.doodle_shape("a drawing")
 
 
 
@@ -76,22 +76,22 @@ def page(monkeypatch):
 
 def test_in_a_page_the_picture_goes_out_as_a_shape_task_and_nine_scores_come_back(page):
     picture = drawn(120, 90, [ring(60, 45, 30)])
-    assert funground_ml.shape(picture) is None
+    assert funground_ml.doodle_shape(picture) is None
     [request] = page.requests()
-    assert (request["task"], request["key"]) == ("shape", id(picture))
-    page.models.push_scores("shape", id(picture), struct.pack("<9f", 0.1, 0.0, 0.7, 0, 0, 0, 0, 0, 0.2))
-    found = funground_ml.shape(picture, 2)
+    assert (request["task"], request["key"]) == ("doodle_shape", id(picture))
+    page.models.push_scores("doodle_shape", id(picture), struct.pack("<9f", 0.1, 0.0, 0.7, 0, 0, 0, 0, 0, 0.2))
+    found = funground_ml.doodle_shape(picture, 2)
     assert (found.name, round(found.score, 3)) == ("triangle", 0.7)
     assert [(g.name, round(g.score, 3)) for g in found.next] == [("rectangle", 0.2)]
-    page.models.push_scores("shape", id(picture), bytes(36))                 # (a result for a request not in flight is ignored)
-    assert funground_ml.shape(picture).name == "triangle"
+    page.models.push_scores("doodle_shape", id(picture), bytes(36))                 # (a result for a request not in flight is ignored)
+    assert funground_ml.doodle_shape(picture).name == "triangle"
 
 
 def test_in_a_page_nine_zeros_give_none(page):
     picture = drawn(60, 60, [])
-    funground_ml.shape(picture)
-    page.models.push_scores("shape", id(picture), bytes(36))
-    assert funground_ml.shape(picture) is None
+    funground_ml.doodle_shape(picture)
+    page.models.push_scores("doodle_shape", id(picture), bytes(36))
+    assert funground_ml.doodle_shape(picture) is None
 
 
 # ---- the real model on a computer
@@ -99,7 +99,7 @@ def test_in_a_page_nine_zeros_give_none(page):
 def shape_model():
     from funground_ml import _fetch
 
-    path = MODELS_FOLDER / _fetch.MODELS["shape"].local_name
+    path = MODELS_FOLDER / _fetch.MODELS["doodle_shape"].local_name
     if not path.exists():
         pytest.skip(f"the shape model is not in {MODELS_FOLDER} (it is downloaded once it is published)")
     with pytest.MonkeyPatch.context() as patch:
@@ -119,11 +119,11 @@ def test_the_model_file_knows_the_9_shapes_in_the_order_of_shape_words_and_the_f
 @pytest.mark.parametrize("name, strokes", [("circle", [ring(200, 160, 110)]), ("triangle", triangle(200, 170, 120)),
                                             ("square", square(200, 160, 100))])
 def test_a_drawn_shape_is_named(shape_model, name, strokes):
-    found = funground_ml.shape(drawn(400, 320, strokes, pen=6), 3)
+    found = funground_ml.doodle_shape(drawn(400, 320, strokes, pen=6), 3)
     assert found.name == name
     assert 0 < found.score <= 1 and sum([found.score] + [g.score for g in found.next]) <= 1.0 + 1e-6
 
 
 @pytest.mark.model
 def test_a_blank_picture_gives_none(shape_model):
-    assert funground_ml.shape(drawn(100, 100, [])) is None
+    assert funground_ml.doodle_shape(drawn(100, 100, [])) is None

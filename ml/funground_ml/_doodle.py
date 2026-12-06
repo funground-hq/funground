@@ -33,7 +33,7 @@ WORDS = ("apple", "baseball bat", "basketball", "clock", "compass", "cookie", "d
          "rabbit", "soccer ball", "spider", "t-shirt", "wheel")
 SIZE = 28            # the model reads a drawing 28 x 28 pixels
 FIT = 24             # the drawing's longer side takes this many of them
-# ml.shape's model (PROVISIONAL, spike 39): 9 simple shapes, in the order of its scores, read with a longer side of 27 pixels.
+# ml.doodle_shape's model (spike 39): 9 simple shapes, in the order of its scores, read with a longer side of 27 pixels.
 SHAPE_WORDS = ("circle", "square", "triangle", "line", "star", "diamond", "zigzag", "squiggle", "rectangle")
 SHAPE_FIT = 27
 INK = 0.2            # a pixel darker than this belongs to the drawing's box

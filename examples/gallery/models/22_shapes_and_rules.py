@@ -6,15 +6,14 @@ and you win it when the house rule holds. In free drawing there is no card and n
 fits. Press F, or the button, to change between them. It needs the models library, which is a separate install: funground-ml.
 
 How it works:
-- Only one part is the network: naming each shape. ml.shape(picture) looks at ONE shape and says which of 9 simple shapes it
+- Only one part is the network: naming each shape. ml.doodle_shape(picture) looks at ONE shape and says which of 9 simple shapes it
   is: circle, square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses or cars.
-- Everything else is plain Python: where the shapes are, which strokes make one shape, and which rule holds. The rules are
+- Everything else is plain Python: where the shapes are, and which rule holds. The rules are
   near the top: each is a small function that looks at the parts and says True or False. RULES lists them, in order, and the
   first one that holds names the whole thing.
-- A part is one shape. Draw each shape in one go, or go round it side after side: join_strokes() adds a stroke to the shape
-  being drawn when one of its ends is within JOIN pixels of one of the shape's open ends. When the shape's own two ends meet,
-  it is closed, and the next stroke starts a new part. So the roof of a house does not swallow its walls.
-- Each part is drawn again on a picture of its own (f.create_graphics), and ml.shape looks at that picture. Its word is
+- A part is one stroke: draw each shape in one go, without lifting the pen. So a square drawn side after side is four parts,
+  and no rule will fit it.
+- Each part is drawn again on a picture of its own (f.create_graphics), and ml.doodle_shape looks at that picture. Its word is
   written on the pad beside the part, so you can see what the network said before any rule runs. One more line of plain
   Python: a "square" much longer than it is tall is called a rectangle.
 - Naming the simple shapes first, and then writing rules for what they make together, is an old idea from sketch
@@ -29,7 +28,7 @@ Make it yours:
 - Add a flag: a rectangle beside a line.
 - Change the house rule so it needs the triangle BELOW the square. Does a house still win?
 - Draw a thing no rule fits, and read what the parts were called.
-- Change JOIN from 22 to 0. What happens to a square drawn in four strokes?
+- Draw a square side after side, in four strokes. What does each stroke get called?
 """
 import math
 
@@ -78,7 +77,6 @@ SECONDS = 30                        # how long each card lasts
 CARDS = 5                           # how many cards in a round
 PAUSE = 1500                        # how long "Got it!" or "Time!" stays, in thousandths of a second
 PEN = 6                             # how wide the pen is
-JOIN = 22                           # stroke ends this close, in pixels, belong to the same shape
 LONG = 1.5                          # a "square" this many times longer than it is tall is a rectangle
 MOST = 5                            # the most parts the network is asked about
 CLEAR = (SIDE, 520, 120, 44)        # the Clear button
@@ -87,7 +85,7 @@ MODE = (SIDE + 130, 520, 120, 44)   # the button that changes between cards and 
 pad = None                          # the picture you draw on
 pictures = []                       # one picture for each part, used again and again
 strokes = []                        # the pen path: each stroke is a list of points (x, y) on the pad
-parts = []                          # the shapes: each is {"strokes", "box"}, and "name" once the network has named it
+parts = []                          # the shapes: each is {"points", "box"}, and "name" once the network has named it
 drawing = False                     # is the mouse down on the pad?
 mode = "cards"                      # "cards" or "free"
 cards = []                          # this round's cards: the names of rules
@@ -161,7 +159,7 @@ def whole_name(parts):
     return None
 
 
-# ---- Plain Python: which strokes make one shape
+# ---- Plain Python: the parts
 
 def box_of(points):
     xs = [x for x, y in points]
@@ -169,38 +167,9 @@ def box_of(points):
     return (min(xs), min(ys), max(xs), max(ys))
 
 
-def near(p, q):
-    return math.dist(p, q) <= JOIN
-
-
-def join_strokes(all_strokes):
-    """Put the strokes into parts, in the order they were drawn. A stroke joins the shape being drawn when one of its ends
-    meets one of the shape's two open ends. A shape whose own ends meet is closed: the next stroke starts a new part."""
-    found = []
-    ends = None                     # the open ends of the shape being drawn, or None when it is closed
-    for stroke in all_strokes:
-        start, end = stroke[0], stroke[-1]
-        joined = False
-        if ends is not None:
-            a, b = ends
-            if near(start, a):
-                ends, joined = (end, b), True
-            elif near(start, b):
-                ends, joined = (a, end), True
-            elif near(end, a):
-                ends, joined = (start, b), True
-            elif near(end, b):
-                ends, joined = (a, start), True
-        if joined:
-            found[-1]["strokes"].append(stroke)
-        else:
-            found.append({"strokes": [stroke]})
-            ends = (start, end)
-        if near(*ends):
-            ends = None
-    for part in found:
-        part["box"] = box_of([p for s in part["strokes"] for p in s])
-    return found
+def parts_of(all_strokes):
+    """One part for each stroke, in the order they were drawn."""
+    return [{"points": stroke, "box": box_of(stroke)} for stroke in all_strokes]
 
 
 # ---- The network: naming each part
@@ -210,15 +179,14 @@ def paint_part(picture, part):
     picture.background(255)
     picture.stroke(30)
     picture.stroke_width(PEN)
-    for points in part["strokes"]:
-        for p, q in zip(points, points[1:]):
-            picture.line(p[0], p[1], q[0], q[1])
+    for p, q in zip(part["points"], part["points"][1:]):
+        picture.line(p[0], p[1], q[0], q[1])
 
 
 def refresh():
     """Find the parts again. Called when the pen is lifted or the pad is cleared."""
     global parts
-    parts = join_strokes(strokes)
+    parts = parts_of(strokes)
     for part, picture in zip(parts[:MOST], pictures):
         paint_part(picture, part)
 
@@ -226,7 +194,7 @@ def refresh():
 def name_parts():
     """Ask the network about each part. A part's name is None until the answer arrives."""
     for part, picture in zip(parts[:MOST], pictures):
-        guess = ml.shape(picture)
+        guess = ml.doodle_shape(picture)
         part["name"] = None if guess is None else guess.name
         left, top, right, bottom = part["box"]
         long_side, short_side = max(right - left, bottom - top), max(1, min(right - left, bottom - top))
@@ -427,7 +395,7 @@ def draw_verdict(whole, y):
 
 def draw_tip():
     f.text_size(14)
-    f.text_box("Draw each shape in one go, or go round it side after side.", SIDE, 440, 250, color=(110, 120, 135))
+    f.text_box("Draw each shape in one go.", SIDE, 440, 250, color=(110, 120, 135))
 
 
 def draw_side(whole):

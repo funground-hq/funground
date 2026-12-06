@@ -325,7 +325,7 @@ A link to the old single page, such as `API.md#fn-circle`, lands on its line her
 - <a id="fn-ml-teach"></a>[`ml.teach`](api/the_models_library.md#fn-ml-teach)
 - <a id="fn-ml-guess"></a>[`ml.guess`](api/the_models_library.md#fn-ml-guess)
 - <a id="fn-ml-doodle"></a>[`ml.doodle`](api/the_models_library.md#fn-ml-doodle)
-- <a id="fn-ml-shape"></a>[`ml.shape`](api/the_models_library.md#fn-ml-shape)
+- <a id="fn-ml-doodle_shape"></a>[`ml.doodle_shape`](api/the_models_library.md#fn-ml-doodle_shape)
 - <a id="live-values"></a>[Live values](api/live_values.md#live-values)
 - <a id="live-delta_time"></a>[`f.delta_time`](api/live_values.md#live-delta_time)
 - <a id="live-frame_count"></a>[`f.frame_count`](api/live_values.md#live-frame_count)
