@@ -347,24 +347,6 @@
    ]
   },
   {
-   "name": "no_fill",
-   "kind": "function",
-   "signature": "no_fill()",
-   "detail": "() -> None",
-   "summary": "Do not fill shapes drawn after this.",
-   "url": "reference/api/fill_and_stroke.md#fn-no_fill",
-   "star": true,
-   "section": "Fill and stroke",
-   "rank": 58,
-   "plain": "Draw shapes with nothing inside, only their outlines.",
-   "also": [
-    "empty",
-    "hollow",
-    "see-through",
-    "outline only"
-   ]
-  },
-  {
    "name": "line",
    "kind": "function",
    "signature": "line(x1, y1, x2, y2)",
@@ -373,7 +355,7 @@
    "url": "reference/api/shapes.md#fn-line",
    "star": true,
    "section": "Shapes",
-   "rank": 57,
+   "rank": 58,
    "also": [
     "segment",
     "connect",
@@ -394,6 +376,24 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "no_fill",
+   "kind": "function",
+   "signature": "no_fill()",
+   "detail": "() -> None",
+   "summary": "Do not fill shapes drawn after this.",
+   "url": "reference/api/fill_and_stroke.md#fn-no_fill",
+   "star": true,
+   "section": "Fill and stroke",
+   "rank": 58,
+   "plain": "Draw shapes with nothing inside, only their outlines.",
+   "also": [
+    "empty",
+    "hollow",
+    "see-through",
+    "outline only"
+   ]
   },
   {
    "name": "save",
@@ -667,23 +667,6 @@
    ]
   },
   {
-   "name": "height",
-   "kind": "value",
-   "signature": "height",
-   "detail": "int",
-   "summary": "The height of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-height",
-   "star": true,
-   "section": "Live values",
-   "rank": 25,
-   "also": [
-    "canvas height",
-    "tall",
-    "up and down",
-    "screen height"
-   ]
-  },
-  {
    "name": "ellipse",
    "kind": "function",
    "signature": "ellipse(x, y, width, height)",
@@ -692,7 +675,7 @@
    "url": "reference/api/shapes.md#fn-ellipse",
    "star": true,
    "section": "Shapes",
-   "rank": 24,
+   "rank": 25,
    "also": [
     "oval",
     "egg",
@@ -713,6 +696,23 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "height",
+   "kind": "value",
+   "signature": "height",
+   "detail": "int",
+   "summary": "The height of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-height",
+   "star": true,
+   "section": "Live values",
+   "rank": 25,
+   "also": [
+    "canvas height",
+    "tall",
+    "up and down",
+    "screen height"
+   ]
   },
   {
    "name": "pop",
@@ -894,7 +894,7 @@
    "url": "reference/api/shapes.md#fn-triangle",
    "star": true,
    "section": "Shapes",
-   "rank": 14,
+   "rank": 15,
    "also": [
     "three corners",
     "three sides",

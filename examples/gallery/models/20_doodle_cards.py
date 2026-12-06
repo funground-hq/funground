@@ -3,14 +3,15 @@
 A card game against a model, with three levels. The machine deals a card such as "Draw a ladder. 20 seconds." Draw it on the
 white pad with the mouse. A round is five cards. Win 3 of the 5 and the next level opens. Level 1 names one thing. Level 2
 adds how many, how big and what colour. Level 3 draws a thing from shapes, and your rules say what the shapes make. Press C,
-or the Clear button, to wipe the pad and start the card's drawing again. It needs the models library, which is a separate
-install: funground-ml.
+or the Clear button, to wipe the pad. Z, or Undo, takes back your last stroke, and Y, or Redo, brings it back. It needs the
+models library, which is a separate install: funground-ml.
 
 How it works:
 - The game starts at level 1, the only one open. At the end of a round, 3 points or more open the next level, and Space plays
   it. Fewer points: Space plays the same level again. Keys 1, 2 and 3 start a round of any level that is open. LEVELS lists
-  the three levels: each has its name, its seconds, and small functions that deal the cards, look at your drawing, and decide
-  if the card is won. Gallery 21, Three small apples, and gallery 22, Shapes and rules, are these levels as games on their own.
+  the three levels: each has its name, its seconds, and small functions that deal the cards, look at your drawing, decide
+  if the card is won, and show what a missed card could have looked like. Gallery 21, Three small apples, and gallery 22,
+  Shapes and rules, are these levels as games on their own.
 - Level 1, Fifteen things: the pad is a picture of its own (f.create_graphics). ml.doodle(pad) looks at it and gives a Guess:
   guess.name is the thing it thinks you drew, from the 15 in THINGS. With nothing drawn yet, or while the answer is still on
   its way, there is no Guess: it is None. You win the card when the first guess is the card's thing.
@@ -20,10 +21,13 @@ How it works:
   appear on this level only.
 - Level 3, Shapes and rules: each stroke is one shape, so draw each shape in one go. ml.doodle_shape names each one: circle,
   square, triangle, line, star, diamond, zigzag, squiggle or rectangle. It knows nothing about houses. Your rules, plain Python
-  functions in RULES, say what the shapes make together: a triangle above a square is a house.
-- state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!") or
-  "over" (the round has ended). The clock, f.millis(), starts with your first stroke, so time spent reading the card, or
-  waiting for the model to download, does not count.
+  functions in RULES, say what the shapes make together: a triangle above a square is a house. A rule's docstring says it in
+  words, and EXAMPLES_OF_RULES holds a picture of it.
+- state says what the game is doing: "play" (a card is on), "got" (you won it: "Got it!"), "time" (the time ran out: "Time!",
+  with a drawing from doodle_examples.py, or the rule, to show how it could look, until Space) or "over" (the round has
+  ended). The clock, f.millis(), starts with your first stroke, so time spent reading the card, or waiting for the model to
+  download, does not count. strokes is every stroke on the pad. A stroke, or Clear, puts the strokes so far on the list past,
+  and Undo and Redo move the strokes between past and future. The pad is painted again from them, so even Clear can be undone.
 - The models learnt from drawings that people made in Google's game Quick, Draw!. In Play the answer comes a moment after you
   draw, and the first time it asks to download the model (2 MB; 1.5 MB for the shapes). The drawing never leaves your computer.
   A series on the website, Doodle cards: how a machine names your drawing, under How machines learn, explains how it works.
@@ -31,13 +35,15 @@ How it works:
 Make it yours:
 - Change the seconds of level 1 in LEVELS from 20 to 10. Is the game fair? Which things are hard to draw fast?
 - Change NEEDED from 3 to 5. Now a level opens only when you win every card.
-- Add a rule of your own for level 3: an ice cream is a circle above a triangle. Write the function, then put it in RULES.
+- Add a rule of your own for level 3: an ice cream is a circle above a triangle. Write the function and its docstring, give
+  it a picture in EXAMPLES_OF_RULES, then put it in RULES.
 - Change GAP from 28 to 5. Do two apples drawn close together count as two now in level 2? What goes wrong with a big GAP?
-- Make a point worth more when you draw quickly: use seconds_left() when you win.
+- Draw your own example for a thing in doodle_examples.py. Does the model still name it? Run a card of that thing, and miss it.
 """
 import math
 
 import funground as f
+from doodle_examples import EXAMPLES
 from funground import ml
 
 # ---- Settings
@@ -45,25 +51,30 @@ from funground import ml
 THINGS = ["apple", "baseball bat", "basketball", "clock", "compass", "cookie", "donut", "ladder", "mountain", "pizza",
           "rabbit", "soccer ball", "spider", "t-shirt", "wheel"]
 PENS = {"red": (210, 50, 50), "blue": (40, 90, 200), "green": (40, 150, 70), "black": (30, 30, 30)}
-COUNT_WORDS = {2: "two", 3: "three"}
+COUNT_WORDS = {1: "one", 2: "two", 3: "three"}
 SIZES_FOR = {1: ["", "small", "big"], 2: ["", "small"], 3: ["", "small"]}    # three big drawings would not fit on the pad
 PAD = (20, 20, 560, 560)            # the drawing pad: left, top, width, height
 SIDE = 610                          # where the side's text begins
 CARDS = 5                           # how many cards in a round
 NEEDED = 3                          # the points that open the next level
-PAUSE = 1200                        # how long "Got it!" or "Time!" stays, in thousandths of a second
+PAUSE = 1200                        # how long "Got it!" stays, in thousandths of a second
 PEN = 6                             # how wide the pen is
 GAP = 28                            # level 2: strokes this close, in pixels, belong to the same drawing
 MOST_DRAWINGS = 3                   # level 2: the most drawings a card asks for
 LONG = 1.5                          # level 3: a "square" this many times longer than it is tall is a rectangle
 MOST_PARTS = 5                      # level 3: the most parts the network is asked about
-CLEAR = (SIDE, 520, 250, 44)        # the Clear button
+BOX = 200                           # the side of the box that shows how a missed card could look
+NEXT = (SIDE, 520, 250, 44)         # the Next card button, where "Time!" is shown
+GOOD = (30, 140, 90)                # the colours of a tick and a cross
+BAD = (200, 70, 60)
 INK = (40, 50, 70)                  # the colours of the side's text
 SOFT = (110, 120, 135)
 
 pad = None                          # the picture you draw on
 pictures = []                       # levels 2 and 3: one picture for each drawing or part, used again and again
 strokes = []                        # the pen path: each stroke is {"color": name, "points": [(x, y), ...]}
+past = []                           # the strokes as they were before each change, oldest first: Undo goes back to the last
+future = []                         # the strokes as they were after the changes that Undo took back: Redo goes forward to the last
 groups = []                         # level 2: the drawings: each is {"strokes", "box", "size", "color"}
 parts = []                          # level 3: the shapes: each is {"points", "box"}, and "name" once the network has named it
 pen = "black"                       # the colour the pen draws in now
@@ -75,7 +86,8 @@ cards = []                          # this round's cards
 number = 0                          # which card is on, counting from 0
 score = 0                           # the points so far
 state = "play"                      # "play", "got", "time" or "over"
-since = None                        # when this card's clock began (None until the first stroke) or this message began, in thousandths of a second
+since = None                        # when this card's clock began (None until the first stroke) or "Got it!" began, in thousandths of a second
+seen_at_end = None                  # what the network and the rules saw when the time ran out
 
 
 # ---- Level 1, Fifteen things: the network looks at the whole pad
@@ -111,6 +123,13 @@ def level1_show(guess):
         f.text("Let me look...", SIDE, 235, SOFT)
     else:
         f.text("I see " + a(guess.name) + "?", SIDE, 235, INK)
+
+
+def level1_missed(card, seen):
+    """After a miss: a drawing of the card's thing, from doodle_examples.py."""
+    f.text("It could look like this:", SIDE, 140, SOFT)
+    left = example_box(168)
+    draw_strokes(EXAMPLES[card], left + 10, 178, BOX - 20, INK)
 
 
 # ---- Level 2, How many, how big, what colour: plain Python, and the network names each drawing
@@ -246,22 +265,50 @@ def level2_show(guesses):
         f.text(noun + ", " + (groups[i]["size"] or "medium") + ", " + groups[i]["color"], SIDE, 262 + i * 24, SOFT)
 
 
+def level2_marks(card, guesses):
+    """Each word of the card with True or False for what your drawing had at the end: [("three", False), ("apples", True)]."""
+    def all_have(test):
+        return bool(groups) and all(test(g) for g in groups)
+    named = len(guesses) == len(groups) and all(guess is not None and guess.name == card["noun"] for guess in guesses)
+    marks = [(COUNT_WORDS[card["count"]], len(groups) == card["count"])]
+    if card["size"]:
+        marks.append((card["size"], all_have(lambda g: g["size"] == card["size"])))
+    if card["color"]:
+        marks.append((card["color"], all_have(lambda g: g["color"] == card["color"])))
+    marks.append((plural(card["noun"]) if card["count"] > 1 else card["noun"], bool(groups) and named))
+    return marks
+
+
+def level2_missed(card, guesses):
+    """After a miss: the card's drawings as the card asks (how many, how big, what colour), then a tick or a cross for each word."""
+    f.text("It could look like this:", SIDE, 140, SOFT)
+    left = example_box(168)
+    count = card["count"]
+    size = min({"small": 54, "": 100, "big": 170}[card["size"]], (BOX - 12 * (count - 1)) / count)
+    start = left + (BOX - size * count - 12 * (count - 1)) / 2
+    for i in range(count):
+        draw_strokes(EXAMPLES[card["noun"]], start + i * (size + 12), 168 + (BOX - size) / 2, size,
+                     PENS[card["color"]] if card["color"] else INK)
+    f.text("Your drawing had:", SIDE, 382, SOFT)
+    draw_marks(level2_marks(card, guesses), SIDE, 406)
+
+
 # ---- Level 3, Shapes and rules: the network names each shape, and your rules name the whole
 # The rules are plain Python. Each one looks at the parts and says True or False.
 # The words a rule can use are below them: made_of, the, every, above, below, beside, inside.
 
 def house(parts):
-    """A triangle above a square."""
+    """A house: a triangle above a square."""
     return made_of(parts, "triangle", "square") and above(the(parts, "triangle"), the(parts, "square"))
 
 
 def tree(parts):
-    """A triangle above a rectangle (the trunk)."""
+    """A tree: a triangle above a rectangle (the trunk)."""
     return made_of(parts, "triangle", "rectangle") and above(the(parts, "triangle"), the(parts, "rectangle"))
 
 
 def snowman(parts):
-    """Two or three circles, each one above the next."""
+    """A snowman: two or three circles, each one above the next."""
     if not (made_of(parts, "circle", "circle") or made_of(parts, "circle", "circle", "circle")):
         return False
     balls = from_the_top(parts)
@@ -269,18 +316,28 @@ def snowman(parts):
 
 
 def car(parts):
-    """A rectangle above two circles (the wheels)."""
+    """A car: a rectangle above two circles (the wheels)."""
     if not made_of(parts, "rectangle", "circle", "circle"):
         return False
     return all(above(the(parts, "rectangle"), wheel) for wheel in every(parts, "circle"))
 
 
 def lollipop(parts):
-    """A circle above a line (the stick)."""
+    """A lollipop: a circle above a line (the stick)."""
     return made_of(parts, "circle", "line") and above(the(parts, "circle"), the(parts, "line"))
 
 
 RULES = [house, tree, snowman, car, lollipop]
+
+# A picture of each rule: the shapes it is made of, each as (name, left, top, right, bottom) in a box from 0 to 100.
+# A rule with no picture here is shown without one.
+EXAMPLES_OF_RULES = {
+    "house": [("triangle", 18, 8, 82, 46), ("square", 24, 46, 76, 94)],
+    "tree": [("triangle", 20, 6, 80, 62), ("rectangle", 42, 62, 58, 94)],
+    "snowman": [("circle", 36, 6, 64, 34), ("circle", 28, 34, 72, 78), ("circle", 20, 78, 80, 98)],
+    "car": [("rectangle", 10, 28, 90, 62), ("circle", 18, 62, 40, 84), ("circle", 60, 62, 82, 84)],
+    "lollipop": [("circle", 28, 6, 72, 50), ("line", 50, 50, 50, 96)],
+}
 
 
 # The words the rules use. A part is a dictionary; its "box" is (left, top, right, bottom) on the pad.
@@ -413,27 +470,52 @@ def level3_show(whole):
         f.text_box("I see " + list_of(p["name"] for p in parts) + ", but no rule fits.", SIDE, 235, 250, color=INK)
 
 
+def rule_named(name):
+    """The rule with this name, or None."""
+    return next((rule for rule in RULES if rule.__name__ == name), None)
+
+
+def level3_missed(card, whole):
+    """After a miss: the rule's own docstring, the names of the parts you drew, and a picture made from the rule's shapes."""
+    rule = rule_named(card)
+    f.text("The rule was:", SIDE, 140, SOFT)
+    f.text_style("bold")
+    f.text_box(rule.__doc__ or "The rule " + card + ".", SIDE, 162, 250, 60, color=INK)
+    f.text_style("normal")
+    if len(parts) > MOST_PARTS:
+        saw = "too many parts"
+    else:
+        saw = list_of(p.get("name") or "shape" for p in parts) if parts else "nothing"
+    f.text_box("I saw: " + saw, SIDE, 226, 250, 40, color=SOFT)
+    if card in EXAMPLES_OF_RULES:
+        left = example_box(272)
+        for name, shape_left, top, right, bottom in EXAMPLES_OF_RULES[card]:
+            draw_shape(name, left + 10 + shape_left * (BOX - 20) / 100, 282 + top * (BOX - 20) / 100,
+                       left + 10 + right * (BOX - 20) / 100, 282 + bottom * (BOX - 20) / 100)
+
+
 # ---- The levels: each one's name and seconds, and the jobs the game gives it
 #   deal()          makes the round's cards
 #   words(card)     says the card in words, after "Draw "
-#   find()          finds what is on the pad again (when the pen is lifted or the pad is cleared)
+#   find()          finds what is on the pad again (when the pen is lifted, the pad is cleared or a stroke is undone)
 #   look()          asks the network, and the rules, about the pad: "what I see"
 #   won(card, seen) says if what I see wins the card
 #   show(seen)      writes what I see on the side
+#   missed(card, seen)  after "Time!": shows how the card could look, and what was missing in what I saw
 
 LEVELS = [
     {"name": "Fifteen things", "seconds": 20, "pens": False, "labels": False,
      "tip": "The model looks at the whole pad and names it.",
      "deal": pick_things, "words": lambda card: a(card), "find": level1_find, "look": level1_look,
-     "won": level1_won, "show": level1_show},
+     "won": level1_won, "show": level1_show, "missed": level1_missed},
     {"name": "How many, how big, what colour", "seconds": 30, "pens": True, "labels": False,
      "tip": "The model names each drawing. Plain Python counts them and checks size and colour.",
      "deal": level2_deal, "words": phrase, "find": level2_find, "look": level2_look,
-     "won": level2_won, "show": level2_show},
+     "won": level2_won, "show": level2_show, "missed": level2_missed},
     {"name": "Shapes and rules", "seconds": 30, "pens": False, "labels": True,
      "tip": "Draw each shape in one go.",
      "deal": level3_deal, "words": lambda card: a(card), "find": level3_find, "look": level3_look,
-     "won": level3_won, "show": level3_show},
+     "won": level3_won, "show": level3_show, "missed": level3_missed},
 ]
 
 
@@ -464,12 +546,58 @@ def has_ink():
     return any(len(stroke["points"]) > 1 for stroke in strokes)
 
 
-def clear():
-    global strokes, drawing
+def paint_pad():
+    """Paint the pad again from the strokes, each in its own colour."""
     pad.background(255)
-    strokes = []
-    drawing = False
+    pad.stroke_width(PEN)
+    for stroke in strokes:
+        pad.stroke(PENS[stroke["color"]])
+        for p, q in zip(stroke["points"], stroke["points"][1:]):
+            pad.line(p[0], p[1], q[0], q[1])
+
+
+def show_strokes(these):
+    """Make these the strokes on the pad: paint it again, and find what is on it again (so the network is asked again)."""
+    global strokes
+    strokes = these
+    paint_pad()
     current()["find"]()
+
+
+def remember(before):
+    """A change is coming: keep the strokes as they are now, for Undo. Redo has nothing to bring back after a new change."""
+    past.append(before)
+    future.clear()
+
+
+def clear():
+    """Wipe the pad. Clear is a change like a stroke, so Undo brings the drawing back."""
+    if strokes:
+        remember(strokes)
+        show_strokes([])
+
+
+def undo():
+    """Go back one change: the strokes now go to the future, and the last of the past comes back."""
+    if past:
+        future.append(strokes)
+        show_strokes(past.pop())
+
+
+def redo():
+    """Go forward one change: the strokes now go to the past, and the last of the future comes back."""
+    if future:
+        past.append(strokes)
+        show_strokes(future.pop())
+
+
+# Each button: its words, what it does, and the list that must have something in it for it to work
+BUTTONS = [("Clear (C)", clear, lambda: strokes), ("Undo (Z)", undo, lambda: past), ("Redo (Y)", redo, lambda: future)]
+
+
+def button_box(i):
+    """The box of the i-th button of the bottom row."""
+    return (SIDE + i * 86, 520, 78, 44)
 
 
 def start_round(which):
@@ -484,9 +612,12 @@ def start_round(which):
 
 
 def show_card():
-    """Put the card on: an empty pad and a full clock."""
-    global state, since
-    clear()
+    """Put the card on: an empty pad, nothing to undo or redo, and a full clock."""
+    global state, since, drawing
+    past.clear()
+    future.clear()
+    drawing = False
+    show_strokes([])
     state = "play"
     since = None                    # the clock starts with the first stroke
 
@@ -499,7 +630,7 @@ def seconds_left():
 
 
 def end_card(new_state):
-    """The card is over, won or lost: show the message for a moment."""
+    """The card is over, won or lost: "Got it!" shows for a moment, "Time!" until you go on."""
     global state, since
     state = new_state
     since = f.millis()
@@ -513,6 +644,7 @@ def next_level():
 
 
 def next_card():
+    """Go on to the next card, or end the round after the last one."""
     global number, state, opened, newly_opened
     number += 1
     if number < len(cards):
@@ -525,12 +657,13 @@ def next_card():
 
 
 def check(seen):
-    """Win the card when what I see wins it; lose it when the time is up."""
-    global score
+    """Win the card when what I see wins it; lose it when the time is up, keeping what I saw."""
+    global score, seen_at_end
     if current()["won"](cards[number], seen):
         score += 1
         end_card("got")
     elif seconds_left() == 0:
+        seen_at_end = seen
         end_card("time")
 
 
@@ -538,13 +671,18 @@ def check(seen):
 
 def mouse_pressed():
     global drawing, pen, since
+    if state == "time":
+        if mouse_in(NEXT):
+            next_card()
+        return
     if current()["pens"]:
         for i, name in enumerate(PENS):
             if mouse_in(pen_button(i)):
                 pen = name
-    if mouse_in(CLEAR):
-        clear()
-    elif state == "play" and mouse_in(PAD):
+    for i, (label, action, ready) in enumerate(BUTTONS):
+        if state == "play" and ready() and mouse_in(button_box(i)):
+            action()
+    if state == "play" and mouse_in(PAD):
         drawing = True
         if since is None:
             since = f.millis()
@@ -561,36 +699,60 @@ def mouse_dragged():
 
 
 def mouse_released():
-    global drawing, strokes
+    global drawing
     if drawing:
         drawing = False
-        strokes = [s for s in strokes if len(s["points"]) > 1]        # a click that did not move is not a stroke
-        current()["find"]()
+        if len(strokes[-1]["points"]) > 1:
+            remember(strokes[:-1])              # the strokes from before this one
+            current()["find"]()
+        else:
+            strokes.pop()                       # a click that did not move is not a stroke
 
 
 def key_pressed():
-    if f.key in ("c", "C"):
+    editing = state == "play" and not drawing
+    if f.key in ("c", "C") and editing:
         clear()
+    elif f.key in ("z", "Z") and editing:
+        undo()
+    elif f.key in ("y", "Y") and editing:
+        redo()
     elif f.key in ("1", "2", "3"):
         if int(f.key) <= opened:                    # a level that is not open yet does nothing
             start_round(int(f.key) - 1)
+    elif f.key == " " and state == "time":
+        next_card()
     elif f.key == " " and state == "over":
         start_round(next_level())
 
 
 # ---- The screen
 
-def draw_button():
-    x, y, w, h = CLEAR
-    f.stroke(190, 185, 170)
+def draw_button(box, label, ready=True):
+    """A button: dull and grey when it cannot do anything now."""
+    x, y, w, h = box
     f.stroke_width(1.5)
-    f.fill(255)
+    if ready:
+        f.stroke(190, 185, 170)
+        f.fill(255)
+    else:
+        f.stroke(225, 222, 215)
+        f.fill(238, 236, 230)
     f.rect(x, y, w, h, 8)
     f.no_stroke()
     f.text_align("center", "center")
-    f.text_size(16)
-    f.text("Clear  (C)", x + w / 2, y + h / 2, INK)
+    f.text_size(15)
+    f.text(label, x + w / 2, y + h / 2, INK if ready else (150, 155, 165))
     f.text_align("left", "top")
+
+
+def draw_buttons():
+    """The bottom row: Clear, Undo and Redo while a card is on, and Next card after "Time!"."""
+    if state == "time":
+        draw_button(NEXT, "Next card  (Space)")
+        return
+    for i, (label, action, ready) in enumerate(BUTTONS):
+        draw_button(button_box(i), label, state == "play" and bool(ready()))
 
 
 def draw_pens():
@@ -678,13 +840,89 @@ def draw_playing(seen):
         draw_pens()
 
 
-def draw_message(words, color):
+def draw_got():
     f.text_size(40)
     f.text_style("bold")
-    f.text(words, SIDE, 100, color)
+    f.text("Got it!", SIDE, 100, GOOD)
     f.text_style("normal")
     f.text_size(16)
     f.text_box("The card was " + current()["words"](cards[number]) + ".", SIDE, 170, 250, 60, color=SOFT)
+
+
+def example_box(y):
+    """Draw the white box that shows an example, BOX pixels each way and in the middle of the side. Gives its left side."""
+    left = SIDE + (250 - BOX) / 2
+    f.stroke(190)
+    f.stroke_width(2)
+    f.fill(255)
+    f.rect(left, y, BOX, BOX, 10)
+    f.no_stroke()
+    return left
+
+
+def draw_strokes(drawing_of, x, y, size, color):
+    """Draw strokes (points from 0 to 100) with their top left corner at x, y, size pixels wide."""
+    f.stroke(color)
+    f.stroke_width(3)
+    for points in drawing_of:
+        for p, q in zip(points, points[1:]):
+            f.line(x + p[0] * size / 100, y + p[1] * size / 100, x + q[0] * size / 100, y + q[1] * size / 100)
+    f.no_stroke()
+
+
+def draw_shape(name, left, top, right, bottom):
+    """Draw a shape of level 3 by its name, in the box with these sides."""
+    f.stroke(INK)
+    f.stroke_width(3)
+    f.no_fill()
+    if name == "circle":
+        f.ellipse((left + right) / 2, (top + bottom) / 2, right - left, bottom - top)
+    elif name == "triangle":
+        f.triangle((left + right) / 2, top, left, bottom, right, bottom)
+    elif name == "line":
+        f.line(left, top, right, bottom)
+    else:
+        f.rect(left, top, right - left, bottom - top)
+    f.no_stroke()
+
+
+def draw_mark(ok, x, y):
+    """A green tick or a red cross, about 14 pixels wide, with its middle at x, y."""
+    f.stroke_width(3)
+    if ok:
+        f.stroke(GOOD)
+        f.line(x - 7, y, x - 2, y + 5)
+        f.line(x - 2, y + 5, x + 7, y - 6)
+    else:
+        f.stroke(BAD)
+        f.line(x - 6, y - 6, x + 6, y + 6)
+        f.line(x - 6, y + 6, x + 6, y - 6)
+    f.no_stroke()
+
+
+def draw_marks(marks, x, y):
+    """Each word with its mark after it, side by side, going on to the next line when the side is full."""
+    f.text_size(18)
+    start = x
+    for word, ok in marks:
+        width = f.text_width(word) + 30
+        if x + width > SIDE + 250:
+            x, y = start, y + 30
+        f.text(word, x, y, INK)
+        draw_mark(ok, x + f.text_width(word) + 14, y + 11)
+        x += width + 10
+
+
+def draw_time():
+    """The side after a miss: how the card could have looked, and what your drawing was missing. It stays until Space or Next card."""
+    f.text_size(34)
+    f.text_style("bold")
+    f.text("Time!", SIDE, 52, (190, 120, 20))
+    f.text_style("normal")
+    f.text_size(15)
+    f.text_box("The card was " + current()["words"](cards[number]) + ".", SIDE, 96, 250, 40, color=SOFT)
+    f.text_size(16)
+    current()["missed"](cards[number], seen_at_end)
 
 
 def over_words():
@@ -717,12 +955,12 @@ def draw_side(seen):
     if state == "play":
         draw_playing(seen)
     elif state == "got":
-        draw_message("Got it!", (30, 140, 90))
+        draw_got()
     elif state == "time":
-        draw_message("Time!", (190, 120, 20))
+        draw_time()
     else:
         draw_over()
-    draw_button()
+    draw_buttons()
     draw_levels()
 
 
@@ -746,7 +984,7 @@ def draw():
     if state == "play":
         seen = current()["look"]()
         check(seen)
-    elif state != "over" and f.millis() - since > PAUSE:
+    elif state == "got" and f.millis() - since > PAUSE:
         next_card()
     if current()["labels"]:
         draw_labels()

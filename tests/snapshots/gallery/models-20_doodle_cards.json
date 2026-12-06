@@ -262,48 +262,156 @@
   ],
   "style": {
    "fill": [
-    255,
-    255,
-    255,
+    238,
+    236,
+    230,
     255
    ],
    "stroke": [
-    190,
-    185,
-    170,
+    225,
+    222,
+    215,
     255
    ],
    "stroke_width": 1.5,
    "text_size": 14
   },
-  "width": 250,
+  "width": 78,
   "x": 610,
   "y": 520
  },
  {
   "color": [
-   40,
-   50,
-   70,
+   150,
+   155,
+   165,
    255
   ],
   "op": "Text",
   "style": {
    "fill": [
-    255,
-    255,
-    255,
+    238,
+    236,
+    230,
     255
    ],
    "stroke": null,
    "stroke_width": 1.5,
    "text_align": "center",
-   "text_size": 16,
+   "text_size": 15,
    "text_valign": "center"
   },
-  "text": "Clear  (C)",
-  "x": 697.1640625,
-  "y": 532.6875
+  "text": "Clear (C)",
+  "x": 615.912841796875,
+  "y": 533.26953125
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 78,
+  "x": 696,
+  "y": 520
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Undo (Z)",
+  "x": 702.03369140625,
+  "y": 533.26953125
+ },
+ {
+  "height": 44,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": [
+    225,
+    222,
+    215,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 15
+  },
+  "width": 78,
+  "x": 782,
+  "y": 520
+ },
+ {
+  "color": [
+   150,
+   155,
+   165,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    238,
+    236,
+    230,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 15,
+   "text_valign": "center"
+  },
+  "text": "Redo (Y)",
+  "x": 789.3447265625,
+  "y": 533.26953125
  },
  {
   "color": [
@@ -315,9 +423,9 @@
   "op": "Text",
   "style": {
    "fill": [
-    255,
-    255,
-    255,
+    238,
+    236,
+    230,
     255
    ],
    "stroke": null,
