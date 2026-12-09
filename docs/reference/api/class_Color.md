@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Color(r: 'int', g: 'int', b: 'int', a: 'int' = 255, cmyk: 'tuple[float, float, float, float] | None' = None) -> None
+Color(r: int, g: int, b: int, a: int = 255, cmyk: tuple[float, float, float, float] | None = None) -> None
 ```
 
 A colour, as red, green, blue and alpha numbers.
@@ -92,7 +92,7 @@ See also: [`hue`](#cls-Color-hue), [`saturation`](#cls-Color-saturation), [`ligh
 ## `Color.from_cmyk`
 
 ```py
-Color.from_cmyk(c: 'float', m: 'float', y: 'float', k: 'float', a: 'float' = 255) -> "'Color'"
+Color.from_cmyk(c: float, m: float, y: float, k: float, a: float = 255) -> Color
 ```
 
 Make a colour from ink amounts: cyan, magenta, yellow and black.
@@ -119,7 +119,7 @@ See also: [`from_hsb`](#cls-Color-from_hsb), [`cmyk`](colour.md#fn-cmyk).
 ## `Color.from_hsb`
 
 ```py
-Color.from_hsb(h: 'float', s: 'float', b: 'float', a: 'float' = 255) -> "'Color'"
+Color.from_hsb(h: float, s: float, b: float, a: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and brightness.
@@ -145,7 +145,7 @@ See also: [`from_hsl`](#cls-Color-from_hsl), [`hue`](#cls-Color-hue).
 ## `Color.from_hsl`
 
 ```py
-Color.from_hsl(h: 'float', s: 'float', l: 'float', a: 'float' = 255) -> "'Color'"
+Color.from_hsl(h: float, s: float, l: float, a: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and lightness.
@@ -209,7 +209,7 @@ See also: [`saturation`](#cls-Color-saturation), [`brightness`](#cls-Color-brigh
 ## `Color.lerp`
 
 ```py
-Color.lerp(other: "'Color'", amount: 'float') -> "'Color'"
+Color.lerp(other: Color, amount: float) -> Color
 ```
 
 Make a colour that is part of the way from this colour to another.
@@ -258,7 +258,7 @@ See also: [`brightness`](#cls-Color-brightness), [`hue`](#cls-Color-hue).
 ## `Color.parse`
 
 ```py
-Color.parse(value: 'ColorLike') -> "'Color'"
+Color.parse(value: ColorLike) -> Color
 ```
 
 Read a colour from any of the forms that funground accepts.

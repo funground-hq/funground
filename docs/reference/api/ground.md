@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.area`
 
 ```py
-f.area(x: 'float', y: 'float', w: 'float', h: 'float') -> 'Area'
+f.area(x: float, y: float, w: float, h: float) -> Area
 ```
 
 Make an area: a rectangle kept as a value.
@@ -45,7 +45,7 @@ See also: [`grid`](#fn-grid), [`ground`](#fn-ground).
 ## `f.grid`
 
 ```py
-f.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0, area: 'object' = None) -> 'Grid'
+f.grid(cols: int, rows: int, *, gutter: float | tuple = 0, area: object = None) -> Grid
 ```
 
 Divide an area into a grid of equal cells.
@@ -85,7 +85,7 @@ See also: [`area`](#fn-area), [`ground`](#fn-ground), [`size`](sketch_and_loop.m
 ## `f.mm`
 
 ```py
-f.mm(n: 'float') -> 'float'
+f.mm(n: float) -> float
 ```
 
 Convert millimetres to funground units.
@@ -111,7 +111,7 @@ See also: [`inch`](#fn-inch), [`size`](sketch_and_loop.md#fn-size), [`grid`](#fn
 ## `f.inch`
 
 ```py
-f.inch(n: 'float') -> 'float'
+f.inch(n: float) -> float
 ```
 
 Convert inches to funground units.

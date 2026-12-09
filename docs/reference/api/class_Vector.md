@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Vector(x: 'float' = 0.0, y: 'float' = 0.0) -> 'None'
+Vector(x: float = 0.0, y: float = 0.0) -> None
 ```
 
 A 2D vector: two numbers, x and y, that you can add, scale, turn and measure.
@@ -37,7 +37,7 @@ print(v, w)
 ## `Vector.add`
 
 ```py
-Vector.add(x, y=None) -> 'Vector'
+Vector.add(x, y=None) -> Vector
 ```
 
 Add to the vector, in place.
@@ -73,7 +73,7 @@ See also: [`sub`](#cls-Vector-sub), [`mult`](#cls-Vector-mult).
 ## `Vector.angle_between`
 
 ```py
-Vector.angle_between(other) -> 'float'
+Vector.angle_between(other) -> float
 ```
 
 The angle that turns this vector's direction onto another's.
@@ -100,7 +100,7 @@ See also: [`heading`](#cls-Vector-heading), [`dot`](#cls-Vector-dot), [`cross`](
 ## `Vector.copy`
 
 ```py
-Vector.copy() -> 'Vector'
+Vector.copy() -> Vector
 ```
 
 Make a new vector with the same x and y.
@@ -124,7 +124,7 @@ See also: [`set`](#cls-Vector-set).
 ## `Vector.cross`
 
 ```py
-Vector.cross(other) -> 'float'
+Vector.cross(other) -> float
 ```
 
 The 2D cross product of this vector and another.
@@ -149,7 +149,7 @@ See also: [`dot`](#cls-Vector-dot), [`angle_between`](#cls-Vector-angle_between)
 ## `Vector.dist`
 
 ```py
-Vector.dist(other) -> 'float'
+Vector.dist(other) -> float
 ```
 
 The distance from this point to another.
@@ -175,7 +175,7 @@ See also: [`mag`](#cls-Vector-mag), [`sub`](#cls-Vector-sub).
 ## `Vector.div`
 
 ```py
-Vector.div(n: 'float') -> 'Vector'
+Vector.div(n: float) -> Vector
 ```
 
 Divide both parts by a number, in place.
@@ -203,7 +203,7 @@ See also: [`mult`](#cls-Vector-mult).
 ## `Vector.dot`
 
 ```py
-Vector.dot(other) -> 'float'
+Vector.dot(other) -> float
 ```
 
 The dot product of this vector and another.
@@ -228,7 +228,7 @@ See also: [`cross`](#cls-Vector-cross), [`angle_between`](#cls-Vector-angle_betw
 ## `Vector.from_angle`
 
 ```py
-Vector.from_angle(angle: 'float', length: 'float' = 1.0) -> 'Vector'
+Vector.from_angle(angle: float, length: float = 1.0) -> Vector
 ```
 
 Make a vector that points at an angle.
@@ -255,7 +255,7 @@ See also: [`heading`](#cls-Vector-heading), [`random_2d`](#cls-Vector-random_2d)
 ## `Vector.heading`
 
 ```py
-Vector.heading() -> 'float'
+Vector.heading() -> float
 ```
 
 The direction the vector points in.
@@ -274,7 +274,7 @@ See also: [`set_heading`](#cls-Vector-set_heading), [`angle_between`](#cls-Vecto
 ## `Vector.lerp`
 
 ```py
-Vector.lerp(target, amount: 'float') -> 'Vector'
+Vector.lerp(target, amount: float) -> Vector
 ```
 
 Move part of the way towards another vector, in place.
@@ -306,7 +306,7 @@ See also: [`add`](#cls-Vector-add), [`dist`](#cls-Vector-dist).
 ## `Vector.limit`
 
 ```py
-Vector.limit(maximum: 'float') -> 'Vector'
+Vector.limit(maximum: float) -> Vector
 ```
 
 Shorten the vector, in place, if it is longer than a maximum length.
@@ -334,7 +334,7 @@ See also: [`set_mag`](#cls-Vector-set_mag), [`normalize`](#cls-Vector-normalize)
 ## `Vector.mag`
 
 ```py
-Vector.mag() -> 'float'
+Vector.mag() -> float
 ```
 
 The length of the vector.
@@ -353,7 +353,7 @@ See also: [`mag_sq`](#cls-Vector-mag_sq), [`set_mag`](#cls-Vector-set_mag), [`no
 ## `Vector.mag_sq`
 
 ```py
-Vector.mag_sq() -> 'float'
+Vector.mag_sq() -> float
 ```
 
 The length of the vector, squared.
@@ -374,7 +374,7 @@ See also: [`mag`](#cls-Vector-mag).
 ## `Vector.mult`
 
 ```py
-Vector.mult(n: 'float') -> 'Vector'
+Vector.mult(n: float) -> Vector
 ```
 
 Multiply both parts by a number, in place.
@@ -399,7 +399,7 @@ See also: [`div`](#cls-Vector-div), [`set_mag`](#cls-Vector-set_mag), [`limit`](
 ## `Vector.normalize`
 
 ```py
-Vector.normalize() -> 'Vector'
+Vector.normalize() -> Vector
 ```
 
 Make the length 1, keeping the direction, in place.
@@ -421,7 +421,7 @@ See also: [`set_mag`](#cls-Vector-set_mag), [`limit`](#cls-Vector-limit), [`mag`
 ## `Vector.random_2d`
 
 ```py
-Vector.random_2d() -> 'Vector'
+Vector.random_2d() -> Vector
 ```
 
 Make a vector of length 1 that points in a random direction.
@@ -443,7 +443,7 @@ See also: [`from_angle`](#cls-Vector-from_angle), [`set_mag`](#cls-Vector-set_ma
 ## `Vector.rotate`
 
 ```py
-Vector.rotate(angle: 'float') -> 'Vector'
+Vector.rotate(angle: float) -> Vector
 ```
 
 Turn the vector by an angle, in place.
@@ -469,7 +469,7 @@ See also: [`set_heading`](#cls-Vector-set_heading), [`heading`](#cls-Vector-head
 ## `Vector.set`
 
 ```py
-Vector.set(x, y=None) -> 'Vector'
+Vector.set(x, y=None) -> Vector
 ```
 
 Give the vector new x and y values, in place.
@@ -499,7 +499,7 @@ See also: [`copy`](#cls-Vector-copy), [`add`](#cls-Vector-add).
 ## `Vector.set_heading`
 
 ```py
-Vector.set_heading(angle: 'float') -> 'Vector'
+Vector.set_heading(angle: float) -> Vector
 ```
 
 Turn the vector to point at an angle, in place, keeping its length.
@@ -523,7 +523,7 @@ See also: [`heading`](#cls-Vector-heading), [`rotate`](#cls-Vector-rotate).
 ## `Vector.set_mag`
 
 ```py
-Vector.set_mag(length: 'float') -> 'Vector'
+Vector.set_mag(length: float) -> Vector
 ```
 
 Give the vector a new length, in place, keeping its direction.
@@ -549,7 +549,7 @@ See also: [`mag`](#cls-Vector-mag), [`normalize`](#cls-Vector-normalize), [`limi
 ## `Vector.sub`
 
 ```py
-Vector.sub(x, y=None) -> 'Vector'
+Vector.sub(x, y=None) -> Vector
 ```
 
 Take away from the vector, in place.

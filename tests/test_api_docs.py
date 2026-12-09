@@ -67,7 +67,7 @@ def test_summary_line_ends_with_a_full_stop(name):
 @pytest.mark.parametrize("name", FUNCTIONS)
 def test_every_parameter_is_under_arguments(name):
     obj = getattr(f, name)
-    params = [p.name for p in inspect.signature(obj).parameters.values()]
+    params = tool.parameters_needing_docs(inspect.signature(obj))     # not the *more after color (S-426)
     documented = tool.documented_params(obj.__doc__)
     missing = [p for p in params if p not in documented]
     assert not missing, f"f.{name}: parameters not under 'Arguments:': {missing}"
@@ -121,7 +121,7 @@ def test_public_class_members_have_docstrings(cls, mname, member):
     assert doc, f"{cls.__name__}.{mname} has no docstring"
     assert inspect.cleandoc(doc).splitlines()[0].endswith("."), f"{cls.__name__}.{mname}: summary needs a full stop"
     if not isinstance(member, property):
-        params = [p for p in inspect.signature(func).parameters if p not in ("self", "cls")]
+        params = [p for p in tool.parameters_needing_docs(inspect.signature(func)) if p not in ("self", "cls")]
         documented = tool.documented_params(doc)
         missing = [p for p in params if p not in documented]
         assert not missing, f"{cls.__name__}.{mname}: parameters not under 'Arguments:': {missing}"

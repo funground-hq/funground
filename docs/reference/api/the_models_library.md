@@ -15,7 +15,7 @@ The models library is a separate install: run `python -m pip install funground-m
 ## `ml.pose`
 
 ```py
-ml.pose(source) -> 'Body | None'
+ml.pose(source) -> Body | None
 ```
 
 Find the body in a camera or a picture.
@@ -73,7 +73,7 @@ See also: [`hand`](#fn-ml-hand).
 ## `ml.hand`
 
 ```py
-ml.hand(source) -> 'Hand | None'
+ml.hand(source) -> Hand | None
 ```
 
 Find a hand in a camera or a picture.
@@ -180,7 +180,7 @@ See also: [`pose`](#fn-ml-pose), [`hand`](#fn-ml-hand), [`image`](images_and_svg
 ## `ml.words`
 
 ```py
-ml.words(source) -> 'Words | None'
+ml.words(source) -> Words | None
 ```
 
 Listen to a microphone or a sound, and give the words in it.
@@ -236,7 +236,7 @@ See also: [`pose`](#fn-ml-pose), [`sound.microphone`](the_sound_library.md#fn-so
 ## `ml.sound`
 
 ```py
-ml.sound(source) -> 'Heard | None'
+ml.sound(source) -> Heard | None
 ```
 
 Listen to a microphone or a sound, and give the name of what it hears.
@@ -356,7 +356,7 @@ See also: [`guess`](#fn-ml-guess).
 ## `ml.guess`
 
 ```py
-ml.guess(source, k=1) -> 'Guess | None'
+ml.guess(source, k=1) -> Guess | None
 ```
 
 Guess what a camera or a picture shows, from the things you taught.
@@ -415,7 +415,7 @@ See also: [`teach`](#fn-ml-teach).
 ## `ml.doodle`
 
 ```py
-ml.doodle(source, k=1) -> 'Guess | None'
+ml.doodle(source, k=1) -> Guess | None
 ```
 
 Say which of 15 things a drawing is.
@@ -486,7 +486,7 @@ See also: [`guess`](#fn-ml-guess), [`teach`](#fn-ml-teach).
 ## `ml.doodle_shape`
 
 ```py
-ml.doodle_shape(source, k=1) -> 'Guess | None'
+ml.doodle_shape(source, k=1) -> Guess | None
 ```
 
 Say which of 9 simple shapes a drawing is.

@@ -1012,9 +1012,13 @@ class Sketch:
 
     def set(self, x: float, y: float, color: ColorLike, *more: float) -> None:
         """Make one pixel exactly this colour, whatever the drawing state is (contract P7)."""
+        self._set_pixel(x, y, color, more, "set")
+
+    def _set_pixel(self, x: float, y: float, color: ColorLike, more: tuple, caller: str) -> None:
+        """set(), told the name the learner called (set or set_pixel) for its error message."""
         self._require_window()
         x, y = self._whole(x, "x", "set"), self._whole(y, "y", "set")
-        c = self.read_color(color, *more)
+        c = self.read_color(color, *more, caller=caller)
         if 0 <= x < self.width and 0 <= y < self.height:
             self._pending_pixels[(x, y)] = c
 
@@ -1301,16 +1305,17 @@ class Sketch:
                            self._platform.backing_scale, text, setup)
 
     # ------------------------------------------------------------ style
-    def read_color(self, value: ColorLike, *more: float) -> Color:
+    def read_color(self, value: ColorLike, *more: float, caller: str = "fill") -> Color:
         """A colour form read under the current colour mode (S-082, contract S15, S16).
 
         ``read_color(255, 0, 0)`` is the same as ``read_color((255, 0, 0))``: 2 to 4 separate numbers.
+        ``caller`` is the name of the function the learner called, used only in the error message.
         """
         if more:
             if any(isinstance(v, bool) for v in (value, *more)):
                 raise TypeError("True and False are not numbers here: give numbers, e.g. fill(255, 0, 0)")
             if not isinstance(value, (int, float)):
-                raise ValueError(f"f.fill() and friends take more than one argument only for numbers, not {value!r}: "
+                raise ValueError(f"f.{caller}() takes more than one argument only for numbers, not {value!r}: "
                                  "give a name, hex string, colour or gradient on its own")
             if len(more) > 3:
                 raise ValueError("a colour takes at most 4 numbers (red, green, blue, alpha)")
@@ -1318,10 +1323,10 @@ class Sketch:
         state = self._states.current
         return parse_in_mode(value, state.color_mode, state.color_ranges)
 
-    def _paint(self, value, *more):
+    def _paint(self, value, *more, caller: str = "fill"):
         if more and isinstance(value, Gradient):
-            raise ValueError("a gradient is given on its own, without more numbers")
-        return parse_paint(value, lambda v: self.read_color(v, *more))
+            raise ValueError(f"f.{caller}() takes a gradient on its own, without more numbers")
+        return parse_paint(value, lambda v: self.read_color(v, *more, caller=caller))
 
     def color_mode(self, mode: str, max1: float | None = None, max2: float | None = None,
                    max3: float | None = None, max_alpha: float | None = None) -> None:
@@ -1348,7 +1353,7 @@ class Sketch:
         self._states.update(color_mode=mode, color_ranges=ranges)
 
     def fill(self, color: ColorLike, *more: float) -> None:
-        self._states.update(fill=self._paint(color, *more))      # a colour or a gradient (S-050)
+        self._states.update(fill=self._paint(color, *more, caller="fill"))      # a colour or a gradient (S-050)
 
     def no_fill(self) -> None:
         self._states.update(fill=None)
@@ -1357,13 +1362,13 @@ class Sketch:
         """Colour every picture drawn with image() from now on (contract P5). Any colour form but a gradient."""
         if isinstance(color, Gradient):
             raise ValueError("f.tint() takes a colour, not a gradient")
-        self._states.update(tint=self.read_color(color, *more))
+        self._states.update(tint=self.read_color(color, *more, caller="tint"))
 
     def no_tint(self) -> None:
         self._states.update(tint=None)
 
     def stroke(self, color: ColorLike, *more: float) -> None:
-        self._states.update(stroke=self._paint(color, *more))
+        self._states.update(stroke=self._paint(color, *more, caller="stroke"))
 
     def no_stroke(self) -> None:
         self._states.update(stroke=None)
@@ -1771,7 +1776,7 @@ class Sketch:
 
     # ------------------------------------------------------------ drawing
     def background(self, color: ColorLike, *more: float) -> None:
-        self._emit(ir.Clear(self._paint(color, *more)))
+        self._emit(ir.Clear(self._paint(color, *more, caller="background")))
 
     # ---- drawing modes (S-081, contract F10). Resolved before an op is recorded, so the IR
     # always holds top-left geometry for rectangles and centre geometry for ellipses.

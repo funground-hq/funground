@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.save`
 
 ```py
-f.save(path: 'str', *, text: 'CONSTANTS.SAVE_TEXT' = 'live', bleed: 'float' = 0, marks: 'bool' = False, dpi: 'float | None' = None) -> 'None'
+f.save(path: str, *, text: CONSTANTS.SAVE_TEXT = 'live', bleed: float = 0, marks: bool = False, dpi: float | None = None) -> None
 ```
 
 Save this frame to a picture or document file.
@@ -54,7 +54,7 @@ See also: [`save_frames`](#fn-save_frames), [`save_gif`](#fn-save_gif), [`save_m
 ## `f.save_frames`
 
 ```py
-f.save_frames(pattern: 'str', count: 'int') -> 'None'
+f.save_frames(pattern: str, count: int) -> None
 ```
 
 Save this frame and the next ones as numbered picture files.
@@ -83,7 +83,7 @@ See also: [`save`](#fn-save), [`save_gif`](#fn-save_gif), [`save_movie`](#fn-sav
 ## `f.save_gif`
 
 ```py
-f.save_gif(path: 'str', seconds: 'float') -> 'None'
+f.save_gif(path: str, seconds: float) -> None
 ```
 
 Record the next few seconds of an animated sketch into a GIF.
@@ -114,7 +114,7 @@ See also: [`save_movie`](#fn-save_movie), [`save_frames`](#fn-save_frames), [`fr
 ## `f.save_movie`
 
 ```py
-f.save_movie(path: 'str', seconds: 'float') -> 'None'
+f.save_movie(path: str, seconds: float) -> None
 ```
 
 Record the next few seconds of an animated sketch into an MP4 movie.

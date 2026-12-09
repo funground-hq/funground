@@ -18,7 +18,7 @@ Two names lost the word the library already says:
 ## `sound.load`
 
 ```py
-sound.load(path: 'str') -> 'Sound'
+sound.load(path: str) -> Sound
 ```
 
 Read a sound file and return a sound.
@@ -50,7 +50,7 @@ See also: [`create`](#fn-sound-create), [`tone`](#fn-sound-tone), [`note`](#fn-s
 ## `sound.create`
 
 ```py
-sound.create(samples: 'Any', rate: 'int' = 44100) -> 'Sound'
+sound.create(samples: Any, rate: int = 44100) -> Sound
 ```
 
 Make a sound from a list of numbers.
@@ -83,7 +83,7 @@ See also: [`tone`](#fn-sound-tone), [`load`](#fn-sound-load), [`mix`](#fn-sound-
 ## `sound.tone`
 
 ```py
-sound.tone(frequency: 'float', seconds: 'float', wave: 'CONSTANTS.WAVE' = 'sine', volume: 'float' = 0.5, attack: 'float' = 0.01, release: 'float' = 0.15, decay: 'float' = 0.15, sustain: 'float' = 0.7) -> 'Sound'
+sound.tone(frequency: float, seconds: float, wave: CONSTANTS.WAVE = 'sine', volume: float = 0.5, attack: float = 0.01, release: float = 0.15, decay: float = 0.15, sustain: float = 0.7) -> Sound
 ```
 
 Make a sound that is one steady tone.
@@ -128,7 +128,7 @@ See also: [`note`](#fn-sound-note), [`pluck`](#fn-sound-pluck), [`melody`](#fn-s
 ## `sound.note`
 
 ```py
-sound.note(name: 'str', seconds: 'float', wave: 'CONSTANTS.WAVE' = 'sine', volume: 'float' = 0.5, attack: 'float' = 0.01, release: 'float' = 0.15, decay: 'float' = 0.15, sustain: 'float' = 0.7) -> 'Sound'
+sound.note(name: str, seconds: float, wave: CONSTANTS.WAVE = 'sine', volume: float = 0.5, attack: float = 0.01, release: float = 0.15, decay: float = 0.15, sustain: float = 0.7) -> Sound
 ```
 
 Make a sound that is one named note.
@@ -177,7 +177,7 @@ See also: [`tone`](#fn-sound-tone), [`melody`](#fn-sound-melody), [`note_to_freq
 ## `sound.pluck`
 
 ```py
-sound.pluck(name_or_frequency: 'float | str', seconds: 'float', volume: 'float' = 0.5) -> 'Sound'
+sound.pluck(name_or_frequency: float | str, seconds: float, volume: float = 0.5) -> Sound
 ```
 
 Make a sound like a plucked string.
@@ -206,7 +206,7 @@ See also: [`tone`](#fn-sound-tone), [`note`](#fn-sound-note), [`drone`](#fn-soun
 ## `sound.melody`
 
 ```py
-sound.melody(text: 'str', tempo: 'float' = 120, wave: 'CONSTANTS.WAVE' = 'soft', sa: 'str | None' = None, tuning: 'CONSTANTS.TUNING' = 'equal', volume: 'float' = 0.5) -> 'Sound'
+sound.melody(text: str, tempo: float = 120, wave: CONSTANTS.WAVE = 'soft', sa: str | None = None, tuning: CONSTANTS.TUNING = 'equal', volume: float = 0.5) -> Sound
 ```
 
 Make a sound from a string of notes.
@@ -253,7 +253,7 @@ See also: [`note`](#fn-sound-note), [`sequence`](#fn-sound-sequence), [`mix`](#f
 ## `sound.sequence`
 
 ```py
-sound.sequence(*sounds: 'Sound') -> 'Sound'
+sound.sequence(*sounds: Sound) -> Sound
 ```
 
 Make a new sound that plays the given sounds one after another.
@@ -278,7 +278,7 @@ See also: [`mix`](#fn-sound-mix), [`melody`](#fn-sound-melody).
 ## `sound.mix`
 
 ```py
-sound.mix(*sounds: 'Sound') -> 'Sound'
+sound.mix(*sounds: Sound) -> Sound
 ```
 
 Make a new sound that plays the given sounds together.
@@ -305,7 +305,7 @@ See also: [`sequence`](#fn-sound-sequence), [`chord_notes`](#fn-sound-chord_note
 ## `sound.drone`
 
 ```py
-sound.drone(sa: 'float | str', seconds: 'float', pattern: 'str' = "P S' S' S", volume: 'float' = 0.5) -> 'Sound'
+sound.drone(sa: float | str, seconds: float, pattern: str = "P S' S' S", volume: float = 0.5) -> Sound
 ```
 
 Make a tanpura-like drone.
@@ -335,7 +335,7 @@ See also: [`pluck`](#fn-sound-pluck), [`sangeet.tala`](the_sangeet_library.md#fn
 ## `sound.note_to_frequency`
 
 ```py
-sound.note_to_frequency(name: 'str', sa: 'str | None' = None) -> 'float'
+sound.note_to_frequency(name: str, sa: str | None = None) -> float
 ```
 
 Return the frequency of a note, in hertz.
@@ -363,7 +363,7 @@ See also: [`frequency_to_note`](#fn-sound-frequency_to_note), [`note`](#fn-sound
 ## `sound.frequency_to_note`
 
 ```py
-sound.frequency_to_note(hz: 'float', sa: 'str | None' = None) -> 'str'
+sound.frequency_to_note(hz: float, sa: str | None = None) -> str
 ```
 
 Return the name of the note nearest to a frequency.
@@ -389,7 +389,7 @@ See also: [`note_to_frequency`](#fn-sound-note_to_frequency).
 ## `sound.chord_notes`
 
 ```py
-sound.chord_notes(name: 'str') -> 'list[str]'
+sound.chord_notes(name: str) -> list[str]
 ```
 
 Return the note names in a chord.
@@ -416,7 +416,7 @@ See also: [`mix`](#fn-sound-mix), [`note`](#fn-sound-note).
 ## `sound.microphone`
 
 ```py
-sound.microphone(name: 'str | None' = None) -> 'Microphone'
+sound.microphone(name: str | None = None) -> Microphone
 ```
 
 Make a microphone object for the computer's default input.
@@ -454,7 +454,7 @@ See also: [`microphones`](#fn-sound-microphones), [`draw_wave`](#fn-sound-draw_w
 ## `sound.microphones`
 
 ```py
-sound.microphones() -> 'list[str]'
+sound.microphones() -> list[str]
 ```
 
 Return the names of the computer's microphones (inputs).
@@ -473,7 +473,7 @@ See also: [`microphone`](#fn-sound-microphone).
 ## `sound.draw_wave`
 
 ```py
-sound.draw_wave(source: 'Any', x: 'float', y: 'float', w: 'float', h: 'float') -> 'None'
+sound.draw_wave(source: Any, x: float, y: float, w: float, h: float) -> None
 ```
 
 Draw the wave of a sound, a microphone or a list of numbers.
@@ -503,7 +503,7 @@ See also: [`draw_spectrum`](#fn-sound-draw_spectrum), [`spectrogram`](#fn-sound-
 ## `sound.draw_spectrum`
 
 ```py
-sound.draw_spectrum(source: 'Any', x: 'float', y: 'float', w: 'float', h: 'float', bands: 'int' = 32) -> 'None'
+sound.draw_spectrum(source: Any, x: float, y: float, w: float, h: float, bands: int = 32) -> None
 ```
 
 Draw bars for a spectrum, as it is now.
@@ -538,7 +538,7 @@ See also: [`draw_wave`](#fn-sound-draw_wave), [`spectrogram`](#fn-sound-spectrog
 ## `sound.spectrogram`
 
 ```py
-sound.spectrogram(sound: 'Sound', width: 'int', height: 'int') -> 'Picture'
+sound.spectrogram(sound: Sound, width: int, height: int) -> Picture
 ```
 
 Make a picture of a whole sound.
@@ -569,7 +569,7 @@ See also: [`draw_wave`](#fn-sound-draw_wave), [`draw_spectrum`](#fn-sound-draw_s
 ## `sound.draw_pitch_line`
 
 ```py
-sound.draw_pitch_line(source: 'Any', x: 'float', y: 'float', w: 'float', h: 'float', seconds: 'float' = 5, low: 'str' = 'C3', high: 'str' = 'C6', sa: 'str | None' = None) -> 'None'
+sound.draw_pitch_line(source: Any, x: float, y: float, w: float, h: float, seconds: float = 5, low: str = 'C3', high: str = 'C6', sa: str | None = None) -> None
 ```
 
 Draw the pitch of a sound or microphone as a scrolling line.

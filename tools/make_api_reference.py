@@ -299,6 +299,15 @@ def documented_params(doc: str | None) -> set[str]:
     return out
 
 
+def parameters_needing_docs(sig: inspect.Signature) -> list[str]:
+    """The parameter names that must have an entry under Arguments:. One is exempt (S-426): the ``*more`` that follows a
+    ``color`` parameter. It only lets fill(255, 99, 71) mean fill((255, 99, 71)), so the ``color:`` entry explains the
+    forms of a colour, with examples, and ``more`` has no entry of its own."""
+    names = list(sig.parameters.values())
+    return [p.name for i, p in enumerate(names)
+            if not (p.kind is p.VAR_POSITIONAL and p.name == "more" and i > 0 and names[i - 1].name == "color")]
+
+
 # ---------------------------------------------------------------- the Blocks: section (S-300, BF-D-027)
 BLOCKS_KEYS = ("plain", "also", "kinds")
 _NUMBER = r"-?\d+(?:\.\d+)?"
@@ -469,6 +478,27 @@ def learner_types(text: str) -> str:
     return re.sub(r"\b(" + "|".join(ALIAS_GROUP) + r")\b", lambda m: "CONSTANTS." + ALIAS_GROUP[m.group(1)], text)
 
 
+class _TypeName(str):
+    """A type written as text in a signature. Its repr is the text itself, so a signature shows ``color: Color``
+    and not ``color: 'Color'`` (the library keeps its annotations as strings, so inspect would quote them).
+    A string default such as ``'rgb'`` is not touched."""
+
+    def __repr__(self) -> str:
+        return str(self)
+
+
+def _unquoted_types(sig: inspect.Signature) -> inspect.Signature:
+    """The same signature with each annotation that is a string written without quotes (S-426)."""
+    def plain(annotation):
+        if not isinstance(annotation, str):
+            return annotation
+        if len(annotation) > 1 and annotation[0] == annotation[-1] and annotation[0] in "'\"":   # a forward reference: 'Grid'
+            annotation = annotation[1:-1]
+        return _TypeName(annotation)
+    params = [p.replace(annotation=plain(p.annotation)) for p in sig.parameters.values()]
+    return sig.replace(parameters=params, return_annotation=plain(sig.return_annotation))
+
+
 def signature_text(prefix: str, name: str, obj, drop_first: bool = False) -> str:
     if not callable(obj):                                  # a value such as f.ground: its name alone
         return f"{prefix}{name}"
@@ -479,7 +509,7 @@ def signature_text(prefix: str, name: str, obj, drop_first: bool = False) -> str
     params = list(sig.parameters.values())
     if drop_first and params and params[0].name in ("self", "cls"):
         params = params[1:]
-    sig = sig.replace(parameters=params)
+    sig = _unquoted_types(sig.replace(parameters=params))
     text = re.sub(r"<object object at 0x[0-9A-Fa-f]+>", "<not given>", f"{prefix}{name}{sig}")   # a sentinel default
     return learner_types(re.sub(r" at 0x[0-9A-Fa-f]+", "", text))                               # keep it deterministic
 

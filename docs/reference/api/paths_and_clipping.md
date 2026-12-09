@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.path`
 
 ```py
-f.path() -> 'PathBuilder'
+f.path() -> PathBuilder
 ```
 
 Make a new, empty path that you can reuse.
@@ -32,7 +32,7 @@ See also: [`draw_path`](#fn-draw_path), [`clip`](#fn-clip), [`text_path`](text_a
 ## `f.draw_path`
 
 ```py
-f.draw_path(path: 'PathBuilder') -> 'None'
+f.draw_path(path: PathBuilder) -> None
 ```
 
 Draw a path made with path().
@@ -57,7 +57,7 @@ See also: [`path`](#fn-path), [`clip`](#fn-clip), [`text_path`](text_and_fonts.m
 ## `f.clip`
 
 ```py
-f.clip(path: 'PathBuilder') -> 'None'
+f.clip(path: PathBuilder) -> None
 ```
 
 Limit later drawing to the inside of a path.
@@ -85,7 +85,7 @@ See also: [`no_clip`](#fn-no_clip), [`path`](#fn-path), [`saved_state`](transfor
 ## `f.no_clip`
 
 ```py
-f.no_clip() -> 'None'
+f.no_clip() -> None
 ```
 
 Remove clipping.

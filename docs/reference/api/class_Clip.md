@@ -6,7 +6,7 @@ Part of the [API reference](../API.md).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip(width: 'int', height: 'int', fps: 'int', total: 'int', canvas) -> 'None'
+Clip(width: int, height: int, fps: int, total: int, canvas) -> None
 ```
 
 A few seconds of camera frames, kept in memory.
@@ -85,7 +85,7 @@ See also: [`done`](#cls-Clip-done).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.frame(i: 'int') -> "'Picture'"
+Clip.frame(i: int) -> Picture
 ```
 
 Make a picture from one frame of the clip.
@@ -120,7 +120,7 @@ See also: [`save`](#cls-Clip-save), [`done`](#cls-Clip-done).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.is_paused() -> 'bool'
+Clip.is_paused() -> bool
 ```
 
 Whether the recording is paused.
@@ -143,7 +143,7 @@ See also: [`pause`](#cls-Clip-pause), [`resume`](#cls-Clip-resume), [`done`](#cl
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.pause() -> 'None'
+Clip.pause() -> None
 ```
 
 Hold the recording: no frames are kept until resume().
@@ -167,7 +167,7 @@ See also: [`resume`](#cls-Clip-resume), [`is_paused`](#cls-Clip-is_paused), [`st
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.resume() -> 'None'
+Clip.resume() -> None
 ```
 
 Go on recording after pause().
@@ -189,7 +189,7 @@ See also: [`pause`](#cls-Clip-pause), [`is_paused`](#cls-Clip-is_paused).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.save(path: 'str') -> 'None'
+Clip.save(path: str) -> None
 ```
 
 Write the frames kept so far to a file.
@@ -223,7 +223,7 @@ See also: [`frame`](#cls-Clip-frame), [`done`](#cls-Clip-done).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.stop() -> 'None'
+Clip.stop() -> None
 ```
 
 End the recording now, before its time is up.

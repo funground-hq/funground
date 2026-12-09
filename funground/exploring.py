@@ -160,7 +160,7 @@ def cell_background(color, more) -> None:
 
     s = active_sketch()
     g = canvas_sketch().ground
-    paint = s._paint(color, *more)
+    paint = s._paint(color, *more, caller="background")
     with s.saved_state():
         s.reset_matrix()
         s._states.update(fill=paint, stroke=None, opacity=255, blend_mode="normal", shadow=None, erasing=None)

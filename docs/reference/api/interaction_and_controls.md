@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.key_down`
 
 ```py
-f.key_down(key: 'CONSTANTS.KEY | str | int') -> 'bool'
+f.key_down(key: CONSTANTS.KEY | str | int) -> bool
 ```
 
 Return whether a key is held down right now.
@@ -58,7 +58,7 @@ See also: `is_key_pressed`, `key`, `key_code`.
 ## `f.cursor`
 
 ```py
-f.cursor(kind: 'CONSTANTS.CURSOR' = 'arrow') -> 'None'
+f.cursor(kind: CONSTANTS.CURSOR = 'arrow') -> None
 ```
 
 Choose the shape of the mouse pointer over the canvas.
@@ -97,7 +97,7 @@ See also: [`no_cursor`](#fn-no_cursor).
 ## `f.no_cursor`
 
 ```py
-f.no_cursor() -> 'None'
+f.no_cursor() -> None
 ```
 
 Hide the mouse pointer over the canvas.
@@ -110,7 +110,7 @@ See also: [`cursor`](#fn-cursor).
 ## `f.create_button`
 
 ```py
-f.create_button(label: 'str') -> 'Button'
+f.create_button(label: str) -> Button
 ```
 
 Make a button in the panel below the canvas.
@@ -143,7 +143,7 @@ See also: [`create_slider`](#fn-create_slider), [`create_checkbox`](#fn-create_c
 ## `f.create_checkbox`
 
 ```py
-f.create_checkbox(label: 'str', checked: 'bool' = False) -> 'Checkbox'
+f.create_checkbox(label: str, checked: bool = False) -> Checkbox
 ```
 
 Make a tick box in the panel below the canvas.
@@ -178,7 +178,7 @@ See also: [`create_slider`](#fn-create_slider), [`create_button`](#fn-create_but
 ## `f.create_slider`
 
 ```py
-f.create_slider(low: 'float', high: 'float', value: 'float | None' = None, step: 'float | None' = None, label: 'str | None' = None) -> 'Slider'
+f.create_slider(low: float, high: float, value: float | None = None, step: float | None = None, label: str | None = None) -> Slider
 ```
 
 Make a slider in a panel below the canvas.

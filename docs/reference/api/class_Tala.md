@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Tala(name: 'str', beats: 'int', vibhag: 'tuple[int, ...]', tali: 'tuple[int, ...]', khali: 'tuple[int, ...]', sam: 'int', bols: 'tuple[str, ...]', notes: 'str' = '', sources: 'tuple[str, ...]' = ()) -> None
+Tala(name: str, beats: int, vibhag: tuple[int, ...], tali: tuple[int, ...], khali: tuple[int, ...], sam: int, bols: tuple[str, ...], notes: str = '', sources: tuple[str, ...] = ()) -> None
 ```
 
 One tala from funground's small table. It is read-only.

@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Checkbox(label, checked=False) -> 'None'
+Checkbox(label, checked=False) -> None
 ```
 
 A box that is ticked or not. You click it in the panel below the canvas.

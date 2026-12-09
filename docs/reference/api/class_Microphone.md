@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Microphone(device_name: 'str | None', frame_source=None, silent: 'bool' = False)
+Microphone(device_name: str | None, frame_source=None, silent: bool = False)
 ```
 
 A microphone that your sketch can listen to.
@@ -56,7 +56,7 @@ See also: [`capture`](#cls-Microphone-capture).
 ## `Microphone.capture`
 
 ```py
-Microphone.capture(seconds: 'float')
+Microphone.capture(seconds: float)
 ```
 
 Make a new sound from the last few seconds the microphone heard.
@@ -90,7 +90,7 @@ See also: [`start`](#cls-Microphone-start), [`stop`](#cls-Microphone-stop).
 ## `Microphone.chord`
 
 ```py
-Microphone.chord() -> 'str | None'
+Microphone.chord() -> str | None
 ```
 
 The chord sounding now, as a name.
@@ -123,7 +123,7 @@ See also: [`chroma`](#cls-Microphone-chroma), [`key`](#cls-Microphone-key), [`so
 ## `Microphone.chroma`
 
 ```py
-Microphone.chroma() -> 'list[float]'
+Microphone.chroma() -> list[float]
 ```
 
 How strong each of the twelve note names is right now, whatever the octave.
@@ -157,7 +157,7 @@ See also: [`chord`](#cls-Microphone-chord), [`pitch`](#cls-Microphone-pitch), [`
 ## `Microphone.close`
 
 ```py
-Microphone.close() -> 'None'
+Microphone.close() -> None
 ```
 
 Stop listening and let go of the microphone.
@@ -179,7 +179,7 @@ See also: [`stop`](#cls-Microphone-stop).
 ## `Microphone.is_listening`
 
 ```py
-Microphone.is_listening() -> 'bool'
+Microphone.is_listening() -> bool
 ```
 
 Whether the microphone is listening.
@@ -201,7 +201,7 @@ See also: [`start`](#cls-Microphone-start), [`stop`](#cls-Microphone-stop).
 ## `Microphone.is_onset`
 
 ```py
-Microphone.is_onset() -> 'bool'
+Microphone.is_onset() -> bool
 ```
 
 Whether a new note or hit is heard in this frame.
@@ -253,7 +253,7 @@ See also: [`capture`](#cls-Microphone-capture), [`chroma`](#cls-Microphone-chrom
 ## `Microphone.level`
 
 ```py
-Microphone.level() -> 'float'
+Microphone.level() -> float
 ```
 
 How loud the sound is right now, from 0 (silent) to 1.
@@ -301,7 +301,7 @@ See also: [`capture`](#cls-Microphone-capture), [`is_onset`](#cls-Microphone-is_
 ## `Microphone.pitch`
 
 ```py
-Microphone.pitch() -> 'float | None'
+Microphone.pitch() -> float | None
 ```
 
 The frequency of the one voice or instrument heard right now.
@@ -335,7 +335,7 @@ See also: [`chroma`](#cls-Microphone-chroma), [`chord`](#cls-Microphone-chord), 
 ## `Microphone.spectrum`
 
 ```py
-Microphone.spectrum(bands: 'int' = 32) -> 'list[float]'
+Microphone.spectrum(bands: int = 32) -> list[float]
 ```
 
 How strong the sound is now in each of several ranges of pitch, from low notes to high notes.
@@ -377,7 +377,7 @@ See also: [`level`](#cls-Microphone-level), [`pitch`](#cls-Microphone-pitch), [`
 ## `Microphone.start`
 
 ```py
-Microphone.start() -> 'None'
+Microphone.start() -> None
 ```
 
 Start listening.
@@ -402,7 +402,7 @@ See also: [`stop`](#cls-Microphone-stop), [`is_listening`](#cls-Microphone-is_li
 ## `Microphone.stop`
 
 ```py
-Microphone.stop() -> 'None'
+Microphone.stop() -> None
 ```
 
 Stop listening, but keep what was heard, so that capture() still works.
@@ -423,7 +423,7 @@ See also: [`start`](#cls-Microphone-start), [`capture`](#cls-Microphone-capture)
 ## `Microphone.swara_histogram`
 
 ```py
-Microphone.swara_histogram(sa) -> 'list[float]'
+Microphone.swara_histogram(sa) -> list[float]
 ```
 
 How much of the singing was on each swara.
@@ -469,7 +469,7 @@ See also: [`capture`](#cls-Microphone-capture).
 ## `Microphone.tonic`
 
 ```py
-Microphone.tonic() -> 'float | None'
+Microphone.tonic() -> float | None
 ```
 
 A guess at Sa, the starting note of a singer, in hertz.

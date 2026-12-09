@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.text`
 
 ```py
-f.text(message: 'object', x: 'float', y: 'float', color: 'Color | None' = None) -> 'None'
+f.text(message: object, x: float, y: float, color: Color | None = None) -> None
 ```
 
 Draw text.
@@ -36,7 +36,7 @@ See also: [`text_size`](#fn-text_size), [`text_align`](#fn-text_align), [`text_w
 ## `f.text_align`
 
 ```py
-f.text_align(horizontal: 'CONSTANTS.ALIGN', vertical: 'CONSTANTS.ALIGN | None' = None) -> 'None'
+f.text_align(horizontal: CONSTANTS.ALIGN, vertical: CONSTANTS.ALIGN | None = None) -> None
 ```
 
 Choose which point of the text (x, y) means.
@@ -88,7 +88,7 @@ See also: [`text`](#fn-text), [`text_box`](#fn-text_box), [`text_width`](#fn-tex
 ## `f.text_ascent`
 
 ```py
-f.text_ascent() -> 'float'
+f.text_ascent() -> float
 ```
 
 Return how far letters reach above the baseline, in pixels.
@@ -101,7 +101,7 @@ See also: [`text_descent`](#fn-text_descent), [`text_size`](#fn-text_size).
 ## `f.text_descent`
 
 ```py
-f.text_descent() -> 'float'
+f.text_descent() -> float
 ```
 
 Return how far letters such as g and y reach below the baseline, in pixels.
@@ -114,7 +114,7 @@ See also: [`text_ascent`](#fn-text_ascent), [`text_size`](#fn-text_size).
 ## `f.text_leading`
 
 ```py
-f.text_leading(leading: 'float | None') -> 'None'
+f.text_leading(leading: float | None) -> None
 ```
 
 Set the distance from one line's baseline to the next.
@@ -145,7 +145,7 @@ See also: [`text_size`](#fn-text_size), [`text`](#fn-text), [`text_box`](#fn-tex
 ## `f.text_box`
 
 ```py
-f.text_box(message: 'object', x: 'float', y: 'float', width: 'float', height: 'float | None' = None, color: 'Color | None' = None) -> 'str | FormattedString'
+f.text_box(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString
 ```
 
 Draw text wrapped inside a box, and return whatever did not fit.
@@ -184,7 +184,7 @@ See also: [`text`](#fn-text), [`text_align`](#fn-text_align), [`text_width`](#fn
 ## `f.text_path`
 
 ```py
-f.text_path(message: 'object', x: 'float', y: 'float') -> 'PathBuilder'
+f.text_path(message: object, x: float, y: float) -> PathBuilder
 ```
 
 Return the outlines of some text as a path.
@@ -214,7 +214,7 @@ See also: [`text`](#fn-text), [`text_to_points`](#fn-text_to_points), [`draw_pat
 ## `f.text_to_points`
 
 ```py
-f.text_to_points(message: 'object', x: 'float', y: 'float', spacing: 'float' = 5) -> 'list[tuple[float, float]]'
+f.text_to_points(message: object, x: float, y: float, spacing: float = 5) -> list[tuple[float, float]]
 ```
 
 Return points along the outlines of some text.
@@ -251,7 +251,7 @@ See also: [`text_path`](#fn-text_path), [`text`](#fn-text).
 ## `f.current_font`
 
 ```py
-f.current_font() -> 'Font'
+f.current_font() -> Font
 ```
 
 Return the font that text is set in now.
@@ -272,7 +272,7 @@ See also: [`text_font`](#fn-text_font), [`load_font`](#fn-load_font), [`system_f
 ## `f.text_size`
 
 ```py
-f.text_size(size: 'float') -> 'None'
+f.text_size(size: float) -> None
 ```
 
 Set the size of text.
@@ -304,7 +304,7 @@ See also: [`text`](#fn-text), [`text_width`](#fn-text_width), [`text_font`](#fn-
 ## `f.text_style`
 
 ```py
-f.text_style(style: 'CONSTANTS.STYLE') -> 'None'
+f.text_style(style: CONSTANTS.STYLE) -> None
 ```
 
 Choose one of the four styles of the built-in font.
@@ -345,7 +345,7 @@ See also: [`text_font`](#fn-text_font), [`text_size`](#fn-text_size).
 ## `f.text_tracking`
 
 ```py
-f.text_tracking(pixels: 'float') -> 'None'
+f.text_tracking(pixels: float) -> None
 ```
 
 Add space after every letter.
@@ -373,7 +373,7 @@ See also: [`text_width`](#fn-text_width), [`text_size`](#fn-text_size).
 ## `f.text_fallback`
 
 ```py
-f.text_fallback(*fonts: 'Font | str') -> 'None'
+f.text_fallback(*fonts: Font | str) -> None
 ```
 
 Choose fonts to use for letters that the current font does not have.
@@ -401,7 +401,7 @@ See also: [`system_font`](#fn-system_font), [`load_font`](#fn-load_font), [`text
 ## `f.system_font`
 
 ```py
-f.system_font(name: 'str') -> 'Font'
+f.system_font(name: str) -> Font
 ```
 
 Find a font installed on this computer.
@@ -435,7 +435,7 @@ See also: [`load_font`](#fn-load_font), [`text_font`](#fn-text_font), [`text_fal
 ## `f.text_features`
 
 ```py
-f.text_features(**features: 'bool') -> 'None'
+f.text_features(**features: bool) -> None
 ```
 
 Turn OpenType features of the font on or off.
@@ -467,7 +467,7 @@ See also: [`font_variations`](#fn-font_variations), [`current_font`](#fn-current
 ## `f.font_variations`
 
 ```py
-f.font_variations(**axes: 'float') -> 'None'
+f.font_variations(**axes: float) -> None
 ```
 
 Set the axes of a variable font.
@@ -499,7 +499,7 @@ See also: [`text_features`](#fn-text_features), [`current_font`](#fn-current_fon
 ## `f.text_width`
 
 ```py
-f.text_width(message: 'object') -> 'float'
+f.text_width(message: object) -> float
 ```
 
 Return how wide some text will be, in pixels.
@@ -528,7 +528,7 @@ See also: [`text`](#fn-text), [`text_size`](#fn-text_size), [`text_align`](#fn-t
 ## `f.fit_text_size`
 
 ```py
-f.fit_text_size(message: 'object', width: 'float', height: 'float | None' = None) -> 'float'
+f.fit_text_size(message: object, width: float, height: float | None = None) -> float
 ```
 
 Return the text size at which a message is exactly as wide as you want.
@@ -565,7 +565,7 @@ See also: [`text_width`](#fn-text_width), [`text_size`](#fn-text_size), [`text_t
 ## `f.text_on_path`
 
 ```py
-f.text_on_path(message: 'object', path: 'PathBuilder', offset: 'float' = 0) -> 'str'
+f.text_on_path(message: object, path: PathBuilder, offset: float = 0) -> str
 ```
 
 Draw text along a path, and return the part that did not fit.
@@ -607,7 +607,7 @@ See also: [`text`](#fn-text), [`text_path`](#fn-text_path), [`text_align`](#fn-t
 ## `f.text_font`
 
 ```py
-f.text_font(font: 'Font | str | None', size: 'float | None' = None) -> 'None'
+f.text_font(font: Font | str | None, size: float | None = None) -> None
 ```
 
 Choose the font for the text you draw after this.
@@ -640,7 +640,7 @@ See also: [`load_font`](#fn-load_font), [`system_font`](#fn-system_font), [`text
 ## `f.load_font`
 
 ```py
-f.load_font(path: 'str', face: 'int | str' = 0, *, provider: 'CONSTANTS.PROVIDERS | None' = None, weight: 'float | None' = None, italic: 'bool' = False) -> 'Font'
+f.load_font(path: str, face: int | str = 0, *, provider: CONSTANTS.PROVIDERS | None = None, weight: float | None = None, italic: bool = False) -> Font
 ```
 
 Load a font from a file, a web address, or a family name.

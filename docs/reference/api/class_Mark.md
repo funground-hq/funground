@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Mark() -> 'None'
+Mark() -> None
 ```
 
 A drawing kept as a value, which you can place as often as you like.
@@ -43,7 +43,7 @@ flower.place(280, 150, scale=0.5, rotate=15, opacity=0.6)
 ## `Mark.bounds`
 
 ```py
-Mark.bounds() -> 'tuple[float, float, float, float] | None'
+Mark.bounds() -> tuple[float, float, float, float] | None
 ```
 
 Return the area the mark covers, in its own coordinates.
@@ -127,7 +127,7 @@ See also: [`bounds`](#cls-Mark-bounds).
 ## `Mark.place`
 
 ```py
-Mark.place(x: 'float', y: 'float', *, scale: 'float | tuple[float, float] | None' = None, rotate: 'float' = 0, opacity: 'float' = 1, anchor: 'CONSTANTS.ANCHOR' = 'origin', width: 'float | None' = None, height: 'float | None' = None, style: 'CONSTANTS.MARK_STYLE' = 'own') -> 'None'
+Mark.place(x: float, y: float, *, scale: float | tuple[float, float] | None = None, rotate: float = 0, opacity: float = 1, anchor: CONSTANTS.ANCHOR = 'origin', width: float | None = None, height: float | None = None, style: CONSTANTS.MARK_STYLE = 'own') -> None
 ```
 
 Draw the mark now, with its origin at (x, y).

@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.point`
 
 ```py
-f.point(x: 'float', y: 'float') -> 'None'
+f.point(x: float, y: float) -> None
 ```
 
 Draw a dot.
@@ -33,7 +33,7 @@ See also: [`line`](#fn-line), [`stroke`](fill_and_stroke.md#fn-stroke), [`stroke
 ## `f.line`
 
 ```py
-f.line(x1: 'float', y1: 'float', x2: 'float', y2: 'float') -> 'None'
+f.line(x1: float, y1: float, x2: float, y2: float) -> None
 ```
 
 Draw a straight line between two points.
@@ -60,7 +60,7 @@ See also: [`stroke`](fill_and_stroke.md#fn-stroke), [`stroke_width`](fill_and_st
 ## `f.rect`
 
 ```py
-f.rect(x: 'float', y: 'float', width: 'float', height: 'float', *radii: 'float') -> 'None'
+f.rect(x: float, y: float, width: float, height: float, *radii: float) -> None
 ```
 
 Draw a rectangle.
@@ -89,7 +89,7 @@ See also: [`square`](#fn-square), [`rect_mode`](#fn-rect_mode), [`fill`](fill_an
 ## `f.square`
 
 ```py
-f.square(x: 'float', y: 'float', size: 'float', *radii: 'float') -> 'None'
+f.square(x: float, y: float, size: float, *radii: float) -> None
 ```
 
 Draw a square.
@@ -117,7 +117,7 @@ See also: [`rect`](#fn-rect), [`rect_mode`](#fn-rect_mode).
 ## `f.ellipse`
 
 ```py
-f.ellipse(x: 'float', y: 'float', width: 'float', height: 'float') -> 'None'
+f.ellipse(x: float, y: float, width: float, height: float) -> None
 ```
 
 Draw an ellipse.
@@ -144,7 +144,7 @@ See also: [`circle`](#fn-circle), [`ellipse_mode`](#fn-ellipse_mode), [`arc`](#f
 ## `f.circle`
 
 ```py
-f.circle(x: 'float', y: 'float', diameter: 'float') -> 'None'
+f.circle(x: float, y: float, diameter: float) -> None
 ```
 
 Draw a circle.
@@ -170,7 +170,7 @@ See also: [`ellipse`](#fn-ellipse), [`ellipse_mode`](#fn-ellipse_mode), [`fill`]
 ## `f.triangle`
 
 ```py
-f.triangle(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float') -> 'None'
+f.triangle(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float) -> None
 ```
 
 Draw a triangle through three corners.
@@ -197,7 +197,7 @@ See also: [`quad`](#fn-quad), [`polygon`](#fn-polygon).
 ## `f.quad`
 
 ```py
-f.quad(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float', x4: 'float', y4: 'float') -> 'None'
+f.quad(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> None
 ```
 
 Draw a four-sided shape through four corners.
@@ -225,7 +225,7 @@ See also: [`triangle`](#fn-triangle), [`polygon`](#fn-polygon).
 ## `f.polygon`
 
 ```py
-f.polygon(points: 'list[tuple[float, float]]') -> 'None'
+f.polygon(points: list[tuple[float, float]]) -> None
 ```
 
 Draw a closed shape through a list of points.
@@ -254,7 +254,7 @@ See also: [`triangle`](#fn-triangle), [`quad`](#fn-quad), [`begin_shape`](curves
 ## `f.arc`
 
 ```py
-f.arc(x: 'float', y: 'float', width: 'float', height: 'float', start: 'float', stop: 'float', mode: 'CONSTANTS.ARC' = 'open') -> 'None'
+f.arc(x: float, y: float, width: float, height: float, start: float, stop: float, mode: CONSTANTS.ARC = 'open') -> None
 ```
 
 Draw part of an ellipse.
@@ -287,7 +287,7 @@ See also: [`ellipse`](#fn-ellipse), [`ellipse_mode`](#fn-ellipse_mode).
 ## `f.rect_mode`
 
 ```py
-f.rect_mode(mode: 'CONSTANTS.MODE') -> 'None'
+f.rect_mode(mode: CONSTANTS.MODE) -> None
 ```
 
 Choose how rect() and square() read their numbers.
@@ -317,7 +317,7 @@ See also: [`rect`](#fn-rect), [`square`](#fn-square), [`ellipse_mode`](#fn-ellip
 ## `f.ellipse_mode`
 
 ```py
-f.ellipse_mode(mode: 'CONSTANTS.MODE') -> 'None'
+f.ellipse_mode(mode: CONSTANTS.MODE) -> None
 ```
 
 Choose how ellipse(), circle() and arc() read their numbers.

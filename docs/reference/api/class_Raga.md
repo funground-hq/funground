@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Raga(name: 'str', thaat: 'str', swaras: 'tuple[str, ...]', aroha: 'str', avaroha: 'str', pakad: 'str', vadi: 'str', samvadi: 'str', time: 'str', notes: 'str' = '', sources: 'tuple[str, ...]' = ()) -> None
+Raga(name: str, thaat: str, swaras: tuple[str, ...], aroha: str, avaroha: str, pakad: str, vadi: str, samvadi: str, time: str, notes: str = '', sources: tuple[str, ...] = ()) -> None
 ```
 
 One raga from funground's small table. It is read-only.

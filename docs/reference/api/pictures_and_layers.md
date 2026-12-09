@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.create_graphics`
 
 ```py
-f.create_graphics(width: 'int', height: 'int') -> 'Picture'
+f.create_graphics(width: int, height: int) -> Picture
 ```
 
 Make a picture: an off-screen canvas.
@@ -37,7 +37,7 @@ See also: [`image`](images_and_svg.md#fn-image), [`layer`](#fn-layer), [`load_im
 ## `f.layer`
 
 ```py
-f.layer(name: 'str') -> 'Picture'
+f.layer(name: str) -> Picture
 ```
 
 Return the layer with a given name, and make it if it is new.
@@ -72,7 +72,7 @@ See also: [`hide_layer`](#fn-hide_layer), [`show_layer`](#fn-show_layer), [`crea
 ## `f.hide_layer`
 
 ```py
-f.hide_layer(name: 'str') -> 'None'
+f.hide_layer(name: str) -> None
 ```
 
 Stop showing a layer.
@@ -93,7 +93,7 @@ See also: [`show_layer`](#fn-show_layer), [`layer`](#fn-layer).
 ## `f.show_layer`
 
 ```py
-f.show_layer(name: 'str') -> 'None'
+f.show_layer(name: str) -> None
 ```
 
 Show a layer that hide_layer() hid.

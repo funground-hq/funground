@@ -15,7 +15,7 @@ No name changed: `f.name` in 0.1 is `sangeet.name` now.
 ## `sangeet.ragas`
 
 ```py
-sangeet.ragas() -> 'list[str]'
+sangeet.ragas() -> list[str]
 ```
 
 Return the names of the ragas in funground's small built-in table.
@@ -30,7 +30,7 @@ See also: [`raga`](#fn-sangeet-raga), [`match_ragas`](#fn-sangeet-match_ragas), 
 ## `sangeet.raga`
 
 ```py
-sangeet.raga(name: 'str') -> 'Raga'
+sangeet.raga(name: str) -> Raga
 ```
 
 Return one raga from the built-in table.
@@ -60,7 +60,7 @@ See also: [`ragas`](#fn-sangeet-ragas), [`sound.melody`](the_sound_library.md#fn
 ## `sangeet.talas`
 
 ```py
-sangeet.talas() -> 'list[str]'
+sangeet.talas() -> list[str]
 ```
 
 Return the names of the talas in the built-in table.
@@ -75,7 +75,7 @@ See also: [`tala_info`](#fn-sangeet-tala_info), [`tala`](#fn-sangeet-tala), [`ra
 ## `sangeet.tala_info`
 
 ```py
-sangeet.tala_info(name: 'str') -> 'Tala'
+sangeet.tala_info(name: str) -> Tala
 ```
 
 Return one tala from the built-in table.
@@ -102,7 +102,7 @@ See also: [`talas`](#fn-sangeet-talas), [`tala`](#fn-sangeet-tala).
 ## `sangeet.tala`
 
 ```py
-sangeet.tala(name: 'str', tempo: 'float' = 80, cycles: 'int' = 1) -> 'Sound'
+sangeet.tala(name: str, tempo: float = 80, cycles: int = 1) -> Sound
 ```
 
 Make a sound of a tala's theka played with simple drum sounds.
@@ -135,7 +135,7 @@ See also: [`talas`](#fn-sangeet-talas), [`tala_info`](#fn-sangeet-tala_info), [`
 ## `sangeet.match_ragas`
 
 ```py
-sangeet.match_ragas(histogram: 'Any') -> 'list[tuple[str, float]]'
+sangeet.match_ragas(histogram: Any) -> list[tuple[str, float]]
 ```
 
 Rank the table's ragas by how well their swaras fit a histogram.

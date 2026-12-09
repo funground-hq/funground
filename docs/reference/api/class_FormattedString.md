@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-FormattedString() -> 'None'
+FormattedString() -> None
 ```
 
 Text made of runs, where each run can have its own font, size, style, colour and so on.
@@ -35,7 +35,7 @@ f.text(line, 20, 100)
 ## `FormattedString.append`
 
 ```py
-FormattedString.append(text: 'object', font=None, size: 'float | None' = None, style: 'CONSTANTS.STYLE | None' = None, color=None, tracking: 'float | None' = None, features: 'dict | None' = None, variations: 'dict | None' = None) -> "'FormattedString'"
+FormattedString.append(text: object, font=None, size: float | None = None, style: CONSTANTS.STYLE | None = None, color=None, tracking: float | None = None, features: dict | None = None, variations: dict | None = None) -> FormattedString
 ```
 
 Add a run of text to the end.
@@ -87,7 +87,7 @@ See also: [`runs`](#cls-FormattedString-runs), [`text`](text_and_fonts.md#fn-tex
 ## `FormattedString.lines`
 
 ```py
-FormattedString.lines() -> 'list[list[tuple[str, int | None]]]'
+FormattedString.lines() -> list[list[tuple[str, int | None]]]
 ```
 
 Split the text at every new line.
@@ -122,7 +122,7 @@ See also: [`append`](#cls-FormattedString-append).
 ## `FormattedString.wrap`
 
 ```py
-FormattedString.wrap(fits) -> 'tuple[list[list[tuple[str, int | None]]], list[int]]'
+FormattedString.wrap(fits) -> tuple[list[list[tuple[str, int | None]]], list[int]]
 ```
 
 Break the text into lines that fit, at spaces.

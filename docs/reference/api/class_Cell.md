@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Cell(left: 'float', top: 'float', width: 'float', height: 'float', col: 'int', row: 'int', index: 'int') -> 'None'
+Cell(left: float, top: float, width: float, height: float, col: int, row: int, index: int) -> None
 ```
 
 One cell of a grid: an area that knows its column, row and place in the grid.
@@ -61,7 +61,7 @@ The y of the area's centre.
 ## `Cell.grid`
 
 ```py
-Cell.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0) -> "'Grid'"
+Cell.grid(cols: int, rows: int, *, gutter: float | tuple = 0) -> Grid
 ```
 
 Return a grid of equal cells over this area.
@@ -114,7 +114,7 @@ The cell's place in the grid, counted from 0, row by row: row * column_count + c
 ## `Cell.inset`
 
 ```py
-Cell.inset(all: 'float | None' = None, *, top: 'float | None' = None, right: 'float | None' = None, bottom: 'float | None' = None, left: 'float | None' = None) -> "'Area'"
+Cell.inset(all: float | None = None, *, top: float | None = None, right: float | None = None, bottom: float | None = None, left: float | None = None) -> Area
 ```
 
 Return a smaller area inside this one.

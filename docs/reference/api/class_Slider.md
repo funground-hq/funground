@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Slider(low, high, value=None, step=None, label=None) -> 'None'
+Slider(low, high, value=None, step=None, label=None) -> None
 ```
 
 A control that holds a number between a low and a high end. You drag it in the panel below the canvas.
@@ -91,7 +91,7 @@ See also: [`low`](#cls-Slider-low), [`high`](#cls-Slider-high).
 ## `Slider.text`
 
 ```py
-Slider.text() -> 'str'
+Slider.text() -> str
 ```
 
 The value as the panel shows it.
