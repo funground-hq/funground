@@ -4,8 +4,15 @@ What changed in funground, newest first. Release numbers follow the
 roadmap. Decisions are cited as D-nnn from the
 maintainer's decision log.
 
-## Unreleased
+## 0.2.0rc2 — 10 December 2026 (release candidate)
 
+The second release candidate for 0.2, and the first on PyPI: 0.2.0rc1 was tagged on 27 November but never published
+(D-179), so this candidate brings everything below, back to 0.1.0. The items under 0.2.0rc1 headed *in the last weeks
+before the candidate* came after its tag and are first released here. Its [release notes](docs/releases/0.2.0rc2.md)
+say what has not yet been tried by hand. **funground-ml 0.1.0rc1** goes to PyPI with it (D-214), and needs this
+version or later.
+
+### New
 - **Name a doodle.** `ml.doodle(picture)` says which of 15 things a drawing is (apple, clock, ladder, spider and 11
   more), on a computer and in Play, with a small model funground trained on 52,500 Quick, Draw! drawings (CC BY 4.0;
   1.5 MB, downloaded once, in Play only after you agree). The gallery's *Guess my doodle*, *Doodle cards* (a card game with three levels) and *Three small apples* are games built on it.
@@ -21,6 +28,33 @@ maintainer's decision log.
   guide, lessons and Quick Reference) is under the Mozilla Public License 2.0 instead of CC0: use it in any work, and
   a shared copy of one of its files keeps the MPL. The documentation's text and pictures are under CC BY 4.0
   (`docs/LICENSE`): credit funground. Copies taken before this change stay CC0. The library stays LGPL-2.1-only.
+
+### Not listed before
+These shipped after the 0.2.0rc1 tag and were not in this changelog:
+
+- **The box library** (S-409, D-199, contract BX1 to BX6): `from funground import box` makes a box from its size and
+  material, with faces you can mark, holes, engraving, lids and hinges; guide project 14 uses it. A kerf test piece
+  comes first, as the first box cut was too tight.
+- **DXF for a laser cutter** (S-346, D-175, contract D6): `f.save("box.dxf")` and `picture.save("part.dxf")` write a
+  DXF file (R12, in millimetres) for a laser cutter. Every stroked line is cut, on a layer named after
+  its stroke colour; a dashed line keeps its dashes; the width of a line is not kept; a shape that is filled and not
+  stroked is written as its outline.
+- **Learn to code** (D-201, S-400, S-401): fifteen short lessons in `docs/lessons/code/`, each with its own sketch, from
+  your first sketch to your own function, the mouse, keys and putting it all together.
+- **The API reference in pages** (S-348, S-349): one page for each section and each class in `docs/reference/api/`,
+  and every example a whole sketch you can run.
+- **Lemon or orange?** You against two machines: a game for the start of the *Lemon or orange* series.
+
+### Changed
+- **The colour arguments, explained with examples** (S-426): the reference for `background`, `fill`, `stroke`, `tint`,
+  `set` and `set_pixel` shows each way to write a colour with an example, and the message for a name followed by numbers
+  names the function you called (`f.stroke() takes more than one argument only for numbers`).
+
+### Fixed
+- **The sound names' licence** (D-163): the 521 names `ml.sound` gives are from the AudioSet ontology under CC BY-SA 4.0,
+  not CC BY 4.0 as 0.2.0rc1 said. They stay in their own file.
+- **A WAV shorter than one sample is refused** (S-353) with a plain message, on the desktop and in Play, instead of
+  stopping Python on Linux.
 
 ## 0.2.0rc1 — 27 November 2026 (release candidate)
 
