@@ -160,7 +160,7 @@ In the examples, `import funground as f` is understood. A library's examples als
 #### `f.size`
 
 ```py
-f.size(width: 'int | CONSTANTS.PAGE | str', height: 'int | None' = None, *, title: 'str' = 'funground', fps: 'int | None' = None, margin: 'float | tuple' = 0, landscape: 'bool' = False) -> 'None'
+f.size(width: int | CONSTANTS.PAGE | str, height: int | None = None, *, title: str = 'funground', fps: int | None = None, margin: float | tuple = 0, landscape: bool = False) -> None
 ```
 
 Create the canvas, or change its size.
@@ -194,7 +194,7 @@ See also: `ground`, `grid`, `run`, `resize_canvas`, `full_screen`, `page_size`.
 #### `f.resize_canvas`
 
 ```py
-f.resize_canvas(width: 'int', height: 'int') -> 'None'
+f.resize_canvas(width: int, height: int) -> None
 ```
 
 Change the canvas size while the sketch runs.
@@ -224,7 +224,7 @@ See also: `size`, `full_screen`.
 #### `f.full_screen`
 
 ```py
-f.full_screen() -> 'None'
+f.full_screen() -> None
 ```
 
 Fill the whole screen with the canvas.
@@ -250,7 +250,7 @@ See also: `size`, `resize_canvas`.
 #### `f.run`
 
 ```py
-f.run(*, fps: 'int | None' = None, max_frames: 'int | None' = None) -> 'None'
+f.run(*, fps: int | None = None, max_frames: int | None = None) -> None
 ```
 
 Start the sketch: call setup() once, then draw() again and again.
@@ -286,7 +286,7 @@ See also: `size`, `stop`, `no_loop`.
 #### `f.loop`
 
 ```py
-f.loop() -> 'None'
+f.loop() -> None
 ```
 
 Call draw() every frame again, after no_loop().
@@ -296,7 +296,7 @@ See also: `no_loop`, `redraw`.
 #### `f.no_loop`
 
 ```py
-f.no_loop() -> 'None'
+f.no_loop() -> None
 ```
 
 Stop calling draw() every frame. The window stays open.
@@ -321,7 +321,7 @@ See also: `loop`, `redraw`, `is_looping`.
 #### `f.redraw`
 
 ```py
-f.redraw() -> 'None'
+f.redraw() -> None
 ```
 
 Call draw() once more.
@@ -355,7 +355,7 @@ See also: `no_loop`, `loop`.
 #### `f.is_looping`
 
 ```py
-f.is_looping() -> 'bool'
+f.is_looping() -> bool
 ```
 
 Return whether draw() is called every frame.
@@ -367,7 +367,7 @@ See also: `no_loop`, `loop`.
 #### `f.exit`
 
 ```py
-f.exit() -> 'None'
+f.exit() -> None
 ```
 
 End the sketch after this frame.
@@ -393,7 +393,7 @@ See also: `stop`.
 #### `f.stop`
 
 ```py
-f.stop() -> 'None'
+f.stop() -> None
 ```
 
 Ask the sketch to stop.
@@ -419,7 +419,7 @@ See also: `exit`, `run`, `no_loop`.
 #### `f.frame_rate`
 
 ```py
-f.frame_rate() -> 'float'
+f.frame_rate() -> float
 ```
 
 Return the frames per second that the sketch is really achieving.
@@ -446,7 +446,7 @@ See also: `size`, `millis`.
 #### `f.show`
 
 ```py
-f.show() -> 'None'
+f.show() -> None
 ```
 
 Open a window on what a script has drawn, and wait until it is closed.
@@ -467,7 +467,7 @@ See also: `size`, `new_page`, `save`.
 #### `f.smooth`
 
 ```py
-f.smooth() -> 'None'
+f.smooth() -> None
 ```
 
 Draw smooth (anti-aliased) edges again.
@@ -479,7 +479,7 @@ See also: `no_smooth`.
 #### `f.no_smooth`
 
 ```py
-f.no_smooth() -> 'None'
+f.no_smooth() -> None
 ```
 
 Draw hard, pixel-sharp edges from now on.
@@ -502,7 +502,7 @@ See also: `smooth`.
 #### `f.point`
 
 ```py
-f.point(x: 'float', y: 'float') -> 'None'
+f.point(x: float, y: float) -> None
 ```
 
 Draw a dot.
@@ -527,7 +527,7 @@ See also: `line`, `stroke`, `stroke_width`.
 #### `f.line`
 
 ```py
-f.line(x1: 'float', y1: 'float', x2: 'float', y2: 'float') -> 'None'
+f.line(x1: float, y1: float, x2: float, y2: float) -> None
 ```
 
 Draw a straight line between two points.
@@ -553,7 +553,7 @@ See also: `stroke`, `stroke_width`, `point`.
 #### `f.rect`
 
 ```py
-f.rect(x: 'float', y: 'float', width: 'float', height: 'float', *radii: 'float') -> 'None'
+f.rect(x: float, y: float, width: float, height: float, *radii: float) -> None
 ```
 
 Draw a rectangle.
@@ -581,7 +581,7 @@ See also: `square`, `rect_mode`, `fill`, `stroke`.
 #### `f.square`
 
 ```py
-f.square(x: 'float', y: 'float', size: 'float', *radii: 'float') -> 'None'
+f.square(x: float, y: float, size: float, *radii: float) -> None
 ```
 
 Draw a square.
@@ -608,7 +608,7 @@ See also: `rect`, `rect_mode`.
 #### `f.ellipse`
 
 ```py
-f.ellipse(x: 'float', y: 'float', width: 'float', height: 'float') -> 'None'
+f.ellipse(x: float, y: float, width: float, height: float) -> None
 ```
 
 Draw an ellipse.
@@ -634,7 +634,7 @@ See also: `circle`, `ellipse_mode`, `arc`.
 #### `f.circle`
 
 ```py
-f.circle(x: 'float', y: 'float', diameter: 'float') -> 'None'
+f.circle(x: float, y: float, diameter: float) -> None
 ```
 
 Draw a circle.
@@ -659,7 +659,7 @@ See also: `ellipse`, `ellipse_mode`, `fill`, `stroke`.
 #### `f.triangle`
 
 ```py
-f.triangle(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float') -> 'None'
+f.triangle(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float) -> None
 ```
 
 Draw a triangle through three corners.
@@ -685,7 +685,7 @@ See also: `quad`, `polygon`.
 #### `f.quad`
 
 ```py
-f.quad(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float', x4: 'float', y4: 'float') -> 'None'
+f.quad(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> None
 ```
 
 Draw a four-sided shape through four corners.
@@ -712,7 +712,7 @@ See also: `triangle`, `polygon`.
 #### `f.polygon`
 
 ```py
-f.polygon(points: 'list[tuple[float, float]]') -> 'None'
+f.polygon(points: list[tuple[float, float]]) -> None
 ```
 
 Draw a closed shape through a list of points.
@@ -740,7 +740,7 @@ See also: `triangle`, `quad`, `begin_shape`.
 #### `f.arc`
 
 ```py
-f.arc(x: 'float', y: 'float', width: 'float', height: 'float', start: 'float', stop: 'float', mode: 'CONSTANTS.ARC' = 'open') -> 'None'
+f.arc(x: float, y: float, width: float, height: float, start: float, stop: float, mode: CONSTANTS.ARC = 'open') -> None
 ```
 
 Draw part of an ellipse.
@@ -772,7 +772,7 @@ See also: `ellipse`, `ellipse_mode`.
 #### `f.rect_mode`
 
 ```py
-f.rect_mode(mode: 'CONSTANTS.MODE') -> 'None'
+f.rect_mode(mode: CONSTANTS.MODE) -> None
 ```
 
 Choose how rect() and square() read their numbers.
@@ -801,7 +801,7 @@ See also: `rect`, `square`, `ellipse_mode`, `image_mode`.
 #### `f.ellipse_mode`
 
 ```py
-f.ellipse_mode(mode: 'CONSTANTS.MODE') -> 'None'
+f.ellipse_mode(mode: CONSTANTS.MODE) -> None
 ```
 
 Choose how ellipse(), circle() and arc() read their numbers.
@@ -832,7 +832,7 @@ See also: `ellipse`, `circle`, `arc`, `rect_mode`.
 #### `f.bezier`
 
 ```py
-f.bezier(x1: 'float', y1: 'float', cx1: 'float', cy1: 'float', cx2: 'float', cy2: 'float', x2: 'float', y2: 'float') -> 'None'
+f.bezier(x1: float, y1: float, cx1: float, cy1: float, cx2: float, cy2: float, x2: float, y2: float) -> None
 ```
 
 Draw a Bezier curve from one point to another.
@@ -860,7 +860,7 @@ See also: `curve`, `bezier_vertex`, `bezier_point`.
 #### `f.bezier_point`
 
 ```py
-f.bezier_point(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.bezier_point(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return one coordinate of a Bezier curve at a place along it.
@@ -890,7 +890,7 @@ See also: `bezier`, `bezier_tangent`.
 #### `f.bezier_tangent`
 
 ```py
-f.bezier_tangent(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.bezier_tangent(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return the slope of one coordinate of a Bezier curve at a place along it.
@@ -912,7 +912,7 @@ See also: `bezier`, `bezier_point`.
 #### `f.curve`
 
 ```py
-f.curve(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float', x4: 'float', y4: 'float') -> 'None'
+f.curve(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> None
 ```
 
 Draw a smooth curve from point 2 to point 3.
@@ -940,7 +940,7 @@ See also: `bezier`, `curve_vertex`, `curve_tightness`.
 #### `f.curve_point`
 
 ```py
-f.curve_point(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.curve_point(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return one coordinate of a curve() segment at a place along it.
@@ -959,7 +959,7 @@ See also: `curve`, `curve_tangent`, `curve_tightness`.
 #### `f.curve_tangent`
 
 ```py
-f.curve_tangent(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.curve_tangent(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return the slope of one coordinate of a curve() segment at a place along it.
@@ -976,7 +976,7 @@ See also: `curve`, `curve_point`.
 #### `f.curve_tightness`
 
 ```py
-f.curve_tightness(tightness: 'float') -> 'None'
+f.curve_tightness(tightness: float) -> None
 ```
 
 Set how tight curve_vertex() and curve() curves are.
@@ -1000,7 +1000,7 @@ See also: `curve_vertex`, `curve`.
 #### `f.begin_shape`
 
 ```py
-f.begin_shape() -> 'None'
+f.begin_shape() -> None
 ```
 
 Start a shape that you build from its corners.
@@ -1028,7 +1028,7 @@ See also: `vertex`, `end_shape`, `begin_contour`.
 #### `f.end_shape`
 
 ```py
-f.end_shape(close: 'bool' = False) -> 'None'
+f.end_shape(close: bool = False) -> None
 ```
 
 Draw the shape that you built from corners.
@@ -1060,7 +1060,7 @@ See also: `begin_shape`, `vertex`.
 #### `f.vertex`
 
 ```py
-f.vertex(x: 'float', y: 'float') -> 'None'
+f.vertex(x: float, y: float) -> None
 ```
 
 Add a corner to the shape begun by begin_shape().
@@ -1078,7 +1078,7 @@ See also: `begin_shape`, `end_shape`, `bezier_vertex`.
 #### `f.bezier_vertex`
 
 ```py
-f.bezier_vertex(cx1: 'float', cy1: 'float', cx2: 'float', cy2: 'float', x: 'float', y: 'float') -> 'None'
+f.bezier_vertex(cx1: float, cy1: float, cx2: float, cy2: float, x: float, y: float) -> None
 ```
 
 Add a Bezier curve segment to the shape being built.
@@ -1111,7 +1111,7 @@ See also: `quadratic_vertex`, `curve_vertex`, `bezier`.
 #### `f.quadratic_vertex`
 
 ```py
-f.quadratic_vertex(cx: 'float', cy: 'float', x: 'float', y: 'float') -> 'None'
+f.quadratic_vertex(cx: float, cy: float, x: float, y: float) -> None
 ```
 
 Add a quadratic curve segment to the shape being built.
@@ -1143,7 +1143,7 @@ See also: `bezier_vertex`, `curve_vertex`.
 #### `f.curve_vertex`
 
 ```py
-f.curve_vertex(x: 'float', y: 'float') -> 'None'
+f.curve_vertex(x: float, y: float) -> None
 ```
 
 Add a point for a smooth curve that passes through the points.
@@ -1171,7 +1171,7 @@ See also: `curve`, `curve_tightness`, `bezier_vertex`.
 #### `f.begin_contour`
 
 ```py
-f.begin_contour() -> 'None'
+f.begin_contour() -> None
 ```
 
 Start a hole inside the shape being built.
@@ -1183,7 +1183,7 @@ See also: `end_contour`, `begin_shape`.
 #### `f.end_contour`
 
 ```py
-f.end_contour() -> 'None'
+f.end_contour() -> None
 ```
 
 Finish the hole started by begin_contour().
@@ -1195,17 +1195,30 @@ See also: `begin_contour`, `end_shape`.
 #### `f.background`
 
 ```py
-f.background(color: 'Color', *more: 'float') -> 'None'
+f.background(color: Color, *more: float) -> None
 ```
 
 Fill the whole canvas with one colour.
 
 It ignores the fill, the stroke, the transform and any clip. Call it near the start of draw() to clear the last frame. Leave it out when you want trails. Inside a ``with f.layer(...)`` block it clears that layer. Inside a function drawn by variations(), it paints that version's whole picture.
 
+A colour can be written in these ways:
+
+- A name: `f.background("gold")`.
+- A hex string: `f.background("#F05A45")`.
+- One number, a grey: `f.background(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.background(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.background(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.background(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.background((255, 99, 71))`.
+- A colour from `f.color()`: `f.background(f.color("tomato"))`.
+- A gradient: `f.background(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | a colour name such as "white", a hex string such as "#F05A45", an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey. |
-| `more` | extra numbers, so that background(30, 30, 60) works like background((30, 30, 60)). They follow the colour mode. A name, hex string or gradient takes no extra numbers. |
+| `color` | the colour, written in any of the ways above. |
 
 **Raises.**
 
@@ -1225,7 +1238,7 @@ See also: `clear`, `fill`, `color_mode`.
 #### `f.clear`
 
 ```py
-f.clear() -> 'None'
+f.clear() -> None
 ```
 
 Make the whole canvas transparent.
@@ -1237,7 +1250,7 @@ See also: `background`, `erase`, `save`.
 #### `f.color`
 
 ```py
-f.color(*values: 'Any') -> 'Color'
+f.color(*values: Any) -> Color
 ```
 
 Make a colour that you can read and reuse.
@@ -1266,7 +1279,7 @@ See also: `hsb`, `hsl`, `lerp_color`, `color_mode`.
 #### `f.color_mode`
 
 ```py
-f.color_mode(mode: 'CONSTANTS.COLOR_MODE', max1: 'float | None' = None, max2: 'float | None' = None, max3: 'float | None' = None, max_alpha: 'float | None' = None) -> 'None'
+f.color_mode(mode: CONSTANTS.COLOR_MODE, max1: float | None = None, max2: float | None = None, max3: float | None = None, max_alpha: float | None = None) -> None
 ```
 
 Choose how numbers become a colour.
@@ -1300,7 +1313,7 @@ See also: `color`, `hsb`, `hsl`, `fill`.
 #### `f.hsb`
 
 ```py
-f.hsb(hue: 'float', saturation: 'float', brightness: 'float', alpha: 'float' = 255) -> 'Color'
+f.hsb(hue: float, saturation: float, brightness: float, alpha: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and brightness.
@@ -1330,7 +1343,7 @@ See also: `hsl`, `color`, `color_mode`.
 #### `f.hsl`
 
 ```py
-f.hsl(hue: 'float', saturation: 'float', lightness: 'float', alpha: 'float' = 255) -> 'Color'
+f.hsl(hue: float, saturation: float, lightness: float, alpha: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and lightness.
@@ -1360,7 +1373,7 @@ See also: `hsb`, `color`, `color_mode`.
 #### `f.cmyk`
 
 ```py
-f.cmyk(cyan: 'float', magenta: 'float', yellow: 'float', black: 'float', alpha: 'float' = 255) -> 'Color'
+f.cmyk(cyan: float, magenta: float, yellow: float, black: float, alpha: float = 255) -> Color
 ```
 
 Make a colour from printing inks: cyan, magenta, yellow and black.
@@ -1396,7 +1409,7 @@ See also: `hsb`, `color`, `save`, `lerp_color`.
 #### `f.lerp_color`
 
 ```py
-f.lerp_color(c1: 'Color', c2: 'Color', amount: 'float') -> 'Color'
+f.lerp_color(c1: Color, c2: Color, amount: float) -> Color
 ```
 
 Return a colour part of the way between two colours.
@@ -1425,7 +1438,7 @@ See also: `color`, `lerp`, `linear_gradient`.
 #### `f.linear_gradient`
 
 ```py
-f.linear_gradient(x1: 'float', y1: 'float', x2: 'float', y2: 'float', colors: 'Any', stops: 'Any' = None) -> 'Gradient'
+f.linear_gradient(x1: float, y1: float, x2: float, y2: float, colors: Any, stops: Any = None) -> Gradient
 ```
 
 Make a gradient: colours blended along a line.
@@ -1455,7 +1468,7 @@ See also: `radial_gradient`, `fill`, `lerp_color`.
 #### `f.radial_gradient`
 
 ```py
-f.radial_gradient(x: 'float', y: 'float', radius: 'float', colors: 'Any', stops: 'Any' = None) -> 'Gradient'
+f.radial_gradient(x: float, y: float, radius: float, colors: Any, stops: Any = None) -> Gradient
 ```
 
 Make a gradient: colours blended outward from a point.
@@ -1485,17 +1498,30 @@ See also: `linear_gradient`, `fill`.
 #### `f.fill`
 
 ```py
-f.fill(color: 'Color', *more: 'float') -> 'None'
+f.fill(color: Color, *more: float) -> None
 ```
 
 Set the colour that shapes are filled with.
 
 It applies to the shapes you draw after the call. The start is white. The choice is saved by push() and brought back by pop().
 
+A colour can be written in these ways:
+
+- A name: `f.fill("gold")`.
+- A hex string: `f.fill("#F05A45")`.
+- One number, a grey: `f.fill(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.fill(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.fill(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.fill(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.fill((255, 99, 71))`.
+- A colour from `f.color()`: `f.fill(f.color("tomato"))`.
+- A gradient: `f.fill(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | a colour name such as "gold", a hex string such as "#F05A45", an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey. |
-| `more` | extra numbers, so that fill(255, 99, 71) works like fill((255, 99, 71)). They follow the colour mode. A name, hex string or gradient takes no extra numbers. |
+| `color` | the colour, written in any of the ways above. |
 
 **Raises.**
 
@@ -1517,7 +1543,7 @@ See also: `no_fill`, `stroke`, `color_mode`, `linear_gradient`.
 #### `f.no_fill`
 
 ```py
-f.no_fill() -> 'None'
+f.no_fill() -> None
 ```
 
 Do not fill shapes drawn after this.
@@ -1538,17 +1564,30 @@ See also: `fill`, `no_stroke`.
 #### `f.stroke`
 
 ```py
-f.stroke(color: 'Color', *more: 'float') -> 'None'
+f.stroke(color: Color, *more: float) -> None
 ```
 
 Set the colour of outlines and lines.
 
 It applies to what you draw after the call. The start is black. The choice is saved by push() and brought back by pop().
 
+A colour can be written in these ways:
+
+- A name: `f.stroke("gold")`.
+- A hex string: `f.stroke("#F05A45")`.
+- One number, a grey: `f.stroke(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.stroke(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.stroke(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.stroke(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.stroke((255, 99, 71))`.
+- A colour from `f.color()`: `f.stroke(f.color("tomato"))`.
+- A gradient: `f.stroke(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | a colour name such as "black", a hex string, an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey. |
-| `more` | extra numbers, so that stroke(0, 0, 255) works like stroke((0, 0, 255)). They follow the colour mode. A name, hex string or gradient takes no extra numbers. |
+| `color` | the colour, written in any of the ways above. |
 
 **Raises.**
 
@@ -1569,7 +1608,7 @@ See also: `no_stroke`, `stroke_width`, `fill`.
 #### `f.no_stroke`
 
 ```py
-f.no_stroke() -> 'None'
+f.no_stroke() -> None
 ```
 
 Do not draw outlines or lines after this.
@@ -1591,7 +1630,7 @@ See also: `stroke`, `no_fill`.
 #### `f.stroke_width`
 
 ```py
-f.stroke_width(pixels: 'int') -> 'None'
+f.stroke_width(pixels: int) -> None
 ```
 
 Set how thick outlines and lines are.
@@ -1622,7 +1661,7 @@ See also: `stroke`, `stroke_cap`, `stroke_join`, `stroke_dash`.
 #### `f.stroke_cap`
 
 ```py
-f.stroke_cap(cap: 'CONSTANTS.CAP') -> 'None'
+f.stroke_cap(cap: CONSTANTS.CAP) -> None
 ```
 
 Choose how the ends of lines look.
@@ -1658,7 +1697,7 @@ See also: `stroke_join`, `stroke_width`.
 #### `f.stroke_join`
 
 ```py
-f.stroke_join(join: 'CONSTANTS.JOIN') -> 'None'
+f.stroke_join(join: CONSTANTS.JOIN) -> None
 ```
 
 Choose how corners of outlines look.
@@ -1695,7 +1734,7 @@ See also: `miter_limit`, `stroke_cap`, `stroke_width`.
 #### `f.miter_limit`
 
 ```py
-f.miter_limit(limit: 'float') -> 'None'
+f.miter_limit(limit: float) -> None
 ```
 
 Set how far a sharp "miter" corner may stick out.
@@ -1726,7 +1765,7 @@ See also: `stroke_join`.
 #### `f.stroke_dash`
 
 ```py
-f.stroke_dash(pattern: 'float | list[float]', offset: 'float' = 0) -> 'None'
+f.stroke_dash(pattern: float | list[float], offset: float = 0) -> None
 ```
 
 Draw outlines and lines as dashes.
@@ -1757,7 +1796,7 @@ See also: `no_dash`, `stroke_width`.
 #### `f.no_dash`
 
 ```py
-f.no_dash() -> 'None'
+f.no_dash() -> None
 ```
 
 Draw solid outlines and lines again.
@@ -1767,7 +1806,7 @@ See also: `stroke_dash`.
 #### `f.shadow`
 
 ```py
-f.shadow(x_offset: 'float', y_offset: 'float', blur: 'float' = 5, color: 'Color' = (0, 0, 0, 128)) -> 'None'
+f.shadow(x_offset: float, y_offset: float, blur: float = 5, color: Color = (0, 0, 0, 128)) -> None
 ```
 
 Give everything drawn after this a soft shadow.
@@ -1799,7 +1838,7 @@ See also: `no_shadow`, `opacity`.
 #### `f.no_shadow`
 
 ```py
-f.no_shadow() -> 'None'
+f.no_shadow() -> None
 ```
 
 Stop drawing shadows.
@@ -1809,7 +1848,7 @@ See also: `shadow`.
 #### `f.opacity`
 
 ```py
-f.opacity(amount: 'float') -> 'None'
+f.opacity(amount: float) -> None
 ```
 
 Make everything drawn after this see-through.
@@ -1840,7 +1879,7 @@ See also: `blend_mode`, `fill`, `tint`.
 #### `f.blend_mode`
 
 ```py
-f.blend_mode(mode: 'CONSTANTS.BLEND') -> 'None'
+f.blend_mode(mode: CONSTANTS.BLEND) -> None
 ```
 
 Choose how what you draw next mixes with what is already there.
@@ -1894,7 +1933,7 @@ See also: `opacity`, `tint`, `erase`.
 #### `f.erase`
 
 ```py
-f.erase(fill_strength: 'float' = 255, stroke_strength: 'float' = 255) -> 'None'
+f.erase(fill_strength: float = 255, stroke_strength: float = 255) -> None
 ```
 
 Make everything drawn after this remove what is under it, instead of painting.
@@ -1925,7 +1964,7 @@ See also: `no_erase`, `clear`, `create_graphics`.
 #### `f.no_erase`
 
 ```py
-f.no_erase() -> 'None'
+f.no_erase() -> None
 ```
 
 Go back to painting.
@@ -1935,17 +1974,29 @@ See also: `erase`.
 #### `f.tint`
 
 ```py
-f.tint(color: 'Any', *more: 'float') -> 'None'
+f.tint(color: Any, *more: float) -> None
 ```
 
 Colour every picture drawn with image() from now on.
 
 Red, green and blue of each pixel are multiplied by the tint's, and the alpha is multiplied in. Shapes and text are not tinted. The choice is saved by push() and brought back by pop().
 
+A colour can be written in these ways:
+
+- A name: `f.tint("gold")`.
+- A hex string: `f.tint("#F05A45")`.
+- One number, a grey: `f.tint(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.tint(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.tint(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.tint(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.tint((255, 99, 71))`.
+- A colour from `f.color()`: `f.tint(f.color("tomato"))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | any colour that fill() takes, except a gradient. One number is a grey. |
-| `more` | extra numbers, as for fill(). tint(255, 128) draws pictures half see-through. |
+| `color` | the colour, written in any of the ways above. A gradient is not allowed. |
 
 ```py
 import funground as f
@@ -1961,7 +2012,7 @@ See also: `no_tint`, `image`, `opacity`.
 #### `f.no_tint`
 
 ```py
-f.no_tint() -> 'None'
+f.no_tint() -> None
 ```
 
 Stop tinting pictures.
@@ -1973,7 +2024,7 @@ See also: `tint`.
 #### `f.text`
 
 ```py
-f.text(message: 'object', x: 'float', y: 'float', color: 'Color | None' = None) -> 'None'
+f.text(message: object, x: float, y: float, color: Color | None = None) -> None
 ```
 
 Draw text.
@@ -2001,7 +2052,7 @@ See also: `text_size`, `text_align`, `text_width`, `text_box`, `text_font`, `For
 #### `f.text_align`
 
 ```py
-f.text_align(horizontal: 'CONSTANTS.ALIGN', vertical: 'CONSTANTS.ALIGN | None' = None) -> 'None'
+f.text_align(horizontal: CONSTANTS.ALIGN, vertical: CONSTANTS.ALIGN | None = None) -> None
 ```
 
 Choose which point of the text (x, y) means.
@@ -2052,7 +2103,7 @@ See also: `text`, `text_box`, `text_width`.
 #### `f.text_ascent`
 
 ```py
-f.text_ascent() -> 'float'
+f.text_ascent() -> float
 ```
 
 Return how far letters reach above the baseline, in pixels.
@@ -2064,7 +2115,7 @@ See also: `text_descent`, `text_size`.
 #### `f.text_descent`
 
 ```py
-f.text_descent() -> 'float'
+f.text_descent() -> float
 ```
 
 Return how far letters such as g and y reach below the baseline, in pixels.
@@ -2076,7 +2127,7 @@ See also: `text_ascent`, `text_size`.
 #### `f.text_leading`
 
 ```py
-f.text_leading(leading: 'float | None') -> 'None'
+f.text_leading(leading: float | None) -> None
 ```
 
 Set the distance from one line's baseline to the next.
@@ -2106,7 +2157,7 @@ See also: `text_size`, `text`, `text_box`.
 #### `f.text_box`
 
 ```py
-f.text_box(message: 'object', x: 'float', y: 'float', width: 'float', height: 'float | None' = None, color: 'Color | None' = None) -> 'str | FormattedString'
+f.text_box(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString
 ```
 
 Draw text wrapped inside a box, and return whatever did not fit.
@@ -2144,7 +2195,7 @@ See also: `text`, `text_align`, `text_width`, `text_leading`, `FormattedString`.
 #### `f.text_path`
 
 ```py
-f.text_path(message: 'object', x: 'float', y: 'float') -> 'PathBuilder'
+f.text_path(message: object, x: float, y: float) -> PathBuilder
 ```
 
 Return the outlines of some text as a path.
@@ -2173,7 +2224,7 @@ See also: `text`, `text_to_points`, `draw_path`, `clip`.
 #### `f.text_to_points`
 
 ```py
-f.text_to_points(message: 'object', x: 'float', y: 'float', spacing: 'float' = 5) -> 'list[tuple[float, float]]'
+f.text_to_points(message: object, x: float, y: float, spacing: float = 5) -> list[tuple[float, float]]
 ```
 
 Return points along the outlines of some text.
@@ -2209,7 +2260,7 @@ See also: `text_path`, `text`.
 #### `f.current_font`
 
 ```py
-f.current_font() -> 'Font'
+f.current_font() -> Font
 ```
 
 Return the font that text is set in now.
@@ -2229,7 +2280,7 @@ See also: `text_font`, `load_font`, `system_font`.
 #### `f.text_size`
 
 ```py
-f.text_size(size: 'float') -> 'None'
+f.text_size(size: float) -> None
 ```
 
 Set the size of text.
@@ -2260,7 +2311,7 @@ See also: `text`, `text_width`, `text_font`, `text_leading`.
 #### `f.text_style`
 
 ```py
-f.text_style(style: 'CONSTANTS.STYLE') -> 'None'
+f.text_style(style: CONSTANTS.STYLE) -> None
 ```
 
 Choose one of the four styles of the built-in font.
@@ -2300,7 +2351,7 @@ See also: `text_font`, `text_size`.
 #### `f.text_tracking`
 
 ```py
-f.text_tracking(pixels: 'float') -> 'None'
+f.text_tracking(pixels: float) -> None
 ```
 
 Add space after every letter.
@@ -2327,7 +2378,7 @@ See also: `text_width`, `text_size`.
 #### `f.text_fallback`
 
 ```py
-f.text_fallback(*fonts: 'Font | str') -> 'None'
+f.text_fallback(*fonts: Font | str) -> None
 ```
 
 Choose fonts to use for letters that the current font does not have.
@@ -2354,7 +2405,7 @@ See also: `system_font`, `load_font`, `text_font`.
 #### `f.system_font`
 
 ```py
-f.system_font(name: 'str') -> 'Font'
+f.system_font(name: str) -> Font
 ```
 
 Find a font installed on this computer.
@@ -2387,7 +2438,7 @@ See also: `load_font`, `text_font`, `text_fallback`.
 #### `f.text_features`
 
 ```py
-f.text_features(**features: 'bool') -> 'None'
+f.text_features(**features: bool) -> None
 ```
 
 Turn OpenType features of the font on or off.
@@ -2418,7 +2469,7 @@ See also: `font_variations`, `current_font`.
 #### `f.font_variations`
 
 ```py
-f.font_variations(**axes: 'float') -> 'None'
+f.font_variations(**axes: float) -> None
 ```
 
 Set the axes of a variable font.
@@ -2449,7 +2500,7 @@ See also: `text_features`, `current_font`.
 #### `f.text_width`
 
 ```py
-f.text_width(message: 'object') -> 'float'
+f.text_width(message: object) -> float
 ```
 
 Return how wide some text will be, in pixels.
@@ -2477,7 +2528,7 @@ See also: `text`, `text_size`, `text_align`.
 #### `f.fit_text_size`
 
 ```py
-f.fit_text_size(message: 'object', width: 'float', height: 'float | None' = None) -> 'float'
+f.fit_text_size(message: object, width: float, height: float | None = None) -> float
 ```
 
 Return the text size at which a message is exactly as wide as you want.
@@ -2513,7 +2564,7 @@ See also: `text_width`, `text_size`, `text_tracking`, `text_leading`.
 #### `f.text_on_path`
 
 ```py
-f.text_on_path(message: 'object', path: 'PathBuilder', offset: 'float' = 0) -> 'str'
+f.text_on_path(message: object, path: PathBuilder, offset: float = 0) -> str
 ```
 
 Draw text along a path, and return the part that did not fit.
@@ -2554,7 +2605,7 @@ See also: `text`, `text_path`, `text_align`, `text_width`, `path`.
 #### `f.text_font`
 
 ```py
-f.text_font(font: 'Font | str | None', size: 'float | None' = None) -> 'None'
+f.text_font(font: Font | str | None, size: float | None = None) -> None
 ```
 
 Choose the font for the text you draw after this.
@@ -2586,7 +2637,7 @@ See also: `load_font`, `system_font`, `text_size`, `text_style`.
 #### `f.load_font`
 
 ```py
-f.load_font(path: 'str', face: 'int | str' = 0, *, provider: 'CONSTANTS.PROVIDERS | None' = None, weight: 'float | None' = None, italic: 'bool' = False) -> 'Font'
+f.load_font(path: str, face: int | str = 0, *, provider: CONSTANTS.PROVIDERS | None = None, weight: float | None = None, italic: bool = False) -> Font
 ```
 
 Load a font from a file, a web address, or a family name.
@@ -2628,7 +2679,7 @@ See also: `text_font`, `system_font`, `current_font`, `font_variations`.
 #### `f.translate`
 
 ```py
-f.translate(dx: 'float', dy: 'float') -> 'None'
+f.translate(dx: float, dy: float) -> None
 ```
 
 Move the origin.
@@ -2654,7 +2705,7 @@ See also: `rotate`, `scale`, `push`, `pop`.
 #### `f.rotate`
 
 ```py
-f.rotate(degrees: 'float') -> 'None'
+f.rotate(degrees: float) -> None
 ```
 
 Turn later drawing about the current origin.
@@ -2680,7 +2731,7 @@ See also: `translate`, `scale`, `radians`, `push`.
 #### `f.scale`
 
 ```py
-f.scale(sx: 'float', sy: 'float | None' = None) -> 'None'
+f.scale(sx: float, sy: float | None = None) -> None
 ```
 
 Grow or shrink later drawing about the origin.
@@ -2712,7 +2763,7 @@ See also: `translate`, `rotate`, `push`.
 #### `f.shear_x`
 
 ```py
-f.shear_x(degrees: 'float') -> 'None'
+f.shear_x(degrees: float) -> None
 ```
 
 Slant later drawing sideways.
@@ -2737,7 +2788,7 @@ See also: `shear_y`, `apply_matrix`.
 #### `f.shear_y`
 
 ```py
-f.shear_y(degrees: 'float') -> 'None'
+f.shear_y(degrees: float) -> None
 ```
 
 Slant later drawing up or down.
@@ -2753,7 +2804,7 @@ See also: `shear_x`, `apply_matrix`.
 #### `f.apply_matrix`
 
 ```py
-f.apply_matrix(a: 'float', b: 'float', c: 'float', d: 'float', e: 'float', f: 'float') -> 'None'
+f.apply_matrix(a: float, b: float, c: float, d: float, e: float, f: float) -> None
 ```
 
 Multiply a whole transform into later drawing.
@@ -2779,7 +2830,7 @@ See also: `translate`, `rotate`, `scale`, `shear_x`, `reset_matrix`.
 #### `f.reset_matrix`
 
 ```py
-f.reset_matrix() -> 'None'
+f.reset_matrix() -> None
 ```
 
 Forget every translate, rotate, scale and shear so far.
@@ -2791,7 +2842,7 @@ See also: `translate`, `push`, `pop`.
 #### `f.push`
 
 ```py
-f.push() -> 'None'
+f.push() -> None
 ```
 
 Save the current transform and style.
@@ -2816,7 +2867,7 @@ See also: `pop`, `saved_state`.
 #### `f.pop`
 
 ```py
-f.pop() -> 'None'
+f.pop() -> None
 ```
 
 Restore the transform and style saved by the last push().
@@ -2828,7 +2879,7 @@ See also: `push`, `saved_state`.
 #### `f.saved_state`
 
 ```py
-f.saved_state() -> 'AbstractContextManager[None]'
+f.saved_state() -> AbstractContextManager[None]
 ```
 
 Return a ``with`` block that saves and restores the transform and style.
@@ -2856,7 +2907,7 @@ See also: `push`, `pop`.
 #### `f.path`
 
 ```py
-f.path() -> 'PathBuilder'
+f.path() -> PathBuilder
 ```
 
 Make a new, empty path that you can reuse.
@@ -2880,7 +2931,7 @@ See also: `draw_path`, `clip`, `text_path`, `svg_paths`.
 #### `f.draw_path`
 
 ```py
-f.draw_path(path: 'PathBuilder') -> 'None'
+f.draw_path(path: PathBuilder) -> None
 ```
 
 Draw a path made with path().
@@ -2904,7 +2955,7 @@ See also: `path`, `clip`, `text_path`.
 #### `f.clip`
 
 ```py
-f.clip(path: 'PathBuilder') -> 'None'
+f.clip(path: PathBuilder) -> None
 ```
 
 Limit later drawing to the inside of a path.
@@ -2931,7 +2982,7 @@ See also: `no_clip`, `path`, `saved_state`.
 #### `f.no_clip`
 
 ```py
-f.no_clip() -> 'None'
+f.no_clip() -> None
 ```
 
 Remove clipping.
@@ -2945,7 +2996,7 @@ See also: `clip`, `saved_state`.
 #### `f.mark`
 
 ```py
-f.mark(path: 'PathBuilder | str | None' = None, *, fill: 'Color | None' = <not given>, stroke: 'Color | None' = <not given>, stroke_width: 'float | None' = None) -> 'Mark'
+f.mark(path: PathBuilder | str | None = None, *, fill: Color | None = <not given>, stroke: Color | None = <not given>, stroke_width: float | None = None) -> Mark
 ```
 
 Make a mark: a drawing kept as a value, to place as often as you like.
@@ -2992,7 +3043,7 @@ See also: `path`, `load_svg`, `saved_state`, `layer`.
 #### `f.variations`
 
 ```py
-f.variations(fn: 'Callable[..., Any]', *, columns: 'int | None' = None, **values: 'Any') -> 'list'
+f.variations(fn: Callable[..., Any], *, columns: int | None = None, **values: Any) -> list
 ```
 
 Draw several versions of a drawing side by side, as a labelled contact sheet.
@@ -3036,7 +3087,7 @@ See also: `keep`, `mark`, `random_seed`.
 #### `f.keep`
 
 ```py
-f.keep(note: 'str' = '', *, pdf: 'bool' = False, **settings: 'Any') -> 'str'
+f.keep(note: str = '', *, pdf: bool = False, **settings: Any) -> str
 ```
 
 Save this version of your picture in a studio folder, with what made it.
@@ -3076,7 +3127,7 @@ See also: `variations`, `save`, `random_seed`.
 #### `f.create_graphics`
 
 ```py
-f.create_graphics(width: 'int', height: 'int') -> 'Picture'
+f.create_graphics(width: int, height: int) -> Picture
 ```
 
 Make a picture: an off-screen canvas.
@@ -3105,7 +3156,7 @@ See also: `image`, `layer`, `load_image`.
 #### `f.layer`
 
 ```py
-f.layer(name: 'str') -> 'Picture'
+f.layer(name: str) -> Picture
 ```
 
 Return the layer with a given name, and make it if it is new.
@@ -3139,7 +3190,7 @@ See also: `hide_layer`, `show_layer`, `create_graphics`.
 #### `f.hide_layer`
 
 ```py
-f.hide_layer(name: 'str') -> 'None'
+f.hide_layer(name: str) -> None
 ```
 
 Stop showing a layer.
@@ -3159,7 +3210,7 @@ See also: `show_layer`, `layer`.
 #### `f.show_layer`
 
 ```py
-f.show_layer(name: 'str') -> 'None'
+f.show_layer(name: str) -> None
 ```
 
 Show a layer that hide_layer() hid.
@@ -3179,7 +3230,7 @@ See also: `hide_layer`, `layer`.
 #### `f.image`
 
 ```py
-f.image(picture: 'Picture | FrameSource', x: 'float', y: 'float', width: 'float | None' = None, height: 'float | None' = None, sx: 'float | None' = None, sy: 'float | None' = None, sw: 'float | None' = None, sh: 'float | None' = None) -> 'None'
+f.image(picture: Picture | FrameSource, x: float, y: float, width: float | None = None, height: float | None = None, sx: float | None = None, sy: float | None = None, sw: float | None = None, sh: float | None = None) -> None
 ```
 
 Draw a picture.
@@ -3211,7 +3262,7 @@ See also: `load_image`, `create_graphics`, `image_mode`, `tint`.
 #### `f.image_mode`
 
 ```py
-f.image_mode(mode: 'CONSTANTS.MODE') -> 'None'
+f.image_mode(mode: CONSTANTS.MODE) -> None
 ```
 
 Choose how image() reads its numbers.
@@ -3240,7 +3291,7 @@ See also: `image`, `rect_mode`.
 #### `f.load_image`
 
 ```py
-f.load_image(path: 'str') -> 'Picture'
+f.load_image(path: str) -> Picture
 ```
 
 Read an image file and return it as a picture.
@@ -3271,7 +3322,7 @@ See also: `image`, `load_svg`, `create_graphics`.
 #### `f.load_svg`
 
 ```py
-f.load_svg(path: 'str') -> 'Picture'
+f.load_svg(path: str) -> Picture
 ```
 
 Read an SVG file and return a picture of its shapes.
@@ -3303,7 +3354,7 @@ See also: `svg_paths`, `load_image`, `image`.
 #### `f.svg_paths`
 
 ```py
-f.svg_paths(path: 'str') -> 'list[PathBuilder]'
+f.svg_paths(path: str) -> list[PathBuilder]
 ```
 
 Read an SVG file and return its shapes as paths.
@@ -3337,7 +3388,7 @@ See also: `load_svg`, `path`, `draw_path`.
 #### `f.get`
 
 ```py
-f.get(x: 'float', y: 'float', w: 'float | None' = None, h: 'float | None' = None) -> 'Color | Picture'
+f.get(x: float, y: float, w: float | None = None, h: float | None = None) -> Color | Picture
 ```
 
 Read a pixel, or copy a region of the canvas.
@@ -3366,18 +3417,30 @@ See also: `set`, `load_pixels`, `image`.
 #### `f.set`
 
 ```py
-f.set(x: 'float', y: 'float', color: 'Any', *more: 'float') -> 'None'
+f.set(x: float, y: float, color: Any, *more: float) -> None
 ```
 
 Make one pixel exactly one colour.
 
 Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outside the canvas, nothing happens.
 
+The colour of the pixel can be written in these ways:
+
+- A name: `f.set(10, 20, "gold")`.
+- A hex string: `f.set(10, 20, "#F05A45")`.
+- One number, a grey: `f.set(10, 20, 200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.set(10, 20, 200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.set(10, 20, 255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.set(10, 20, 255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.set(10, 20, (255, 99, 71))`.
+- A colour from `f.color()`: `f.set(10, 20, f.color("tomato"))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
 | `x`, `y` | the pixel. |
-| `color` | any colour that fill() takes. |
-| `more` | extra numbers, as for fill(). |
+| `color` | the colour of the pixel, written in any of the ways above. A gradient is not allowed. |
 
 ```py
 import funground as f
@@ -3394,18 +3457,30 @@ See also: `get`, `update_pixels`.
 #### `f.set_pixel`
 
 ```py
-f.set_pixel(x: 'float', y: 'float', color: 'Any', *more: 'float') -> 'None'
+f.set_pixel(x: float, y: float, color: Any, *more: float) -> None
 ```
 
 Make one pixel exactly one colour: the same as set().
 
 This name also works after from funground import *, where set is Python's own set() (D-088). Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outside the canvas, nothing happens.
 
+The colour of the pixel can be written in these ways:
+
+- A name: `f.set_pixel(10, 20, "gold")`.
+- A hex string: `f.set_pixel(10, 20, "#F05A45")`.
+- One number, a grey: `f.set_pixel(10, 20, 200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.set_pixel(10, 20, 200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.set_pixel(10, 20, 255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.set_pixel(10, 20, 255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.set_pixel(10, 20, (255, 99, 71))`.
+- A colour from `f.color()`: `f.set_pixel(10, 20, f.color("tomato"))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
 | `x`, `y` | the pixel. |
-| `color` | any colour that fill() takes. |
-| `more` | extra numbers, as for fill(). |
+| `color` | the colour of the pixel, written in any of the ways above. A gradient is not allowed. |
 
 ```py
 import funground as f
@@ -3421,7 +3496,7 @@ See also: `set`, `get`, `update_pixels`.
 #### `f.load_pixels`
 
 ```py
-f.load_pixels() -> 'None'
+f.load_pixels() -> None
 ```
 
 Copy the canvas into f.pixels.
@@ -3444,7 +3519,7 @@ See also: `update_pixels`, `get`, `set`.
 #### `f.update_pixels`
 
 ```py
-f.update_pixels() -> 'None'
+f.update_pixels() -> None
 ```
 
 Write f.pixels back onto the canvas.
@@ -3460,7 +3535,7 @@ See also: `load_pixels`, `set`.
 #### `f.filter`
 
 ```py
-f.filter(kind: 'CONSTANTS.FILTER', value: 'float | None' = None) -> 'None'
+f.filter(kind: CONSTANTS.FILTER, value: float | None = None) -> None
 ```
 
 Change everything drawn so far, in place.
@@ -3504,7 +3579,7 @@ See also: `get`, `create_graphics`.
 #### `f.apply_filter`
 
 ```py
-f.apply_filter(kind: 'CONSTANTS.FILTER', value: 'float | None' = None) -> 'None'
+f.apply_filter(kind: CONSTANTS.FILTER, value: float | None = None) -> None
 ```
 
 Change everything drawn so far, in place: the same as filter().
@@ -3550,7 +3625,7 @@ See also: `filter`, `get`, `create_graphics`.
 #### `f.random`
 
 ```py
-f.random(low: 'float' = 1.0, high: 'float | None' = None) -> 'float'
+f.random(low: float = 1.0, high: float | None = None) -> float
 ```
 
 Return a random number.
@@ -3577,7 +3652,7 @@ See also: `random_seed`, `random_choice`, `random_gaussian`, `noise`.
 #### `f.random_number`
 
 ```py
-f.random_number(low: 'float' = 1.0, high: 'float | None' = None) -> 'float'
+f.random_number(low: float = 1.0, high: float | None = None) -> float
 ```
 
 Return a random number: the same as random().
@@ -3602,7 +3677,7 @@ See also: `random`, `random_seed`, `random_choice`, `random_gaussian`.
 #### `f.random_choice`
 
 ```py
-f.random_choice(items: 'Any') -> 'Any'
+f.random_choice(items: Any) -> Any
 ```
 
 Return one item picked at random.
@@ -3633,7 +3708,7 @@ See also: `random`, `random_seed`.
 #### `f.random_gaussian`
 
 ```py
-f.random_gaussian(mean: 'float' = 0.0, sd: 'float' = 1.0) -> 'float'
+f.random_gaussian(mean: float = 0.0, sd: float = 1.0) -> float
 ```
 
 Return a random number from a bell curve.
@@ -3662,7 +3737,7 @@ See also: `random`, `random_seed`.
 #### `f.random_seed`
 
 ```py
-f.random_seed(seed: 'int | None' = None) -> 'None'
+f.random_seed(seed: int | None = None) -> None
 ```
 
 Make random() repeatable.
@@ -3687,7 +3762,7 @@ See also: `random`, `noise_seed`.
 #### `f.noise`
 
 ```py
-f.noise(x: 'float', y: 'float' = 0.0, z: 'float' = 0.0) -> 'float'
+f.noise(x: float, y: float = 0.0, z: float = 0.0) -> float
 ```
 
 Return a smooth random number from 0 to 1.
@@ -3720,7 +3795,7 @@ See also: `noise_seed`, `noise_detail`, `random`.
 #### `f.noise_detail`
 
 ```py
-f.noise_detail(octaves: 'int', falloff: 'float | None' = None) -> 'None'
+f.noise_detail(octaves: int, falloff: float | None = None) -> None
 ```
 
 Choose how much detail noise() has.
@@ -3746,7 +3821,7 @@ See also: `noise`, `noise_seed`.
 #### `f.noise_seed`
 
 ```py
-f.noise_seed(seed: 'int') -> 'None'
+f.noise_seed(seed: int) -> None
 ```
 
 Make noise() repeatable.
@@ -3771,7 +3846,7 @@ See also: `noise`, `random_seed`.
 #### `f.constrain`
 
 ```py
-f.constrain(value: 'float', low: 'float', high: 'float') -> 'float'
+f.constrain(value: float, low: float, high: float) -> float
 ```
 
 Keep a number inside a minimum and a maximum.
@@ -3796,7 +3871,7 @@ See also: `map_range`, `lerp`.
 #### `f.distance`
 
 ```py
-f.distance(x1: 'float', y1: 'float', x2: 'float', y2: 'float') -> 'float'
+f.distance(x1: float, y1: float, x2: float, y2: float) -> float
 ```
 
 Return the straight-line distance between two points.
@@ -3819,7 +3894,7 @@ See also: `mag`, `constrain`.
 #### `f.lerp`
 
 ```py
-f.lerp(start: 'float', stop: 'float', amount: 'float') -> 'float'
+f.lerp(start: float, stop: float, amount: float) -> float
 ```
 
 Return the number that is part of the way from start to stop.
@@ -3843,7 +3918,7 @@ See also: `norm`, `map_range`, `lerp_color`.
 #### `f.map_range`
 
 ```py
-f.map_range(value: 'float', start1: 'float', stop1: 'float', start2: 'float', stop2: 'float', clamp: 'bool' = False) -> 'float'
+f.map_range(value: float, start1: float, stop1: float, start2: float, stop2: float, clamp: bool = False) -> float
 ```
 
 Re-scale a number from one range to another.
@@ -3873,7 +3948,7 @@ See also: `lerp`, `norm`, `constrain`.
 #### `f.mag`
 
 ```py
-f.mag(x: 'float', y: 'float') -> 'float'
+f.mag(x: float, y: float) -> float
 ```
 
 Return the length of the arrow (x, y).
@@ -3897,7 +3972,7 @@ See also: `distance`.
 #### `f.norm`
 
 ```py
-f.norm(value: 'float', start: 'float', stop: 'float') -> 'float'
+f.norm(value: float, start: float, stop: float) -> float
 ```
 
 Return where a number sits between two others, as 0 to 1.
@@ -3925,7 +4000,7 @@ See also: `lerp`, `map_range`.
 #### `f.degrees`
 
 ```py
-f.degrees(radians: 'float') -> 'float'
+f.degrees(radians: float) -> float
 ```
 
 Convert radians to degrees.
@@ -3950,7 +4025,7 @@ See also: `radians`, `rotate`.
 #### `f.radians`
 
 ```py
-f.radians(degrees: 'float') -> 'float'
+f.radians(degrees: float) -> float
 ```
 
 Convert degrees to radians.
@@ -3977,7 +4052,7 @@ See also: `degrees`, `rotate`.
 #### `f.year`
 
 ```py
-f.year() -> 'int'
+f.year() -> int
 ```
 
 Return the year, for example 2026.
@@ -3987,7 +4062,7 @@ See also: `month`, `day`.
 #### `f.month`
 
 ```py
-f.month() -> 'int'
+f.month() -> int
 ```
 
 Return the month, from 1 to 12.
@@ -3997,7 +4072,7 @@ See also: `day`, `year`.
 #### `f.day`
 
 ```py
-f.day() -> 'int'
+f.day() -> int
 ```
 
 Return the day of the month, from 1 to 31.
@@ -4007,7 +4082,7 @@ See also: `month`, `year`.
 #### `f.hour`
 
 ```py
-f.hour() -> 'int'
+f.hour() -> int
 ```
 
 Return the clock's hour, from 0 to 23.
@@ -4023,7 +4098,7 @@ See also: `minute`, `second`.
 #### `f.minute`
 
 ```py
-f.minute() -> 'int'
+f.minute() -> int
 ```
 
 Return the clock's minutes, from 0 to 59.
@@ -4033,7 +4108,7 @@ See also: `second`, `hour`.
 #### `f.second`
 
 ```py
-f.second() -> 'int'
+f.second() -> int
 ```
 
 Return the clock's seconds, from 0 to 59.
@@ -4043,7 +4118,7 @@ See also: `minute`, `hour`.
 #### `f.millis`
 
 ```py
-f.millis() -> 'int'
+f.millis() -> int
 ```
 
 Return the milliseconds since the sketch started running.
@@ -4063,7 +4138,7 @@ See also: `frame_rate`.
 #### `f.key_down`
 
 ```py
-f.key_down(key: 'CONSTANTS.KEY | str | int') -> 'bool'
+f.key_down(key: CONSTANTS.KEY | str | int) -> bool
 ```
 
 Return whether a key is held down right now.
@@ -4113,7 +4188,7 @@ See also: `is_key_pressed`, `key`, `key_code`.
 #### `f.cursor`
 
 ```py
-f.cursor(kind: 'CONSTANTS.CURSOR' = 'arrow') -> 'None'
+f.cursor(kind: CONSTANTS.CURSOR = 'arrow') -> None
 ```
 
 Choose the shape of the mouse pointer over the canvas.
@@ -4151,7 +4226,7 @@ See also: `no_cursor`.
 #### `f.no_cursor`
 
 ```py
-f.no_cursor() -> 'None'
+f.no_cursor() -> None
 ```
 
 Hide the mouse pointer over the canvas.
@@ -4163,7 +4238,7 @@ See also: `cursor`.
 #### `f.create_button`
 
 ```py
-f.create_button(label: 'str') -> 'Button'
+f.create_button(label: str) -> Button
 ```
 
 Make a button in the panel below the canvas.
@@ -4195,7 +4270,7 @@ See also: `create_slider`, `create_checkbox`.
 #### `f.create_checkbox`
 
 ```py
-f.create_checkbox(label: 'str', checked: 'bool' = False) -> 'Checkbox'
+f.create_checkbox(label: str, checked: bool = False) -> Checkbox
 ```
 
 Make a tick box in the panel below the canvas.
@@ -4229,7 +4304,7 @@ See also: `create_slider`, `create_button`.
 #### `f.create_slider`
 
 ```py
-f.create_slider(low: 'float', high: 'float', value: 'float | None' = None, step: 'float | None' = None, label: 'str | None' = None) -> 'Slider'
+f.create_slider(low: float, high: float, value: float | None = None, step: float | None = None, label: str | None = None) -> Slider
 ```
 
 Make a slider in a panel below the canvas.
@@ -4269,7 +4344,7 @@ See also: `create_checkbox`, `create_button`.
 #### `f.save`
 
 ```py
-f.save(path: 'str', *, text: 'CONSTANTS.SAVE_TEXT' = 'live', bleed: 'float' = 0, marks: 'bool' = False, dpi: 'float | None' = None) -> 'None'
+f.save(path: str, *, text: CONSTANTS.SAVE_TEXT = 'live', bleed: float = 0, marks: bool = False, dpi: float | None = None) -> None
 ```
 
 Save this frame to a picture or document file.
@@ -4315,7 +4390,7 @@ See also: `save_frames`, `save_gif`, `save_movie`, `new_page`, `mm`.
 #### `f.save_frames`
 
 ```py
-f.save_frames(pattern: 'str', count: 'int') -> 'None'
+f.save_frames(pattern: str, count: int) -> None
 ```
 
 Save this frame and the next ones as numbered picture files.
@@ -4343,7 +4418,7 @@ See also: `save`, `save_gif`, `save_movie`.
 #### `f.save_gif`
 
 ```py
-f.save_gif(path: 'str', seconds: 'float') -> 'None'
+f.save_gif(path: str, seconds: float) -> None
 ```
 
 Record the next few seconds of an animated sketch into a GIF.
@@ -4373,7 +4448,7 @@ See also: `save_movie`, `save_frames`, `frame_duration`.
 #### `f.save_movie`
 
 ```py
-f.save_movie(path: 'str', seconds: 'float') -> 'None'
+f.save_movie(path: str, seconds: float) -> None
 ```
 
 Record the next few seconds of an animated sketch into an MP4 movie.
@@ -4405,7 +4480,7 @@ See also: `save_gif`, `save_frames`, `frame_duration`.
 #### `f.area`
 
 ```py
-f.area(x: 'float', y: 'float', w: 'float', h: 'float') -> 'Area'
+f.area(x: float, y: float, w: float, h: float) -> Area
 ```
 
 Make an area: a rectangle kept as a value.
@@ -4442,7 +4517,7 @@ See also: `grid`, `ground`.
 #### `f.grid`
 
 ```py
-f.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0, area: 'object' = None) -> 'Grid'
+f.grid(cols: int, rows: int, *, gutter: float | tuple = 0, area: object = None) -> Grid
 ```
 
 Divide an area into a grid of equal cells.
@@ -4481,7 +4556,7 @@ See also: `area`, `ground`, `size`, `mm`.
 #### `f.mm`
 
 ```py
-f.mm(n: 'float') -> 'float'
+f.mm(n: float) -> float
 ```
 
 Convert millimetres to funground units.
@@ -4506,7 +4581,7 @@ See also: `inch`, `size`, `grid`.
 #### `f.inch`
 
 ```py
-f.inch(n: 'float') -> 'float'
+f.inch(n: float) -> float
 ```
 
 Convert inches to funground units.
@@ -4555,7 +4630,7 @@ See also: `area`, `grid`, `size`.
 #### `f.frame_duration`
 
 ```py
-f.frame_duration(seconds: 'float') -> 'None'
+f.frame_duration(seconds: float) -> None
 ```
 
 Set how long each page is shown in a saved GIF or MP4.
@@ -4584,7 +4659,7 @@ See also: `new_page`, `save`, `save_gif`.
 #### `f.new_page`
 
 ```py
-f.new_page(width: 'int | CONSTANTS.PAGE | str | None' = None, height: 'int | None' = None) -> 'None'
+f.new_page(width: int | CONSTANTS.PAGE | str | None = None, height: int | None = None) -> None
 ```
 
 End this page and start a blank one.
@@ -4617,7 +4692,7 @@ See also: `page_count`, `page_size`, `save`.
 #### `f.page_size`
 
 ```py
-f.page_size(name: 'CONSTANTS.PAGE | str', landscape: 'bool' = False) -> 'tuple[int, int]'
+f.page_size(name: CONSTANTS.PAGE | str, landscape: bool = False) -> tuple[int, int]
 ```
 
 Return the size of a named page, in points.
@@ -4648,7 +4723,7 @@ See also: `new_page`, `size`.
 #### `f.page_count`
 
 ```py
-f.page_count() -> 'int'
+f.page_count() -> int
 ```
 
 Return how many pages the document has so far.
@@ -4980,7 +5055,7 @@ Two names lost the word the library already says:
 #### `sound.load`
 
 ```py
-sound.load(path: 'str') -> 'Sound'
+sound.load(path: str) -> Sound
 ```
 
 Read a sound file and return a sound.
@@ -5011,7 +5086,7 @@ See also: `create`, `tone`, `note`, `draw_wave`.
 #### `sound.create`
 
 ```py
-sound.create(samples: 'Any', rate: 'int' = 44100) -> 'Sound'
+sound.create(samples: Any, rate: int = 44100) -> Sound
 ```
 
 Make a sound from a list of numbers.
@@ -5043,7 +5118,7 @@ See also: `tone`, `load`, `mix`.
 #### `sound.tone`
 
 ```py
-sound.tone(frequency: 'float', seconds: 'float', wave: 'CONSTANTS.WAVE' = 'sine', volume: 'float' = 0.5, attack: 'float' = 0.01, release: 'float' = 0.15, decay: 'float' = 0.15, sustain: 'float' = 0.7) -> 'Sound'
+sound.tone(frequency: float, seconds: float, wave: CONSTANTS.WAVE = 'sine', volume: float = 0.5, attack: float = 0.01, release: float = 0.15, decay: float = 0.15, sustain: float = 0.7) -> Sound
 ```
 
 Make a sound that is one steady tone.
@@ -5087,7 +5162,7 @@ See also: `note`, `pluck`, `melody`, `create`.
 #### `sound.note`
 
 ```py
-sound.note(name: 'str', seconds: 'float', wave: 'CONSTANTS.WAVE' = 'sine', volume: 'float' = 0.5, attack: 'float' = 0.01, release: 'float' = 0.15, decay: 'float' = 0.15, sustain: 'float' = 0.7) -> 'Sound'
+sound.note(name: str, seconds: float, wave: CONSTANTS.WAVE = 'sine', volume: float = 0.5, attack: float = 0.01, release: float = 0.15, decay: float = 0.15, sustain: float = 0.7) -> Sound
 ```
 
 Make a sound that is one named note.
@@ -5135,7 +5210,7 @@ See also: `tone`, `melody`, `note_to_frequency`.
 #### `sound.pluck`
 
 ```py
-sound.pluck(name_or_frequency: 'float | str', seconds: 'float', volume: 'float' = 0.5) -> 'Sound'
+sound.pluck(name_or_frequency: float | str, seconds: float, volume: float = 0.5) -> Sound
 ```
 
 Make a sound like a plucked string.
@@ -5163,7 +5238,7 @@ See also: `tone`, `note`, `drone`.
 #### `sound.melody`
 
 ```py
-sound.melody(text: 'str', tempo: 'float' = 120, wave: 'CONSTANTS.WAVE' = 'soft', sa: 'str | None' = None, tuning: 'CONSTANTS.TUNING' = 'equal', volume: 'float' = 0.5) -> 'Sound'
+sound.melody(text: str, tempo: float = 120, wave: CONSTANTS.WAVE = 'soft', sa: str | None = None, tuning: CONSTANTS.TUNING = 'equal', volume: float = 0.5) -> Sound
 ```
 
 Make a sound from a string of notes.
@@ -5209,7 +5284,7 @@ See also: `note`, `sequence`, `mix`, `sangeet.raga`.
 #### `sound.sequence`
 
 ```py
-sound.sequence(*sounds: 'Sound') -> 'Sound'
+sound.sequence(*sounds: Sound) -> Sound
 ```
 
 Make a new sound that plays the given sounds one after another.
@@ -5233,7 +5308,7 @@ See also: `mix`, `melody`.
 #### `sound.mix`
 
 ```py
-sound.mix(*sounds: 'Sound') -> 'Sound'
+sound.mix(*sounds: Sound) -> Sound
 ```
 
 Make a new sound that plays the given sounds together.
@@ -5259,7 +5334,7 @@ See also: `sequence`, `chord_notes`.
 #### `sound.drone`
 
 ```py
-sound.drone(sa: 'float | str', seconds: 'float', pattern: 'str' = "P S' S' S", volume: 'float' = 0.5) -> 'Sound'
+sound.drone(sa: float | str, seconds: float, pattern: str = "P S' S' S", volume: float = 0.5) -> Sound
 ```
 
 Make a tanpura-like drone.
@@ -5288,7 +5363,7 @@ See also: `pluck`, `sangeet.tala`, `sangeet.raga`.
 #### `sound.note_to_frequency`
 
 ```py
-sound.note_to_frequency(name: 'str', sa: 'str | None' = None) -> 'float'
+sound.note_to_frequency(name: str, sa: str | None = None) -> float
 ```
 
 Return the frequency of a note, in hertz.
@@ -5315,7 +5390,7 @@ See also: `frequency_to_note`, `note`, `tone`.
 #### `sound.frequency_to_note`
 
 ```py
-sound.frequency_to_note(hz: 'float', sa: 'str | None' = None) -> 'str'
+sound.frequency_to_note(hz: float, sa: str | None = None) -> str
 ```
 
 Return the name of the note nearest to a frequency.
@@ -5340,7 +5415,7 @@ See also: `note_to_frequency`.
 #### `sound.chord_notes`
 
 ```py
-sound.chord_notes(name: 'str') -> 'list[str]'
+sound.chord_notes(name: str) -> list[str]
 ```
 
 Return the note names in a chord.
@@ -5366,7 +5441,7 @@ See also: `mix`, `note`.
 #### `sound.microphone`
 
 ```py
-sound.microphone(name: 'str | None' = None) -> 'Microphone'
+sound.microphone(name: str | None = None) -> Microphone
 ```
 
 Make a microphone object for the computer's default input.
@@ -5403,7 +5478,7 @@ See also: `microphones`, `draw_wave`, `draw_spectrum`, `draw_pitch_line`.
 #### `sound.microphones`
 
 ```py
-sound.microphones() -> 'list[str]'
+sound.microphones() -> list[str]
 ```
 
 Return the names of the computer's microphones (inputs).
@@ -5421,7 +5496,7 @@ See also: `microphone`.
 #### `sound.draw_wave`
 
 ```py
-sound.draw_wave(source: 'Any', x: 'float', y: 'float', w: 'float', h: 'float') -> 'None'
+sound.draw_wave(source: Any, x: float, y: float, w: float, h: float) -> None
 ```
 
 Draw the wave of a sound, a microphone or a list of numbers.
@@ -5450,7 +5525,7 @@ See also: `draw_spectrum`, `spectrogram`, `draw_pitch_line`.
 #### `sound.draw_spectrum`
 
 ```py
-sound.draw_spectrum(source: 'Any', x: 'float', y: 'float', w: 'float', h: 'float', bands: 'int' = 32) -> 'None'
+sound.draw_spectrum(source: Any, x: float, y: float, w: float, h: float, bands: int = 32) -> None
 ```
 
 Draw bars for a spectrum, as it is now.
@@ -5484,7 +5559,7 @@ See also: `draw_wave`, `spectrogram`.
 #### `sound.spectrogram`
 
 ```py
-sound.spectrogram(sound: 'Sound', width: 'int', height: 'int') -> 'Picture'
+sound.spectrogram(sound: Sound, width: int, height: int) -> Picture
 ```
 
 Make a picture of a whole sound.
@@ -5514,7 +5589,7 @@ See also: `draw_wave`, `draw_spectrum`, `image`.
 #### `sound.draw_pitch_line`
 
 ```py
-sound.draw_pitch_line(source: 'Any', x: 'float', y: 'float', w: 'float', h: 'float', seconds: 'float' = 5, low: 'str' = 'C3', high: 'str' = 'C6', sa: 'str | None' = None) -> 'None'
+sound.draw_pitch_line(source: Any, x: float, y: float, w: float, h: float, seconds: float = 5, low: str = 'C3', high: str = 'C6', sa: str | None = None) -> None
 ```
 
 Draw the pitch of a sound or microphone as a scrolling line.
@@ -5561,7 +5636,7 @@ No name changed: `f.name` in 0.1 is `sangeet.name` now.
 #### `sangeet.ragas`
 
 ```py
-sangeet.ragas() -> 'list[str]'
+sangeet.ragas() -> list[str]
 ```
 
 Return the names of the ragas in funground's small built-in table.
@@ -5575,7 +5650,7 @@ See also: `raga`, `match_ragas`, `talas`.
 #### `sangeet.raga`
 
 ```py
-sangeet.raga(name: 'str') -> 'Raga'
+sangeet.raga(name: str) -> Raga
 ```
 
 Return one raga from the built-in table.
@@ -5604,7 +5679,7 @@ See also: `ragas`, `sound.melody`, `match_ragas`.
 #### `sangeet.talas`
 
 ```py
-sangeet.talas() -> 'list[str]'
+sangeet.talas() -> list[str]
 ```
 
 Return the names of the talas in the built-in table.
@@ -5618,7 +5693,7 @@ See also: `tala_info`, `tala`, `ragas`.
 #### `sangeet.tala_info`
 
 ```py
-sangeet.tala_info(name: 'str') -> 'Tala'
+sangeet.tala_info(name: str) -> Tala
 ```
 
 Return one tala from the built-in table.
@@ -5644,7 +5719,7 @@ See also: `talas`, `tala`.
 #### `sangeet.tala`
 
 ```py
-sangeet.tala(name: 'str', tempo: 'float' = 80, cycles: 'int' = 1) -> 'Sound'
+sangeet.tala(name: str, tempo: float = 80, cycles: int = 1) -> Sound
 ```
 
 Make a sound of a tala's theka played with simple drum sounds.
@@ -5676,7 +5751,7 @@ See also: `talas`, `tala_info`, `sound.drone`.
 #### `sangeet.match_ragas`
 
 ```py
-sangeet.match_ragas(histogram: 'Any') -> 'list[tuple[str, float]]'
+sangeet.match_ragas(histogram: Any) -> list[tuple[str, float]]
 ```
 
 Rank the table's ragas by how well their swaras fit a histogram.
@@ -5710,7 +5785,7 @@ New in 0.2.
 #### `camera.open`
 
 ```py
-camera.open(name: 'str | None' = None) -> 'Camera'
+camera.open(name: str | None = None) -> Camera
 ```
 
 Make a camera object for the computer's default camera.
@@ -5752,7 +5827,7 @@ See also: `names`, `load_clip`, `image`, `load_image`.
 #### `camera.names`
 
 ```py
-camera.names() -> 'list[str]'
+camera.names() -> list[str]
 ```
 
 Return the names of the computer's cameras.
@@ -5772,7 +5847,7 @@ See also: `open`.
 #### `camera.load_clip`
 
 ```py
-camera.load_clip(path: 'str') -> 'Clip'
+camera.load_clip(path: str) -> Clip
 ```
 
 Read an animated GIF or WebP file and return it as a clip.
@@ -5822,7 +5897,7 @@ The models library is a separate install: run `python -m pip install funground-m
 #### `ml.pose`
 
 ```py
-ml.pose(source) -> 'Body | None'
+ml.pose(source) -> Body | None
 ```
 
 Find the body in a camera or a picture.
@@ -5879,7 +5954,7 @@ See also: `hand`.
 #### `ml.hand`
 
 ```py
-ml.hand(source) -> 'Hand | None'
+ml.hand(source) -> Hand | None
 ```
 
 Find a hand in a camera or a picture.
@@ -5984,7 +6059,7 @@ See also: `pose`, `hand`, `image`.
 #### `ml.words`
 
 ```py
-ml.words(source) -> 'Words | None'
+ml.words(source) -> Words | None
 ```
 
 Listen to a microphone or a sound, and give the words in it.
@@ -6039,7 +6114,7 @@ See also: `pose`, `sound.microphone`.
 #### `ml.sound`
 
 ```py
-ml.sound(source) -> 'Heard | None'
+ml.sound(source) -> Heard | None
 ```
 
 Listen to a microphone or a sound, and give the name of what it hears.
@@ -6157,7 +6232,7 @@ See also: `guess`.
 #### `ml.guess`
 
 ```py
-ml.guess(source, k=1) -> 'Guess | None'
+ml.guess(source, k=1) -> Guess | None
 ```
 
 Guess what a camera or a picture shows, from the things you taught.
@@ -6215,7 +6290,7 @@ See also: `teach`.
 #### `ml.doodle`
 
 ```py
-ml.doodle(source, k=1) -> 'Guess | None'
+ml.doodle(source, k=1) -> Guess | None
 ```
 
 Say which of 15 things a drawing is.
@@ -6285,7 +6360,7 @@ See also: `guess`, `teach`.
 #### `ml.doodle_shape`
 
 ```py
-ml.doodle_shape(source, k=1) -> 'Guess | None'
+ml.doodle_shape(source, k=1) -> Guess | None
 ```
 
 Say which of 9 simple shapes a drawing is.
@@ -6639,7 +6714,7 @@ f.circle(f.width / 2, f.height / 2, 160)    # in the middle
 #### `Sound`
 
 ```py
-Sound(device_sound, mixer, silent: 'bool', frame_source=None, made=None)
+Sound(device_sound, mixer, silent: bool, frame_source=None, made=None)
 ```
 
 A sound that you can play, listen to and change.
@@ -6674,7 +6749,7 @@ f.run()
 ##### `Sound.beats`
 
 ```py
-Sound.beats() -> 'list[float]'
+Sound.beats() -> list[float]
 ```
 
 The times of the beats, at the sound's tempo.
@@ -6695,7 +6770,7 @@ See also: `tempo`, `onsets`, `is_onset`.
 ##### `Sound.chord`
 
 ```py
-Sound.chord() -> 'str | None'
+Sound.chord() -> str | None
 ```
 
 The chord sounding now, as a name.
@@ -6727,7 +6802,7 @@ See also: `chroma`, `key`, `sound.chord_notes`.
 ##### `Sound.chroma`
 
 ```py
-Sound.chroma() -> 'list[float]'
+Sound.chroma() -> list[float]
 ```
 
 How strong each of the twelve note names is right now, whatever the octave.
@@ -6760,7 +6835,7 @@ See also: `chord`, `pitch`, `key`.
 ##### `Sound.current_time`
 
 ```py
-Sound.current_time() -> 'float'
+Sound.current_time() -> float
 ```
 
 Where the sound is now.
@@ -6789,7 +6864,7 @@ See also: `duration`, `pause`.
 ##### `Sound.duration`
 
 ```py
-Sound.duration() -> 'float'
+Sound.duration() -> float
 ```
 
 The length of the sound.
@@ -6808,7 +6883,7 @@ See also: `current_time`.
 ##### `Sound.get_volume`
 
 ```py
-Sound.get_volume() -> 'float'
+Sound.get_volume() -> float
 ```
 
 The loudness set by set_volume().
@@ -6828,7 +6903,7 @@ See also: `set_volume`.
 ##### `Sound.is_onset`
 
 ```py
-Sound.is_onset() -> 'bool'
+Sound.is_onset() -> bool
 ```
 
 Whether a new note or hit is heard in this frame.
@@ -6862,7 +6937,7 @@ See also: `onsets`, `level`.
 ##### `Sound.is_playing`
 
 ```py
-Sound.is_playing() -> 'bool'
+Sound.is_playing() -> bool
 ```
 
 Whether the sound is playing now.
@@ -6892,7 +6967,7 @@ See also: `play`, `pause`, `stop`.
 ##### `Sound.key`
 
 ```py
-Sound.key() -> 'str | None'
+Sound.key() -> str | None
 ```
 
 The key of the whole sound.
@@ -6913,7 +6988,7 @@ See also: `chord`, `chroma`.
 ##### `Sound.level`
 
 ```py
-Sound.level() -> 'float'
+Sound.level() -> float
 ```
 
 How loud the sound is right now, from 0 (silent) to 1.
@@ -6943,7 +7018,7 @@ See also: `spectrum`, `pitch`, `is_onset`.
 ##### `Sound.loop`
 
 ```py
-Sound.loop() -> 'None'
+Sound.loop() -> None
 ```
 
 Play the sound over and over, until you call stop() or pause().
@@ -6961,7 +7036,7 @@ See also: `play`, `stop`, `pause`.
 ##### `Sound.onsets`
 
 ```py
-Sound.onsets() -> 'list[float]'
+Sound.onsets() -> list[float]
 ```
 
 The times where a note or a hit begins.
@@ -6983,7 +7058,7 @@ See also: `is_onset`, `tempo`, `beats`.
 ##### `Sound.pan`
 
 ```py
-Sound.pan(position: 'float') -> 'None'
+Sound.pan(position: float) -> None
 ```
 
 Move the sound between the left and right speakers.
@@ -7012,7 +7087,7 @@ See also: `set_volume`, `play`.
 ##### `Sound.pause`
 
 ```py
-Sound.pause() -> 'None'
+Sound.pause() -> None
 ```
 
 Stop the sound and keep the place, so that play() carries on from there.
@@ -7035,7 +7110,7 @@ See also: `play`, `stop`, `current_time`.
 ##### `Sound.pitch`
 
 ```py
-Sound.pitch() -> 'float | None'
+Sound.pitch() -> float | None
 ```
 
 The frequency of the one voice or instrument heard right now.
@@ -7068,7 +7143,7 @@ See also: `chroma`, `chord`, `level`.
 ##### `Sound.play`
 
 ```py
-Sound.play() -> 'None'
+Sound.play() -> None
 ```
 
 Play the sound from the start, or from where pause() left it.
@@ -7089,7 +7164,7 @@ See also: `loop`, `pause`, `stop`, `is_playing`.
 ##### `Sound.reverb`
 
 ```py
-Sound.reverb(amount: 'float' = 0.3) -> "'Sound'"
+Sound.reverb(amount: float = 0.3) -> Sound
 ```
 
 Make a new sound that is this sound played in a room.
@@ -7124,7 +7199,7 @@ See also: `sound.mix`, `sound.sequence`.
 ##### `Sound.samples`
 
 ```py
-Sound.samples() -> 'list[float]'
+Sound.samples() -> list[float]
 ```
 
 The sound as a list of numbers.
@@ -7151,7 +7226,7 @@ See also: `create_sound`, `save`.
 ##### `Sound.save`
 
 ```py
-Sound.save(path: 'str') -> 'None'
+Sound.save(path: str) -> None
 ```
 
 Write the sound to a 16-bit WAV file.
@@ -7179,7 +7254,7 @@ See also: `samples`, `create_sound`.
 ##### `Sound.set_volume`
 
 ```py
-Sound.set_volume(volume: 'float') -> 'None'
+Sound.set_volume(volume: float) -> None
 ```
 
 Set how loud the sound plays.
@@ -7208,7 +7283,7 @@ See also: `get_volume`, `pan`.
 ##### `Sound.spectrum`
 
 ```py
-Sound.spectrum(bands: 'int' = 32) -> 'list[float]'
+Sound.spectrum(bands: int = 32) -> list[float]
 ```
 
 How strong the sound is now in each of several ranges of pitch, from low notes to high notes.
@@ -7249,7 +7324,7 @@ See also: `level`, `pitch`, `chroma`.
 ##### `Sound.stop`
 
 ```py
-Sound.stop() -> 'None'
+Sound.stop() -> None
 ```
 
 Stop the sound and go back to its start.
@@ -7268,7 +7343,7 @@ See also: `pause`, `play`.
 ##### `Sound.swara_histogram`
 
 ```py
-Sound.swara_histogram(sa) -> 'list[float]'
+Sound.swara_histogram(sa) -> list[float]
 ```
 
 How much of the singing was on each swara.
@@ -7296,7 +7371,7 @@ See also: `tonic`, `sangeet.match_ragas`.
 ##### `Sound.tempo`
 
 ```py
-Sound.tempo() -> 'float | None'
+Sound.tempo() -> float | None
 ```
 
 The speed of the music.
@@ -7317,7 +7392,7 @@ See also: `beats`, `onsets`.
 ##### `Sound.tonic`
 
 ```py
-Sound.tonic() -> 'float | None'
+Sound.tonic() -> float | None
 ```
 
 A guess at Sa, the starting note of a singer, in hertz.
@@ -7342,7 +7417,7 @@ See also: `swara_histogram`, `pitch`, `sangeet.match_ragas`.
 #### `Microphone`
 
 ```py
-Microphone(device_name: 'str | None', frame_source=None, silent: 'bool' = False)
+Microphone(device_name: str | None, frame_source=None, silent: bool = False)
 ```
 
 A microphone that your sketch can listen to.
@@ -7392,7 +7467,7 @@ See also: `capture`.
 ##### `Microphone.capture`
 
 ```py
-Microphone.capture(seconds: 'float')
+Microphone.capture(seconds: float)
 ```
 
 Make a new sound from the last few seconds the microphone heard.
@@ -7425,7 +7500,7 @@ See also: `start`, `stop`.
 ##### `Microphone.chord`
 
 ```py
-Microphone.chord() -> 'str | None'
+Microphone.chord() -> str | None
 ```
 
 The chord sounding now, as a name.
@@ -7457,7 +7532,7 @@ See also: `chroma`, `key`, `sound.chord_notes`.
 ##### `Microphone.chroma`
 
 ```py
-Microphone.chroma() -> 'list[float]'
+Microphone.chroma() -> list[float]
 ```
 
 How strong each of the twelve note names is right now, whatever the octave.
@@ -7490,7 +7565,7 @@ See also: `chord`, `pitch`, `key`.
 ##### `Microphone.close`
 
 ```py
-Microphone.close() -> 'None'
+Microphone.close() -> None
 ```
 
 Stop listening and let go of the microphone.
@@ -7511,7 +7586,7 @@ See also: `stop`.
 ##### `Microphone.is_listening`
 
 ```py
-Microphone.is_listening() -> 'bool'
+Microphone.is_listening() -> bool
 ```
 
 Whether the microphone is listening.
@@ -7532,7 +7607,7 @@ See also: `start`, `stop`.
 ##### `Microphone.is_onset`
 
 ```py
-Microphone.is_onset() -> 'bool'
+Microphone.is_onset() -> bool
 ```
 
 Whether a new note or hit is heard in this frame.
@@ -7582,7 +7657,7 @@ See also: `capture`, `chroma`.
 ##### `Microphone.level`
 
 ```py
-Microphone.level() -> 'float'
+Microphone.level() -> float
 ```
 
 How loud the sound is right now, from 0 (silent) to 1.
@@ -7628,7 +7703,7 @@ See also: `capture`, `is_onset`.
 ##### `Microphone.pitch`
 
 ```py
-Microphone.pitch() -> 'float | None'
+Microphone.pitch() -> float | None
 ```
 
 The frequency of the one voice or instrument heard right now.
@@ -7661,7 +7736,7 @@ See also: `chroma`, `chord`, `level`.
 ##### `Microphone.spectrum`
 
 ```py
-Microphone.spectrum(bands: 'int' = 32) -> 'list[float]'
+Microphone.spectrum(bands: int = 32) -> list[float]
 ```
 
 How strong the sound is now in each of several ranges of pitch, from low notes to high notes.
@@ -7702,7 +7777,7 @@ See also: `level`, `pitch`, `chroma`.
 ##### `Microphone.start`
 
 ```py
-Microphone.start() -> 'None'
+Microphone.start() -> None
 ```
 
 Start listening.
@@ -7726,7 +7801,7 @@ See also: `stop`, `is_listening`, `capture`.
 ##### `Microphone.stop`
 
 ```py
-Microphone.stop() -> 'None'
+Microphone.stop() -> None
 ```
 
 Stop listening, but keep what was heard, so that capture() still works.
@@ -7746,7 +7821,7 @@ See also: `start`, `capture`.
 ##### `Microphone.swara_histogram`
 
 ```py
-Microphone.swara_histogram(sa) -> 'list[float]'
+Microphone.swara_histogram(sa) -> list[float]
 ```
 
 How much of the singing was on each swara.
@@ -7790,7 +7865,7 @@ See also: `capture`.
 ##### `Microphone.tonic`
 
 ```py
-Microphone.tonic() -> 'float | None'
+Microphone.tonic() -> float | None
 ```
 
 A guess at Sa, the starting note of a singer, in hertz.
@@ -7817,7 +7892,7 @@ See also: `swara_histogram`, `pitch`, `sangeet.match_ragas`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera(device_name: 'str | None', canvas=None, silent: 'bool' = False) -> 'None'
+Camera(device_name: str | None, canvas=None, silent: bool = False) -> None
 ```
 
 A camera that your sketch can look through.
@@ -7881,7 +7956,7 @@ See also: `width`, `start`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.is_ready() -> 'bool'
+Camera.is_ready() -> bool
 ```
 
 Whether a frame has arrived.
@@ -7912,7 +7987,7 @@ See also: `start`, `picture`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.picture() -> "'Picture'"
+Camera.picture() -> Picture
 ```
 
 Make a still picture from the latest frame.
@@ -7943,7 +8018,7 @@ See also: `save`, `is_ready`, `image`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.record(seconds: 'float') -> "'Clip'"
+Camera.record(seconds: float) -> Clip
 ```
 
 Start keeping the frames of the next few seconds.
@@ -7991,7 +8066,7 @@ See also: `Clip`, `stop`, `save`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.save(path: 'str') -> 'None'
+Camera.save(path: str) -> None
 ```
 
 Save the latest frame as a photo.
@@ -8028,7 +8103,7 @@ See also: `picture`, `record`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.start(width: 'int' = 640, height: 'int' = 480, mirror: 'bool' = True) -> 'None'
+Camera.start(width: int = 640, height: int = 480, mirror: bool = True) -> None
 ```
 
 Open the camera.
@@ -8063,7 +8138,7 @@ See also: `stop`, `is_ready`, `picture`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.stop() -> 'None'
+Camera.stop() -> None
 ```
 
 Let go of the camera, so its light goes off.
@@ -8107,7 +8182,7 @@ See also: `height`, `start`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip(width: 'int', height: 'int', fps: 'int', total: 'int', canvas) -> 'None'
+Clip(width: int, height: int, fps: int, total: int, canvas) -> None
 ```
 
 A few seconds of camera frames, kept in memory.
@@ -8183,7 +8258,7 @@ See also: `done`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.frame(i: 'int') -> "'Picture'"
+Clip.frame(i: int) -> Picture
 ```
 
 Make a picture from one frame of the clip.
@@ -8217,7 +8292,7 @@ See also: `save`, `done`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.is_paused() -> 'bool'
+Clip.is_paused() -> bool
 ```
 
 Whether the recording is paused.
@@ -8239,7 +8314,7 @@ See also: `pause`, `resume`, `done`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.pause() -> 'None'
+Clip.pause() -> None
 ```
 
 Hold the recording: no frames are kept until resume().
@@ -8262,7 +8337,7 @@ See also: `resume`, `is_paused`, `stop`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.resume() -> 'None'
+Clip.resume() -> None
 ```
 
 Go on recording after pause().
@@ -8283,7 +8358,7 @@ See also: `pause`, `is_paused`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.save(path: 'str') -> 'None'
+Clip.save(path: str) -> None
 ```
 
 Write the frames kept so far to a file.
@@ -8316,7 +8391,7 @@ See also: `frame`, `done`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Clip.stop() -> 'None'
+Clip.stop() -> None
 ```
 
 End the recording now, before its time is up.
@@ -8338,7 +8413,7 @@ See also: `done`, `save`, `record`.
 #### `Picture`
 
 ```py
-Picture(width: 'int', height: 'int', backing_scale: 'float', name: 'str') -> 'None'
+Picture(width: int, height: int, backing_scale: float, name: str) -> None
 ```
 
 A surface that you can draw on and then draw onto the canvas, save, copy or use as a mask.
@@ -8373,7 +8448,7 @@ f.image(g, 140, 10, 50, 50)    # the same picture, smaller
 ##### `Picture.copy`
 
 ```py
-Picture.copy() -> "'Picture'"
+Picture.copy() -> Picture
 ```
 
 Make a new picture with the same pixels and drawing history.
@@ -8402,7 +8477,7 @@ See also: `resize`, `mask`.
 ##### `Picture.from_pixels`
 
 ```py
-Picture.from_pixels(width: 'int', height: 'int', bgra: 'bytes', name: 'str') -> "'Picture'"
+Picture.from_pixels(width: int, height: int, bgra: bytes, name: str) -> Picture
 ```
 
 Make a picture from decoded image pixels.
@@ -8426,7 +8501,7 @@ See also: `copy`.
 ##### `Picture.image`
 
 ```py
-Picture.image(picture: "'Picture'", x: 'float', y: 'float', width: 'float | None' = None, height: 'float | None' = None, sx: 'float | None' = None, sy: 'float | None' = None, sw: 'float | None' = None, sh: 'float | None' = None) -> 'None'
+Picture.image(picture: Picture, x: float, y: float, width: float | None = None, height: float | None = None, sx: float | None = None, sy: float | None = None, sw: float | None = None, sh: float | None = None) -> None
 ```
 
 Draw another picture onto this one, the same as f.image() does on the canvas.
@@ -8464,7 +8539,7 @@ See also: `copy`, `save`.
 ##### `Picture.mask`
 
 ```py
-Picture.mask(other: "'Picture'") -> 'None'
+Picture.mask(other: Picture) -> None
 ```
 
 Make this picture see-through where another picture is see-through, in place.
@@ -8499,7 +8574,7 @@ See also: `copy`, `image`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Picture.outline(points: 'int' = 80) -> 'list[tuple[float, float]]'
+Picture.outline(points: int = 80) -> list[tuple[float, float]]
 ```
 
 Give the border of the part you can see as a list of points, to draw, drag and clip with.
@@ -8568,7 +8643,7 @@ See also: `copy`, `mask`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Picture.remove_background(empty: "'Picture'", tolerance: 'int' = 30, tidy: 'bool' = False, at: 'tuple[float, float] | None' = None) -> 'None'
+Picture.remove_background(empty: Picture, tolerance: int = 30, tidy: bool = False, at: tuple[float, float] | None = None) -> None
 ```
 
 Make every pixel that looks the same as an empty picture see-through, in place.
@@ -8617,7 +8692,7 @@ See also: `remove_color`, `mask`, `filter`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Picture.remove_color(color: 'Any', tolerance: 'int' = 40, tidy: 'bool' = False, at: 'tuple[float, float] | None' = None) -> 'None'
+Picture.remove_color(color: Any, tolerance: int = 40, tidy: bool = False, at: tuple[float, float] | None = None) -> None
 ```
 
 Make every pixel that is close to a colour see-through, in place.
@@ -8663,7 +8738,7 @@ See also: `remove_background`, `mask`, `filter`.
 ##### `Picture.resize`
 
 ```py
-Picture.resize(width: 'int', height: 'int') -> 'None'
+Picture.resize(width: int, height: int) -> None
 ```
 
 Change the size of the picture, in place, scaling its pixels smoothly.
@@ -8693,7 +8768,7 @@ See also: `copy`, `mask`.
 ##### `Picture.save`
 
 ```py
-Picture.save(path: 'str', *, text: 'CONSTANTS.SAVE_TEXT' = 'live') -> 'None'
+Picture.save(path: str, *, text: CONSTANTS.SAVE_TEXT = 'live') -> None
 ```
 
 Write the picture to a file straight away.
@@ -8727,7 +8802,7 @@ See also: `copy`, `image`.
 #### `Vector`
 
 ```py
-Vector(x: 'float' = 0.0, y: 'float' = 0.0) -> 'None'
+Vector(x: float = 0.0, y: float = 0.0) -> None
 ```
 
 A 2D vector: two numbers, x and y, that you can add, scale, turn and measure.
@@ -8759,7 +8834,7 @@ print(v, w)
 ##### `Vector.add`
 
 ```py
-Vector.add(x, y=None) -> 'Vector'
+Vector.add(x, y=None) -> Vector
 ```
 
 Add to the vector, in place.
@@ -8794,7 +8869,7 @@ See also: `sub`, `mult`.
 ##### `Vector.angle_between`
 
 ```py
-Vector.angle_between(other) -> 'float'
+Vector.angle_between(other) -> float
 ```
 
 The angle that turns this vector's direction onto another's.
@@ -8820,7 +8895,7 @@ See also: `heading`, `dot`, `cross`.
 ##### `Vector.copy`
 
 ```py
-Vector.copy() -> 'Vector'
+Vector.copy() -> Vector
 ```
 
 Make a new vector with the same x and y.
@@ -8843,7 +8918,7 @@ See also: `set`.
 ##### `Vector.cross`
 
 ```py
-Vector.cross(other) -> 'float'
+Vector.cross(other) -> float
 ```
 
 The 2D cross product of this vector and another.
@@ -8867,7 +8942,7 @@ See also: `dot`, `angle_between`.
 ##### `Vector.dist`
 
 ```py
-Vector.dist(other) -> 'float'
+Vector.dist(other) -> float
 ```
 
 The distance from this point to another.
@@ -8892,7 +8967,7 @@ See also: `mag`, `sub`.
 ##### `Vector.div`
 
 ```py
-Vector.div(n: 'float') -> 'Vector'
+Vector.div(n: float) -> Vector
 ```
 
 Divide both parts by a number, in place.
@@ -8919,7 +8994,7 @@ See also: `mult`.
 ##### `Vector.dot`
 
 ```py
-Vector.dot(other) -> 'float'
+Vector.dot(other) -> float
 ```
 
 The dot product of this vector and another.
@@ -8943,7 +9018,7 @@ See also: `cross`, `angle_between`.
 ##### `Vector.from_angle`
 
 ```py
-Vector.from_angle(angle: 'float', length: 'float' = 1.0) -> 'Vector'
+Vector.from_angle(angle: float, length: float = 1.0) -> Vector
 ```
 
 Make a vector that points at an angle.
@@ -8969,7 +9044,7 @@ See also: `heading`, `random_2d`.
 ##### `Vector.heading`
 
 ```py
-Vector.heading() -> 'float'
+Vector.heading() -> float
 ```
 
 The direction the vector points in.
@@ -8987,7 +9062,7 @@ See also: `set_heading`, `angle_between`, `from_angle`.
 ##### `Vector.lerp`
 
 ```py
-Vector.lerp(target, amount: 'float') -> 'Vector'
+Vector.lerp(target, amount: float) -> Vector
 ```
 
 Move part of the way towards another vector, in place.
@@ -9018,7 +9093,7 @@ See also: `add`, `dist`.
 ##### `Vector.limit`
 
 ```py
-Vector.limit(maximum: 'float') -> 'Vector'
+Vector.limit(maximum: float) -> Vector
 ```
 
 Shorten the vector, in place, if it is longer than a maximum length.
@@ -9045,7 +9120,7 @@ See also: `set_mag`, `normalize`.
 ##### `Vector.mag`
 
 ```py
-Vector.mag() -> 'float'
+Vector.mag() -> float
 ```
 
 The length of the vector.
@@ -9063,7 +9138,7 @@ See also: `mag_sq`, `set_mag`, `normalize`.
 ##### `Vector.mag_sq`
 
 ```py
-Vector.mag_sq() -> 'float'
+Vector.mag_sq() -> float
 ```
 
 The length of the vector, squared.
@@ -9083,7 +9158,7 @@ See also: `mag`.
 ##### `Vector.mult`
 
 ```py
-Vector.mult(n: 'float') -> 'Vector'
+Vector.mult(n: float) -> Vector
 ```
 
 Multiply both parts by a number, in place.
@@ -9107,7 +9182,7 @@ See also: `div`, `set_mag`, `limit`.
 ##### `Vector.normalize`
 
 ```py
-Vector.normalize() -> 'Vector'
+Vector.normalize() -> Vector
 ```
 
 Make the length 1, keeping the direction, in place.
@@ -9128,7 +9203,7 @@ See also: `set_mag`, `limit`, `mag`.
 ##### `Vector.random_2d`
 
 ```py
-Vector.random_2d() -> 'Vector'
+Vector.random_2d() -> Vector
 ```
 
 Make a vector of length 1 that points in a random direction.
@@ -9149,7 +9224,7 @@ See also: `from_angle`, `set_mag`.
 ##### `Vector.rotate`
 
 ```py
-Vector.rotate(angle: 'float') -> 'Vector'
+Vector.rotate(angle: float) -> Vector
 ```
 
 Turn the vector by an angle, in place.
@@ -9174,7 +9249,7 @@ See also: `set_heading`, `heading`.
 ##### `Vector.set`
 
 ```py
-Vector.set(x, y=None) -> 'Vector'
+Vector.set(x, y=None) -> Vector
 ```
 
 Give the vector new x and y values, in place.
@@ -9203,7 +9278,7 @@ See also: `copy`, `add`.
 ##### `Vector.set_heading`
 
 ```py
-Vector.set_heading(angle: 'float') -> 'Vector'
+Vector.set_heading(angle: float) -> Vector
 ```
 
 Turn the vector to point at an angle, in place, keeping its length.
@@ -9226,7 +9301,7 @@ See also: `heading`, `rotate`.
 ##### `Vector.set_mag`
 
 ```py
-Vector.set_mag(length: 'float') -> 'Vector'
+Vector.set_mag(length: float) -> Vector
 ```
 
 Give the vector a new length, in place, keeping its direction.
@@ -9251,7 +9326,7 @@ See also: `mag`, `normalize`, `limit`.
 ##### `Vector.sub`
 
 ```py
-Vector.sub(x, y=None) -> 'Vector'
+Vector.sub(x, y=None) -> Vector
 ```
 
 Take away from the vector, in place.
@@ -9286,7 +9361,7 @@ See also: `add`, `dist`.
 #### `FormattedString`
 
 ```py
-FormattedString() -> 'None'
+FormattedString() -> None
 ```
 
 Text made of runs, where each run can have its own font, size, style, colour and so on.
@@ -9316,7 +9391,7 @@ f.text(line, 20, 100)
 ##### `FormattedString.append`
 
 ```py
-FormattedString.append(text: 'object', font=None, size: 'float | None' = None, style: 'CONSTANTS.STYLE | None' = None, color=None, tracking: 'float | None' = None, features: 'dict | None' = None, variations: 'dict | None' = None) -> "'FormattedString'"
+FormattedString.append(text: object, font=None, size: float | None = None, style: CONSTANTS.STYLE | None = None, color=None, tracking: float | None = None, features: dict | None = None, variations: dict | None = None) -> FormattedString
 ```
 
 Add a run of text to the end.
@@ -9367,7 +9442,7 @@ See also: `runs`, `text`.
 ##### `FormattedString.lines`
 
 ```py
-FormattedString.lines() -> 'list[list[tuple[str, int | None]]]'
+FormattedString.lines() -> list[list[tuple[str, int | None]]]
 ```
 
 Split the text at every new line.
@@ -9400,7 +9475,7 @@ See also: `append`.
 ##### `FormattedString.wrap`
 
 ```py
-FormattedString.wrap(fits) -> 'tuple[list[list[tuple[str, int | None]]], list[int]]'
+FormattedString.wrap(fits) -> tuple[list[list[tuple[str, int | None]]], list[int]]
 ```
 
 Break the text into lines that fit, at spaces.
@@ -9422,7 +9497,7 @@ See also: `lines`.
 #### `Run`
 
 ```py
-Run(text: 'str', font: 'str | None' = None, size: 'float | None' = None, style: 'str | None' = None, color: 'Color | None' = None, tracking: 'float | None' = None, features: 'tuple | None' = None, variations: 'tuple | None' = None) -> None
+Run(text: str, font: str | None = None, size: float | None = None, style: str | None = None, color: Color | None = None, tracking: float | None = None, features: tuple | None = None, variations: tuple | None = None) -> None
 ```
 
 One piece of a FormattedString: some text and the settings that were given for it.
@@ -9460,7 +9535,7 @@ See also: `with_text`.
 ##### `Run.with_text`
 
 ```py
-Run.with_text(text: 'str') -> "'Run'"
+Run.with_text(text: str) -> Run
 ```
 
 Make a new run with the same settings and different text.
@@ -9478,7 +9553,7 @@ See also: `apply`.
 #### `PathBuilder`
 
 ```py
-PathBuilder(path: 'Path | None' = None) -> 'None'
+PathBuilder(path: Path | None = None) -> None
 ```
 
 A path that you build step by step, then draw, clip with, cut, outline or measure.
@@ -9529,7 +9604,7 @@ See also: `contains`.
 ##### `PathBuilder.circle`
 
 ```py
-PathBuilder.circle(x: 'float', y: 'float', d: 'float') -> "'PathBuilder'"
+PathBuilder.circle(x: float, y: float, d: float) -> PathBuilder
 ```
 
 Add a circle as a closed part of the path.
@@ -9554,7 +9629,7 @@ See also: `ellipse`, `rect`.
 ##### `PathBuilder.close`
 
 ```py
-PathBuilder.close() -> "'PathBuilder'"
+PathBuilder.close() -> PathBuilder
 ```
 
 Join the current point back to where the part of the path began.
@@ -9581,7 +9656,7 @@ See also: `move_to`, `line_to`, `is_closed`.
 ##### `PathBuilder.contains`
 
 ```py
-PathBuilder.contains(x: 'float', y: 'float') -> 'bool'
+PathBuilder.contains(x: float, y: float) -> bool
 ```
 
 Whether a point is inside the shape that the path fills.
@@ -9612,7 +9687,7 @@ See also: `bounds`.
 ##### `PathBuilder.copy`
 
 ```py
-PathBuilder.copy() -> "'PathBuilder'"
+PathBuilder.copy() -> PathBuilder
 ```
 
 Make a new builder with the same path.
@@ -9637,7 +9712,7 @@ See also: `translate`.
 ##### `PathBuilder.curve_to`
 
 ```py
-PathBuilder.curve_to(cx1: 'float', cy1: 'float', cx2: 'float', cy2: 'float', x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.curve_to(cx1: float, cy1: float, cx2: float, cy2: float, x: float, y: float) -> PathBuilder
 ```
 
 Add a smooth curve from the current point to a new point (a cubic Bezier curve).
@@ -9670,7 +9745,7 @@ See also: `quad_to`, `line_to`.
 ##### `PathBuilder.difference`
 
 ```py
-PathBuilder.difference(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.difference(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of what this path covers, minus what another path covers.
@@ -9699,7 +9774,7 @@ See also: `union`, `intersection`, `xor`.
 ##### `PathBuilder.ellipse`
 
 ```py
-PathBuilder.ellipse(x: 'float', y: 'float', w: 'float', h: 'float') -> "'PathBuilder'"
+PathBuilder.ellipse(x: float, y: float, w: float, h: float) -> PathBuilder
 ```
 
 Add an ellipse as a closed part of the path.
@@ -9724,7 +9799,7 @@ See also: `circle`, `rect`.
 ##### `PathBuilder.expand_stroke`
 
 ```py
-PathBuilder.expand_stroke(width: 'float', cap: 'CONSTANTS.CAP' = 'round', join: 'CONSTANTS.JOIN' = 'round', miter_limit: 'float' = 10, dash=None) -> "'PathBuilder'"
+PathBuilder.expand_stroke(width: float, cap: CONSTANTS.CAP = 'round', join: CONSTANTS.JOIN = 'round', miter_limit: float = 10, dash=None) -> PathBuilder
 ```
 
 Make a new path that is the outline a stroke would paint, so you can fill, cut or clip with it.
@@ -9790,7 +9865,7 @@ See also: `is_empty`, `is_closed`.
 ##### `PathBuilder.intersection`
 
 ```py
-PathBuilder.intersection(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.intersection(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of only what both paths cover.
@@ -9857,7 +9932,7 @@ See also: `is_closed`.
 ##### `PathBuilder.line_to`
 
 ```py
-PathBuilder.line_to(x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.line_to(x: float, y: float) -> PathBuilder
 ```
 
 Add a straight line from the current point to a new point.
@@ -9886,7 +9961,7 @@ See also: `move_to`, `curve_to`, `close`.
 ##### `PathBuilder.move_to`
 
 ```py
-PathBuilder.move_to(x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.move_to(x: float, y: float) -> PathBuilder
 ```
 
 Start a new part of the path at a point, without drawing.
@@ -9912,7 +9987,7 @@ See also: `line_to`, `close`.
 ##### `PathBuilder.polygon`
 
 ```py
-PathBuilder.polygon(points) -> "'PathBuilder'"
+PathBuilder.polygon(points) -> PathBuilder
 ```
 
 Add a closed shape through a list of corners.
@@ -9942,7 +10017,7 @@ See also: `rect`, `line_to`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-PathBuilder.quad(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float', x4: 'float', y4: 'float') -> "'PathBuilder'"
+PathBuilder.quad(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> PathBuilder
 ```
 
 Add a four-sided shape through four corners as a closed part of the path.
@@ -9971,7 +10046,7 @@ See also: `triangle`, `polygon`.
 ##### `PathBuilder.quad_to`
 
 ```py
-PathBuilder.quad_to(cx: 'float', cy: 'float', x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.quad_to(cx: float, cy: float, x: float, y: float) -> PathBuilder
 ```
 
 Add a curve from the current point to a new point, pulled towards one control point (a quadratic Bezier curve).
@@ -10001,7 +10076,7 @@ See also: `curve_to`, `line_to`.
 ##### `PathBuilder.rect`
 
 ```py
-PathBuilder.rect(x: 'float', y: 'float', w: 'float', h: 'float', *radii: 'float') -> "'PathBuilder'"
+PathBuilder.rect(x: float, y: float, w: float, h: float, *radii: float) -> PathBuilder
 ```
 
 Add a rectangle as a closed part of the path.
@@ -10031,7 +10106,7 @@ See also: `ellipse`, `circle`, `polygon`.
 ##### `PathBuilder.remove_overlap`
 
 ```py
-PathBuilder.remove_overlap() -> "'PathBuilder'"
+PathBuilder.remove_overlap() -> PathBuilder
 ```
 
 Make a new path that fills the same area, drawn as one clean outline with no overlapping parts.
@@ -10052,7 +10127,7 @@ See also: `union`, `expand_stroke`.
 ##### `PathBuilder.rotate`
 
 ```py
-PathBuilder.rotate(degrees: 'float', cx: 'float' = 0, cy: 'float' = 0) -> "'PathBuilder'"
+PathBuilder.rotate(degrees: float, cx: float = 0, cy: float = 0) -> PathBuilder
 ```
 
 Make a new path that is this path turned about a point.
@@ -10078,7 +10153,7 @@ See also: `translate`, `scale`.
 ##### `PathBuilder.scale`
 
 ```py
-PathBuilder.scale(sx: 'float', sy: 'float | None' = None) -> "'PathBuilder'"
+PathBuilder.scale(sx: float, sy: float | None = None) -> PathBuilder
 ```
 
 Make a new path that is this path scaled about the point (0, 0).
@@ -10106,7 +10181,7 @@ See also: `translate`, `rotate`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-PathBuilder.square(x: 'float', y: 'float', size: 'float', *radii: 'float') -> "'PathBuilder'"
+PathBuilder.square(x: float, y: float, size: float, *radii: float) -> PathBuilder
 ```
 
 Add a square as a closed part of the path.
@@ -10136,7 +10211,7 @@ See also: `rect`, `circle`.
 ##### `PathBuilder.translate`
 
 ```py
-PathBuilder.translate(dx: 'float', dy: 'float') -> "'PathBuilder'"
+PathBuilder.translate(dx: float, dy: float) -> PathBuilder
 ```
 
 Make a new path that is this path moved.
@@ -10163,7 +10238,7 @@ See also: `scale`, `rotate`.
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-PathBuilder.triangle(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float') -> "'PathBuilder'"
+PathBuilder.triangle(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float) -> PathBuilder
 ```
 
 Add a triangle through three corners as a closed part of the path.
@@ -10189,7 +10264,7 @@ See also: `quad`, `polygon`.
 ##### `PathBuilder.union`
 
 ```py
-PathBuilder.union(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.union(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of everything that either path covers.
@@ -10218,7 +10293,7 @@ See also: `intersection`, `difference`, `xor`.
 ##### `PathBuilder.xor`
 
 ```py
-PathBuilder.xor(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.xor(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of what exactly one of the two paths covers.
@@ -10247,7 +10322,7 @@ See also: `union`, `intersection`, `difference`.
 #### `Mark`
 
 ```py
-Mark() -> 'None'
+Mark() -> None
 ```
 
 A drawing kept as a value, which you can place as often as you like.
@@ -10285,7 +10360,7 @@ flower.place(280, 150, scale=0.5, rotate=15, opacity=0.6)
 ##### `Mark.bounds`
 
 ```py
-Mark.bounds() -> 'tuple[float, float, float, float] | None'
+Mark.bounds() -> tuple[float, float, float, float] | None
 ```
 
 Return the area the mark covers, in its own coordinates.
@@ -10366,7 +10441,7 @@ See also: `bounds`.
 ##### `Mark.place`
 
 ```py
-Mark.place(x: 'float', y: 'float', *, scale: 'float | tuple[float, float] | None' = None, rotate: 'float' = 0, opacity: 'float' = 1, anchor: 'CONSTANTS.ANCHOR' = 'origin', width: 'float | None' = None, height: 'float | None' = None, style: 'CONSTANTS.MARK_STYLE' = 'own') -> 'None'
+Mark.place(x: float, y: float, *, scale: float | tuple[float, float] | None = None, rotate: float = 0, opacity: float = 1, anchor: CONSTANTS.ANCHOR = 'origin', width: float | None = None, height: float | None = None, style: CONSTANTS.MARK_STYLE = 'own') -> None
 ```
 
 Draw the mark now, with its origin at (x, y).
@@ -10456,7 +10531,7 @@ See also: `height`, `bounds`.
 #### `Area`
 
 ```py
-Area(left: 'float', top: 'float', width: 'float', height: 'float') -> 'None'
+Area(left: float, top: float, width: float, height: float) -> None
 ```
 
 A rectangle on the canvas, kept as a value.
@@ -10502,7 +10577,7 @@ The y of the area's centre.
 ##### `Area.grid`
 
 ```py
-Area.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0) -> "'Grid'"
+Area.grid(cols: int, rows: int, *, gutter: float | tuple = 0) -> Grid
 ```
 
 Return a grid of equal cells over this area.
@@ -10544,7 +10619,7 @@ How high the area is: 0 or more.
 ##### `Area.inset`
 
 ```py
-Area.inset(all: 'float | None' = None, *, top: 'float | None' = None, right: 'float | None' = None, bottom: 'float | None' = None, left: 'float | None' = None) -> "'Area'"
+Area.inset(all: float | None = None, *, top: float | None = None, right: float | None = None, bottom: float | None = None, left: float | None = None) -> Area
 ```
 
 Return a smaller area inside this one.
@@ -10614,7 +10689,7 @@ How wide the area is: 0 or more.
 #### `Ground`
 
 ```py
-Ground(left: 'float', top: 'float', width: 'float', height: 'float', margin: 'tuple' = (0, 0, 0, 0)) -> 'None'
+Ground(left: float, top: float, width: float, height: float, margin: tuple = (0, 0, 0, 0)) -> None
 ```
 
 The canvas as an area, with its margins.
@@ -10665,7 +10740,7 @@ The y of the area's centre.
 ##### `Ground.grid`
 
 ```py
-Ground.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0) -> "'Grid'"
+Ground.grid(cols: int, rows: int, *, gutter: float | tuple = 0) -> Grid
 ```
 
 Return a grid of equal cells over this area.
@@ -10707,7 +10782,7 @@ How high the area is: 0 or more.
 ##### `Ground.inset`
 
 ```py
-Ground.inset(all: 'float | None' = None, *, top: 'float | None' = None, right: 'float | None' = None, bottom: 'float | None' = None, left: 'float | None' = None) -> "'Area'"
+Ground.inset(all: float | None = None, *, top: float | None = None, right: float | None = None, bottom: float | None = None, left: float | None = None) -> Area
 ```
 
 Return a smaller area inside this one.
@@ -10785,7 +10860,7 @@ How wide the area is: 0 or more.
 #### `Cell`
 
 ```py
-Cell(left: 'float', top: 'float', width: 'float', height: 'float', col: 'int', row: 'int', index: 'int') -> 'None'
+Cell(left: float, top: float, width: float, height: float, col: int, row: int, index: int) -> None
 ```
 
 One cell of a grid: an area that knows its column, row and place in the grid.
@@ -10837,7 +10912,7 @@ The y of the area's centre.
 ##### `Cell.grid`
 
 ```py
-Cell.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0) -> "'Grid'"
+Cell.grid(cols: int, rows: int, *, gutter: float | tuple = 0) -> Grid
 ```
 
 Return a grid of equal cells over this area.
@@ -10887,7 +10962,7 @@ The cell's place in the grid, counted from 0, row by row: row * column_count + c
 ##### `Cell.inset`
 
 ```py
-Cell.inset(all: 'float | None' = None, *, top: 'float | None' = None, right: 'float | None' = None, bottom: 'float | None' = None, left: 'float | None' = None) -> "'Area'"
+Cell.inset(all: float | None = None, *, top: float | None = None, right: float | None = None, bottom: float | None = None, left: float | None = None) -> Area
 ```
 
 Return a smaller area inside this one.
@@ -10965,7 +11040,7 @@ How wide the area is: 0 or more.
 #### `Grid`
 
 ```py
-Grid(area, cols: 'int', rows: 'int', gutter: 'float | tuple' = 0) -> 'None'
+Grid(area, cols: int, rows: int, gutter: float | tuple = 0) -> None
 ```
 
 An area divided into equal cells, with gutters between them.
@@ -10997,7 +11072,7 @@ The area the grid divides.
 ##### `Grid.cell`
 
 ```py
-Grid.cell(col: 'int', row: 'int') -> 'Cell'
+Grid.cell(col: int, row: int) -> Cell
 ```
 
 Return the cell at a column and a row.
@@ -11070,7 +11145,7 @@ The rows as a list of areas, top to bottom, each as wide as the whole grid.
 ##### `Grid.show`
 
 ```py
-Grid.show(*, color='#1e90ff', in_files: 'bool' = False) -> 'None'
+Grid.show(*, color='#1e90ff', in_files: bool = False) -> None
 ```
 
 Draw thin guide lines that show the grid: the outline of its area and of every cell.
@@ -11103,7 +11178,7 @@ See also: `cell`, `span`.
 ##### `Grid.span`
 
 ```py
-Grid.span(col: 'int', row: 'int', cols: 'int' = 1, rows: 'int' = 1) -> 'Area'
+Grid.span(col: int, row: int, cols: int = 1, rows: int = 1) -> Area
 ```
 
 Return one area that covers several cells, with the gutters between them.
@@ -11140,7 +11215,7 @@ See also: `cell`, `columns`, `rows`.
 #### `Path`
 
 ```py
-Path(segments: 'tuple[Segment, ...]' = ()) -> None
+Path(segments: tuple[Segment, ...] = ()) -> None
 ```
 
 The plain data of a path: a fixed list of moves, lines, curves and closes.
@@ -11163,7 +11238,7 @@ print(len(p), p.is_closed)
 ##### `Path.arc_to`
 
 ```py
-Path.arc_to(cx: 'float', cy: 'float', rx: 'float', ry: 'float', start: 'float', stop: 'float') -> "'Path'"
+Path.arc_to(cx: float, cy: float, rx: float, ry: float, start: float, stop: float) -> Path
 ```
 
 Make a new path with an arc of an ellipse added.
@@ -11185,7 +11260,7 @@ See also: `ellipse`, `line_to`.
 ##### `Path.bounds`
 
 ```py
-Path.bounds() -> 'tuple[float, float, float, float] | None'
+Path.bounds() -> tuple[float, float, float, float] | None
 ```
 
 The box that holds every point of the path, including curve control points.
@@ -11200,7 +11275,7 @@ See also: `points`.
 ##### `Path.close`
 
 ```py
-Path.close() -> "'Path'"
+Path.close() -> Path
 ```
 
 Make a new path with the current part closed.
@@ -11212,7 +11287,7 @@ See also: `move_to`, `is_closed`.
 ##### `Path.cubic_to`
 
 ```py
-Path.cubic_to(c1x: 'float', c1y: 'float', c2x: 'float', c2y: 'float', x: 'float', y: 'float') -> "'Path'"
+Path.cubic_to(c1x: float, c1y: float, c2x: float, c2y: float, x: float, y: float) -> Path
 ```
 
 Make a new path with a cubic Bezier curve added.
@@ -11230,7 +11305,7 @@ See also: `quad_to`, `line_to`.
 ##### `Path.current_point`
 
 ```py
-Path.current_point() -> 'Point'
+Path.current_point() -> Point
 ```
 
 The point where the path now ends.
@@ -11246,7 +11321,7 @@ See also: `move_to`, `points`.
 ##### `Path.ellipse`
 
 ```py
-Path.ellipse(cx: 'float', cy: 'float', rx: 'float', ry: 'float') -> "'Path'"
+Path.ellipse(cx: float, cy: float, rx: float, ry: float) -> Path
 ```
 
 Make a new path that is one closed ellipse.
@@ -11291,7 +11366,7 @@ See also: `is_closed`.
 ##### `Path.line_to`
 
 ```py
-Path.line_to(x: 'float', y: 'float') -> "'Path'"
+Path.line_to(x: float, y: float) -> Path
 ```
 
 Make a new path with a straight line added.
@@ -11307,7 +11382,7 @@ See also: `move_to`, `cubic_to`.
 ##### `Path.move_to`
 
 ```py
-Path.move_to(x: 'float', y: 'float') -> "'Path'"
+Path.move_to(x: float, y: float) -> Path
 ```
 
 Make a new path with a new part started at a point.
@@ -11323,7 +11398,7 @@ See also: `line_to`, `close`.
 ##### `Path.points`
 
 ```py
-Path.points() -> 'Iterator[Point]'
+Path.points() -> Iterator[Point]
 ```
 
 Every point in the path, including curve control points, in order.
@@ -11335,7 +11410,7 @@ See also: `bounds`, `current_point`.
 ##### `Path.quad_to`
 
 ```py
-Path.quad_to(cx: 'float', cy: 'float', x: 'float', y: 'float') -> "'Path'"
+Path.quad_to(cx: float, cy: float, x: float, y: float) -> Path
 ```
 
 Make a new path with a quadratic Bezier curve added.
@@ -11358,7 +11433,7 @@ See also: `cubic_to`.
 ##### `Path.rect`
 
 ```py
-Path.rect(x: 'float', y: 'float', w: 'float', h: 'float') -> "'Path'"
+Path.rect(x: float, y: float, w: float, h: float) -> Path
 ```
 
 Make a new path that is one closed rectangle.
@@ -11375,7 +11450,7 @@ See also: `rounded_rect`, `ellipse`.
 ##### `Path.rounded_rect`
 
 ```py
-Path.rounded_rect(x: 'float', y: 'float', w: 'float', h: 'float', radii: 'tuple[float, float, float, float]') -> "'Path'"
+Path.rounded_rect(x: float, y: float, w: float, h: float, radii: tuple[float, float, float, float]) -> Path
 ```
 
 Make a new path that is one closed rectangle with rounded corners.
@@ -11393,7 +11468,7 @@ See also: `rect`.
 ##### `Path.transformed`
 
 ```py
-Path.transformed(t: 'Transform') -> "'Path'"
+Path.transformed(t: Transform) -> Path
 ```
 
 Make a new path with every point moved by a transform.
@@ -11409,7 +11484,7 @@ See also: `bounds`.
 ##### `Path.translated`
 
 ```py
-Path.translated(dx: 'float', dy: 'float') -> "'Path'"
+Path.translated(dx: float, dy: float) -> Path
 ```
 
 Make a new path with every point moved across and down.
@@ -11438,7 +11513,7 @@ See also: `transformed`.
 #### `Font`
 
 ```py
-Font(name: 'str') -> 'None'
+Font(name: str) -> None
 ```
 
 A font that you can pass to f.text_font(), or ask questions about.
@@ -11465,7 +11540,7 @@ print(face.family(), face.style())
 ##### `Font.contains`
 
 ```py
-Font.contains(text: 'str') -> 'bool'
+Font.contains(text: str) -> bool
 ```
 
 Whether the font has a shape for every character of some text.
@@ -11492,7 +11567,7 @@ See also: `features`, `family`.
 ##### `Font.family`
 
 ```py
-Font.family() -> 'str'
+Font.family() -> str
 ```
 
 The family name of the font, as written in the font file.
@@ -11510,7 +11585,7 @@ See also: `style`, `variations`, `features`.
 ##### `Font.features`
 
 ```py
-Font.features() -> 'list[str]'
+Font.features() -> list[str]
 ```
 
 The OpenType features that the font has.
@@ -11530,7 +11605,7 @@ See also: `variations`, `contains`.
 ##### `Font.style`
 
 ```py
-Font.style() -> 'str'
+Font.style() -> str
 ```
 
 The style name of the font, as written in the font file.
@@ -11548,7 +11623,7 @@ See also: `family`.
 ##### `Font.variations`
 
 ```py
-Font.variations() -> 'dict[str, tuple[float, float, float]]'
+Font.variations() -> dict[str, tuple[float, float, float]]
 ```
 
 The axes of a variable font and how far each one can go.
@@ -11570,7 +11645,7 @@ See also: `features`, `family`.
 #### `Control`
 
 ```py
-Control(label: 'str | None') -> 'None'
+Control(label: str | None) -> None
 ```
 
 What a slider, a checkbox and a button share: a label.
@@ -11631,7 +11706,7 @@ See also: `value`, `checked`, `create_slider`.
 #### `Slider`
 
 ```py
-Slider(low, high, value=None, step=None, label=None) -> 'None'
+Slider(low, high, value=None, step=None, label=None) -> None
 ```
 
 A control that holds a number between a low and a high end. You drag it in the panel below the canvas.
@@ -11713,7 +11788,7 @@ See also: `low`, `high`.
 ##### `Slider.text`
 
 ```py
-Slider.text() -> 'str'
+Slider.text() -> str
 ```
 
 The value as the panel shows it.
@@ -11796,7 +11871,7 @@ See also: `value`, `checked`, `create_slider`.
 #### `Checkbox`
 
 ```py
-Checkbox(label, checked=False) -> 'None'
+Checkbox(label, checked=False) -> None
 ```
 
 A box that is ticked or not. You click it in the panel below the canvas.
@@ -11897,7 +11972,7 @@ See also: `value`, `checked`, `create_slider`.
 #### `Button`
 
 ```py
-Button(label) -> 'None'
+Button(label) -> None
 ```
 
 A button that you click in the panel below the canvas.
@@ -11922,7 +11997,7 @@ f.run()
 ##### `Button.clicked`
 
 ```py
-Button.clicked() -> 'bool'
+Button.clicked() -> bool
 ```
 
 Whether the button was clicked since you last asked.
@@ -11999,7 +12074,7 @@ See also: `value`, `checked`, `create_slider`.
 #### `Color`
 
 ```py
-Color(r: 'int', g: 'int', b: 'int', a: 'int' = 255, cmyk: 'tuple[float, float, float, float] | None' = None) -> None
+Color(r: int, g: int, b: int, a: int = 255, cmyk: tuple[float, float, float, float] | None = None) -> None
 ```
 
 A colour, as red, green, blue and alpha numbers.
@@ -12083,7 +12158,7 @@ See also: `hue`, `saturation`, `lightness`.
 ##### `Color.from_cmyk`
 
 ```py
-Color.from_cmyk(c: 'float', m: 'float', y: 'float', k: 'float', a: 'float' = 255) -> "'Color'"
+Color.from_cmyk(c: float, m: float, y: float, k: float, a: float = 255) -> Color
 ```
 
 Make a colour from ink amounts: cyan, magenta, yellow and black.
@@ -12109,7 +12184,7 @@ See also: `from_hsb`, `cmyk`.
 ##### `Color.from_hsb`
 
 ```py
-Color.from_hsb(h: 'float', s: 'float', b: 'float', a: 'float' = 255) -> "'Color'"
+Color.from_hsb(h: float, s: float, b: float, a: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and brightness.
@@ -12134,7 +12209,7 @@ See also: `from_hsl`, `hue`.
 ##### `Color.from_hsl`
 
 ```py
-Color.from_hsl(h: 'float', s: 'float', l: 'float', a: 'float' = 255) -> "'Color'"
+Color.from_hsl(h: float, s: float, l: float, a: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and lightness.
@@ -12195,7 +12270,7 @@ See also: `saturation`, `brightness`, `lightness`.
 ##### `Color.lerp`
 
 ```py
-Color.lerp(other: "'Color'", amount: 'float') -> "'Color'"
+Color.lerp(other: Color, amount: float) -> Color
 ```
 
 Make a colour that is part of the way from this colour to another.
@@ -12242,7 +12317,7 @@ See also: `brightness`, `hue`.
 ##### `Color.parse`
 
 ```py
-Color.parse(value: 'ColorLike') -> "'Color'"
+Color.parse(value: ColorLike) -> Color
 ```
 
 Read a colour from any of the forms that funground accepts.
@@ -12338,7 +12413,7 @@ See also: `hue`, `brightness`.
 #### `Gradient`
 
 ```py
-Gradient(kind: 'str', points: 'tuple[float, ...]', stops: 'tuple[tuple[float, Color], ...]') -> None
+Gradient(kind: str, points: tuple[float, ...], stops: tuple[tuple[float, Color], ...]) -> None
 ```
 
 A blend of colours that you can use in place of a colour.
@@ -12367,7 +12442,7 @@ f.background(sky)
 #### `Raga`
 
 ```py
-Raga(name: 'str', thaat: 'str', swaras: 'tuple[str, ...]', aroha: 'str', avaroha: 'str', pakad: 'str', vadi: 'str', samvadi: 'str', time: 'str', notes: 'str' = '', sources: 'tuple[str, ...]' = ()) -> None
+Raga(name: str, thaat: str, swaras: tuple[str, ...], aroha: str, avaroha: str, pakad: str, vadi: str, samvadi: str, time: str, notes: str = '', sources: tuple[str, ...] = ()) -> None
 ```
 
 One raga from funground's small table. It is read-only.
@@ -12400,7 +12475,7 @@ sound.melody(yaman.aroha, sa="D4").play()
 #### `Tala`
 
 ```py
-Tala(name: 'str', beats: 'int', vibhag: 'tuple[int, ...]', tali: 'tuple[int, ...]', khali: 'tuple[int, ...]', sam: 'int', bols: 'tuple[str, ...]', notes: 'str' = '', sources: 'tuple[str, ...]' = ()) -> None
+Tala(name: str, beats: int, vibhag: tuple[int, ...], tali: tuple[int, ...], khali: tuple[int, ...], sam: int, bols: tuple[str, ...], notes: str = '', sources: tuple[str, ...] = ()) -> None
 ```
 
 One tala from funground's small table. It is read-only.

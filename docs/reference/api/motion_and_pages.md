@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.frame_duration`
 
 ```py
-f.frame_duration(seconds: 'float') -> 'None'
+f.frame_duration(seconds: float) -> None
 ```
 
 Set how long each page is shown in a saved GIF or MP4.
@@ -37,7 +37,7 @@ See also: [`new_page`](#fn-new_page), [`save`](saving.md#fn-save), [`save_gif`](
 ## `f.new_page`
 
 ```py
-f.new_page(width: 'int | CONSTANTS.PAGE | str | None' = None, height: 'int | None' = None) -> 'None'
+f.new_page(width: int | CONSTANTS.PAGE | str | None = None, height: int | None = None) -> None
 ```
 
 End this page and start a blank one.
@@ -71,7 +71,7 @@ See also: [`page_count`](#fn-page_count), [`page_size`](#fn-page_size), [`save`]
 ## `f.page_size`
 
 ```py
-f.page_size(name: 'CONSTANTS.PAGE | str', landscape: 'bool' = False) -> 'tuple[int, int]'
+f.page_size(name: CONSTANTS.PAGE | str, landscape: bool = False) -> tuple[int, int]
 ```
 
 Return the size of a named page, in points.
@@ -103,7 +103,7 @@ See also: [`new_page`](#fn-new_page), [`size`](sketch_and_loop.md#fn-size).
 ## `f.page_count`
 
 ```py
-f.page_count() -> 'int'
+f.page_count() -> int
 ```
 
 Return how many pages the document has so far.

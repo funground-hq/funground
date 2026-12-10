@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-PathBuilder(path: 'Path | None' = None) -> 'None'
+PathBuilder(path: Path | None = None) -> None
 ```
 
 A path that you build step by step, then draw, clip with, cut, outline or measure.
@@ -57,7 +57,7 @@ See also: [`contains`](#cls-PathBuilder-contains).
 ## `PathBuilder.circle`
 
 ```py
-PathBuilder.circle(x: 'float', y: 'float', d: 'float') -> "'PathBuilder'"
+PathBuilder.circle(x: float, y: float, d: float) -> PathBuilder
 ```
 
 Add a circle as a closed part of the path.
@@ -83,7 +83,7 @@ See also: [`ellipse`](#cls-PathBuilder-ellipse), [`rect`](#cls-PathBuilder-rect)
 ## `PathBuilder.close`
 
 ```py
-PathBuilder.close() -> "'PathBuilder'"
+PathBuilder.close() -> PathBuilder
 ```
 
 Join the current point back to where the part of the path began.
@@ -111,7 +111,7 @@ See also: [`move_to`](#cls-PathBuilder-move_to), [`line_to`](#cls-PathBuilder-li
 ## `PathBuilder.contains`
 
 ```py
-PathBuilder.contains(x: 'float', y: 'float') -> 'bool'
+PathBuilder.contains(x: float, y: float) -> bool
 ```
 
 Whether a point is inside the shape that the path fills.
@@ -143,7 +143,7 @@ See also: [`bounds`](#cls-PathBuilder-bounds).
 ## `PathBuilder.copy`
 
 ```py
-PathBuilder.copy() -> "'PathBuilder'"
+PathBuilder.copy() -> PathBuilder
 ```
 
 Make a new builder with the same path.
@@ -169,7 +169,7 @@ See also: [`translate`](#cls-PathBuilder-translate).
 ## `PathBuilder.curve_to`
 
 ```py
-PathBuilder.curve_to(cx1: 'float', cy1: 'float', cx2: 'float', cy2: 'float', x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.curve_to(cx1: float, cy1: float, cx2: float, cy2: float, x: float, y: float) -> PathBuilder
 ```
 
 Add a smooth curve from the current point to a new point (a cubic Bezier curve).
@@ -203,7 +203,7 @@ See also: [`quad_to`](#cls-PathBuilder-quad_to), [`line_to`](#cls-PathBuilder-li
 ## `PathBuilder.difference`
 
 ```py
-PathBuilder.difference(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.difference(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of what this path covers, minus what another path covers.
@@ -233,7 +233,7 @@ See also: [`union`](#cls-PathBuilder-union), [`intersection`](#cls-PathBuilder-i
 ## `PathBuilder.ellipse`
 
 ```py
-PathBuilder.ellipse(x: 'float', y: 'float', w: 'float', h: 'float') -> "'PathBuilder'"
+PathBuilder.ellipse(x: float, y: float, w: float, h: float) -> PathBuilder
 ```
 
 Add an ellipse as a closed part of the path.
@@ -259,7 +259,7 @@ See also: [`circle`](#cls-PathBuilder-circle), [`rect`](#cls-PathBuilder-rect).
 ## `PathBuilder.expand_stroke`
 
 ```py
-PathBuilder.expand_stroke(width: 'float', cap: 'CONSTANTS.CAP' = 'round', join: 'CONSTANTS.JOIN' = 'round', miter_limit: 'float' = 10, dash=None) -> "'PathBuilder'"
+PathBuilder.expand_stroke(width: float, cap: CONSTANTS.CAP = 'round', join: CONSTANTS.JOIN = 'round', miter_limit: float = 10, dash=None) -> PathBuilder
 ```
 
 Make a new path that is the outline a stroke would paint, so you can fill, cut or clip with it.
@@ -327,7 +327,7 @@ See also: [`is_empty`](#cls-PathBuilder-is_empty), [`is_closed`](#cls-PathBuilde
 ## `PathBuilder.intersection`
 
 ```py
-PathBuilder.intersection(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.intersection(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of only what both paths cover.
@@ -397,7 +397,7 @@ See also: [`is_closed`](#cls-PathBuilder-is_closed).
 ## `PathBuilder.line_to`
 
 ```py
-PathBuilder.line_to(x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.line_to(x: float, y: float) -> PathBuilder
 ```
 
 Add a straight line from the current point to a new point.
@@ -427,7 +427,7 @@ See also: [`move_to`](#cls-PathBuilder-move_to), [`curve_to`](#cls-PathBuilder-c
 ## `PathBuilder.move_to`
 
 ```py
-PathBuilder.move_to(x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.move_to(x: float, y: float) -> PathBuilder
 ```
 
 Start a new part of the path at a point, without drawing.
@@ -454,7 +454,7 @@ See also: [`line_to`](#cls-PathBuilder-line_to), [`close`](#cls-PathBuilder-clos
 ## `PathBuilder.polygon`
 
 ```py
-PathBuilder.polygon(points) -> "'PathBuilder'"
+PathBuilder.polygon(points) -> PathBuilder
 ```
 
 Add a closed shape through a list of corners.
@@ -485,7 +485,7 @@ See also: [`rect`](#cls-PathBuilder-rect), [`line_to`](#cls-PathBuilder-line_to)
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-PathBuilder.quad(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float', x4: 'float', y4: 'float') -> "'PathBuilder'"
+PathBuilder.quad(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> PathBuilder
 ```
 
 Add a four-sided shape through four corners as a closed part of the path.
@@ -515,7 +515,7 @@ See also: [`triangle`](#cls-PathBuilder-triangle), [`polygon`](#cls-PathBuilder-
 ## `PathBuilder.quad_to`
 
 ```py
-PathBuilder.quad_to(cx: 'float', cy: 'float', x: 'float', y: 'float') -> "'PathBuilder'"
+PathBuilder.quad_to(cx: float, cy: float, x: float, y: float) -> PathBuilder
 ```
 
 Add a curve from the current point to a new point, pulled towards one control point (a quadratic Bezier curve).
@@ -546,7 +546,7 @@ See also: [`curve_to`](#cls-PathBuilder-curve_to), [`line_to`](#cls-PathBuilder-
 ## `PathBuilder.rect`
 
 ```py
-PathBuilder.rect(x: 'float', y: 'float', w: 'float', h: 'float', *radii: 'float') -> "'PathBuilder'"
+PathBuilder.rect(x: float, y: float, w: float, h: float, *radii: float) -> PathBuilder
 ```
 
 Add a rectangle as a closed part of the path.
@@ -577,7 +577,7 @@ See also: [`ellipse`](#cls-PathBuilder-ellipse), [`circle`](#cls-PathBuilder-cir
 ## `PathBuilder.remove_overlap`
 
 ```py
-PathBuilder.remove_overlap() -> "'PathBuilder'"
+PathBuilder.remove_overlap() -> PathBuilder
 ```
 
 Make a new path that fills the same area, drawn as one clean outline with no overlapping parts.
@@ -599,7 +599,7 @@ See also: [`union`](#cls-PathBuilder-union), [`expand_stroke`](#cls-PathBuilder-
 ## `PathBuilder.rotate`
 
 ```py
-PathBuilder.rotate(degrees: 'float', cx: 'float' = 0, cy: 'float' = 0) -> "'PathBuilder'"
+PathBuilder.rotate(degrees: float, cx: float = 0, cy: float = 0) -> PathBuilder
 ```
 
 Make a new path that is this path turned about a point.
@@ -626,7 +626,7 @@ See also: [`translate`](#cls-PathBuilder-translate), [`scale`](#cls-PathBuilder-
 ## `PathBuilder.scale`
 
 ```py
-PathBuilder.scale(sx: 'float', sy: 'float | None' = None) -> "'PathBuilder'"
+PathBuilder.scale(sx: float, sy: float | None = None) -> PathBuilder
 ```
 
 Make a new path that is this path scaled about the point (0, 0).
@@ -655,7 +655,7 @@ See also: [`translate`](#cls-PathBuilder-translate), [`rotate`](#cls-PathBuilder
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-PathBuilder.square(x: 'float', y: 'float', size: 'float', *radii: 'float') -> "'PathBuilder'"
+PathBuilder.square(x: float, y: float, size: float, *radii: float) -> PathBuilder
 ```
 
 Add a square as a closed part of the path.
@@ -686,7 +686,7 @@ See also: [`rect`](#cls-PathBuilder-rect), [`circle`](#cls-PathBuilder-circle).
 ## `PathBuilder.translate`
 
 ```py
-PathBuilder.translate(dx: 'float', dy: 'float') -> "'PathBuilder'"
+PathBuilder.translate(dx: float, dy: float) -> PathBuilder
 ```
 
 Make a new path that is this path moved.
@@ -714,7 +714,7 @@ See also: [`scale`](#cls-PathBuilder-scale), [`rotate`](#cls-PathBuilder-rotate)
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-PathBuilder.triangle(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float') -> "'PathBuilder'"
+PathBuilder.triangle(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float) -> PathBuilder
 ```
 
 Add a triangle through three corners as a closed part of the path.
@@ -741,7 +741,7 @@ See also: [`quad`](#cls-PathBuilder-quad), [`polygon`](#cls-PathBuilder-polygon)
 ## `PathBuilder.union`
 
 ```py
-PathBuilder.union(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.union(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of everything that either path covers.
@@ -771,7 +771,7 @@ See also: [`intersection`](#cls-PathBuilder-intersection), [`difference`](#cls-P
 ## `PathBuilder.xor`
 
 ```py
-PathBuilder.xor(other: "'PathBuilder'") -> "'PathBuilder'"
+PathBuilder.xor(other: PathBuilder) -> PathBuilder
 ```
 
 Make a new path of what exactly one of the two paths covers.

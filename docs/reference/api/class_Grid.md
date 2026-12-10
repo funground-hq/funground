@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Grid(area, cols: 'int', rows: 'int', gutter: 'float | tuple' = 0) -> 'None'
+Grid(area, cols: int, rows: int, gutter: float | tuple = 0) -> None
 ```
 
 An area divided into equal cells, with gutters between them.
@@ -38,7 +38,7 @@ The area the grid divides.
 ## `Grid.cell`
 
 ```py
-Grid.cell(col: 'int', row: 'int') -> 'Cell'
+Grid.cell(col: int, row: int) -> Cell
 ```
 
 Return the cell at a column and a row.
@@ -117,7 +117,7 @@ The rows as a list of areas, top to bottom, each as wide as the whole grid.
 ## `Grid.show`
 
 ```py
-Grid.show(*, color='#1e90ff', in_files: 'bool' = False) -> 'None'
+Grid.show(*, color='#1e90ff', in_files: bool = False) -> None
 ```
 
 Draw thin guide lines that show the grid: the outline of its area and of every cell.
@@ -151,7 +151,7 @@ See also: [`cell`](#cls-Grid-cell), [`span`](#cls-Grid-span).
 ## `Grid.span`
 
 ```py
-Grid.span(col: 'int', row: 'int', cols: 'int' = 1, rows: 'int' = 1) -> 'Area'
+Grid.span(col: int, row: int, cols: int = 1, rows: int = 1) -> Area
 ```
 
 Return one area that covers several cells, with the gutters between them.

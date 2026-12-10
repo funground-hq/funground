@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.get`
 
 ```py
-f.get(x: 'float', y: 'float', w: 'float | None' = None, h: 'float | None' = None) -> 'Color | Picture'
+f.get(x: float, y: float, w: float | None = None, h: float | None = None) -> Color | Picture
 ```
 
 Read a pixel, or copy a region of the canvas.
@@ -37,18 +37,30 @@ See also: [`set`](#fn-set), [`load_pixels`](#fn-load_pixels), [`image`](images_a
 ## `f.set`
 
 ```py
-f.set(x: 'float', y: 'float', color: 'Any', *more: 'float') -> 'None'
+f.set(x: float, y: float, color: Any, *more: float) -> None
 ```
 
 Make one pixel exactly one colour.
 
 Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outside the canvas, nothing happens.
 
+The colour of the pixel can be written in these ways:
+
+- A name: `f.set(10, 20, "gold")`.
+- A hex string: `f.set(10, 20, "#F05A45")`.
+- One number, a grey: `f.set(10, 20, 200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.set(10, 20, 200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.set(10, 20, 255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.set(10, 20, 255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.set(10, 20, (255, 99, 71))`.
+- A colour from `f.color()`: `f.set(10, 20, f.color("tomato"))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
 | `x`, `y` | the pixel. |
-| `color` | any colour that fill() takes. |
-| `more` | extra numbers, as for fill(). |
+| `color` | the colour of the pixel, written in any of the ways above. A gradient is not allowed. |
 
 ```py
 import funground as f
@@ -66,18 +78,30 @@ See also: [`get`](#fn-get), [`update_pixels`](#fn-update_pixels).
 ## `f.set_pixel`
 
 ```py
-f.set_pixel(x: 'float', y: 'float', color: 'Any', *more: 'float') -> 'None'
+f.set_pixel(x: float, y: float, color: Any, *more: float) -> None
 ```
 
 Make one pixel exactly one colour: the same as set().
 
 This name also works after from funground import *, where set is Python's own set() (D-088). Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outside the canvas, nothing happens.
 
+The colour of the pixel can be written in these ways:
+
+- A name: `f.set_pixel(10, 20, "gold")`.
+- A hex string: `f.set_pixel(10, 20, "#F05A45")`.
+- One number, a grey: `f.set_pixel(10, 20, 200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.set_pixel(10, 20, 200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.set_pixel(10, 20, 255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.set_pixel(10, 20, 255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.set_pixel(10, 20, (255, 99, 71))`.
+- A colour from `f.color()`: `f.set_pixel(10, 20, f.color("tomato"))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
 | `x`, `y` | the pixel. |
-| `color` | any colour that fill() takes. |
-| `more` | extra numbers, as for fill(). |
+| `color` | the colour of the pixel, written in any of the ways above. A gradient is not allowed. |
 
 ```py
 import funground as f
@@ -94,7 +118,7 @@ See also: [`set`](#fn-set), [`get`](#fn-get), [`update_pixels`](#fn-update_pixel
 ## `f.load_pixels`
 
 ```py
-f.load_pixels() -> 'None'
+f.load_pixels() -> None
 ```
 
 Copy the canvas into f.pixels.
@@ -118,7 +142,7 @@ See also: [`update_pixels`](#fn-update_pixels), [`get`](#fn-get), [`set`](#fn-se
 ## `f.update_pixels`
 
 ```py
-f.update_pixels() -> 'None'
+f.update_pixels() -> None
 ```
 
 Write f.pixels back onto the canvas.
@@ -135,7 +159,7 @@ See also: [`load_pixels`](#fn-load_pixels), [`set`](#fn-set).
 ## `f.filter`
 
 ```py
-f.filter(kind: 'CONSTANTS.FILTER', value: 'float | None' = None) -> 'None'
+f.filter(kind: CONSTANTS.FILTER, value: float | None = None) -> None
 ```
 
 Change everything drawn so far, in place.
@@ -180,7 +204,7 @@ See also: [`get`](#fn-get), [`create_graphics`](pictures_and_layers.md#fn-create
 ## `f.apply_filter`
 
 ```py
-f.apply_filter(kind: 'CONSTANTS.FILTER', value: 'float | None' = None) -> 'None'
+f.apply_filter(kind: CONSTANTS.FILTER, value: float | None = None) -> None
 ```
 
 Change everything drawn so far, in place: the same as filter().

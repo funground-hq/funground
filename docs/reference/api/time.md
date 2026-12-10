@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.year`
 
 ```py
-f.year() -> 'int'
+f.year() -> int
 ```
 
 Return the year, for example 2026.
@@ -18,7 +18,7 @@ See also: [`month`](#fn-month), [`day`](#fn-day).
 ## `f.month`
 
 ```py
-f.month() -> 'int'
+f.month() -> int
 ```
 
 Return the month, from 1 to 12.
@@ -29,7 +29,7 @@ See also: [`day`](#fn-day), [`year`](#fn-year).
 ## `f.day`
 
 ```py
-f.day() -> 'int'
+f.day() -> int
 ```
 
 Return the day of the month, from 1 to 31.
@@ -40,7 +40,7 @@ See also: [`month`](#fn-month), [`year`](#fn-year).
 ## `f.hour`
 
 ```py
-f.hour() -> 'int'
+f.hour() -> int
 ```
 
 Return the clock's hour, from 0 to 23.
@@ -57,7 +57,7 @@ See also: [`minute`](#fn-minute), [`second`](#fn-second).
 ## `f.minute`
 
 ```py
-f.minute() -> 'int'
+f.minute() -> int
 ```
 
 Return the clock's minutes, from 0 to 59.
@@ -68,7 +68,7 @@ See also: [`second`](#fn-second), [`hour`](#fn-hour).
 ## `f.second`
 
 ```py
-f.second() -> 'int'
+f.second() -> int
 ```
 
 Return the clock's seconds, from 0 to 59.
@@ -79,7 +79,7 @@ See also: [`minute`](#fn-minute), [`hour`](#fn-hour).
 ## `f.millis`
 
 ```py
-f.millis() -> 'int'
+f.millis() -> int
 ```
 
 Return the milliseconds since the sketch started running.

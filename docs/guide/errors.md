@@ -202,7 +202,7 @@ ValueError: unknown colour 'tomatoe'. Use a name like 'tomato', a tuple like (25
 ValueError: a colour tuple needs 2, 3 or 4 numbers (grey, alpha or red, green, blue[, alpha]), got 5
 ValueError: colour component r=300 must be an integer from 0 to 255
 TypeError: True is not a colour: True and False are not numbers here
-ValueError: f.fill() and friends take more than one argument only for numbers, not 'red': ...
+ValueError: f.fill() takes more than one argument only for numbers, not 'red': ...
 ```
 
 Each one is a small mistake in a colour:

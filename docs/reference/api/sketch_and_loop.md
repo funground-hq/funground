@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.size`
 
 ```py
-f.size(width: 'int | CONSTANTS.PAGE | str', height: 'int | None' = None, *, title: 'str' = 'funground', fps: 'int | None' = None, margin: 'float | tuple' = 0, landscape: 'bool' = False) -> 'None'
+f.size(width: int | CONSTANTS.PAGE | str, height: int | None = None, *, title: str = 'funground', fps: int | None = None, margin: float | tuple = 0, landscape: bool = False) -> None
 ```
 
 Create the canvas, or change its size.
@@ -42,7 +42,7 @@ See also: [`ground`](ground.md#fn-ground), [`grid`](ground.md#fn-grid), [`run`](
 ## `f.resize_canvas`
 
 ```py
-f.resize_canvas(width: 'int', height: 'int') -> 'None'
+f.resize_canvas(width: int, height: int) -> None
 ```
 
 Change the canvas size while the sketch runs.
@@ -73,7 +73,7 @@ See also: [`size`](#fn-size), [`full_screen`](#fn-full_screen).
 ## `f.full_screen`
 
 ```py
-f.full_screen() -> 'None'
+f.full_screen() -> None
 ```
 
 Fill the whole screen with the canvas.
@@ -100,7 +100,7 @@ See also: [`size`](#fn-size), [`resize_canvas`](#fn-resize_canvas).
 ## `f.run`
 
 ```py
-f.run(*, fps: 'int | None' = None, max_frames: 'int | None' = None) -> 'None'
+f.run(*, fps: int | None = None, max_frames: int | None = None) -> None
 ```
 
 Start the sketch: call setup() once, then draw() again and again.
@@ -137,7 +137,7 @@ See also: [`size`](#fn-size), [`stop`](#fn-stop), [`no_loop`](#fn-no_loop).
 ## `f.loop`
 
 ```py
-f.loop() -> 'None'
+f.loop() -> None
 ```
 
 Call draw() every frame again, after no_loop().
@@ -148,7 +148,7 @@ See also: [`no_loop`](#fn-no_loop), [`redraw`](#fn-redraw).
 ## `f.no_loop`
 
 ```py
-f.no_loop() -> 'None'
+f.no_loop() -> None
 ```
 
 Stop calling draw() every frame. The window stays open.
@@ -174,7 +174,7 @@ See also: [`loop`](#fn-loop), [`redraw`](#fn-redraw), [`is_looping`](#fn-is_loop
 ## `f.redraw`
 
 ```py
-f.redraw() -> 'None'
+f.redraw() -> None
 ```
 
 Call draw() once more.
@@ -209,7 +209,7 @@ See also: [`no_loop`](#fn-no_loop), [`loop`](#fn-loop).
 ## `f.is_looping`
 
 ```py
-f.is_looping() -> 'bool'
+f.is_looping() -> bool
 ```
 
 Return whether draw() is called every frame.
@@ -222,7 +222,7 @@ See also: [`no_loop`](#fn-no_loop), [`loop`](#fn-loop).
 ## `f.exit`
 
 ```py
-f.exit() -> 'None'
+f.exit() -> None
 ```
 
 End the sketch after this frame.
@@ -249,7 +249,7 @@ See also: [`stop`](#fn-stop).
 ## `f.stop`
 
 ```py
-f.stop() -> 'None'
+f.stop() -> None
 ```
 
 Ask the sketch to stop.
@@ -276,7 +276,7 @@ See also: [`exit`](#fn-exit), [`run`](#fn-run), [`no_loop`](#fn-no_loop).
 ## `f.frame_rate`
 
 ```py
-f.frame_rate() -> 'float'
+f.frame_rate() -> float
 ```
 
 Return the frames per second that the sketch is really achieving.
@@ -304,7 +304,7 @@ See also: [`size`](#fn-size), [`millis`](time.md#fn-millis).
 ## `f.show`
 
 ```py
-f.show() -> 'None'
+f.show() -> None
 ```
 
 Open a window on what a script has drawn, and wait until it is closed.
@@ -326,7 +326,7 @@ See also: [`size`](#fn-size), [`new_page`](motion_and_pages.md#fn-new_page), [`s
 ## `f.smooth`
 
 ```py
-f.smooth() -> 'None'
+f.smooth() -> None
 ```
 
 Draw smooth (anti-aliased) edges again.
@@ -339,7 +339,7 @@ See also: [`no_smooth`](#fn-no_smooth).
 ## `f.no_smooth`
 
 ```py
-f.no_smooth() -> 'None'
+f.no_smooth() -> None
 ```
 
 Draw hard, pixel-sharp edges from now on.

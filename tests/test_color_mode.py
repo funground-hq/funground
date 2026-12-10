@@ -480,3 +480,23 @@ def test_other_colour_modes_are_not_served_from_the_rgb_number_cache(canvas, ske
     assert fill_of(sketch, 50, 50, 50) == (128, 128, 128, 255)
     p.color_mode("rgb", 255)
     assert fill_of(sketch, 200, 100, 50) == rgb
+
+
+@pytest.mark.parametrize("name, call", [
+    ("fill", lambda: p.fill("red", 100)),
+    ("stroke", lambda: p.stroke("red", 100)),
+    ("background", lambda: p.background("red", 100)),
+    ("tint", lambda: p.tint("red", 100)),
+    ("set", lambda: p.set(1, 1, "red", 100)),
+    ("set_pixel", lambda: p.set_pixel(1, 1, "red", 100)),
+])
+def test_the_error_for_a_name_with_numbers_names_the_function_called(canvas, name, call):
+    """S-426: stroke("red", 100) is told about f.stroke(), not about f.fill()."""
+    with pytest.raises(ValueError, match=rf"f\.{name}\(\) takes more than one argument only for numbers"):
+        call()
+
+
+def test_the_error_for_a_gradient_with_numbers_names_the_function_called(canvas):
+    g = p.linear_gradient(0, 0, 10, 0, ["red", "blue"])
+    with pytest.raises(ValueError, match=r"f\.stroke\(\) takes a gradient on its own"):
+        p.stroke(g, 5)

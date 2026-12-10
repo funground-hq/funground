@@ -7,17 +7,30 @@ Part of the [API reference](../API.md).
 ## `f.fill`
 
 ```py
-f.fill(color: 'Color', *more: 'float') -> 'None'
+f.fill(color: Color, *more: float) -> None
 ```
 
 Set the colour that shapes are filled with.
 
 It applies to the shapes you draw after the call. The start is white. The choice is saved by push() and brought back by pop().
 
+A colour can be written in these ways:
+
+- A name: `f.fill("gold")`.
+- A hex string: `f.fill("#F05A45")`.
+- One number, a grey: `f.fill(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.fill(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.fill(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.fill(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.fill((255, 99, 71))`.
+- A colour from `f.color()`: `f.fill(f.color("tomato"))`.
+- A gradient: `f.fill(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | a colour name such as "gold", a hex string such as "#F05A45", an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey. |
-| `more` | extra numbers, so that fill(255, 99, 71) works like fill((255, 99, 71)). They follow the colour mode. A name, hex string or gradient takes no extra numbers. |
+| `color` | the colour, written in any of the ways above. |
 
 **Raises.**
 
@@ -40,7 +53,7 @@ See also: [`no_fill`](#fn-no_fill), [`stroke`](#fn-stroke), [`color_mode`](colou
 ## `f.no_fill`
 
 ```py
-f.no_fill() -> 'None'
+f.no_fill() -> None
 ```
 
 Do not fill shapes drawn after this.
@@ -62,17 +75,30 @@ See also: [`fill`](#fn-fill), [`no_stroke`](#fn-no_stroke).
 ## `f.stroke`
 
 ```py
-f.stroke(color: 'Color', *more: 'float') -> 'None'
+f.stroke(color: Color, *more: float) -> None
 ```
 
 Set the colour of outlines and lines.
 
 It applies to what you draw after the call. The start is black. The choice is saved by push() and brought back by pop().
 
+A colour can be written in these ways:
+
+- A name: `f.stroke("gold")`.
+- A hex string: `f.stroke("#F05A45")`.
+- One number, a grey: `f.stroke(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.stroke(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.stroke(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.stroke(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.stroke((255, 99, 71))`.
+- A colour from `f.color()`: `f.stroke(f.color("tomato"))`.
+- A gradient: `f.stroke(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | a colour name such as "black", a hex string, an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey. |
-| `more` | extra numbers, so that stroke(0, 0, 255) works like stroke((0, 0, 255)). They follow the colour mode. A name, hex string or gradient takes no extra numbers. |
+| `color` | the colour, written in any of the ways above. |
 
 **Raises.**
 
@@ -94,7 +120,7 @@ See also: [`no_stroke`](#fn-no_stroke), [`stroke_width`](#fn-stroke_width), [`fi
 ## `f.no_stroke`
 
 ```py
-f.no_stroke() -> 'None'
+f.no_stroke() -> None
 ```
 
 Do not draw outlines or lines after this.
@@ -117,7 +143,7 @@ See also: [`stroke`](#fn-stroke), [`no_fill`](#fn-no_fill).
 ## `f.stroke_width`
 
 ```py
-f.stroke_width(pixels: 'int') -> 'None'
+f.stroke_width(pixels: int) -> None
 ```
 
 Set how thick outlines and lines are.
@@ -149,7 +175,7 @@ See also: [`stroke`](#fn-stroke), [`stroke_cap`](#fn-stroke_cap), [`stroke_join`
 ## `f.stroke_cap`
 
 ```py
-f.stroke_cap(cap: 'CONSTANTS.CAP') -> 'None'
+f.stroke_cap(cap: CONSTANTS.CAP) -> None
 ```
 
 Choose how the ends of lines look.
@@ -186,7 +212,7 @@ See also: [`stroke_join`](#fn-stroke_join), [`stroke_width`](#fn-stroke_width).
 ## `f.stroke_join`
 
 ```py
-f.stroke_join(join: 'CONSTANTS.JOIN') -> 'None'
+f.stroke_join(join: CONSTANTS.JOIN) -> None
 ```
 
 Choose how corners of outlines look.
@@ -224,7 +250,7 @@ See also: [`miter_limit`](#fn-miter_limit), [`stroke_cap`](#fn-stroke_cap), [`st
 ## `f.miter_limit`
 
 ```py
-f.miter_limit(limit: 'float') -> 'None'
+f.miter_limit(limit: float) -> None
 ```
 
 Set how far a sharp "miter" corner may stick out.
@@ -256,7 +282,7 @@ See also: [`stroke_join`](#fn-stroke_join).
 ## `f.stroke_dash`
 
 ```py
-f.stroke_dash(pattern: 'float | list[float]', offset: 'float' = 0) -> 'None'
+f.stroke_dash(pattern: float | list[float], offset: float = 0) -> None
 ```
 
 Draw outlines and lines as dashes.
@@ -288,7 +314,7 @@ See also: [`no_dash`](#fn-no_dash), [`stroke_width`](#fn-stroke_width).
 ## `f.no_dash`
 
 ```py
-f.no_dash() -> 'None'
+f.no_dash() -> None
 ```
 
 Draw solid outlines and lines again.
@@ -299,7 +325,7 @@ See also: [`stroke_dash`](#fn-stroke_dash).
 ## `f.shadow`
 
 ```py
-f.shadow(x_offset: 'float', y_offset: 'float', blur: 'float' = 5, color: 'Color' = (0, 0, 0, 128)) -> 'None'
+f.shadow(x_offset: float, y_offset: float, blur: float = 5, color: Color = (0, 0, 0, 128)) -> None
 ```
 
 Give everything drawn after this a soft shadow.
@@ -332,7 +358,7 @@ See also: [`no_shadow`](#fn-no_shadow), [`opacity`](#fn-opacity).
 ## `f.no_shadow`
 
 ```py
-f.no_shadow() -> 'None'
+f.no_shadow() -> None
 ```
 
 Stop drawing shadows.
@@ -343,7 +369,7 @@ See also: [`shadow`](#fn-shadow).
 ## `f.opacity`
 
 ```py
-f.opacity(amount: 'float') -> 'None'
+f.opacity(amount: float) -> None
 ```
 
 Make everything drawn after this see-through.
@@ -375,7 +401,7 @@ See also: [`blend_mode`](#fn-blend_mode), [`fill`](#fn-fill), [`tint`](#fn-tint)
 ## `f.blend_mode`
 
 ```py
-f.blend_mode(mode: 'CONSTANTS.BLEND') -> 'None'
+f.blend_mode(mode: CONSTANTS.BLEND) -> None
 ```
 
 Choose how what you draw next mixes with what is already there.
@@ -430,7 +456,7 @@ See also: [`opacity`](#fn-opacity), [`tint`](#fn-tint), [`erase`](#fn-erase).
 ## `f.erase`
 
 ```py
-f.erase(fill_strength: 'float' = 255, stroke_strength: 'float' = 255) -> 'None'
+f.erase(fill_strength: float = 255, stroke_strength: float = 255) -> None
 ```
 
 Make everything drawn after this remove what is under it, instead of painting.
@@ -462,7 +488,7 @@ See also: [`no_erase`](#fn-no_erase), [`clear`](colour.md#fn-clear), [`create_gr
 ## `f.no_erase`
 
 ```py
-f.no_erase() -> 'None'
+f.no_erase() -> None
 ```
 
 Go back to painting.
@@ -473,17 +499,29 @@ See also: [`erase`](#fn-erase).
 ## `f.tint`
 
 ```py
-f.tint(color: 'Any', *more: 'float') -> 'None'
+f.tint(color: Any, *more: float) -> None
 ```
 
 Colour every picture drawn with image() from now on.
 
 Red, green and blue of each pixel are multiplied by the tint's, and the alpha is multiplied in. Shapes and text are not tinted. The choice is saved by push() and brought back by pop().
 
+A colour can be written in these ways:
+
+- A name: `f.tint("gold")`.
+- A hex string: `f.tint("#F05A45")`.
+- One number, a grey: `f.tint(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.tint(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.tint(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.tint(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.tint((255, 99, 71))`.
+- A colour from `f.color()`: `f.tint(f.color("tomato"))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | any colour that fill() takes, except a gradient. One number is a grey. |
-| `more` | extra numbers, as for fill(). tint(255, 128) draws pictures half see-through. |
+| `color` | the colour, written in any of the ways above. A gradient is not allowed. |
 
 ```py
 import funground as f
@@ -500,7 +538,7 @@ See also: [`no_tint`](#fn-no_tint), [`image`](images_and_svg.md#fn-image), [`opa
 ## `f.no_tint`
 
 ```py
-f.no_tint() -> 'None'
+f.no_tint() -> None
 ```
 
 Stop tinting pictures.

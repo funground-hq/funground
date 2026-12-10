@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.image`
 
 ```py
-f.image(picture: 'Picture | FrameSource', x: 'float', y: 'float', width: 'float | None' = None, height: 'float | None' = None, sx: 'float | None' = None, sy: 'float | None' = None, sw: 'float | None' = None, sh: 'float | None' = None) -> 'None'
+f.image(picture: Picture | FrameSource, x: float, y: float, width: float | None = None, height: float | None = None, sx: float | None = None, sy: float | None = None, sw: float | None = None, sh: float | None = None) -> None
 ```
 
 Draw a picture.
@@ -40,7 +40,7 @@ See also: [`load_image`](#fn-load_image), [`create_graphics`](pictures_and_layer
 ## `f.image_mode`
 
 ```py
-f.image_mode(mode: 'CONSTANTS.MODE') -> 'None'
+f.image_mode(mode: CONSTANTS.MODE) -> None
 ```
 
 Choose how image() reads its numbers.
@@ -70,7 +70,7 @@ See also: [`image`](#fn-image), [`rect_mode`](shapes.md#fn-rect_mode).
 ## `f.load_image`
 
 ```py
-f.load_image(path: 'str') -> 'Picture'
+f.load_image(path: str) -> Picture
 ```
 
 Read an image file and return it as a picture.
@@ -102,7 +102,7 @@ See also: [`image`](#fn-image), [`load_svg`](#fn-load_svg), [`create_graphics`](
 ## `f.load_svg`
 
 ```py
-f.load_svg(path: 'str') -> 'Picture'
+f.load_svg(path: str) -> Picture
 ```
 
 Read an SVG file and return a picture of its shapes.
@@ -135,7 +135,7 @@ See also: [`svg_paths`](#fn-svg_paths), [`load_image`](#fn-load_image), [`image`
 ## `f.svg_paths`
 
 ```py
-f.svg_paths(path: 'str') -> 'list[PathBuilder]'
+f.svg_paths(path: str) -> list[PathBuilder]
 ```
 
 Read an SVG file and return its shapes as paths.

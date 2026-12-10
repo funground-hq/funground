@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Gradient(kind: 'str', points: 'tuple[float, ...]', stops: 'tuple[tuple[float, Color], ...]') -> None
+Gradient(kind: str, points: tuple[float, ...], stops: tuple[tuple[float, Color], ...]) -> None
 ```
 
 A blend of colours that you can use in place of a colour.

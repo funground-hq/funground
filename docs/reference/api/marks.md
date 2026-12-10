@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.mark`
 
 ```py
-f.mark(path: 'PathBuilder | str | None' = None, *, fill: 'Color | None' = <not given>, stroke: 'Color | None' = <not given>, stroke_width: 'float | None' = None) -> 'Mark'
+f.mark(path: PathBuilder | str | None = None, *, fill: Color | None = <not given>, stroke: Color | None = <not given>, stroke_width: float | None = None) -> Mark
 ```
 
 Make a mark: a drawing kept as a value, to place as often as you like.

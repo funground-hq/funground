@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.bezier`
 
 ```py
-f.bezier(x1: 'float', y1: 'float', cx1: 'float', cy1: 'float', cx2: 'float', cy2: 'float', x2: 'float', y2: 'float') -> 'None'
+f.bezier(x1: float, y1: float, cx1: float, cy1: float, cx2: float, cy2: float, x2: float, y2: float) -> None
 ```
 
 Draw a Bezier curve from one point to another.
@@ -36,7 +36,7 @@ See also: [`curve`](#fn-curve), [`bezier_vertex`](#fn-bezier_vertex), [`bezier_p
 ## `f.bezier_point`
 
 ```py
-f.bezier_point(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.bezier_point(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return one coordinate of a Bezier curve at a place along it.
@@ -67,7 +67,7 @@ See also: [`bezier`](#fn-bezier), [`bezier_tangent`](#fn-bezier_tangent).
 ## `f.bezier_tangent`
 
 ```py
-f.bezier_tangent(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.bezier_tangent(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return the slope of one coordinate of a Bezier curve at a place along it.
@@ -90,7 +90,7 @@ See also: [`bezier`](#fn-bezier), [`bezier_point`](#fn-bezier_point).
 ## `f.curve`
 
 ```py
-f.curve(x1: 'float', y1: 'float', x2: 'float', y2: 'float', x3: 'float', y3: 'float', x4: 'float', y4: 'float') -> 'None'
+f.curve(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float) -> None
 ```
 
 Draw a smooth curve from point 2 to point 3.
@@ -119,7 +119,7 @@ See also: [`bezier`](#fn-bezier), [`curve_vertex`](#fn-curve_vertex), [`curve_ti
 ## `f.curve_point`
 
 ```py
-f.curve_point(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.curve_point(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return one coordinate of a curve() segment at a place along it.
@@ -139,7 +139,7 @@ See also: [`curve`](#fn-curve), [`curve_tangent`](#fn-curve_tangent), [`curve_ti
 ## `f.curve_tangent`
 
 ```py
-f.curve_tangent(a: 'float', b: 'float', c: 'float', d: 'float', t: 'float') -> 'float'
+f.curve_tangent(a: float, b: float, c: float, d: float, t: float) -> float
 ```
 
 Return the slope of one coordinate of a curve() segment at a place along it.
@@ -157,7 +157,7 @@ See also: [`curve`](#fn-curve), [`curve_point`](#fn-curve_point).
 ## `f.curve_tightness`
 
 ```py
-f.curve_tightness(tightness: 'float') -> 'None'
+f.curve_tightness(tightness: float) -> None
 ```
 
 Set how tight curve_vertex() and curve() curves are.
@@ -182,7 +182,7 @@ See also: [`curve_vertex`](#fn-curve_vertex), [`curve`](#fn-curve).
 ## `f.begin_shape`
 
 ```py
-f.begin_shape() -> 'None'
+f.begin_shape() -> None
 ```
 
 Start a shape that you build from its corners.
@@ -211,7 +211,7 @@ See also: [`vertex`](#fn-vertex), [`end_shape`](#fn-end_shape), [`begin_contour`
 ## `f.end_shape`
 
 ```py
-f.end_shape(close: 'bool' = False) -> 'None'
+f.end_shape(close: bool = False) -> None
 ```
 
 Draw the shape that you built from corners.
@@ -244,7 +244,7 @@ See also: [`begin_shape`](#fn-begin_shape), [`vertex`](#fn-vertex).
 ## `f.vertex`
 
 ```py
-f.vertex(x: 'float', y: 'float') -> 'None'
+f.vertex(x: float, y: float) -> None
 ```
 
 Add a corner to the shape begun by begin_shape().
@@ -263,7 +263,7 @@ See also: [`begin_shape`](#fn-begin_shape), [`end_shape`](#fn-end_shape), [`bezi
 ## `f.bezier_vertex`
 
 ```py
-f.bezier_vertex(cx1: 'float', cy1: 'float', cx2: 'float', cy2: 'float', x: 'float', y: 'float') -> 'None'
+f.bezier_vertex(cx1: float, cy1: float, cx2: float, cy2: float, x: float, y: float) -> None
 ```
 
 Add a Bezier curve segment to the shape being built.
@@ -297,7 +297,7 @@ See also: [`quadratic_vertex`](#fn-quadratic_vertex), [`curve_vertex`](#fn-curve
 ## `f.quadratic_vertex`
 
 ```py
-f.quadratic_vertex(cx: 'float', cy: 'float', x: 'float', y: 'float') -> 'None'
+f.quadratic_vertex(cx: float, cy: float, x: float, y: float) -> None
 ```
 
 Add a quadratic curve segment to the shape being built.
@@ -330,7 +330,7 @@ See also: [`bezier_vertex`](#fn-bezier_vertex), [`curve_vertex`](#fn-curve_verte
 ## `f.curve_vertex`
 
 ```py
-f.curve_vertex(x: 'float', y: 'float') -> 'None'
+f.curve_vertex(x: float, y: float) -> None
 ```
 
 Add a point for a smooth curve that passes through the points.
@@ -359,7 +359,7 @@ See also: [`curve`](#fn-curve), [`curve_tightness`](#fn-curve_tightness), [`bezi
 ## `f.begin_contour`
 
 ```py
-f.begin_contour() -> 'None'
+f.begin_contour() -> None
 ```
 
 Start a hole inside the shape being built.
@@ -372,7 +372,7 @@ See also: [`end_contour`](#fn-end_contour), [`begin_shape`](#fn-begin_shape).
 ## `f.end_contour`
 
 ```py
-f.end_contour() -> 'None'
+f.end_contour() -> None
 ```
 
 Finish the hole started by begin_contour().

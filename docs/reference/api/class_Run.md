@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Run(text: 'str', font: 'str | None' = None, size: 'float | None' = None, style: 'str | None' = None, color: 'Color | None' = None, tracking: 'float | None' = None, features: 'tuple | None' = None, variations: 'tuple | None' = None) -> None
+Run(text: str, font: str | None = None, size: float | None = None, style: str | None = None, color: Color | None = None, tracking: float | None = None, features: tuple | None = None, variations: tuple | None = None) -> None
 ```
 
 One piece of a FormattedString: some text and the settings that were given for it.
@@ -44,7 +44,7 @@ See also: [`with_text`](#cls-Run-with_text).
 ## `Run.with_text`
 
 ```py
-Run.with_text(text: 'str') -> "'Run'"
+Run.with_text(text: str) -> Run
 ```
 
 Make a new run with the same settings and different text.

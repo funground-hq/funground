@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Button(label) -> 'None'
+Button(label) -> None
 ```
 
 A button that you click in the panel below the canvas.
@@ -30,7 +30,7 @@ f.run()
 ## `Button.clicked`
 
 ```py
-Button.clicked() -> 'bool'
+Button.clicked() -> bool
 ```
 
 Whether the button was clicked since you last asked.

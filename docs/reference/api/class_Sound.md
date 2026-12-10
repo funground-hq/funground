@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Sound(device_sound, mixer, silent: 'bool', frame_source=None, made=None)
+Sound(device_sound, mixer, silent: bool, frame_source=None, made=None)
 ```
 
 A sound that you can play, listen to and change.
@@ -40,7 +40,7 @@ f.run()
 ## `Sound.beats`
 
 ```py
-Sound.beats() -> 'list[float]'
+Sound.beats() -> list[float]
 ```
 
 The times of the beats, at the sound's tempo.
@@ -62,7 +62,7 @@ See also: [`tempo`](#cls-Sound-tempo), [`onsets`](#cls-Sound-onsets), [`is_onset
 ## `Sound.chord`
 
 ```py
-Sound.chord() -> 'str | None'
+Sound.chord() -> str | None
 ```
 
 The chord sounding now, as a name.
@@ -95,7 +95,7 @@ See also: [`chroma`](#cls-Sound-chroma), [`key`](#cls-Sound-key), [`sound.chord_
 ## `Sound.chroma`
 
 ```py
-Sound.chroma() -> 'list[float]'
+Sound.chroma() -> list[float]
 ```
 
 How strong each of the twelve note names is right now, whatever the octave.
@@ -129,7 +129,7 @@ See also: [`chord`](#cls-Sound-chord), [`pitch`](#cls-Sound-pitch), [`key`](#cls
 ## `Sound.current_time`
 
 ```py
-Sound.current_time() -> 'float'
+Sound.current_time() -> float
 ```
 
 Where the sound is now.
@@ -159,7 +159,7 @@ See also: [`duration`](#cls-Sound-duration), [`pause`](#cls-Sound-pause).
 ## `Sound.duration`
 
 ```py
-Sound.duration() -> 'float'
+Sound.duration() -> float
 ```
 
 The length of the sound.
@@ -179,7 +179,7 @@ See also: [`current_time`](#cls-Sound-current_time).
 ## `Sound.get_volume`
 
 ```py
-Sound.get_volume() -> 'float'
+Sound.get_volume() -> float
 ```
 
 The loudness set by set_volume().
@@ -200,7 +200,7 @@ See also: [`set_volume`](#cls-Sound-set_volume).
 ## `Sound.is_onset`
 
 ```py
-Sound.is_onset() -> 'bool'
+Sound.is_onset() -> bool
 ```
 
 Whether a new note or hit is heard in this frame.
@@ -235,7 +235,7 @@ See also: [`onsets`](#cls-Sound-onsets), [`level`](#cls-Sound-level).
 ## `Sound.is_playing`
 
 ```py
-Sound.is_playing() -> 'bool'
+Sound.is_playing() -> bool
 ```
 
 Whether the sound is playing now.
@@ -266,7 +266,7 @@ See also: [`play`](#cls-Sound-play), [`pause`](#cls-Sound-pause), [`stop`](#cls-
 ## `Sound.key`
 
 ```py
-Sound.key() -> 'str | None'
+Sound.key() -> str | None
 ```
 
 The key of the whole sound.
@@ -288,7 +288,7 @@ See also: [`chord`](#cls-Sound-chord), [`chroma`](#cls-Sound-chroma).
 ## `Sound.level`
 
 ```py
-Sound.level() -> 'float'
+Sound.level() -> float
 ```
 
 How loud the sound is right now, from 0 (silent) to 1.
@@ -319,7 +319,7 @@ See also: [`spectrum`](#cls-Sound-spectrum), [`pitch`](#cls-Sound-pitch), [`is_o
 ## `Sound.loop`
 
 ```py
-Sound.loop() -> 'None'
+Sound.loop() -> None
 ```
 
 Play the sound over and over, until you call stop() or pause().
@@ -338,7 +338,7 @@ See also: [`play`](#cls-Sound-play), [`stop`](#cls-Sound-stop), [`pause`](#cls-S
 ## `Sound.onsets`
 
 ```py
-Sound.onsets() -> 'list[float]'
+Sound.onsets() -> list[float]
 ```
 
 The times where a note or a hit begins.
@@ -361,7 +361,7 @@ See also: [`is_onset`](#cls-Sound-is_onset), [`tempo`](#cls-Sound-tempo), [`beat
 ## `Sound.pan`
 
 ```py
-Sound.pan(position: 'float') -> 'None'
+Sound.pan(position: float) -> None
 ```
 
 Move the sound between the left and right speakers.
@@ -391,7 +391,7 @@ See also: [`set_volume`](#cls-Sound-set_volume), [`play`](#cls-Sound-play).
 ## `Sound.pause`
 
 ```py
-Sound.pause() -> 'None'
+Sound.pause() -> None
 ```
 
 Stop the sound and keep the place, so that play() carries on from there.
@@ -415,7 +415,7 @@ See also: [`play`](#cls-Sound-play), [`stop`](#cls-Sound-stop), [`current_time`]
 ## `Sound.pitch`
 
 ```py
-Sound.pitch() -> 'float | None'
+Sound.pitch() -> float | None
 ```
 
 The frequency of the one voice or instrument heard right now.
@@ -449,7 +449,7 @@ See also: [`chroma`](#cls-Sound-chroma), [`chord`](#cls-Sound-chord), [`level`](
 ## `Sound.play`
 
 ```py
-Sound.play() -> 'None'
+Sound.play() -> None
 ```
 
 Play the sound from the start, or from where pause() left it.
@@ -471,7 +471,7 @@ See also: [`loop`](#cls-Sound-loop), [`pause`](#cls-Sound-pause), [`stop`](#cls-
 ## `Sound.reverb`
 
 ```py
-Sound.reverb(amount: 'float' = 0.3) -> "'Sound'"
+Sound.reverb(amount: float = 0.3) -> Sound
 ```
 
 Make a new sound that is this sound played in a room.
@@ -507,7 +507,7 @@ See also: [`sound.mix`](the_sound_library.md#fn-sound-mix), [`sound.sequence`](t
 ## `Sound.samples`
 
 ```py
-Sound.samples() -> 'list[float]'
+Sound.samples() -> list[float]
 ```
 
 The sound as a list of numbers.
@@ -535,7 +535,7 @@ See also: `create_sound`, [`save`](#cls-Sound-save).
 ## `Sound.save`
 
 ```py
-Sound.save(path: 'str') -> 'None'
+Sound.save(path: str) -> None
 ```
 
 Write the sound to a 16-bit WAV file.
@@ -564,7 +564,7 @@ See also: [`samples`](#cls-Sound-samples), `create_sound`.
 ## `Sound.set_volume`
 
 ```py
-Sound.set_volume(volume: 'float') -> 'None'
+Sound.set_volume(volume: float) -> None
 ```
 
 Set how loud the sound plays.
@@ -594,7 +594,7 @@ See also: [`get_volume`](#cls-Sound-get_volume), [`pan`](#cls-Sound-pan).
 ## `Sound.spectrum`
 
 ```py
-Sound.spectrum(bands: 'int' = 32) -> 'list[float]'
+Sound.spectrum(bands: int = 32) -> list[float]
 ```
 
 How strong the sound is now in each of several ranges of pitch, from low notes to high notes.
@@ -636,7 +636,7 @@ See also: [`level`](#cls-Sound-level), [`pitch`](#cls-Sound-pitch), [`chroma`](#
 ## `Sound.stop`
 
 ```py
-Sound.stop() -> 'None'
+Sound.stop() -> None
 ```
 
 Stop the sound and go back to its start.
@@ -656,7 +656,7 @@ See also: [`pause`](#cls-Sound-pause), [`play`](#cls-Sound-play).
 ## `Sound.swara_histogram`
 
 ```py
-Sound.swara_histogram(sa) -> 'list[float]'
+Sound.swara_histogram(sa) -> list[float]
 ```
 
 How much of the singing was on each swara.
@@ -685,7 +685,7 @@ See also: [`tonic`](#cls-Sound-tonic), [`sangeet.match_ragas`](the_sangeet_libra
 ## `Sound.tempo`
 
 ```py
-Sound.tempo() -> 'float | None'
+Sound.tempo() -> float | None
 ```
 
 The speed of the music.
@@ -707,7 +707,7 @@ See also: [`beats`](#cls-Sound-beats), [`onsets`](#cls-Sound-onsets).
 ## `Sound.tonic`
 
 ```py
-Sound.tonic() -> 'float | None'
+Sound.tonic() -> float | None
 ```
 
 A guess at Sa, the starting note of a singer, in hertz.

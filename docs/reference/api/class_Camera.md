@@ -6,7 +6,7 @@ Part of the [API reference](../API.md).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera(device_name: 'str | None', canvas=None, silent: 'bool' = False) -> 'None'
+Camera(device_name: str | None, canvas=None, silent: bool = False) -> None
 ```
 
 A camera that your sketch can look through.
@@ -72,7 +72,7 @@ See also: [`width`](#cls-Camera-width), [`start`](#cls-Camera-start).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.is_ready() -> 'bool'
+Camera.is_ready() -> bool
 ```
 
 Whether a frame has arrived.
@@ -104,7 +104,7 @@ See also: [`start`](#cls-Camera-start), [`picture`](#cls-Camera-picture).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.picture() -> "'Picture'"
+Camera.picture() -> Picture
 ```
 
 Make a still picture from the latest frame.
@@ -136,7 +136,7 @@ See also: [`save`](#cls-Camera-save), [`is_ready`](#cls-Camera-is_ready), [`imag
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.record(seconds: 'float') -> "'Clip'"
+Camera.record(seconds: float) -> Clip
 ```
 
 Start keeping the frames of the next few seconds.
@@ -185,7 +185,7 @@ See also: `Clip`, [`stop`](#cls-Camera-stop), [`save`](#cls-Camera-save).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.save(path: 'str') -> 'None'
+Camera.save(path: str) -> None
 ```
 
 Save the latest frame as a photo.
@@ -223,7 +223,7 @@ See also: [`picture`](#cls-Camera-picture), [`record`](#cls-Camera-record).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.start(width: 'int' = 640, height: 'int' = 480, mirror: 'bool' = True) -> 'None'
+Camera.start(width: int = 640, height: int = 480, mirror: bool = True) -> None
 ```
 
 Open the camera.
@@ -259,7 +259,7 @@ See also: [`stop`](#cls-Camera-stop), [`is_ready`](#cls-Camera-is_ready), [`pict
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Camera.stop() -> 'None'
+Camera.stop() -> None
 ```
 
 Let go of the camera, so its light goes off.

@@ -13,7 +13,7 @@ New in 0.2.
 ## `camera.open`
 
 ```py
-camera.open(name: 'str | None' = None) -> 'Camera'
+camera.open(name: str | None = None) -> Camera
 ```
 
 Make a camera object for the computer's default camera.
@@ -56,7 +56,7 @@ See also: [`names`](#fn-camera-names), [`load_clip`](#fn-camera-load_clip), [`im
 ## `camera.names`
 
 ```py
-camera.names() -> 'list[str]'
+camera.names() -> list[str]
 ```
 
 Return the names of the computer's cameras.
@@ -77,7 +77,7 @@ See also: [`open`](#fn-camera-open).
 ## `camera.load_clip`
 
 ```py
-camera.load_clip(path: 'str') -> 'Clip'
+camera.load_clip(path: str) -> Clip
 ```
 
 Read an animated GIF or WebP file and return it as a clip.

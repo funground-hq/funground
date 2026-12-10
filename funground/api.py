@@ -1226,9 +1226,22 @@ def background(color: Color, *more: float) -> None:
 
     It ignores the fill, the stroke, the transform and any clip. Call it near the start of draw() to clear the last frame. Leave it out when you want trails. Inside a ``with f.layer(...)`` block it clears that layer. Inside a function drawn by variations(), it paints that version's whole picture.
 
+    A colour can be written in these ways:
+
+    - A name: `f.background("gold")`.
+    - A hex string: `f.background("#F05A45")`.
+    - One number, a grey: `f.background(200)`. 0 is black and 255 is white.
+    - Two numbers, a grey and how see-through it is: `f.background(200, 128)`. 255 is solid and 0 is invisible.
+    - Three numbers, red, green and blue: `f.background(255, 99, 71)`.
+    - Four numbers, red, green, blue and how see-through: `f.background(255, 99, 71, 128)`.
+    - A tuple of three or four numbers: `f.background((255, 99, 71))`.
+    - A colour from `f.color()`: `f.background(f.color("tomato"))`.
+    - A gradient: `f.background(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+    The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
     Arguments:
-        color: a colour name such as "white", a hex string such as "#F05A45", an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey.
-        *more: extra numbers, so that background(30, 30, 60) works like background((30, 30, 60)). They follow the colour mode. A name, hex string or gradient takes no extra numbers.
+        color: the colour, written in any of the ways above.
 
     Raises:
         ValueError: the colour is not understood, or numbers follow a name or gradient.
@@ -1939,9 +1952,9 @@ def color(*values: Any) -> Color:
     from .color import Color as _Color
 
     if len(values) == 1:
-        return canvas_sketch().read_color(values[0])         # numbers follow color_mode (S15, S16)
+        return canvas_sketch().read_color(values[0], caller="color")         # numbers follow color_mode (S15, S16)
     if len(values) in (2, 3, 4):
-        return canvas_sketch().read_color(*values)           # follows color_mode (S15, S16)
+        return canvas_sketch().read_color(*values, caller="color")           # follows color_mode (S15, S16)
     raise ValueError("f.color() takes one colour, a grey and alpha, or 3 or 4 numbers (red, green, blue[, alpha])")
 
 
@@ -2259,9 +2272,22 @@ def fill(color: Color, *more: float) -> None:
 
     It applies to the shapes you draw after the call. The start is white. The choice is saved by push() and brought back by pop().
 
+    A colour can be written in these ways:
+
+    - A name: `f.fill("gold")`.
+    - A hex string: `f.fill("#F05A45")`.
+    - One number, a grey: `f.fill(200)`. 0 is black and 255 is white.
+    - Two numbers, a grey and how see-through it is: `f.fill(200, 128)`. 255 is solid and 0 is invisible.
+    - Three numbers, red, green and blue: `f.fill(255, 99, 71)`.
+    - Four numbers, red, green, blue and how see-through: `f.fill(255, 99, 71, 128)`.
+    - A tuple of three or four numbers: `f.fill((255, 99, 71))`.
+    - A colour from `f.color()`: `f.fill(f.color("tomato"))`.
+    - A gradient: `f.fill(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+    The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
     Arguments:
-        color: a colour name such as "gold", a hex string such as "#F05A45", an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey.
-        *more: extra numbers, so that fill(255, 99, 71) works like fill((255, 99, 71)). They follow the colour mode. A name, hex string or gradient takes no extra numbers.
+        color: the colour, written in any of the ways above.
 
     Raises:
         ValueError: the colour is not understood, or numbers follow a name or gradient.
@@ -2311,9 +2337,22 @@ def stroke(color: Color, *more: float) -> None:
 
     It applies to what you draw after the call. The start is black. The choice is saved by push() and brought back by pop().
 
+    A colour can be written in these ways:
+
+    - A name: `f.stroke("gold")`.
+    - A hex string: `f.stroke("#F05A45")`.
+    - One number, a grey: `f.stroke(200)`. 0 is black and 255 is white.
+    - Two numbers, a grey and how see-through it is: `f.stroke(200, 128)`. 255 is solid and 0 is invisible.
+    - Three numbers, red, green and blue: `f.stroke(255, 99, 71)`.
+    - Four numbers, red, green, blue and how see-through: `f.stroke(255, 99, 71, 128)`.
+    - A tuple of three or four numbers: `f.stroke((255, 99, 71))`.
+    - A colour from `f.color()`: `f.stroke(f.color("tomato"))`.
+    - A gradient: `f.stroke(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+    The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
     Arguments:
-        color: a colour name such as "black", a hex string, an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey.
-        *more: extra numbers, so that stroke(0, 0, 255) works like stroke((0, 0, 255)). They follow the colour mode. A name, hex string or gradient takes no extra numbers.
+        color: the colour, written in any of the ways above.
 
     Raises:
         ValueError: the colour is not understood, or numbers follow a name or gradient.
@@ -3788,9 +3827,21 @@ def tint(color: Any, *more: float) -> None:
 
     Red, green and blue of each pixel are multiplied by the tint's, and the alpha is multiplied in. Shapes and text are not tinted. The choice is saved by push() and brought back by pop().
 
+    A colour can be written in these ways:
+
+    - A name: `f.tint("gold")`.
+    - A hex string: `f.tint("#F05A45")`.
+    - One number, a grey: `f.tint(200)`. 0 is black and 255 is white.
+    - Two numbers, a grey and how see-through it is: `f.tint(200, 128)`. 255 is solid and 0 is invisible.
+    - Three numbers, red, green and blue: `f.tint(255, 99, 71)`.
+    - Four numbers, red, green, blue and how see-through: `f.tint(255, 99, 71, 128)`.
+    - A tuple of three or four numbers: `f.tint((255, 99, 71))`.
+    - A colour from `f.color()`: `f.tint(f.color("tomato"))`.
+
+    The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
     Arguments:
-        color: any colour that fill() takes, except a gradient. One number is a grey.
-        *more: extra numbers, as for fill(). tint(255, 128) draws pictures half see-through.
+        color: the colour, written in any of the ways above. A gradient is not allowed.
 
     Example:
         import funground as f
@@ -3880,10 +3931,22 @@ def set(x: float, y: float, color: Any, *more: float) -> None:  # noqa: A001  (p
 
     Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outside the canvas, nothing happens.
 
+    The colour of the pixel can be written in these ways:
+
+    - A name: `f.set(10, 20, "gold")`.
+    - A hex string: `f.set(10, 20, "#F05A45")`.
+    - One number, a grey: `f.set(10, 20, 200)`. 0 is black and 255 is white.
+    - Two numbers, a grey and how see-through it is: `f.set(10, 20, 200, 128)`. 255 is solid and 0 is invisible.
+    - Three numbers, red, green and blue: `f.set(10, 20, 255, 99, 71)`.
+    - Four numbers, red, green, blue and how see-through: `f.set(10, 20, 255, 99, 71, 128)`.
+    - A tuple of three or four numbers: `f.set(10, 20, (255, 99, 71))`.
+    - A colour from `f.color()`: `f.set(10, 20, f.color("tomato"))`.
+
+    The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
     Arguments:
         x, y: the pixel.
-        color: any colour that fill() takes.
-        *more: extra numbers, as for fill().
+        color: the colour of the pixel, written in any of the ways above. A gradient is not allowed.
 
     Example:
         import funground as f
@@ -3905,10 +3968,22 @@ def set_pixel(x: float, y: float, color: Any, *more: float) -> None:
 
     This name also works after from funground import *, where set is Python's own set() (D-088). Fill, stroke, transform, clip, tint, opacity and blend mode do not apply. Outside the canvas, nothing happens.
 
+    The colour of the pixel can be written in these ways:
+
+    - A name: `f.set_pixel(10, 20, "gold")`.
+    - A hex string: `f.set_pixel(10, 20, "#F05A45")`.
+    - One number, a grey: `f.set_pixel(10, 20, 200)`. 0 is black and 255 is white.
+    - Two numbers, a grey and how see-through it is: `f.set_pixel(10, 20, 200, 128)`. 255 is solid and 0 is invisible.
+    - Three numbers, red, green and blue: `f.set_pixel(10, 20, 255, 99, 71)`.
+    - Four numbers, red, green, blue and how see-through: `f.set_pixel(10, 20, 255, 99, 71, 128)`.
+    - A tuple of three or four numbers: `f.set_pixel(10, 20, (255, 99, 71))`.
+    - A colour from `f.color()`: `f.set_pixel(10, 20, f.color("tomato"))`.
+
+    The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string or a colour followed by more numbers is an error.
+
     Arguments:
         x, y: the pixel.
-        color: any colour that fill() takes.
-        *more: extra numbers, as for fill().
+        color: the colour of the pixel, written in any of the ways above. A gradient is not allowed.
 
     Example:
         import funground as f
@@ -3921,7 +3996,7 @@ def set_pixel(x: float, y: float, color: Any, *more: float) -> None:
     See also: set, get, update_pixels
     """
     refuse_in_mark("f.set_pixel()")
-    active_sketch().set(x, y, color, *more)
+    active_sketch()._set_pixel(x, y, color, more, "set_pixel")
 
 
 def load_pixels() -> None:

@@ -7,17 +7,30 @@ Part of the [API reference](../API.md).
 ## `f.background`
 
 ```py
-f.background(color: 'Color', *more: 'float') -> 'None'
+f.background(color: Color, *more: float) -> None
 ```
 
 Fill the whole canvas with one colour.
 
 It ignores the fill, the stroke, the transform and any clip. Call it near the start of draw() to clear the last frame. Leave it out when you want trails. Inside a ``with f.layer(...)`` block it clears that layer. Inside a function drawn by variations(), it paints that version's whole picture.
 
+A colour can be written in these ways:
+
+- A name: `f.background("gold")`.
+- A hex string: `f.background("#F05A45")`.
+- One number, a grey: `f.background(200)`. 0 is black and 255 is white.
+- Two numbers, a grey and how see-through it is: `f.background(200, 128)`. 255 is solid and 0 is invisible.
+- Three numbers, red, green and blue: `f.background(255, 99, 71)`.
+- Four numbers, red, green, blue and how see-through: `f.background(255, 99, 71, 128)`.
+- A tuple of three or four numbers: `f.background((255, 99, 71))`.
+- A colour from `f.color()`: `f.background(f.color("tomato"))`.
+- A gradient: `f.background(f.linear_gradient(0, 0, 400, 0, ["gold", "tomato"]))`.
+
+The numbers follow the colour mode (see color_mode()). The examples above are for the start mode, where each number goes from 0 to 255. Only numbers can be followed by more numbers. A name, a hex string, a colour or a gradient followed by more numbers is an error.
+
 | Argument | Meaning |
 |---|---|
-| `color` | a colour name such as "white", a hex string such as "#F05A45", an (r, g, b) or (r, g, b, a) tuple, a colour from f.color(), or a gradient. One number is a grey. |
-| `more` | extra numbers, so that background(30, 30, 60) works like background((30, 30, 60)). They follow the colour mode. A name, hex string or gradient takes no extra numbers. |
+| `color` | the colour, written in any of the ways above. |
 
 **Raises.**
 
@@ -38,7 +51,7 @@ See also: [`clear`](#fn-clear), [`fill`](fill_and_stroke.md#fn-fill), [`color_mo
 ## `f.clear`
 
 ```py
-f.clear() -> 'None'
+f.clear() -> None
 ```
 
 Make the whole canvas transparent.
@@ -51,7 +64,7 @@ See also: [`background`](#fn-background), [`erase`](fill_and_stroke.md#fn-erase)
 ## `f.color`
 
 ```py
-f.color(*values: 'Any') -> 'Color'
+f.color(*values: Any) -> Color
 ```
 
 Make a colour that you can read and reuse.
@@ -81,7 +94,7 @@ See also: [`hsb`](#fn-hsb), [`hsl`](#fn-hsl), [`lerp_color`](#fn-lerp_color), [`
 ## `f.color_mode`
 
 ```py
-f.color_mode(mode: 'CONSTANTS.COLOR_MODE', max1: 'float | None' = None, max2: 'float | None' = None, max3: 'float | None' = None, max_alpha: 'float | None' = None) -> 'None'
+f.color_mode(mode: CONSTANTS.COLOR_MODE, max1: float | None = None, max2: float | None = None, max3: float | None = None, max_alpha: float | None = None) -> None
 ```
 
 Choose how numbers become a colour.
@@ -116,7 +129,7 @@ See also: [`color`](#fn-color), [`hsb`](#fn-hsb), [`hsl`](#fn-hsl), [`fill`](fil
 ## `f.hsb`
 
 ```py
-f.hsb(hue: 'float', saturation: 'float', brightness: 'float', alpha: 'float' = 255) -> 'Color'
+f.hsb(hue: float, saturation: float, brightness: float, alpha: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and brightness.
@@ -147,7 +160,7 @@ See also: [`hsl`](#fn-hsl), [`color`](#fn-color), [`color_mode`](#fn-color_mode)
 ## `f.hsl`
 
 ```py
-f.hsl(hue: 'float', saturation: 'float', lightness: 'float', alpha: 'float' = 255) -> 'Color'
+f.hsl(hue: float, saturation: float, lightness: float, alpha: float = 255) -> Color
 ```
 
 Make a colour from hue, saturation and lightness.
@@ -178,7 +191,7 @@ See also: [`hsb`](#fn-hsb), [`color`](#fn-color), [`color_mode`](#fn-color_mode)
 ## `f.cmyk`
 
 ```py
-f.cmyk(cyan: 'float', magenta: 'float', yellow: 'float', black: 'float', alpha: 'float' = 255) -> 'Color'
+f.cmyk(cyan: float, magenta: float, yellow: float, black: float, alpha: float = 255) -> Color
 ```
 
 Make a colour from printing inks: cyan, magenta, yellow and black.
@@ -215,7 +228,7 @@ See also: [`hsb`](#fn-hsb), [`color`](#fn-color), [`save`](saving.md#fn-save), [
 ## `f.lerp_color`
 
 ```py
-f.lerp_color(c1: 'Color', c2: 'Color', amount: 'float') -> 'Color'
+f.lerp_color(c1: Color, c2: Color, amount: float) -> Color
 ```
 
 Return a colour part of the way between two colours.
@@ -245,7 +258,7 @@ See also: [`color`](#fn-color), [`lerp`](maths.md#fn-lerp), [`linear_gradient`](
 ## `f.linear_gradient`
 
 ```py
-f.linear_gradient(x1: 'float', y1: 'float', x2: 'float', y2: 'float', colors: 'Any', stops: 'Any' = None) -> 'Gradient'
+f.linear_gradient(x1: float, y1: float, x2: float, y2: float, colors: Any, stops: Any = None) -> Gradient
 ```
 
 Make a gradient: colours blended along a line.
@@ -276,7 +289,7 @@ See also: [`radial_gradient`](#fn-radial_gradient), [`fill`](fill_and_stroke.md#
 ## `f.radial_gradient`
 
 ```py
-f.radial_gradient(x: 'float', y: 'float', radius: 'float', colors: 'Any', stops: 'Any' = None) -> 'Gradient'
+f.radial_gradient(x: float, y: float, radius: float, colors: Any, stops: Any = None) -> Gradient
 ```
 
 Make a gradient: colours blended outward from a point.

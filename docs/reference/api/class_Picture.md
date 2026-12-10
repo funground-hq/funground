@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Picture(width: 'int', height: 'int', backing_scale: 'float', name: 'str') -> 'None'
+Picture(width: int, height: int, backing_scale: float, name: str) -> None
 ```
 
 A surface that you can draw on and then draw onto the canvas, save, copy or use as a mask.
@@ -40,7 +40,7 @@ f.image(g, 140, 10, 50, 50)    # the same picture, smaller
 ## `Picture.copy`
 
 ```py
-Picture.copy() -> "'Picture'"
+Picture.copy() -> Picture
 ```
 
 Make a new picture with the same pixels and drawing history.
@@ -70,7 +70,7 @@ See also: [`resize`](#cls-Picture-resize), [`mask`](#cls-Picture-mask).
 ## `Picture.from_pixels`
 
 ```py
-Picture.from_pixels(width: 'int', height: 'int', bgra: 'bytes', name: 'str') -> "'Picture'"
+Picture.from_pixels(width: int, height: int, bgra: bytes, name: str) -> Picture
 ```
 
 Make a picture from decoded image pixels.
@@ -95,7 +95,7 @@ See also: [`copy`](#cls-Picture-copy).
 ## `Picture.image`
 
 ```py
-Picture.image(picture: "'Picture'", x: 'float', y: 'float', width: 'float | None' = None, height: 'float | None' = None, sx: 'float | None' = None, sy: 'float | None' = None, sw: 'float | None' = None, sh: 'float | None' = None) -> 'None'
+Picture.image(picture: Picture, x: float, y: float, width: float | None = None, height: float | None = None, sx: float | None = None, sy: float | None = None, sw: float | None = None, sh: float | None = None) -> None
 ```
 
 Draw another picture onto this one, the same as f.image() does on the canvas.
@@ -134,7 +134,7 @@ See also: [`copy`](#cls-Picture-copy), [`save`](#cls-Picture-save).
 ## `Picture.mask`
 
 ```py
-Picture.mask(other: "'Picture'") -> 'None'
+Picture.mask(other: Picture) -> None
 ```
 
 Make this picture see-through where another picture is see-through, in place.
@@ -170,7 +170,7 @@ See also: [`copy`](#cls-Picture-copy), [`image`](#cls-Picture-image).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Picture.outline(points: 'int' = 80) -> 'list[tuple[float, float]]'
+Picture.outline(points: int = 80) -> list[tuple[float, float]]
 ```
 
 Give the border of the part you can see as a list of points, to draw, drag and clip with.
@@ -241,7 +241,7 @@ See also: [`copy`](#cls-Picture-copy), [`mask`](#cls-Picture-mask).
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Picture.remove_background(empty: "'Picture'", tolerance: 'int' = 30, tidy: 'bool' = False, at: 'tuple[float, float] | None' = None) -> 'None'
+Picture.remove_background(empty: Picture, tolerance: int = 30, tidy: bool = False, at: tuple[float, float] | None = None) -> None
 ```
 
 Make every pixel that looks the same as an empty picture see-through, in place.
@@ -291,7 +291,7 @@ See also: [`remove_color`](#cls-Picture-remove_color), [`mask`](#cls-Picture-mas
 <p class="fg-since">Since 0.2.</p>
 
 ```py
-Picture.remove_color(color: 'Any', tolerance: 'int' = 40, tidy: 'bool' = False, at: 'tuple[float, float] | None' = None) -> 'None'
+Picture.remove_color(color: Any, tolerance: int = 40, tidy: bool = False, at: tuple[float, float] | None = None) -> None
 ```
 
 Make every pixel that is close to a colour see-through, in place.
@@ -338,7 +338,7 @@ See also: [`remove_background`](#cls-Picture-remove_background), [`mask`](#cls-P
 ## `Picture.resize`
 
 ```py
-Picture.resize(width: 'int', height: 'int') -> 'None'
+Picture.resize(width: int, height: int) -> None
 ```
 
 Change the size of the picture, in place, scaling its pixels smoothly.
@@ -369,7 +369,7 @@ See also: [`copy`](#cls-Picture-copy), [`mask`](#cls-Picture-mask).
 ## `Picture.save`
 
 ```py
-Picture.save(path: 'str', *, text: 'CONSTANTS.SAVE_TEXT' = 'live') -> 'None'
+Picture.save(path: str, *, text: CONSTANTS.SAVE_TEXT = 'live') -> None
 ```
 
 Write the picture to a file straight away.

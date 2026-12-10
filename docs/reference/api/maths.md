@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.constrain`
 
 ```py
-f.constrain(value: 'float', low: 'float', high: 'float') -> 'float'
+f.constrain(value: float, low: float, high: float) -> float
 ```
 
 Keep a number inside a minimum and a maximum.
@@ -33,7 +33,7 @@ See also: [`map_range`](#fn-map_range), [`lerp`](#fn-lerp).
 ## `f.distance`
 
 ```py
-f.distance(x1: 'float', y1: 'float', x2: 'float', y2: 'float') -> 'float'
+f.distance(x1: float, y1: float, x2: float, y2: float) -> float
 ```
 
 Return the straight-line distance between two points.
@@ -57,7 +57,7 @@ See also: [`mag`](#fn-mag), [`constrain`](#fn-constrain).
 ## `f.lerp`
 
 ```py
-f.lerp(start: 'float', stop: 'float', amount: 'float') -> 'float'
+f.lerp(start: float, stop: float, amount: float) -> float
 ```
 
 Return the number that is part of the way from start to stop.
@@ -82,7 +82,7 @@ See also: [`norm`](#fn-norm), [`map_range`](#fn-map_range), [`lerp_color`](colou
 ## `f.map_range`
 
 ```py
-f.map_range(value: 'float', start1: 'float', stop1: 'float', start2: 'float', stop2: 'float', clamp: 'bool' = False) -> 'float'
+f.map_range(value: float, start1: float, stop1: float, start2: float, stop2: float, clamp: bool = False) -> float
 ```
 
 Re-scale a number from one range to another.
@@ -113,7 +113,7 @@ See also: [`lerp`](#fn-lerp), [`norm`](#fn-norm), [`constrain`](#fn-constrain).
 ## `f.mag`
 
 ```py
-f.mag(x: 'float', y: 'float') -> 'float'
+f.mag(x: float, y: float) -> float
 ```
 
 Return the length of the arrow (x, y).
@@ -138,7 +138,7 @@ See also: [`distance`](#fn-distance).
 ## `f.norm`
 
 ```py
-f.norm(value: 'float', start: 'float', stop: 'float') -> 'float'
+f.norm(value: float, start: float, stop: float) -> float
 ```
 
 Return where a number sits between two others, as 0 to 1.
@@ -167,7 +167,7 @@ See also: [`lerp`](#fn-lerp), [`map_range`](#fn-map_range).
 ## `f.degrees`
 
 ```py
-f.degrees(radians: 'float') -> 'float'
+f.degrees(radians: float) -> float
 ```
 
 Convert radians to degrees.
@@ -193,7 +193,7 @@ See also: [`radians`](#fn-radians), [`rotate`](transforms_and_the_state_stack.md
 ## `f.radians`
 
 ```py
-f.radians(degrees: 'float') -> 'float'
+f.radians(degrees: float) -> float
 ```
 
 Convert degrees to radians.

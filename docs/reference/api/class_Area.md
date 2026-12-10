@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Area(left: 'float', top: 'float', width: 'float', height: 'float') -> 'None'
+Area(left: float, top: float, width: float, height: float) -> None
 ```
 
 A rectangle on the canvas, kept as a value.
@@ -54,7 +54,7 @@ The y of the area's centre.
 ## `Area.grid`
 
 ```py
-Area.grid(cols: 'int', rows: 'int', *, gutter: 'float | tuple' = 0) -> "'Grid'"
+Area.grid(cols: int, rows: int, *, gutter: float | tuple = 0) -> Grid
 ```
 
 Return a grid of equal cells over this area.
@@ -98,7 +98,7 @@ How high the area is: 0 or more.
 ## `Area.inset`
 
 ```py
-Area.inset(all: 'float | None' = None, *, top: 'float | None' = None, right: 'float | None' = None, bottom: 'float | None' = None, left: 'float | None' = None) -> "'Area'"
+Area.inset(all: float | None = None, *, top: float | None = None, right: float | None = None, bottom: float | None = None, left: float | None = None) -> Area
 ```
 
 Return a smaller area inside this one.

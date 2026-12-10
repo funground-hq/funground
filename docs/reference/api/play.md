@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.variations`
 
 ```py
-f.variations(fn: 'Callable[..., Any]', *, columns: 'int | None' = None, **values: 'Any') -> 'list'
+f.variations(fn: Callable[..., Any], *, columns: int | None = None, **values: Any) -> list
 ```
 
 Draw several versions of a drawing side by side, as a labelled contact sheet.
@@ -52,7 +52,7 @@ See also: [`keep`](#fn-keep), [`mark`](marks.md#fn-mark), [`random_seed`](random
 ## `f.keep`
 
 ```py
-f.keep(note: 'str' = '', *, pdf: 'bool' = False, **settings: 'Any') -> 'str'
+f.keep(note: str = '', *, pdf: bool = False, **settings: Any) -> str
 ```
 
 Save this version of your picture in a studio folder, with what made it.

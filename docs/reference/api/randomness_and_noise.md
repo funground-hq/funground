@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.random`
 
 ```py
-f.random(low: 'float' = 1.0, high: 'float | None' = None) -> 'float'
+f.random(low: float = 1.0, high: float | None = None) -> float
 ```
 
 Return a random number.
@@ -35,7 +35,7 @@ See also: [`random_seed`](#fn-random_seed), [`random_choice`](#fn-random_choice)
 ## `f.random_number`
 
 ```py
-f.random_number(low: 'float' = 1.0, high: 'float | None' = None) -> 'float'
+f.random_number(low: float = 1.0, high: float | None = None) -> float
 ```
 
 Return a random number: the same as random().
@@ -61,7 +61,7 @@ See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed), [`random_cho
 ## `f.random_choice`
 
 ```py
-f.random_choice(items: 'Any') -> 'Any'
+f.random_choice(items: Any) -> Any
 ```
 
 Return one item picked at random.
@@ -93,7 +93,7 @@ See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed).
 ## `f.random_gaussian`
 
 ```py
-f.random_gaussian(mean: 'float' = 0.0, sd: 'float' = 1.0) -> 'float'
+f.random_gaussian(mean: float = 0.0, sd: float = 1.0) -> float
 ```
 
 Return a random number from a bell curve.
@@ -123,7 +123,7 @@ See also: [`random`](#fn-random), [`random_seed`](#fn-random_seed).
 ## `f.random_seed`
 
 ```py
-f.random_seed(seed: 'int | None' = None) -> 'None'
+f.random_seed(seed: int | None = None) -> None
 ```
 
 Make random() repeatable.
@@ -149,7 +149,7 @@ See also: [`random`](#fn-random), [`noise_seed`](#fn-noise_seed).
 ## `f.noise`
 
 ```py
-f.noise(x: 'float', y: 'float' = 0.0, z: 'float' = 0.0) -> 'float'
+f.noise(x: float, y: float = 0.0, z: float = 0.0) -> float
 ```
 
 Return a smooth random number from 0 to 1.
@@ -183,7 +183,7 @@ See also: [`noise_seed`](#fn-noise_seed), [`noise_detail`](#fn-noise_detail), [`
 ## `f.noise_detail`
 
 ```py
-f.noise_detail(octaves: 'int', falloff: 'float | None' = None) -> 'None'
+f.noise_detail(octaves: int, falloff: float | None = None) -> None
 ```
 
 Choose how much detail noise() has.
@@ -210,7 +210,7 @@ See also: [`noise`](#fn-noise), [`noise_seed`](#fn-noise_seed).
 ## `f.noise_seed`
 
 ```py
-f.noise_seed(seed: 'int') -> 'None'
+f.noise_seed(seed: int) -> None
 ```
 
 Make noise() repeatable.

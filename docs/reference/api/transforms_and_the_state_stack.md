@@ -7,7 +7,7 @@ Part of the [API reference](../API.md).
 ## `f.translate`
 
 ```py
-f.translate(dx: 'float', dy: 'float') -> 'None'
+f.translate(dx: float, dy: float) -> None
 ```
 
 Move the origin.
@@ -34,7 +34,7 @@ See also: [`rotate`](#fn-rotate), [`scale`](#fn-scale), [`push`](#fn-push), [`po
 ## `f.rotate`
 
 ```py
-f.rotate(degrees: 'float') -> 'None'
+f.rotate(degrees: float) -> None
 ```
 
 Turn later drawing about the current origin.
@@ -61,7 +61,7 @@ See also: [`translate`](#fn-translate), [`scale`](#fn-scale), [`radians`](maths.
 ## `f.scale`
 
 ```py
-f.scale(sx: 'float', sy: 'float | None' = None) -> 'None'
+f.scale(sx: float, sy: float | None = None) -> None
 ```
 
 Grow or shrink later drawing about the origin.
@@ -94,7 +94,7 @@ See also: [`translate`](#fn-translate), [`rotate`](#fn-rotate), [`push`](#fn-pus
 ## `f.shear_x`
 
 ```py
-f.shear_x(degrees: 'float') -> 'None'
+f.shear_x(degrees: float) -> None
 ```
 
 Slant later drawing sideways.
@@ -120,7 +120,7 @@ See also: [`shear_y`](#fn-shear_y), [`apply_matrix`](#fn-apply_matrix).
 ## `f.shear_y`
 
 ```py
-f.shear_y(degrees: 'float') -> 'None'
+f.shear_y(degrees: float) -> None
 ```
 
 Slant later drawing up or down.
@@ -137,7 +137,7 @@ See also: [`shear_x`](#fn-shear_x), [`apply_matrix`](#fn-apply_matrix).
 ## `f.apply_matrix`
 
 ```py
-f.apply_matrix(a: 'float', b: 'float', c: 'float', d: 'float', e: 'float', f: 'float') -> 'None'
+f.apply_matrix(a: float, b: float, c: float, d: float, e: float, f: float) -> None
 ```
 
 Multiply a whole transform into later drawing.
@@ -164,7 +164,7 @@ See also: [`translate`](#fn-translate), [`rotate`](#fn-rotate), [`scale`](#fn-sc
 ## `f.reset_matrix`
 
 ```py
-f.reset_matrix() -> 'None'
+f.reset_matrix() -> None
 ```
 
 Forget every translate, rotate, scale and shear so far.
@@ -177,7 +177,7 @@ See also: [`translate`](#fn-translate), [`push`](#fn-push), [`pop`](#fn-pop).
 ## `f.push`
 
 ```py
-f.push() -> 'None'
+f.push() -> None
 ```
 
 Save the current transform and style.
@@ -203,7 +203,7 @@ See also: [`pop`](#fn-pop), [`saved_state`](#fn-saved_state).
 ## `f.pop`
 
 ```py
-f.pop() -> 'None'
+f.pop() -> None
 ```
 
 Restore the transform and style saved by the last push().
@@ -216,7 +216,7 @@ See also: [`push`](#fn-push), [`saved_state`](#fn-saved_state).
 ## `f.saved_state`
 
 ```py
-f.saved_state() -> 'AbstractContextManager[None]'
+f.saved_state() -> AbstractContextManager[None]
 ```
 
 Return a ``with`` block that saves and restores the transform and style.

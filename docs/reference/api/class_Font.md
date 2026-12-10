@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Font(name: 'str') -> 'None'
+Font(name: str) -> None
 ```
 
 A font that you can pass to f.text_font(), or ask questions about.
@@ -32,7 +32,7 @@ print(face.family(), face.style())
 ## `Font.contains`
 
 ```py
-Font.contains(text: 'str') -> 'bool'
+Font.contains(text: str) -> bool
 ```
 
 Whether the font has a shape for every character of some text.
@@ -60,7 +60,7 @@ See also: [`features`](#cls-Font-features), [`family`](#cls-Font-family).
 ## `Font.family`
 
 ```py
-Font.family() -> 'str'
+Font.family() -> str
 ```
 
 The family name of the font, as written in the font file.
@@ -79,7 +79,7 @@ See also: [`style`](#cls-Font-style), [`variations`](#cls-Font-variations), [`fe
 ## `Font.features`
 
 ```py
-Font.features() -> 'list[str]'
+Font.features() -> list[str]
 ```
 
 The OpenType features that the font has.
@@ -100,7 +100,7 @@ See also: [`variations`](#cls-Font-variations), [`contains`](#cls-Font-contains)
 ## `Font.style`
 
 ```py
-Font.style() -> 'str'
+Font.style() -> str
 ```
 
 The style name of the font, as written in the font file.
@@ -119,7 +119,7 @@ See also: [`family`](#cls-Font-family).
 ## `Font.variations`
 
 ```py
-Font.variations() -> 'dict[str, tuple[float, float, float]]'
+Font.variations() -> dict[str, tuple[float, float, float]]
 ```
 
 The axes of a variable font and how far each one can go.

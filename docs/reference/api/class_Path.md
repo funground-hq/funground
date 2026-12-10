@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Path(segments: 'tuple[Segment, ...]' = ()) -> None
+Path(segments: tuple[Segment, ...] = ()) -> None
 ```
 
 The plain data of a path: a fixed list of moves, lines, curves and closes.
@@ -28,7 +28,7 @@ print(len(p), p.is_closed)
 ## `Path.arc_to`
 
 ```py
-Path.arc_to(cx: 'float', cy: 'float', rx: 'float', ry: 'float', start: 'float', stop: 'float') -> "'Path'"
+Path.arc_to(cx: float, cy: float, rx: float, ry: float, start: float, stop: float) -> Path
 ```
 
 Make a new path with an arc of an ellipse added.
@@ -51,7 +51,7 @@ See also: [`ellipse`](#cls-Path-ellipse), [`line_to`](#cls-Path-line_to).
 ## `Path.bounds`
 
 ```py
-Path.bounds() -> 'tuple[float, float, float, float] | None'
+Path.bounds() -> tuple[float, float, float, float] | None
 ```
 
 The box that holds every point of the path, including curve control points.
@@ -67,7 +67,7 @@ See also: [`points`](#cls-Path-points).
 ## `Path.close`
 
 ```py
-Path.close() -> "'Path'"
+Path.close() -> Path
 ```
 
 Make a new path with the current part closed.
@@ -80,7 +80,7 @@ See also: [`move_to`](#cls-Path-move_to), [`is_closed`](#cls-Path-is_closed).
 ## `Path.cubic_to`
 
 ```py
-Path.cubic_to(c1x: 'float', c1y: 'float', c2x: 'float', c2y: 'float', x: 'float', y: 'float') -> "'Path'"
+Path.cubic_to(c1x: float, c1y: float, c2x: float, c2y: float, x: float, y: float) -> Path
 ```
 
 Make a new path with a cubic Bezier curve added.
@@ -99,7 +99,7 @@ See also: [`quad_to`](#cls-Path-quad_to), [`line_to`](#cls-Path-line_to).
 ## `Path.current_point`
 
 ```py
-Path.current_point() -> 'Point'
+Path.current_point() -> Point
 ```
 
 The point where the path now ends.
@@ -116,7 +116,7 @@ See also: [`move_to`](#cls-Path-move_to), [`points`](#cls-Path-points).
 ## `Path.ellipse`
 
 ```py
-Path.ellipse(cx: 'float', cy: 'float', rx: 'float', ry: 'float') -> "'Path'"
+Path.ellipse(cx: float, cy: float, rx: float, ry: float) -> Path
 ```
 
 Make a new path that is one closed ellipse.
@@ -164,7 +164,7 @@ See also: [`is_closed`](#cls-Path-is_closed).
 ## `Path.line_to`
 
 ```py
-Path.line_to(x: 'float', y: 'float') -> "'Path'"
+Path.line_to(x: float, y: float) -> Path
 ```
 
 Make a new path with a straight line added.
@@ -181,7 +181,7 @@ See also: [`move_to`](#cls-Path-move_to), [`cubic_to`](#cls-Path-cubic_to).
 ## `Path.move_to`
 
 ```py
-Path.move_to(x: 'float', y: 'float') -> "'Path'"
+Path.move_to(x: float, y: float) -> Path
 ```
 
 Make a new path with a new part started at a point.
@@ -198,7 +198,7 @@ See also: [`line_to`](#cls-Path-line_to), [`close`](#cls-Path-close).
 ## `Path.points`
 
 ```py
-Path.points() -> 'Iterator[Point]'
+Path.points() -> Iterator[Point]
 ```
 
 Every point in the path, including curve control points, in order.
@@ -211,7 +211,7 @@ See also: [`bounds`](#cls-Path-bounds), [`current_point`](#cls-Path-current_poin
 ## `Path.quad_to`
 
 ```py
-Path.quad_to(cx: 'float', cy: 'float', x: 'float', y: 'float') -> "'Path'"
+Path.quad_to(cx: float, cy: float, x: float, y: float) -> Path
 ```
 
 Make a new path with a quadratic Bezier curve added.
@@ -235,7 +235,7 @@ See also: [`cubic_to`](#cls-Path-cubic_to).
 ## `Path.rect`
 
 ```py
-Path.rect(x: 'float', y: 'float', w: 'float', h: 'float') -> "'Path'"
+Path.rect(x: float, y: float, w: float, h: float) -> Path
 ```
 
 Make a new path that is one closed rectangle.
@@ -253,7 +253,7 @@ See also: [`rounded_rect`](#cls-Path-rounded_rect), [`ellipse`](#cls-Path-ellips
 ## `Path.rounded_rect`
 
 ```py
-Path.rounded_rect(x: 'float', y: 'float', w: 'float', h: 'float', radii: 'tuple[float, float, float, float]') -> "'Path'"
+Path.rounded_rect(x: float, y: float, w: float, h: float, radii: tuple[float, float, float, float]) -> Path
 ```
 
 Make a new path that is one closed rectangle with rounded corners.
@@ -272,7 +272,7 @@ See also: [`rect`](#cls-Path-rect).
 ## `Path.transformed`
 
 ```py
-Path.transformed(t: 'Transform') -> "'Path'"
+Path.transformed(t: Transform) -> Path
 ```
 
 Make a new path with every point moved by a transform.
@@ -289,7 +289,7 @@ See also: [`bounds`](#cls-Path-bounds).
 ## `Path.translated`
 
 ```py
-Path.translated(dx: 'float', dy: 'float') -> "'Path'"
+Path.translated(dx: float, dy: float) -> Path
 ```
 
 Make a new path with every point moved across and down.

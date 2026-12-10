@@ -4,7 +4,7 @@
 Part of the [API reference](../API.md).
 
 ```py
-Control(label: 'str | None') -> 'None'
+Control(label: str | None) -> None
 ```
 
 What a slider, a checkbox and a button share: a label.
