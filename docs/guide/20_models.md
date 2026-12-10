@@ -612,7 +612,7 @@ Each model was made by someone else, from their own examples. funground uses the
 | Doodles (`ml.doodle`) | A small network made by funground: three layers that look at small patches of the drawing, then two that decide. | 52,500 drawings from Google's Quick, Draw!, 3,500 of each of the 15 things, drawn by players all over the world in 20 seconds each. Its first guess was right for 87 of 100 drawings it had not seen. |
 | Sound (`ml.sound`) | YAMNet, by Google. The 521 sound names are from the AudioSet ontology, also by Google. | AudioSet: about 2 million ten-second sound clips from YouTube videos, each one named by people who listened to it. Google left out 6 of AudioSet's 527 names, so that the model could not give an offensive name by mistake. |
 
-All the model files are free to use: Apache-2.0, or for the doodle model CC BY 4.0, the licence of the drawings it learnt from. The sound names and the Quick, Draw! drawings are free to use with a credit (CC BY 4.0).
+All the model files are free to use: Apache-2.0, or for the doodle model CC BY 4.0, the licence of the drawings it learnt from. The Quick, Draw! drawings are free to use with a credit (CC BY 4.0); the sound names too, and a changed copy of them must keep the same licence (CC BY-SA 4.0).
 
 Where these facts come from: Google's notes on the [body](https://research.google/blog/on-device-real-time-body-pose-tracking-with-mediapipe-blazepose/),
 [hand](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker) and
