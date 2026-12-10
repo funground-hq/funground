@@ -279,7 +279,7 @@ def sound(source) -> Heard | None:
     instrument) and it can be wrong, so show the next guesses too. Calling it twice in one frame gives the same Heard.
 
     The first call downloads the sound model (16 MB) and keeps it in a ``models/`` folder beside your sketch; it prints one line
-    when it does. The sound never leaves your computer. The sound names are from the AudioSet ontology by Google LLC (CC BY 4.0),
+    when it does. The sound never leaves your computer. The sound names are from the AudioSet ontology by Google LLC (CC BY-SA 4.0),
     and the model is YAMNet by Google LLC (Apache 2.0).
 
     Arguments:

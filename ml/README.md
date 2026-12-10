@@ -45,7 +45,7 @@ The first call downloads the model it needs from the Hugging Face Hub (about 18 
 prints one line. The files are kept in a `models/` folder beside your sketch, so the next run works offline. They are
 the OpenCV Zoo's conversions of MediaPipe's models, MediaPipe's selfie segmentation, OpenAI's Whisper tiny.en and Google's YAMNet (as ONNX, from the community repository `audiomagic/yamnet-onnx`), Google's MobileNetV4-small (weights by timm, cut before its classifier by funground: `funground-hq/mobilenetv4-small-vector-onnx`) and Meta AI's DINOv2-small (from `onnx-community`), all under the Apache-2.0 licence.
 
-The 521 sound names that YAMNet scores are in the package (`funground_ml/_sound_names.py`), not downloaded. They are from the AudioSet ontology by Google LLC, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). YAMNet is by Google LLC (Apache-2.0). Each file is checked against a
+The 521 sound names that YAMNet scores are in the package (`funground_ml/_sound_names.py`), not downloaded. They are from the AudioSet ontology by Google LLC, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). YAMNet is by Google LLC (Apache-2.0). Each file is checked against a
 fixed SHA-256 before it is kept.
 
 To keep the files in another folder, set `FUNGROUND_ML_MODELS` to its path. (The tests use this.)

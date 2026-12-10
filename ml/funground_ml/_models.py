@@ -12,7 +12,7 @@ token table ``vocab.json`` that turns the model's numbers back into text. Readin
 
 The sound file (S-250) is Google's YAMNet as ONNX, funground's own copy of the community repository ``audiomagic/yamnet-onnx``, so it cannot vanish with someone else's account (Apache-2.0 on the
 original; the converted repository's card names no licence). Its scores match Google's model to 6.7e-5 (spike 18). The 521 names
-it scores are in ``_sound_names.py``, not downloaded. The sound names come from the AudioSet ontology by Google LLC, CC BY 4.0.
+it scores are in ``_sound_names.py``, not downloaded. The sound names come from the AudioSet ontology by Google LLC, CC BY-SA 4.0.
 
 The picture file (S-235) is Meta AI's DINOv2-small (Apache-2.0), converted to ONNX and quantized to 8 bits by the ``onnx-community``
 organisation. ``ml.teach`` and ``ml.guess`` turn a picture into a vector of 384 numbers with it (``_dinov2.py``).

@@ -51,7 +51,7 @@ def test_the_header_says_where_the_names_came_from_and_the_credit():
     header = _sound_names.__doc__
     assert "audiomagic/yamnet-onnx" in header and "f25b741c2f0bdc6d7e6db24b5fddda23347dbafd" in header
     assert re.search(r"SHA-256\s+cdf24d19[0-9a-f]{52}6df2", header)
-    assert "CC BY 4.0" in header and "AudioSet" in header and "Google LLC" in header
+    assert "CC BY-SA 4.0" in header and "by-sa/4.0" in header and "AudioSet" in header and "Google LLC" in header
 
 
 def test_every_hidden_name_is_one_of_the_521_and_speech_music_and_silence_stay():
