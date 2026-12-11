@@ -72,6 +72,13 @@ REFUSAL = {
 
 # ---- Game state
 meanings = None        # the Meanings helper: closeness between two words
+# One clue knows 20,000 more everyday words, so a player may type them as a clue. Their two files, by path: (size in
+# bytes, SHA-256), checked as meaning.py checks its own. They are named here, so only this game downloads them.
+CLUE_FILES = {
+    "data/clue_words.txt": (156965, "5eb258303a6ef85322610776a7a7d5f050423330f05c0326af40d082c05198b6"),
+    "data/clue_vectors_numberbatch.bin": (6000000, "a304a1442f59009e55baad86f1af8408567abb5e986fc6ca114e9f12a4a16ff4"),
+}
+
 boards = []            # all the boards, from data/clue_boards.json
 order = []             # the order the boards are played in
 board_number = 0       # which board in order we are on
@@ -206,7 +213,7 @@ def press(name):
 def setup():
     global meanings
     f.size(900, 600)
-    meanings = Meanings(clues=True)
+    meanings = Meanings(clues=CLUE_FILES)
     load_boards()
     start_board(0)
 

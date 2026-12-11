@@ -65,10 +65,11 @@ def make_fake_file(monkeypatch, content: bytes, name: str = "data/fake.txt"):
 
 
 def test_the_table_keys_are_paths_beside_the_example_and_the_sizes_are_known():
-    assert set(meaning.FILES) == {"data/words.txt", "data/vectors_numberbatch.bin", "data/clue_words.txt",
-                                  "data/clue_vectors_numberbatch.bin"}
+    assert set(meaning.FILES) == {"data/words.txt", "data/vectors_numberbatch.bin"}
+    every = meaning.every_file()           # One clue names its dictionary itself, so only it loads the 6 MB
+    assert set(every) == set(meaning.FILES) | {"data/clue_words.txt", "data/clue_vectors_numberbatch.bin"}
     assert meaning.FILES["data/words.txt"][0] == 13045
-    assert meaning.FILES["data/clue_vectors_numberbatch.bin"][0] == 6000000
+    assert every["data/clue_vectors_numberbatch.bin"][0] == 6000000
 
 
 def test_a_good_download_is_kept(tmp_path, monkeypatch, capsys):
@@ -136,8 +137,9 @@ def test_a_copy_with_a_wrong_checksum_is_downloaded_again(tmp_path, monkeypatch)
 def _have_the_word_files() -> str:
     """"" when the four big files are in data/ (downloading them if need be), else the reason they are not."""
     try:
-        for name in meaning.FILES:
-            meaning.fetch(name, folder=str(PROJECTS))
+        table = meaning.every_file(str(PROJECTS))
+        for name in table:
+            meaning.fetch(name, folder=str(PROJECTS), files=table)
     except ConnectionError as error:
         return f"the word files are not in examples/gallery/projects/data/ and cannot be downloaded: {error}"
     return ""

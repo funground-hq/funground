@@ -11951,7 +11951,7 @@
      "summary": "Read the slider's number, or set it.",
      "url": "reference/api/class_Slider.md#cls-Slider-value",
      "section": "Slider",
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "visible",
@@ -12158,7 +12158,7 @@
      "summary": "Read a colour from any of the forms that funground accepts.",
      "url": "reference/api/class_Color.md#cls-Color-parse",
      "section": "Color",
-     "rank": 0,
+     "rank": 1,
      "returns": "Color"
     },
     {

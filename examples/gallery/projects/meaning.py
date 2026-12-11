@@ -9,24 +9,28 @@ does only sums. The closeness of two words is the dot product of their two lists
 numbers in pairs and add them up, the same sum as the neuron's in Lemon or orange. It is about 0 for words with nothing
 in common, and 1 for the same word.
 
-    meanings = Meanings()                 # or Meanings(clues=True) to know 20,000 more words
+    meanings = Meanings()                 # or Meanings(clues=CLUE_FILES) to know 20,000 more words
     meanings.closeness("lion", "tiger")   # a number from about 0 to 1
     meanings.closest("lion", 5)           # the five closest words, without near-copies such as "lions"
 
-With clues=True the machine also knows the words of the clue dictionary (data/clue_words.txt, 20,000 everyday words),
-so a player may type them. The games still choose and show only the words of words.txt.
+One clue also gives the files of its clue dictionary (20,000 more everyday words, CLUE_FILES in 12_one_clue.py), so
+the machine knows those words too and a player may type them. They are named in One clue, not here, so the other games
+never load them (in Play, a game's files are fetched when it opens). The games still choose and show only the words
+of words.txt.
 
 Some words are hidden (data/hidden.txt: a rude second meaning, a hurtful word, or a word that is a poor clue). They are
 never shown as a neighbour. closest() skips them, and left_out() says whether it did, so a game can say "some words
 are left out". A player may still type one as a clue.
 
-The four big files are not kept with funground. The first time a game needs them, fetch() downloads them from the
-Hugging Face Hub, checks them and keeps them in data/. After that the game works offline. To fetch them all before you
-play, run python meaning.py once.
+The big files are not kept with funground. The first time a game needs them, fetch() downloads them from the Hugging
+Face Hub, checks them and keeps them in data/. After that the game works offline. To fetch every game's files before
+you play, run python meaning.py once.
 
 The word numbers are from ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc. (CC BY-SA 4.0). The files in
 data/ are a changed copy of them (8-bit whole numbers, for the words of the games), so they carry CC BY-SA 4.0 too.
 """
+import ast
+import glob
 import hashlib
 import os
 from array import array
@@ -39,12 +43,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HUB = "https://huggingface.co/funground-hq/word-games-numberbatch/resolve/"
 REVISION = "main"
 
-# Each file, by its path beside this file: (its size in bytes, its SHA-256). A file is kept only if both are right.
+# Each file every game needs, by its path beside this file: (its size in bytes, its SHA-256). A file is kept only if
+# both are right. One clue's dictionary is in the same form, in 12_one_clue.py.
 FILES = {
     "data/words.txt": (13045, "e76ee4a14daaaf73144b0d3890243a2fea3164d2923cabe5a3e0f762ec4ccfa6"),
     "data/vectors_numberbatch.bin": (611700, "3e329f380a81964633234841c70c64bdcfd179c325d63ef4f19ad4e977a90a3c"),
-    "data/clue_words.txt": (156965, "5eb258303a6ef85322610776a7a7d5f050423330f05c0326af40d082c05198b6"),
-    "data/clue_vectors_numberbatch.bin": (6000000, "a304a1442f59009e55baad86f1af8408567abb5e986fc6ca114e9f12a4a16ff4"),
 }
 
 _open = urlopen        # the tests put a fake in its place, so they never use the network
@@ -70,9 +73,9 @@ def sha256_of(path):
     return digest.hexdigest()
 
 
-def have(path, name):
+def have(path, name, files=FILES):
     """True if the file is there, with the right size and (checked once in each run) the right SHA-256."""
-    size, sha = FILES[name]
+    size, sha = files[name]
     if not os.path.isfile(path) or os.path.getsize(path) != size:
         return False
     if path not in checked:
@@ -82,9 +85,9 @@ def have(path, name):
     return True
 
 
-def download(name, path):
+def download(name, path, files=FILES):
     """Download one file from the Hub and keep it at path, only if it is the right file."""
-    size, sha = FILES[name]
+    size, sha = files[name]
     url = HUB + REVISION + "/" + name.split("/")[-1]
     print("Downloading the word numbers (%s), once: after this the game works offline." % size_text(size))
     request = Request(url, headers={"User-Agent": "funground-word-games"})
@@ -110,12 +113,24 @@ def download(name, path):
     checked.add(path)
 
 
-def fetch(name, folder=HERE):
-    """The path of the file called name (such as "data/words.txt"), downloading it first if it is not there."""
+def fetch(name, folder=HERE, files=FILES):
+    """The path of the file called name (such as "data/words.txt"), downloading it first if it is not there. files is
+    the table that gives its size and SHA-256."""
     path = os.path.join(folder, *name.split("/"))
-    if not have(path, name):
-        download(name, path)
+    if not have(path, name, files):
+        download(name, path, files)
     return path
+
+
+def every_file(folder=HERE):
+    """FILES and the CLUE_FILES table of each game beside this file, in one table: what python meaning.py fetches."""
+    found = dict(FILES)
+    for game in sorted(glob.glob(os.path.join(folder, "*.py"))):
+        with open(game, encoding="utf-8") as file:
+            for part in ast.parse(file.read()).body:
+                if isinstance(part, ast.Assign) and [getattr(t, "id", "") for t in part.targets] == ["CLUE_FILES"]:
+                    found.update(ast.literal_eval(part.value))
+    return found
 
 
 def stem(word):
@@ -153,12 +168,15 @@ def read_vectors(path, words):
 
 
 class Meanings:
-    def __init__(self, clues=False, folder=HERE):
+    def __init__(self, clues=None, folder=HERE):
+        """clues, if given, is a table like FILES with a clue dictionary: a words file (.txt) and its vectors (.bin)."""
         self.words = read_words(fetch("data/words.txt", folder))
         self.vectors = read_vectors(fetch("data/vectors_numberbatch.bin", folder), self.words)
         if clues:
-            clue_words = read_words(fetch("data/clue_words.txt", folder))
-            self.vectors.update(read_vectors(fetch("data/clue_vectors_numberbatch.bin", folder), clue_words))
+            words_name = [name for name in clues if name.endswith(".txt")][0]
+            vectors_name = [name for name in clues if name.endswith(".bin")][0]
+            clue_words = read_words(fetch(words_name, folder, clues))
+            self.vectors.update(read_vectors(fetch(vectors_name, folder, clues), clue_words))
         self.lengths = {w: sum(map(mul, v, v)) ** 0.5 for w, v in self.vectors.items()}
         hidden_file = os.path.join(folder, "data/hidden.txt")
         self.hidden = set(read_words(hidden_file)) if os.path.exists(hidden_file) else set()
@@ -187,6 +205,7 @@ class Meanings:
 
 
 if __name__ == "__main__":
-    for file_name in FILES:
-        fetch(file_name)
+    table = every_file()
+    for file_name in table:
+        fetch(file_name, files=table)
     print("The word numbers are in the data folder.")
