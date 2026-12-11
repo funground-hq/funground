@@ -15,12 +15,6 @@ Models are a library, and it is a **separate install**. Run this once, in a term
 python -m pip install funground-ml
 ```
 
-While funground 0.2 is a release candidate, so is funground-ml (0.1.0rc1), and pip needs `--pre` to find it:
-
-```sh
-python -m pip install --pre funground-ml
-```
-
 Then one line brings it in, and every call says `ml.`
 
 ```py

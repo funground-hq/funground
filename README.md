@@ -32,10 +32,10 @@ f.run()
 
 You need Python 3.11 or newer. `python -m pip install funground` installs 0.1.0. funground 0.2.0rc2 is a **release
 candidate**: its [release notes](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/releases/0.2.0rc2.md)
-list what has not yet been tried by hand. `--pre` asks pip for it:
+list what has not yet been tried by hand. Name the version to install it:
 
 ```
-python -m pip install --pre funground
+python -m pip install funground==0.2.0rc2
 ```
 
 - **Windows:** nothing else is needed.
@@ -46,10 +46,10 @@ python -m pip install --pre funground
 
 The models (a body, a hand and the person in your camera, the words you say, the sounds you make, and a model you
 teach) are a second install, as they need a larger library. Its first release candidate, 0.1.0rc1, goes with
-funground 0.2.0rc2, and `--pre` asks pip for it too:
+funground 0.2.0rc2:
 
 ```
-python -m pip install --pre funground-ml
+python -m pip install funground-ml==0.1.0rc1
 ```
 
 ## Learn
