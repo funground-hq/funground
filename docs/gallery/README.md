@@ -4226,6 +4226,119 @@ A mystery fruit appears as a plain round blob. You see its size and its colour, 
 
 Source: [`examples/gallery/projects/11_you_against_two_machines.py`](../../examples/gallery/projects/11_you_against_two_machines.py)
 
+### One clue
+
+![One clue](images/projects-12_one_clue.png)
+
+Three of the twelve words on the board are yours. One word is a trap. Type one clue word and press Enter. A machine then picks the three board words it thinks are closest to your clue. You score a point for each of your words it picks. If it picks the trap, the round is lost. Letters make your clue, Backspace deletes and Enter sends. After a round, press R to try the same board again, or N, Space or the Next button for a new board. You can also click the buttons. The word numbers are from ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc. (CC BY-SA 4.0); they are downloaded once, then kept in data/. The typed-clue dictionary was chosen with FrequencyWords by Hermit Dave (CC BY-SA 4.0).
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- A model made the numbers ahead of time: ConceptNet Numberbatch, word vectors (a list of numbers for each word) learnt from a large web of word meanings and text. It knows about 22,000 everyday words you can type as a clue. The sketch never runs a model. The first time you play, the numbers are downloaded and kept in the data folder. After that the game works offline.
+- The sketch does only plain Python: the dot products (the same sum as the neuron's in Lemon or orange: multiply in pairs and add up), the sorting and the scoring.
+- The closeness of your clue to a board word is that dot product of the two lists of numbers, each scaled to length 1.
+- A clue is refused, and costs nothing, if it is not one word, if the machine does not know it, or if it is, holds or shares a stem with a board word.
+- The boards were made ahead of time. Each has a clue that gets all three words, shown after the round. The boards were checked against the clues a player is likely to type: most of them win, and none picks the trap. Some words are never shown as a neighbour, such as a rude second meaning, so the sketch says "some words are left out" when it hides one.
+
+**Make it yours**
+
+- Change PICKS to 2 or 4 to change how many words the machine picks.
+- Add a board to data/clue_boards.json: three targets, a trap and eight others.
+- Change the words in REFUSAL to say the refusals your way.
+- Stop a clue from being used twice by keeping a list of used clues.
+
+</details>
+
+Source: [`examples/gallery/projects/12_one_clue.py`](../../examples/gallery/projects/12_one_clue.py)
+
+### Odd one out
+
+![Odd one out](images/projects-13_odd_one_out.png)
+
+Four words sit on four cards. One does not belong with the other three. Click the card, or press 1, 2, 3 or 4, to choose it. Then the machine plays the same puzzle and shows the numbers it used. You score a point when you and the machine pick the same word, and a run of the same picks is your streak. Press Space or Enter, or click Next, for the next puzzle. There are 40, and they start again, shuffled, when they run out. The word numbers are from ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc. (CC BY-SA 4.0); they are downloaded once, then kept in data/.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- A model made the word vectors ahead of time. A vector is a long list of numbers that stands for one word. This sketch uses ConceptNet Numberbatch (word vectors built from ConceptNet, a network of everyday facts about words, and from GloVe and word2vec). The numbers are kept in the data folder next to the sketch, so the sketch needs no model while it runs. The first time you play they are downloaded once. After that the game works offline.
+- The sketch does only plain Python: the dot products, the sorting and the scoring. closeness() in meaning.py multiplies two vectors in pairs and adds up, the same sum as the neuron's in Lemon or orange. The result is the closeness: how alike two words are in meaning, from 0 to 1.
+- averages() gives each word its average closeness to the other three words: three dot products, added up and divided by 3. The word with the lowest average is the machine's pick. The bars on the screen draw exactly these numbers.
+- The puzzles are in data/odd_rounds.json. A "clear" puzzle has one right answer. A "two-meaning" puzzle has a word that means two things, such as bat, so a person and the machine can fairly disagree.
+- The game keeps its state in a few module variables: the four words, the picks, the score, the streak, and the numbers it drew (shown_averages). draw() paints that state. choose() and next_round() change it.
+
+**Make it yours**
+
+- Add your own puzzles to data/odd_rounds.json. Use words from data/words.txt, because only those have numbers.
+- Change ACCENT to another colour, such as (30, 120, 90), to change the look.
+- Make the bars show closeness from 0.2 to 0.6 instead of 0 to 1: change BAR_LOW and BAR_HIGH.
+- Move the Next button: change NEXT_BUTTON. Or make the cards bigger or smaller with CARD_W and CARD_H.
+
+</details>
+
+Source: [`examples/gallery/projects/13_odd_one_out.py`](../../examples/gallery/projects/13_odd_one_out.py)
+
+### Meaning dials
+
+![Meaning dials](images/projects-14_meaning_dials.png)
+
+A word appears, such as "kettle". Where does it sit on the chart? Left to right goes from cold to hot, bottom to top from safe to dangerous. Move your marker and place it: with the mouse (click), the arrow keys (Space or Enter to place), or the two knobs and the button of an Arduino Uno. Then the machine places the same word. An arrow goes from the machine's place to yours, and the number on it is how far apart they are. Nearer is better. The words already played stay on the chart: the machine's grey dot, your dot in your colour, and the arrow between them. A round is 10 words; your score is the total distance, so a low score is a good one. Two players: press 2 before a round starts (or set PLAYERS = 2). Each player places the word in turn, then the machine shows its place, and at the end of the round you compare your totals. The word numbers are from ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc. (CC BY-SA 4.0); they are downloaded once, then kept in data/.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- A model made the word vectors ahead of time. A vector is a long list of numbers that stands for one word. This sketch uses ConceptNet Numberbatch (word vectors built from ConceptNet, a network of everyday facts about words, and from GloVe and word2vec). The numbers are kept in the data folder next to the sketch, so the sketch needs no model while it runs. The first time you play they are downloaded once. After that the game works offline.
+- A scale has two ends, each a few words: cold, cool, chilly at one end, hot, warm, heat at the other. Each word's vector is scaled to length 1 and the vectors of each end are averaged. The scale is the direction from the cold end to the hot end.
+- A word's place on a scale is the dot product of its vector with that direction: multiply in pairs and add up, the same sum as the neuron's in Lemon or orange. Then the places of all the words in the game are stretched to fill 0 to 100. places() does this, in plain Python.
+- The machine only knows how words are used in writing. Its places are its opinion, not facts about the world.
+- The words come from data/dial_words.json: each scale was checked with 20 words, and only the words the machine put in a sensible order are dealt. A word from the danger list was never checked on the temperature scale, so its place there is the machine's untested guess.
+- With an Arduino Uno and pyserial, the knobs on A0 and A1 move the marker and the button on pin 2 places it. Without them, the game plays with the mouse and the keys.
+
+**Make it yours**
+
+- Change X_SCALE and Y_SCALE to "speed", "hardness" or "loudness".
+- Add a scale of your own to SCALES, such as "slow to fast" or "quiet to loud", with end words from data/words.txt. A scale that was not tested has no word list in data/dial_words.json, so put words to place in EXTRA_WORDS.
+- Change WORDS_A_ROUND from 10 to 5 for a short round.
+- With a board: set PORT to your Uno's port (desktop) and turn the knobs on A0 and A1; the button on pin 2 places.
+
+</details>
+
+Source: [`examples/gallery/projects/14_meaning_dials.py`](../../examples/gallery/projects/14_meaning_dials.py)
+
+### Meaning steps: get from one word to another, one step at a time.
+
+![Meaning steps: get from one word to another, one step at a time.](images/projects-15_meaning_steps.png)
+
+You start on a word and you must reach the target word. The machine shows the five words closest in meaning to the word you stand on, each with its closeness (how alike two words are in meaning, from 0 to 1). Click one, or press 1 to 5, to stand on it. Go on until the target is one of the five, then pick it. You have the shortest route's steps and 3 more; the header counts them. B or the Back button goes one step back (that counts as a step). At the end the sketch says how you did and shows a shortest route. Space or N gives a new pair of words. The word numbers are from ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc. (CC BY-SA 4.0); they are downloaded once, then kept in data/.
+
+<details>
+<summary>How it works, and how to make it yours</summary>
+
+**How it works**
+
+- A model made the vectors ahead of time: ConceptNet Numberbatch. Each word is a list of numbers, kept in the data folder. The first time you play they are downloaded once. After that the game works offline.
+- This sketch does only plain Python: the dot products (the same sum as the neuron's in Lemon or orange: multiply in pairs and add up), the sorting and the scoring. Meanings.closest() finds the five closest words, closest first, and leaves out near-copies of the word, such as its plural.
+- The five are worked out once for each word you stand on, and kept.
+- data/bridge_pairs.json holds the pairs with their shortest route, found by trying every step from the start word. A route is made of the machine's own steps, so the pairs belong to this model.
+- At the end the sketch shows your steps next to the shortest, and one shortest route, so you can check the machine. Some words are never shown as a neighbour, such as a rude second meaning, and then the sketch says "Some words are left out."
+
+**Make it yours**
+
+- Change BUTTONS to 3 or 8 and see how the puzzle gets harder or easier. The routes in the file were found for 5, so a pair may then be unfair.
+- Change SPARE_STEPS to 0 for a hard game, or to None to play with no limit.
+- Change the accent colour ACCENT.
+- Let the learner type a word instead of clicking.
+
+</details>
+
+Source: [`examples/gallery/projects/15_meaning_steps.py`](../../examples/gallery/projects/15_meaning_steps.py)
+
 ## Studios
 
 ### Placement: one mark in nine places (studio 1)

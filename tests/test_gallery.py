@@ -73,10 +73,13 @@ def _needs_models(path: Path, monkeypatch) -> None:
 
 
 def _run(path: Path, frames: int = 30):
-    """run_sketch, except that a models example whose model files cannot be downloaded (offline) is skipped, as in ml/tests."""
+    """run_sketch, except that a models example whose model files cannot be downloaded (offline) is skipped, as in ml/tests.
+    So is a word game (S-427) whose word files are not in projects/data/ (git-ignored) and cannot be downloaded."""
     try:
         return run_sketch(path, frames=frames)
     except ConnectionError as error:
+        if "from meaning import" in path.read_text(encoding="utf-8"):
+            pytest.skip(f"the word files are not in examples/gallery/projects/data/ and cannot be downloaded: {error}")
         if path.parent.name != MODELS_AREA:
             raise
         pytest.skip(f"the model files are not in ml/tests/.models/ and cannot be downloaded: {error}")

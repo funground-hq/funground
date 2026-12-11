@@ -21,3 +21,9 @@ tests/snapshots/_actual/
 
 # funground-ml: model files the tests download
 ml/tests/.models/
+
+# The word games' big word files (S-427): downloaded once from the Hugging Face Hub by examples/gallery/projects/meaning.py
+examples/gallery/projects/data/words.txt
+examples/gallery/projects/data/vectors_numberbatch.bin
+examples/gallery/projects/data/clue_words.txt
+examples/gallery/projects/data/clue_vectors_numberbatch.bin

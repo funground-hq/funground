@@ -1,0 +1,577 @@
+[
+ {
+  "color": [
+   247,
+   244,
+   236,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 30
+  },
+  "text": "Meaning dials",
+  "x": 40,
+  "y": 18
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 15
+  },
+  "text": "The machine's places are its opinion, learnt from how words are used in writing. They are not facts about the",
+  "x": 40,
+  "y": 56
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 15
+  },
+  "text": "world.",
+  "x": 40,
+  "y": 74.75
+ },
+ {
+  "height": 440,
+  "op": "Rect",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "width": 440,
+  "x": 90,
+  "y": 112
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    225,
+    220,
+    208,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "x1": 200.0,
+  "x2": 200.0,
+  "y1": 112,
+  "y2": 552
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    225,
+    220,
+    208,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "x1": 90,
+  "x2": 530,
+  "y1": 442.0,
+  "y2": 442.0
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    225,
+    220,
+    208,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "x1": 310.0,
+  "x2": 310.0,
+  "y1": 112,
+  "y2": 552
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    225,
+    220,
+    208,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "x1": 90,
+  "x2": 530,
+  "y1": 332.0,
+  "y2": 332.0
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    225,
+    220,
+    208,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "x1": 420.0,
+  "x2": 420.0,
+  "y1": 112,
+  "y2": 552
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    225,
+    220,
+    208,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "x1": 90,
+  "x2": 530,
+  "y1": 222.0,
+  "y2": 222.0
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 15
+  },
+  "text": "cold",
+  "x": 90,
+  "y": 560
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "right",
+   "text_size": 15
+  },
+  "text": "hot \u2192",
+  "x": 488.09814453125,
+  "y": 560
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "right",
+   "text_size": 15,
+   "text_valign": "bottom"
+  },
+  "text": "safe",
+  "x": 50.48388671875,
+  "y": 534.5390625
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "right",
+   "text_size": 15
+  },
+  "text": "\u2191 dangerous",
+  "x": -14.64306640625,
+  "y": 112
+ },
+ {
+  "diameter": 18,
+  "op": "Circle",
+  "style": {
+   "fill": null,
+   "stroke": [
+    40,
+    110,
+    170,
+    255
+   ],
+   "stroke_width": 3,
+   "text_align": "right",
+   "text_size": 15
+  },
+  "x": 310.0,
+  "y": 332.0
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": null,
+   "stroke": [
+    40,
+    110,
+    170,
+    255
+   ],
+   "stroke_width": 3,
+   "text_align": "right",
+   "text_size": 15
+  },
+  "x1": 297.0,
+  "x2": 323.0,
+  "y1": 332.0,
+  "y2": 332.0
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": null,
+   "stroke": [
+    40,
+    110,
+    170,
+    255
+   ],
+   "stroke_width": 3,
+   "text_align": "right",
+   "text_size": 15
+  },
+  "x1": 310.0,
+  "x2": 310.0,
+  "y1": 319.0,
+  "y2": 345.0
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 14
+  },
+  "text": "Word 1 of 10",
+  "x": 590,
+  "y": 100
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 40
+  },
+  "text": "desert",
+  "x": 590,
+  "y": 122
+ },
+ {
+  "color": [
+   40,
+   110,
+   170,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    40,
+    110,
+    170,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 16
+  },
+  "text": "You: where does it go?",
+  "x": 590,
+  "y": 182
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 16
+  },
+  "text": "Click on the chart, or use the",
+  "x": 590,
+  "y": 208
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 16
+  },
+  "text": "arrow keys and press Space.",
+  "x": 590,
+  "y": 228.0
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 13
+  },
+  "text": "Players: 1 (press 1 or 2 to change)",
+  "x": 590,
+  "y": 262
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 13
+  },
+  "text": "Dial games are an old party idea. Placing words on a line between two ends comes from research on word vectors (Grand",
+  "x": 40,
+  "y": 600
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 3,
+   "text_size": 13
+  },
+  "text": "and others, 2022).",
+  "x": 40,
+  "y": 616.25
+ }
+]

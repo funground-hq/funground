@@ -4,6 +4,13 @@ What changed in funground, newest first. Release numbers follow the
 roadmap. Decisions are cited as D-nnn from the
 maintainer's decision log.
 
+## Unreleased
+
+### New
+- **Four word games.** *One clue*, *Odd one out*, *Meaning dials* (with an optional Arduino Uno) and *Meaning steps* are
+  new gallery projects that play with how close words are in meaning, with ConceptNet Numberbatch word numbers
+  (CC BY-SA 4.0) that are downloaded once and kept in `data/`. (S-427)
+
 ## 0.2.0rc2 — 10 December 2026 (release candidate)
 
 The second release candidate for 0.2, and the first on PyPI: 0.2.0rc1 was tagged on 27 November but never published

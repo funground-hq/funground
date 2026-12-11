@@ -1,0 +1,645 @@
+[
+ {
+  "color": [
+   246,
+   243,
+   236,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 30
+  },
+  "text": "Meaning steps",
+  "x": 40,
+  "y": 20
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "Get from ",
+  "x": 40,
+  "y": 70
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "ice",
+  "x": 134.90234375,
+  "y": 70
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": " to ",
+  "x": 163.759765625,
+  "y": 70
+ },
+ {
+  "color": [
+   210,
+   86,
+   31,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    210,
+    86,
+    31,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "sky",
+  "x": 196.552734375,
+  "y": 70
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "Steps: 0 of 8",
+  "x": 733.505859375,
+  "y": 70
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 16
+  },
+  "text": "Your route:",
+  "x": 40,
+  "y": 110
+ },
+ {
+  "color": [
+   210,
+   86,
+   31,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    210,
+    86,
+    31,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "ice",
+  "x": 40,
+  "y": 134
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 16
+  },
+  "text": "You stand on ice. Its five closest words are below, each with its",
+  "x": 40,
+  "y": 184
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 16
+  },
+  "text": "closeness (how alike two words are in meaning, from 0 to 1).",
+  "x": 40,
+  "y": 204
+ },
+ {
+  "height": 46,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 16
+  },
+  "width": 440,
+  "x": 40,
+  "y": 268
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "1   frost    0.63",
+  "x": 54,
+  "y": 279.0
+ },
+ {
+  "height": 46,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "width": 440,
+  "x": 40,
+  "y": 322
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "2   snow    0.61",
+  "x": 54,
+  "y": 333.0
+ },
+ {
+  "height": 46,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "width": 440,
+  "x": 40,
+  "y": 376
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "3   glacier    0.57",
+  "x": 54,
+  "y": 387.0
+ },
+ {
+  "height": 46,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "width": 440,
+  "x": 40,
+  "y": 430
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "4   cold    0.52",
+  "x": 54,
+  "y": 441.0
+ },
+ {
+  "height": 46,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "width": 440,
+  "x": 40,
+  "y": 484
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "5   thaw    0.51",
+  "x": 54,
+  "y": 495.0
+ },
+ {
+  "height": 46,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "width": 180,
+  "x": 540,
+  "y": 268
+ },
+ {
+  "color": [
+   34,
+   38,
+   46,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    34,
+    38,
+    46,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 20
+  },
+  "text": "Back (B)",
+  "x": 554,
+  "y": 279.0
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "Back counts as a step.",
+  "x": 540,
+  "y": 322
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "N: a new pair of words.",
+  "x": 540,
+  "y": 342
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "Linking two words in small steps is an old word puzzle.",
+  "x": 40,
+  "y": 556
+ },
+ {
+  "color": [
+   107,
+   112,
+   121,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    107,
+    112,
+    121,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "Here each step is one of the machine's five closest words, and you can see how close.",
+  "x": 40,
+  "y": 574
+ }
+]

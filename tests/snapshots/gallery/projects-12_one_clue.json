@@ -1,0 +1,1247 @@
+[
+ {
+  "color": [
+   247,
+   245,
+   239,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 26
+  },
+  "text": "One clue",
+  "x": 42,
+  "y": 18
+ },
+ {
+  "color": [
+   0,
+   112,
+   122,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_align": "right",
+   "text_size": 18
+  },
+  "text": "Score 0    Rounds 0",
+  "x": 684.0205078125,
+  "y": 26
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "Your words are marked yours. Avoid the trap.",
+  "x": 42,
+  "y": 56
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 195,
+  "x": 42,
+  "y": 84
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "bicycle",
+  "x": 104.529296875,
+  "y": 94
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 249,
+  "y": 84
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "carrot",
+  "x": 317.0078125,
+  "y": 94
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    222,
+    233,
+    233,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 456,
+  "y": 84
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "thunder",
+  "x": 513.9541015625,
+  "y": 94
+ },
+ {
+  "diameter": 12,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "x": 472,
+  "y": 131
+ },
+ {
+  "color": [
+   0,
+   112,
+   122,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "yours",
+  "x": 484,
+  "y": 121
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 195,
+  "x": 663,
+  "y": 84
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "garden",
+  "x": 725.2509765625,
+  "y": 94
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    222,
+    233,
+    233,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 42,
+  "y": 158
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "cloud",
+  "x": 112.419921875,
+  "y": 168
+ },
+ {
+  "diameter": 12,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "x": 58,
+  "y": 205
+ },
+ {
+  "color": [
+   0,
+   112,
+   122,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "yours",
+  "x": 70,
+  "y": 195
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 195,
+  "x": 249,
+  "y": 158
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "spoon",
+  "x": 316.3681640625,
+  "y": 168
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 456,
+  "y": 158
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "water",
+  "x": 525.0087890625,
+  "y": 168
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "x1": 466,
+  "x2": 478,
+  "y1": 199,
+  "y2": 211
+ },
+ {
+  "op": "Line",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "x1": 478,
+  "x2": 466,
+  "y1": 199,
+  "y2": 211
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "avoid",
+  "x": 484,
+  "y": 195
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    222,
+    233,
+    233,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 195,
+  "x": 663,
+  "y": 158
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "rain",
+  "x": 741.14453125,
+  "y": 168
+ },
+ {
+  "diameter": 12,
+  "op": "Circle",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "x": 679,
+  "y": 205
+ },
+ {
+  "color": [
+   0,
+   112,
+   122,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "text": "yours",
+  "x": 691,
+  "y": 195
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_size": 14
+  },
+  "width": 195,
+  "x": 42,
+  "y": 232
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "book",
+  "x": 115.125,
+  "y": 242
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 249,
+  "y": 232
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "teacher",
+  "x": 308.19921875,
+  "y": 242
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 456,
+  "y": 232
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "lion",
+  "x": 535.4873046875,
+  "y": 242
+ },
+ {
+  "height": 62,
+  "op": "Rect",
+  "radii": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 195,
+  "x": 663,
+  "y": 232
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1.5,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "text": "shirt",
+  "x": 738.1416015625,
+  "y": 242
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 20
+  },
+  "width": 330,
+  "x": 42,
+  "y": 318
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "type one clue word",
+  "x": 52,
+  "y": 329
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "width": 90,
+  "x": 384,
+  "y": 318
+ },
+ {
+  "color": [
+   247,
+   245,
+   239,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    247,
+    245,
+    239,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 16
+  },
+  "text": "Send",
+  "x": 408.8515625,
+  "y": 329
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    247,
+    245,
+    239,
+    255
+   ],
+   "stroke": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 16
+  },
+  "width": 110,
+  "x": 486,
+  "y": 318
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 16
+  },
+  "text": "Same board",
+  "x": 492.66015625,
+  "y": 329
+ },
+ {
+  "height": 40,
+  "op": "Rect",
+  "radii": [
+   6.0,
+   6.0,
+   6.0,
+   6.0
+  ],
+  "style": {
+   "fill": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke": [
+    0,
+    112,
+    122,
+    255
+   ],
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 16
+  },
+  "width": 90,
+  "x": 608,
+  "y": 318
+ },
+ {
+  "color": [
+   247,
+   245,
+   239,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    247,
+    245,
+    239,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_align": "center",
+   "text_size": 16
+  },
+  "text": "Next",
+  "x": 634.36328125,
+  "y": 329
+ },
+ {
+  "color": [
+   35,
+   35,
+   48,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    35,
+    35,
+    48,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 16
+  },
+  "text": "Give one clue word that points to your three words, and away from the trap word.",
+  "x": 42,
+  "y": 372
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "The machine picks the three board words with the greatest closeness to your clue",
+  "x": 42,
+  "y": 396
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 14
+  },
+  "text": "(closeness: how alike two words are in meaning, from 0 to 1).",
+  "x": 42,
+  "y": 414
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 13
+  },
+  "text": "Giving one clue for several words is the idea of a well-known party game.",
+  "x": 42,
+  "y": 560
+ },
+ {
+  "color": [
+   120,
+   120,
+   128,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    128,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 2,
+   "text_size": 13
+  },
+  "text": "Here your partner is a machine, and you can see the numbers it used.",
+  "x": 42,
+  "y": 578
+ }
+]
