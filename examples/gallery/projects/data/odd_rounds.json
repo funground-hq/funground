@@ -1,0 +1,402 @@
+[
+ {
+  "kind": "clear",
+  "words": [
+   "apple",
+   "mango",
+   "banana",
+   "carrot"
+  ],
+  "odd": "carrot"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "dog",
+   "cat",
+   "horse",
+   "chair"
+  ],
+  "odd": "chair"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "red",
+   "blue",
+   "green",
+   "square"
+  ],
+  "odd": "square"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "hammer",
+   "saw",
+   "drill",
+   "tomato"
+  ],
+  "odd": "tomato"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "piano",
+   "guitar",
+   "drum",
+   "spoon"
+  ],
+  "odd": "spoon"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "shirt",
+   "jacket",
+   "sock",
+   "river"
+  ],
+  "odd": "river"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "lion",
+   "tiger",
+   "leopard",
+   "bus"
+  ],
+  "odd": "bus"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "football",
+   "tennis",
+   "hockey",
+   "cloud"
+  ],
+  "odd": "cloud"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "rain",
+   "snow",
+   "wind",
+   "sand"
+  ],
+  "odd": "sand"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "eye",
+   "nose",
+   "ear",
+   "bottle"
+  ],
+  "odd": "bottle"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "car",
+   "truck",
+   "train",
+   "onion"
+  ],
+  "odd": "onion"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "doctor",
+   "nurse",
+   "teacher",
+   "potato"
+  ],
+  "odd": "potato"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "milk",
+   "water",
+   "juice",
+   "bread"
+  ],
+  "odd": "bread"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "sun",
+   "moon",
+   "star",
+   "sock"
+  ],
+  "odd": "sock"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "rose",
+   "lily",
+   "lotus",
+   "ladder"
+  ],
+  "odd": "ladder"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "happy",
+   "sad",
+   "angry",
+   "window"
+  ],
+  "odd": "window"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "run",
+   "jump",
+   "swim",
+   "purple"
+  ],
+  "odd": "purple"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "bread",
+   "rice",
+   "noodle",
+   "kite"
+  ],
+  "odd": "kite"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "kitchen",
+   "bedroom",
+   "bathroom",
+   "elephant"
+  ],
+  "odd": "elephant"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "pen",
+   "pencil",
+   "crayon",
+   "paper"
+  ],
+  "odd": "paper"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "eagle",
+   "sparrow",
+   "parrot",
+   "cow"
+  ],
+  "odd": "cow"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "shark",
+   "whale",
+   "dolphin",
+   "monkey"
+  ],
+  "odd": "monkey"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "ship",
+   "boat",
+   "canoe",
+   "rocket"
+  ],
+  "odd": "rocket"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "spoon",
+   "fork",
+   "knife",
+   "pillow"
+  ],
+  "odd": "pillow"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "winter",
+   "summer",
+   "autumn",
+   "morning"
+  ],
+  "odd": "morning"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "temple",
+   "church",
+   "mosque",
+   "mango"
+  ],
+  "odd": "mango"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "cotton",
+   "wool",
+   "silk",
+   "thunder"
+  ],
+  "odd": "thunder"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "mother",
+   "father",
+   "sister",
+   "carpet"
+  ],
+  "odd": "carpet"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "gold",
+   "silver",
+   "copper",
+   "wood"
+  ],
+  "odd": "wood"
+ },
+ {
+  "kind": "clear",
+  "words": [
+   "monsoon",
+   "rain",
+   "storm",
+   "sandwich"
+  ],
+  "odd": "sandwich"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "bat",
+   "ball",
+   "wicket",
+   "owl"
+  ],
+  "why": "bat: cricket and an animal"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "bank",
+   "river",
+   "stream",
+   "coin"
+  ],
+  "why": "bank: money and the side of a river"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "orange",
+   "lemon",
+   "purple",
+   "yellow"
+  ],
+  "why": "orange: a fruit and a colour"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "mouse",
+   "keyboard",
+   "screen",
+   "cat"
+  ],
+  "why": "mouse: a computer's and an animal"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "crane",
+   "heron",
+   "duck",
+   "truck"
+  ],
+  "why": "crane: a bird and a machine"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "bark",
+   "tree",
+   "leaf",
+   "dog"
+  ],
+  "why": "bark: a tree's skin and a dog's sound"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "spring",
+   "summer",
+   "winter",
+   "jump"
+  ],
+  "why": "spring: a season and a jump"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "date",
+   "mango",
+   "banana",
+   "calendar"
+  ],
+  "why": "date: a fruit and a day"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "ring",
+   "bell",
+   "finger",
+   "necklace"
+  ],
+  "why": "ring: a bell's sound and a jewel"
+ },
+ {
+  "kind": "two-meaning",
+  "words": [
+   "cricket",
+   "grasshopper",
+   "beetle",
+   "football"
+  ],
+  "why": "cricket: an insect and a sport"
+ }
+]

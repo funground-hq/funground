@@ -1,0 +1,5050 @@
+{
+ "glove": [
+  {
+   "targets": [
+    "lion",
+    "eagle",
+    "shark"
+   ],
+   "trap": "cat",
+   "others": [
+    "piano",
+    "bread",
+    "chair",
+    "river",
+    "pencil",
+    "cloud",
+    "shirt",
+    "bottle"
+   ],
+   "best_clue": "tiger",
+   "winning_clues": [
+    "tiger",
+    "panther",
+    "otter",
+    "scorpion",
+    "vulture",
+    "seal",
+    "ostrich",
+    "cub",
+    "moth",
+    "cobra"
+   ],
+   "winning_count": 18,
+   "trap_clues": 715
+  },
+  {
+   "targets": [
+    "mango",
+    "banana",
+    "apple"
+   ],
+   "trap": "juice",
+   "others": [
+    "hammer",
+    "cloud",
+    "doctor",
+    "train",
+    "sock",
+    "window",
+    "river",
+    "drum"
+   ],
+   "best_clue": "peach",
+   "winning_clues": [
+    "peach",
+    "pear",
+    "plum",
+    "cobbler",
+    "tree",
+    "orchard",
+    "crop",
+    "leaf",
+    "vine",
+    "palm"
+   ],
+   "winning_count": 28,
+   "trap_clues": 420
+  },
+  {
+   "targets": [
+    "rain",
+    "cloud",
+    "thunder"
+   ],
+   "trap": "umbrella",
+   "others": [
+    "lion",
+    "spoon",
+    "book",
+    "carrot",
+    "shirt",
+    "bicycle",
+    "garden",
+    "teacher"
+   ],
+   "best_clue": "sky",
+   "winning_clues": [
+    "sky",
+    "wind",
+    "snow",
+    "storm",
+    "fog",
+    "heavy",
+    "lightning",
+    "dust",
+    "blizzard",
+    "sunshine"
+   ],
+   "winning_count": 62,
+   "trap_clues": 226
+  },
+  {
+   "targets": [
+    "piano",
+    "guitar",
+    "drum"
+   ],
+   "trap": "song",
+   "others": [
+    "tiger",
+    "potato",
+    "window",
+    "river",
+    "shoe",
+    "bus",
+    "pencil",
+    "milk"
+   ],
+   "best_clue": "bass",
+   "winning_clues": [
+    "bass",
+    "flute",
+    "rhythm",
+    "trumpet",
+    "instrument",
+    "keyboard",
+    "brass",
+    "pedal",
+    "organ",
+    "xylophone"
+   ],
+   "winning_count": 29,
+   "trap_clues": 579
+  },
+  {
+   "targets": [
+    "doctor",
+    "nurse",
+    "hospital"
+   ],
+   "trap": "medicine",
+   "others": [
+    "elephant",
+    "kite",
+    "bread",
+    "cloud",
+    "mountain",
+    "ball",
+    "chair",
+    "rocket"
+   ],
+   "best_clue": "surgeon",
+   "winning_clues": [
+    "surgeon",
+    "mother",
+    "woman",
+    "wife",
+    "ambulance",
+    "daughter",
+    "child",
+    "sister",
+    "policeman",
+    "boy"
+   ],
+   "winning_count": 48,
+   "trap_clues": 292
+  },
+  {
+   "targets": [
+    "car",
+    "bus",
+    "train"
+   ],
+   "trap": "road",
+   "others": [
+    "apple",
+    "monkey",
+    "pillow",
+    "flower",
+    "book",
+    "hammer",
+    "cake",
+    "ocean"
+   ],
+   "best_clue": "passenger",
+   "winning_clues": [
+    "passenger",
+    "truck",
+    "accident",
+    "taxi",
+    "ride",
+    "wagon",
+    "stop",
+    "ambulance",
+    "lorry",
+    "fire"
+   ],
+   "winning_count": 72,
+   "trap_clues": 421
+  },
+  {
+   "targets": [
+    "kite",
+    "bird",
+    "butterfly"
+   ],
+   "trap": "pilot",
+   "others": [
+    "carrot",
+    "desk",
+    "soap",
+    "river",
+    "cow",
+    "sock",
+    "bread",
+    "clock"
+   ],
+   "best_clue": "heron",
+   "winning_clues": [
+    "heron",
+    "spider",
+    "orchid",
+    "pelican",
+    "penguin",
+    "woodpecker",
+    "bat",
+    "sparrow",
+    "peacock",
+    "nest"
+   ],
+   "winning_count": 26,
+   "trap_clues": 461
+  },
+  {
+   "targets": [
+    "cricket",
+    "football",
+    "tennis"
+   ],
+   "trap": "stadium",
+   "others": [
+    "onion",
+    "temple",
+    "cloud",
+    "lizard",
+    "window",
+    "milk",
+    "pencil",
+    "bed"
+   ],
+   "best_clue": "hockey",
+   "winning_clues": [
+    "hockey",
+    "rugby",
+    "club",
+    "tournament",
+    "cup",
+    "baseball",
+    "play",
+    "volleyball",
+    "golf",
+    "basketball"
+   ],
+   "winning_count": 44,
+   "trap_clues": 304
+  },
+  {
+   "targets": [
+    "sun",
+    "moon",
+    "star"
+   ],
+   "trap": "sky",
+   "others": [
+    "cow",
+    "spoon",
+    "teacher",
+    "sock",
+    "bread",
+    "drum",
+    "garden",
+    "bus"
+   ],
+   "best_clue": "planet",
+   "winning_clues": [
+    "planet",
+    "change",
+    "motion",
+    "king",
+    "lucky",
+    "energy",
+    "press",
+    "luck",
+    "chance",
+    "truth"
+   ],
+   "winning_count": 14,
+   "trap_clues": 644
+  },
+  {
+   "targets": [
+    "bread",
+    "cake",
+    "biscuit"
+   ],
+   "trap": "oven",
+   "others": [
+    "horse",
+    "river",
+    "guitar",
+    "shoe",
+    "cloud",
+    "pencil",
+    "doctor",
+    "kite"
+   ],
+   "best_clue": "pudding",
+   "winning_clues": [
+    "pudding",
+    "snack",
+    "chocolate",
+    "sausage",
+    "sandwich",
+    "cream",
+    "jelly",
+    "potato",
+    "crumb",
+    "cereal"
+   ],
+   "winning_count": 80,
+   "trap_clues": 358
+  },
+  {
+   "targets": [
+    "winter",
+    "snow",
+    "ice"
+   ],
+   "trap": "mountain",
+   "others": [
+    "monkey",
+    "mango",
+    "hammer",
+    "drum",
+    "bus",
+    "pillow",
+    "book",
+    "shirt"
+   ],
+   "best_clue": "cold",
+   "winning_clues": [
+    "cold",
+    "summer",
+    "water",
+    "warm",
+    "cool",
+    "rain",
+    "dry",
+    "temperature",
+    "storm",
+    "weather"
+   ],
+   "winning_count": 52,
+   "trap_clues": 485
+  },
+  {
+   "targets": [
+    "shirt",
+    "jacket",
+    "sock"
+   ],
+   "trap": "wardrobe",
+   "others": [
+    "lion",
+    "rain",
+    "potato",
+    "guitar",
+    "bicycle",
+    "clock",
+    "teacher",
+    "river"
+   ],
+   "best_clue": "glove",
+   "winning_clues": [
+    "glove",
+    "hat",
+    "lace",
+    "cloth",
+    "towel",
+    "pin",
+    "napkin",
+    "bracelet",
+    "pillow",
+    "nylon"
+   ],
+   "winning_count": 55,
+   "trap_clues": 292
+  },
+  {
+   "targets": [
+    "spoon",
+    "fork",
+    "plate"
+   ],
+   "trap": "food",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "drum",
+    "bicycle",
+    "pencil",
+    "flower",
+    "shoe"
+   ],
+   "best_clue": "cake",
+   "winning_clues": [
+    "cake",
+    "grill",
+    "salmon",
+    "bake",
+    "fold",
+    "roast",
+    "spatula",
+    "oven",
+    "pour",
+    "lamb"
+   ],
+   "winning_count": 36,
+   "trap_clues": 752
+  },
+  {
+   "targets": [
+    "eye",
+    "ear",
+    "nose"
+   ],
+   "trap": "face",
+   "others": [
+    "train",
+    "apple",
+    "hammer",
+    "river",
+    "book",
+    "chair",
+    "star",
+    "cow"
+   ],
+   "best_clue": "skin",
+   "winning_clues": [
+    "skin",
+    "finger",
+    "forehead",
+    "throat",
+    "lip",
+    "cheek",
+    "thumb",
+    "jaw",
+    "tongue",
+    "chest"
+   ],
+   "winning_count": 83,
+   "trap_clues": 664
+  },
+  {
+   "targets": [
+    "ocean",
+    "river",
+    "lake"
+   ],
+   "trap": "fish",
+   "others": [
+    "pencil",
+    "bread",
+    "guitar",
+    "shirt",
+    "lamp",
+    "monkey",
+    "cake",
+    "road"
+   ],
+   "best_clue": "water",
+   "winning_clues": [
+    "water",
+    "basin",
+    "shore",
+    "lagoon",
+    "bay",
+    "stream",
+    "harbour",
+    "glacier",
+    "sand",
+    "port"
+   ],
+   "winning_count": 42,
+   "trap_clues": 632
+  },
+  {
+   "targets": [
+    "hammer",
+    "saw",
+    "drill"
+   ],
+   "trap": "carpenter",
+   "others": [
+    "cat",
+    "mango",
+    "cloud",
+    "song",
+    "bus",
+    "pillow",
+    "doctor",
+    "star"
+   ],
+   "best_clue": "hold",
+   "winning_clues": [
+    "hold",
+    "tear",
+    "push",
+    "effort",
+    "jump",
+    "sink",
+    "steel",
+    "concrete",
+    "lock",
+    "slide"
+   ],
+   "winning_count": 14,
+   "trap_clues": 159
+  },
+  {
+   "targets": [
+    "lion",
+    "tiger",
+    "leopard"
+   ],
+   "trap": "zoo",
+   "others": [
+    "spoon",
+    "rain",
+    "book",
+    "sock",
+    "bicycle",
+    "cake",
+    "temple",
+    "drum"
+   ],
+   "best_clue": "elephant",
+   "winning_clues": [
+    "elephant",
+    "bear",
+    "shark",
+    "snake",
+    "crocodile",
+    "cat",
+    "panther",
+    "eagle",
+    "jaguar",
+    "seal"
+   ],
+   "winning_count": 60,
+   "trap_clues": 250
+  },
+  {
+   "targets": [
+    "temple",
+    "church",
+    "mosque"
+   ],
+   "trap": "prayer",
+   "others": [
+    "banana",
+    "kite",
+    "hammer",
+    "ocean",
+    "shoe",
+    "bicycle",
+    "cloud",
+    "milk"
+   ],
+   "best_clue": "village",
+   "winning_clues": [
+    "village",
+    "tower",
+    "monument",
+    "palace",
+    "statue",
+    "city",
+    "brick",
+    "wall",
+    "stone",
+    "roof"
+   ],
+   "winning_count": 47,
+   "trap_clues": 491
+  },
+  {
+   "targets": [
+    "chai",
+    "coffee",
+    "milk"
+   ],
+   "trap": "cup",
+   "others": [
+    "tiger",
+    "mountain",
+    "guitar",
+    "shirt",
+    "bus",
+    "pencil",
+    "flower",
+    "hammer"
+   ],
+   "best_clue": "cardamom",
+   "winning_clues": [
+    "cardamom",
+    "tin",
+    "pomegranate",
+    "tamarind",
+    "sip",
+    "ghee",
+    "stew",
+    "jute",
+    "yoghurt",
+    "mutton"
+   ],
+   "winning_count": 17,
+   "trap_clues": 466
+  },
+  {
+   "targets": [
+    "happy",
+    "smile",
+    "laugh"
+   ],
+   "trap": "party",
+   "others": [
+    "hammer",
+    "river",
+    "carrot",
+    "train",
+    "sock",
+    "cloud",
+    "desk",
+    "horse"
+   ],
+   "best_clue": "funny",
+   "winning_clues": [
+    "funny",
+    "wonder",
+    "joy",
+    "nice",
+    "nervous",
+    "moment",
+    "pretty",
+    "easy",
+    "guess",
+    "wonderful"
+   ],
+   "winning_count": 130,
+   "trap_clues": 374
+  },
+  {
+   "targets": [
+    "book",
+    "library",
+    "story"
+   ],
+   "trap": "newspaper",
+   "others": [
+    "lion",
+    "mango",
+    "drum",
+    "rain",
+    "shoe",
+    "bus",
+    "spoon",
+    "garden"
+   ],
+   "best_clue": "science",
+   "winning_clues": [
+    "science",
+    "example",
+    "chapter",
+    "modern",
+    "video",
+    "century",
+    "cinema",
+    "potter",
+    "friend",
+    "space"
+   ],
+   "winning_count": 41,
+   "trap_clues": 283
+  },
+  {
+   "targets": [
+    "ant",
+    "bee",
+    "butterfly"
+   ],
+   "trap": "spider",
+   "others": [
+    "chair",
+    "river",
+    "cake",
+    "guitar",
+    "bus",
+    "pencil",
+    "shirt",
+    "moon"
+   ],
+   "best_clue": "magpie",
+   "winning_clues": [
+    "magpie",
+    "pigeon",
+    "fig",
+    "flamingo",
+    "hen",
+    "budgie",
+    "bindi",
+    "cub",
+    "hedge"
+   ],
+   "winning_count": 9,
+   "trap_clues": 496
+  },
+  {
+   "targets": [
+    "gold",
+    "silver",
+    "diamond"
+   ],
+   "trap": "ring",
+   "others": [
+    "cow",
+    "rain",
+    "carrot",
+    "drum",
+    "lamp",
+    "pillow",
+    "book",
+    "kite"
+   ],
+   "best_clue": "copper",
+   "winning_clues": [
+    "copper",
+    "turquoise",
+    "blue",
+    "iron",
+    "red",
+    "silk",
+    "cross",
+    "coin",
+    "purple",
+    "dress"
+   ],
+   "winning_count": 43,
+   "trap_clues": 600
+  },
+  {
+   "targets": [
+    "monsoon",
+    "rain",
+    "flood"
+   ],
+   "trap": "river",
+   "others": [
+    "piano",
+    "bread",
+    "shoe",
+    "teacher",
+    "lamp",
+    "cat",
+    "pencil",
+    "rocket"
+   ],
+   "best_clue": "drought",
+   "winning_clues": [
+    "drought",
+    "storm",
+    "weather",
+    "hurricane",
+    "wind",
+    "flash",
+    "snow",
+    "crop",
+    "tornado",
+    "blizzard"
+   ],
+   "winning_count": 35,
+   "trap_clues": 469
+  },
+  {
+   "targets": [
+    "school",
+    "teacher",
+    "student"
+   ],
+   "trap": "homework",
+   "others": [
+    "tiger",
+    "mango",
+    "ocean",
+    "drum",
+    "bus",
+    "sock",
+    "cloud",
+    "hammer"
+   ],
+   "best_clue": "classroom",
+   "winning_clues": [
+    "classroom",
+    "pupil",
+    "girl",
+    "science",
+    "study",
+    "child",
+    "boy",
+    "young",
+    "old",
+    "principal"
+   ],
+   "winning_count": 129,
+   "trap_clues": 406
+  },
+  {
+   "targets": [
+    "horse",
+    "cow",
+    "goat"
+   ],
+   "trap": "farm",
+   "others": [
+    "piano",
+    "rocket",
+    "spoon",
+    "book",
+    "cloud",
+    "shirt",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "elephant",
+   "winning_clues": [
+    "elephant",
+    "dog",
+    "herd",
+    "rabbit",
+    "cat",
+    "deer",
+    "wild",
+    "ox",
+    "bull",
+    "camel"
+   ],
+   "winning_count": 70,
+   "trap_clues": 449
+  },
+  {
+   "targets": [
+    "knife",
+    "sword",
+    "axe"
+   ],
+   "trap": "needle",
+   "others": [
+    "monkey",
+    "rain",
+    "bread",
+    "song",
+    "bus",
+    "pillow",
+    "flower",
+    "star"
+   ],
+   "best_clue": "arrow",
+   "winning_clues": [
+    "arrow",
+    "hammer",
+    "chisel",
+    "broom",
+    "stone",
+    "throw",
+    "shovel",
+    "head",
+    "spade",
+    "steel"
+   ],
+   "winning_count": 19,
+   "trap_clues": 357
+  },
+  {
+   "targets": [
+    "rocket",
+    "planet",
+    "astronaut"
+   ],
+   "trap": "moon",
+   "others": [
+    "carrot",
+    "cow",
+    "hammer",
+    "shoe",
+    "drum",
+    "river",
+    "desk",
+    "cake"
+   ],
+   "best_clue": "space",
+   "winning_clues": [
+    "space",
+    "robot",
+    "crew",
+    "pirate"
+   ],
+   "winning_count": 4,
+   "trap_clues": 605
+  },
+  {
+   "targets": [
+    "pizza",
+    "burger",
+    "sandwich"
+   ],
+   "trap": "cheese",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "guitar",
+    "train",
+    "sock",
+    "temple",
+    "pencil"
+   ],
+   "best_clue": "restaurant",
+   "winning_clues": [
+    "restaurant",
+    "supermarket",
+    "lunch",
+    "chain",
+    "hut",
+    "cafe",
+    "grocer",
+    "domino",
+    "waiter",
+    "butcher"
+   ],
+   "winning_count": 21,
+   "trap_clues": 502
+  },
+  {
+   "targets": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "trap": "paint",
+   "others": [
+    "horse",
+    "bread",
+    "drum",
+    "river",
+    "shoe",
+    "clock",
+    "doctor",
+    "mountain"
+   ],
+   "best_clue": "pink",
+   "winning_clues": [
+    "pink",
+    "purple",
+    "green",
+    "white",
+    "black",
+    "bright",
+    "orange",
+    "dark",
+    "grey",
+    "crimson"
+   ],
+   "winning_count": 127,
+   "trap_clues": 473
+  },
+  {
+   "targets": [
+    "ship",
+    "boat",
+    "canoe"
+   ],
+   "trap": "sailor",
+   "others": [
+    "apple",
+    "lion",
+    "pencil",
+    "cake",
+    "pillow",
+    "guitar",
+    "cloud",
+    "shirt"
+   ],
+   "best_clue": "yacht",
+   "winning_clues": [
+    "yacht",
+    "raft",
+    "ferry",
+    "river",
+    "trip",
+    "log",
+    "journey",
+    "ride",
+    "wagon",
+    "cabin"
+   ],
+   "winning_count": 41,
+   "trap_clues": 236
+  },
+  {
+   "targets": [
+    "mother",
+    "father",
+    "baby"
+   ],
+   "trap": "home",
+   "others": [
+    "hammer",
+    "rocket",
+    "carrot",
+    "drum",
+    "river",
+    "sock",
+    "bus",
+    "cloud"
+   ],
+   "best_clue": "boy",
+   "winning_clues": [
+    "boy",
+    "child",
+    "daughter",
+    "woman",
+    "girl",
+    "sister",
+    "young",
+    "son",
+    "aunt",
+    "age"
+   ],
+   "winning_count": 103,
+   "trap_clues": 779
+  },
+  {
+   "targets": [
+    "chair",
+    "table",
+    "bed"
+   ],
+   "trap": "room",
+   "others": [
+    "lion",
+    "rain",
+    "mango",
+    "guitar",
+    "bicycle",
+    "pencil",
+    "star",
+    "cow"
+   ],
+   "best_clue": "sofa",
+   "winning_clues": [
+    "sofa",
+    "stool",
+    "towel",
+    "leg",
+    "fold",
+    "wrap",
+    "pull",
+    "shoulder",
+    "perch",
+    "mat"
+   ],
+   "winning_count": 10,
+   "trap_clues": 897
+  },
+  {
+   "targets": [
+    "phone",
+    "computer",
+    "television"
+   ],
+   "trap": "screen",
+   "others": [
+    "tiger",
+    "mango",
+    "river",
+    "cake",
+    "sock",
+    "flower",
+    "temple",
+    "hammer"
+   ],
+   "best_clue": "network",
+   "winning_clues": [
+    "network",
+    "internet",
+    "satellite",
+    "tape",
+    "home",
+    "cable",
+    "business",
+    "today",
+    "idea",
+    "office"
+   ],
+   "winning_count": 88,
+   "trap_clues": 751
+  },
+  {
+   "targets": [
+    "desert",
+    "sand",
+    "camel"
+   ],
+   "trap": "fire",
+   "others": [
+    "piano",
+    "bread",
+    "pencil",
+    "shirt",
+    "bus",
+    "pillow",
+    "book",
+    "clock"
+   ],
+   "best_clue": "dirt",
+   "winning_clues": [
+    "dirt",
+    "tortoise",
+    "dust",
+    "snake",
+    "deer",
+    "crocodile",
+    "frog",
+    "eagle",
+    "mist",
+    "elk"
+   ],
+   "winning_count": 33,
+   "trap_clues": 650
+  },
+  {
+   "targets": [
+    "fire",
+    "smoke",
+    "flame"
+   ],
+   "trap": "candle",
+   "others": [
+    "monkey",
+    "mango",
+    "river",
+    "drum",
+    "shoe",
+    "desk",
+    "cloud",
+    "train"
+   ],
+   "best_clue": "burn",
+   "winning_clues": [
+    "burn",
+    "light",
+    "heat",
+    "tear",
+    "hot",
+    "gas",
+    "red",
+    "roof",
+    "dawn",
+    "fuel"
+   ],
+   "winning_count": 21,
+   "trap_clues": 425
+  },
+  {
+   "targets": [
+    "tree",
+    "leaf",
+    "branch"
+   ],
+   "trap": "forest",
+   "others": [
+    "spoon",
+    "bus",
+    "piano",
+    "cake",
+    "sock",
+    "doctor",
+    "star",
+    "kite"
+   ],
+   "best_clue": "stem",
+   "winning_clues": [
+    "stem",
+    "root",
+    "common",
+    "bay",
+    "umbrella",
+    "wasp"
+   ],
+   "winning_count": 6,
+   "trap_clues": 389
+  },
+  {
+   "targets": [
+    "wheel",
+    "engine",
+    "tyre"
+   ],
+   "trap": "road",
+   "others": [
+    "apple",
+    "lion",
+    "guitar",
+    "pillow",
+    "book",
+    "cloud",
+    "temple",
+    "milk"
+   ],
+   "best_clue": "brake",
+   "winning_clues": [
+    "brake",
+    "tractor",
+    "screw",
+    "steering",
+    "lens",
+    "angle",
+    "cylinder",
+    "scooter",
+    "tricycle",
+    "dive"
+   ],
+   "winning_count": 15,
+   "trap_clues": 600
+  },
+  {
+   "targets": [
+    "frog",
+    "snake",
+    "lizard"
+   ],
+   "trap": "crocodile",
+   "others": [
+    "bread",
+    "piano",
+    "shirt",
+    "bus",
+    "pencil",
+    "star",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "toad",
+   "winning_clues": [
+    "toad",
+    "owl",
+    "scorpion",
+    "spider",
+    "moth",
+    "monkey",
+    "squirrel",
+    "swamp",
+    "ant",
+    "beetle"
+   ],
+   "winning_count": 84,
+   "trap_clues": 265
+  }
+ ],
+ "minilm": [
+  {
+   "targets": [
+    "lion",
+    "eagle",
+    "shark"
+   ],
+   "trap": "cat",
+   "others": [
+    "piano",
+    "bread",
+    "chair",
+    "river",
+    "pencil",
+    "cloud",
+    "shirt",
+    "bottle"
+   ],
+   "best_clue": "butterfly",
+   "winning_clues": [
+    "butterfly",
+    "hawk",
+    "talon",
+    "swan",
+    "wing",
+    "vulture",
+    "antelope",
+    "octopus",
+    "hammer",
+    "ostrich"
+   ],
+   "winning_count": 17,
+   "trap_clues": 770
+  },
+  {
+   "targets": [
+    "mango",
+    "banana",
+    "apple"
+   ],
+   "trap": "juice",
+   "others": [
+    "hammer",
+    "cloud",
+    "doctor",
+    "train",
+    "sock",
+    "window",
+    "river",
+    "drum"
+   ],
+   "best_clue": "pear",
+   "winning_clues": [
+    "pear",
+    "melon",
+    "potato",
+    "supermarket",
+    "kitten",
+    "kangaroo",
+    "bean",
+    "fridge",
+    "palm",
+    "myna"
+   ],
+   "winning_count": 12,
+   "trap_clues": 430
+  },
+  {
+   "targets": [
+    "rain",
+    "cloud",
+    "thunder"
+   ],
+   "trap": "umbrella",
+   "others": [
+    "lion",
+    "spoon",
+    "book",
+    "carrot",
+    "shirt",
+    "bicycle",
+    "garden",
+    "teacher"
+   ],
+   "best_clue": "lightning",
+   "winning_clues": [
+    "lightning",
+    "shadow",
+    "sound",
+    "fuzzy",
+    "blizzard",
+    "virus",
+    "sleet",
+    "noise",
+    "buzz",
+    "stream"
+   ],
+   "winning_count": 20,
+   "trap_clues": 508
+  },
+  {
+   "targets": [
+    "piano",
+    "guitar",
+    "drum"
+   ],
+   "trap": "song",
+   "others": [
+    "tiger",
+    "potato",
+    "window",
+    "river",
+    "shoe",
+    "bus",
+    "pencil",
+    "milk"
+   ],
+   "best_clue": "instrument",
+   "winning_clues": [
+    "instrument",
+    "bass",
+    "flute",
+    "musician",
+    "trumpet",
+    "xylophone",
+    "plank",
+    "orchestra",
+    "harp",
+    "microphone"
+   ],
+   "winning_count": 14,
+   "trap_clues": 565
+  },
+  {
+   "targets": [
+    "doctor",
+    "nurse",
+    "hospital"
+   ],
+   "trap": "medicine",
+   "others": [
+    "elephant",
+    "kite",
+    "bread",
+    "cloud",
+    "mountain",
+    "ball",
+    "chair",
+    "rocket"
+   ],
+   "best_clue": "office",
+   "winning_clues": [
+    "office",
+    "gallery",
+    "queen",
+    "fridge",
+    "choir",
+    "sink",
+    "electrician",
+    "newspaper",
+    "plumber",
+    "fin"
+   ],
+   "winning_count": 10,
+   "trap_clues": 377
+  },
+  {
+   "targets": [
+    "car",
+    "bus",
+    "train"
+   ],
+   "trap": "road",
+   "others": [
+    "apple",
+    "monkey",
+    "pillow",
+    "flower",
+    "book",
+    "hammer",
+    "cake",
+    "ocean"
+   ],
+   "best_clue": "wagon",
+   "winning_clues": [
+    "wagon",
+    "passenger",
+    "shuttle",
+    "cabin",
+    "trunk",
+    "van"
+   ],
+   "winning_count": 6,
+   "trap_clues": 632
+  },
+  {
+   "targets": [
+    "kite",
+    "bird",
+    "butterfly"
+   ],
+   "trap": "pilot",
+   "others": [
+    "carrot",
+    "desk",
+    "soap",
+    "river",
+    "cow",
+    "sock",
+    "bread",
+    "clock"
+   ],
+   "best_clue": "umbrella",
+   "winning_clues": [
+    "umbrella",
+    "falcon",
+    "vulture",
+    "balloon",
+    "dragonfly",
+    "sparrow",
+    "mosquito",
+    "seagull",
+    "rattle",
+    "locust"
+   ],
+   "winning_count": 18,
+   "trap_clues": 368
+  },
+  {
+   "targets": [
+    "cricket",
+    "football",
+    "tennis"
+   ],
+   "trap": "stadium",
+   "others": [
+    "onion",
+    "temple",
+    "cloud",
+    "lizard",
+    "window",
+    "milk",
+    "pencil",
+    "bed"
+   ],
+   "best_clue": "badminton",
+   "winning_clues": [
+    "badminton",
+    "baseball",
+    "basketball",
+    "volleyball",
+    "golf",
+    "rugby",
+    "hockey",
+    "match",
+    "tournament",
+    "chess"
+   ],
+   "winning_count": 29,
+   "trap_clues": 233
+  },
+  {
+   "targets": [
+    "sun",
+    "moon",
+    "star"
+   ],
+   "trap": "sky",
+   "others": [
+    "cow",
+    "spoon",
+    "teacher",
+    "sock",
+    "bread",
+    "drum",
+    "garden",
+    "bus"
+   ],
+   "best_clue": "buzz",
+   "winning_clues": [
+    "buzz",
+    "bird",
+    "scorpion",
+    "sphere",
+    "orbit",
+    "light",
+    "sandal",
+    "circle",
+    "javelin",
+    "float"
+   ],
+   "winning_count": 51,
+   "trap_clues": 554
+  },
+  {
+   "targets": [
+    "bread",
+    "cake",
+    "biscuit"
+   ],
+   "trap": "oven",
+   "others": [
+    "horse",
+    "river",
+    "guitar",
+    "shoe",
+    "cloud",
+    "pencil",
+    "doctor",
+    "kite"
+   ],
+   "best_clue": "bakery",
+   "winning_clues": [
+    "bakery",
+    "hungry",
+    "sandwich",
+    "snack",
+    "breakfast",
+    "waffle",
+    "stomach",
+    "jelly",
+    "candy",
+    "cinnamon"
+   ],
+   "winning_count": 20,
+   "trap_clues": 241
+  },
+  {
+   "targets": [
+    "winter",
+    "snow",
+    "ice"
+   ],
+   "trap": "mountain",
+   "others": [
+    "monkey",
+    "mango",
+    "hammer",
+    "drum",
+    "bus",
+    "pillow",
+    "book",
+    "shirt"
+   ],
+   "best_clue": "cold",
+   "winning_clues": [
+    "cold",
+    "frost",
+    "freeze",
+    "chilly",
+    "warm",
+    "sleet",
+    "rain",
+    "thaw",
+    "rust",
+    "sunshine"
+   ],
+   "winning_count": 35,
+   "trap_clues": 457
+  },
+  {
+   "targets": [
+    "shirt",
+    "jacket",
+    "sock"
+   ],
+   "trap": "wardrobe",
+   "others": [
+    "lion",
+    "rain",
+    "potato",
+    "guitar",
+    "bicycle",
+    "clock",
+    "teacher",
+    "river"
+   ],
+   "best_clue": "blanket",
+   "winning_clues": [
+    "blanket",
+    "warm",
+    "glove",
+    "sack",
+    "cable",
+    "heat",
+    "white",
+    "gift",
+    "iron",
+    "mask"
+   ],
+   "winning_count": 26,
+   "trap_clues": 420
+  },
+  {
+   "targets": [
+    "spoon",
+    "fork",
+    "plate"
+   ],
+   "trap": "food",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "drum",
+    "bicycle",
+    "pencil",
+    "flower",
+    "shoe"
+   ],
+   "best_clue": "head",
+   "winning_clues": [
+    "head",
+    "sink",
+    "jaw",
+    "lever",
+    "cap",
+    "mast",
+    "wicket",
+    "mitten"
+   ],
+   "winning_count": 8,
+   "trap_clues": 1003
+  },
+  {
+   "targets": [
+    "eye",
+    "ear",
+    "nose"
+   ],
+   "trap": "face",
+   "others": [
+    "train",
+    "apple",
+    "hammer",
+    "river",
+    "book",
+    "chair",
+    "star",
+    "cow"
+   ],
+   "best_clue": "nerve",
+   "winning_clues": [
+    "nerve",
+    "needle",
+    "tight",
+    "thread",
+    "onion",
+    "rubbery",
+    "comb",
+    "ant",
+    "pea",
+    "trace"
+   ],
+   "winning_count": 26,
+   "trap_clues": 877
+  },
+  {
+   "targets": [
+    "ocean",
+    "river",
+    "lake"
+   ],
+   "trap": "fish",
+   "others": [
+    "pencil",
+    "bread",
+    "guitar",
+    "shirt",
+    "lamp",
+    "monkey",
+    "cake",
+    "road"
+   ],
+   "best_clue": "flood",
+   "winning_clues": [
+    "flood",
+    "pool",
+    "lagoon",
+    "waterfall",
+    "basin",
+    "swamp",
+    "tide",
+    "desert",
+    "bathtub",
+    "island"
+   ],
+   "winning_count": 21,
+   "trap_clues": 694
+  },
+  {
+   "targets": [
+    "hammer",
+    "saw",
+    "drill"
+   ],
+   "trap": "carpenter",
+   "others": [
+    "cat",
+    "mango",
+    "cloud",
+    "song",
+    "bus",
+    "pillow",
+    "doctor",
+    "star"
+   ],
+   "best_clue": "tool",
+   "winning_clues": [
+    "tool",
+    "knife",
+    "jaw",
+    "lead",
+    "damage",
+    "wrench",
+    "axe",
+    "ladder",
+    "rope",
+    "bolt"
+   ],
+   "winning_count": 21,
+   "trap_clues": 238
+  },
+  {
+   "targets": [
+    "lion",
+    "tiger",
+    "leopard"
+   ],
+   "trap": "zoo",
+   "others": [
+    "spoon",
+    "rain",
+    "book",
+    "sock",
+    "bicycle",
+    "cake",
+    "temple",
+    "drum"
+   ],
+   "best_clue": "jaguar",
+   "winning_clues": [
+    "jaguar",
+    "panther",
+    "cat",
+    "hyena",
+    "lizard",
+    "talon",
+    "scorpion",
+    "wolf",
+    "falcon",
+    "eagle"
+   ],
+   "winning_count": 61,
+   "trap_clues": 247
+  },
+  {
+   "targets": [
+    "temple",
+    "church",
+    "mosque"
+   ],
+   "trap": "prayer",
+   "others": [
+    "banana",
+    "kite",
+    "hammer",
+    "ocean",
+    "shoe",
+    "bicycle",
+    "cloud",
+    "milk"
+   ],
+   "best_clue": "hospital",
+   "winning_clues": [
+    "hospital",
+    "gown",
+    "stadium",
+    "monument",
+    "hotel",
+    "meadow",
+    "curtain",
+    "orchestra",
+    "clinic",
+    "pilgrim"
+   ],
+   "winning_count": 17,
+   "trap_clues": 312
+  },
+  {
+   "targets": [
+    "chai",
+    "coffee",
+    "milk"
+   ],
+   "trap": "cup",
+   "others": [
+    "tiger",
+    "mountain",
+    "guitar",
+    "shirt",
+    "bus",
+    "pencil",
+    "flower",
+    "hammer"
+   ],
+   "best_clue": "guava",
+   "winning_clues": [
+    "guava",
+    "chilli",
+    "chapati",
+    "sit",
+    "fetch",
+    "yoga",
+    "hum",
+    "pharmacist"
+   ],
+   "winning_count": 8,
+   "trap_clues": 775
+  },
+  {
+   "targets": [
+    "happy",
+    "smile",
+    "laugh"
+   ],
+   "trap": "party",
+   "others": [
+    "hammer",
+    "river",
+    "carrot",
+    "train",
+    "sock",
+    "cloud",
+    "desk",
+    "horse"
+   ],
+   "best_clue": "joy",
+   "winning_clues": [
+    "joy",
+    "miserable",
+    "giggle",
+    "hug",
+    "cry",
+    "hit",
+    "look",
+    "love",
+    "calm",
+    "win"
+   ],
+   "winning_count": 53,
+   "trap_clues": 872
+  },
+  {
+   "targets": [
+    "book",
+    "library",
+    "story"
+   ],
+   "trap": "newspaper",
+   "others": [
+    "lion",
+    "mango",
+    "drum",
+    "rain",
+    "shoe",
+    "bus",
+    "spoon",
+    "garden"
+   ],
+   "best_clue": "art",
+   "winning_clues": [
+    "art",
+    "chapter",
+    "author",
+    "link",
+    "find",
+    "credit",
+    "share",
+    "read",
+    "famous",
+    "learn"
+   ],
+   "winning_count": 18,
+   "trap_clues": 128
+  },
+  {
+   "targets": [
+    "rose",
+    "lotus",
+    "tulip"
+   ],
+   "trap": "garden",
+   "others": [
+    "truck",
+    "bread",
+    "hammer",
+    "cloud",
+    "sock",
+    "doctor",
+    "drum",
+    "clock"
+   ],
+   "best_clue": "sparrow",
+   "winning_clues": [
+    "sparrow",
+    "tan",
+    "violet",
+    "zebra",
+    "tangerine",
+    "jasmine",
+    "lassi",
+    "idli",
+    "chameleon",
+    "peel"
+   ],
+   "winning_count": 10,
+   "trap_clues": 590
+  },
+  {
+   "targets": [
+    "ant",
+    "bee",
+    "butterfly"
+   ],
+   "trap": "spider",
+   "others": [
+    "chair",
+    "river",
+    "cake",
+    "guitar",
+    "bus",
+    "pencil",
+    "shirt",
+    "moon"
+   ],
+   "best_clue": "sting",
+   "winning_clues": [
+    "sting",
+    "jellyfish",
+    "caterpillar",
+    "kitten",
+    "locust",
+    "jar",
+    "orchid",
+    "pepper",
+    "indigo",
+    "sparrow"
+   ],
+   "winning_count": 18,
+   "trap_clues": 502
+  },
+  {
+   "targets": [
+    "gold",
+    "silver",
+    "diamond"
+   ],
+   "trap": "ring",
+   "others": [
+    "cow",
+    "rain",
+    "carrot",
+    "drum",
+    "lamp",
+    "pillow",
+    "book",
+    "kite"
+   ],
+   "best_clue": "bronze",
+   "winning_clues": [
+    "bronze",
+    "trophy",
+    "badge",
+    "medal",
+    "star",
+    "champion",
+    "basket",
+    "turquoise",
+    "prize",
+    "marble"
+   ],
+   "winning_count": 51,
+   "trap_clues": 513
+  },
+  {
+   "targets": [
+    "monsoon",
+    "rain",
+    "flood"
+   ],
+   "trap": "river",
+   "others": [
+    "piano",
+    "bread",
+    "shoe",
+    "teacher",
+    "lamp",
+    "cat",
+    "pencil",
+    "rocket"
+   ],
+   "best_clue": "drought",
+   "winning_clues": [
+    "drought",
+    "hurricane",
+    "tornado",
+    "storm",
+    "fall",
+    "spring",
+    "fog",
+    "sunrise",
+    "bloom",
+    "drizzle"
+   ],
+   "winning_count": 30,
+   "trap_clues": 408
+  },
+  {
+   "targets": [
+    "school",
+    "teacher",
+    "student"
+   ],
+   "trap": "homework",
+   "others": [
+    "tiger",
+    "mango",
+    "ocean",
+    "drum",
+    "bus",
+    "sock",
+    "cloud",
+    "hammer"
+   ],
+   "best_clue": "classroom",
+   "winning_clues": [
+    "classroom",
+    "class",
+    "principal",
+    "parent",
+    "child",
+    "daughter",
+    "teenager",
+    "doctor",
+    "sister",
+    "scientist"
+   ],
+   "winning_count": 31,
+   "trap_clues": 943
+  },
+  {
+   "targets": [
+    "horse",
+    "cow",
+    "goat"
+   ],
+   "trap": "farm",
+   "others": [
+    "piano",
+    "rocket",
+    "spoon",
+    "book",
+    "cloud",
+    "shirt",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "sheep",
+   "winning_clues": [
+    "sheep",
+    "boar",
+    "donkey",
+    "dog",
+    "bull",
+    "calf",
+    "deer",
+    "whale",
+    "pig",
+    "shepherd"
+   ],
+   "winning_count": 51,
+   "trap_clues": 426
+  },
+  {
+   "targets": [
+    "knife",
+    "sword",
+    "axe"
+   ],
+   "trap": "needle",
+   "others": [
+    "monkey",
+    "rain",
+    "bread",
+    "song",
+    "bus",
+    "pillow",
+    "flower",
+    "star"
+   ],
+   "best_clue": "bone",
+   "winning_clues": [
+    "bone",
+    "tool",
+    "attack",
+    "wood",
+    "sharp",
+    "fist",
+    "guitar",
+    "butcher",
+    "jigsaw",
+    "paddle"
+   ],
+   "winning_count": 78,
+   "trap_clues": 372
+  },
+  {
+   "targets": [
+    "rocket",
+    "planet",
+    "astronaut"
+   ],
+   "trap": "moon",
+   "others": [
+    "carrot",
+    "cow",
+    "hammer",
+    "shoe",
+    "drum",
+    "river",
+    "desk",
+    "cake"
+   ],
+   "best_clue": "aeroplane",
+   "winning_clues": [
+    "aeroplane",
+    "drone",
+    "voyage",
+    "pilot",
+    "melon",
+    "sailor"
+   ],
+   "winning_count": 6,
+   "trap_clues": 532
+  },
+  {
+   "targets": [
+    "pizza",
+    "burger",
+    "sandwich"
+   ],
+   "trap": "cheese",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "guitar",
+    "train",
+    "sock",
+    "temple",
+    "pencil"
+   ],
+   "best_clue": "sausage",
+   "winning_clues": [
+    "sausage",
+    "meat",
+    "restaurant",
+    "grill",
+    "lunch",
+    "pancake",
+    "roast",
+    "cook",
+    "pan",
+    "plate"
+   ],
+   "winning_count": 36,
+   "trap_clues": 774
+  },
+  {
+   "targets": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "trap": "paint",
+   "others": [
+    "horse",
+    "bread",
+    "drum",
+    "river",
+    "shoe",
+    "clock",
+    "doctor",
+    "mountain"
+   ],
+   "best_clue": "colour",
+   "winning_clues": [
+    "colour",
+    "green",
+    "white",
+    "grey",
+    "orange",
+    "black",
+    "purple",
+    "pink",
+    "beige",
+    "turquoise"
+   ],
+   "winning_count": 82,
+   "trap_clues": 381
+  },
+  {
+   "targets": [
+    "ship",
+    "boat",
+    "canoe"
+   ],
+   "trap": "sailor",
+   "others": [
+    "apple",
+    "lion",
+    "pencil",
+    "cake",
+    "pillow",
+    "guitar",
+    "cloud",
+    "shirt"
+   ],
+   "best_clue": "yacht",
+   "winning_clues": [
+    "yacht",
+    "ferry",
+    "train",
+    "deck",
+    "shuttle",
+    "raft",
+    "wagon",
+    "bridge",
+    "drive",
+    "float"
+   ],
+   "winning_count": 28,
+   "trap_clues": 240
+  },
+  {
+   "targets": [
+    "mother",
+    "father",
+    "baby"
+   ],
+   "trap": "home",
+   "others": [
+    "hammer",
+    "rocket",
+    "carrot",
+    "drum",
+    "river",
+    "sock",
+    "bus",
+    "cloud"
+   ],
+   "best_clue": "child",
+   "winning_clues": [
+    "child",
+    "daughter",
+    "son",
+    "parent",
+    "boss",
+    "sister",
+    "dog",
+    "kitten",
+    "phone",
+    "name"
+   ],
+   "winning_count": 108,
+   "trap_clues": 642
+  },
+  {
+   "targets": [
+    "phone",
+    "computer",
+    "television"
+   ],
+   "trap": "screen",
+   "others": [
+    "tiger",
+    "mango",
+    "river",
+    "cake",
+    "sock",
+    "flower",
+    "temple",
+    "hammer"
+   ],
+   "best_clue": "internet",
+   "winning_clues": [
+    "internet",
+    "music",
+    "sound",
+    "game",
+    "cable",
+    "car",
+    "business",
+    "money",
+    "mother",
+    "school"
+   ],
+   "winning_count": 134,
+   "trap_clues": 301
+  },
+  {
+   "targets": [
+    "desert",
+    "sand",
+    "camel"
+   ],
+   "trap": "fire",
+   "others": [
+    "piano",
+    "bread",
+    "pencil",
+    "shirt",
+    "bus",
+    "pillow",
+    "book",
+    "clock"
+   ],
+   "best_clue": "coconut",
+   "winning_clues": [
+    "coconut",
+    "jungle",
+    "mango",
+    "cactus",
+    "monsoon",
+    "bamboo",
+    "helicopter",
+    "jar",
+    "bullock",
+    "kite"
+   ],
+   "winning_count": 33,
+   "trap_clues": 972
+  },
+  {
+   "targets": [
+    "fire",
+    "smoke",
+    "flame"
+   ],
+   "trap": "candle",
+   "others": [
+    "monkey",
+    "mango",
+    "river",
+    "drum",
+    "shoe",
+    "desk",
+    "cloud",
+    "train"
+   ],
+   "best_clue": "fuel",
+   "winning_clues": [
+    "fuel",
+    "heat",
+    "burn",
+    "smell",
+    "gas",
+    "petrol",
+    "chimney",
+    "grill",
+    "air",
+    "fry"
+   ],
+   "winning_count": 180,
+   "trap_clues": 205
+  },
+  {
+   "targets": [
+    "tree",
+    "leaf",
+    "branch"
+   ],
+   "trap": "forest",
+   "others": [
+    "spoon",
+    "bus",
+    "piano",
+    "cake",
+    "sock",
+    "doctor",
+    "star",
+    "kite"
+   ],
+   "best_clue": "stump",
+   "winning_clues": [
+    "stump",
+    "vine",
+    "edge",
+    "budgie",
+    "shelf",
+    "pulp",
+    "stem",
+    "ceiling",
+    "trace",
+    "guide"
+   ],
+   "winning_count": 15,
+   "trap_clues": 429
+  },
+  {
+   "targets": [
+    "wheel",
+    "engine",
+    "tyre"
+   ],
+   "trap": "road",
+   "others": [
+    "apple",
+    "lion",
+    "guitar",
+    "pillow",
+    "book",
+    "cloud",
+    "temple",
+    "milk"
+   ],
+   "best_clue": "tractor",
+   "winning_clues": [
+    "tractor",
+    "foot",
+    "worm",
+    "key",
+    "van",
+    "boot",
+    "torch",
+    "lock",
+    "score",
+    "rangoli"
+   ],
+   "winning_count": 10,
+   "trap_clues": 679
+  },
+  {
+   "targets": [
+    "frog",
+    "snake",
+    "lizard"
+   ],
+   "trap": "crocodile",
+   "others": [
+    "bread",
+    "piano",
+    "shirt",
+    "bus",
+    "pencil",
+    "star",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "cat",
+   "winning_clues": [
+    "cat",
+    "newt",
+    "tiger",
+    "predator",
+    "fish",
+    "kitten",
+    "toad",
+    "spider",
+    "jellyfish",
+    "dog"
+   ],
+   "winning_count": 81,
+   "trap_clues": 251
+  }
+ ],
+ "numberbatch": [
+  {
+   "targets": [
+    "lion",
+    "eagle",
+    "shark"
+   ],
+   "trap": "fierce",
+   "others": [
+    "piano",
+    "bread",
+    "chair",
+    "river",
+    "pencil",
+    "cloud",
+    "shirt",
+    "bottle"
+   ],
+   "best_clue": "tiger",
+   "winning_clues": [
+    "tiger",
+    "panther",
+    "scorpion",
+    "wolf",
+    "cheetah",
+    "snake",
+    "claw",
+    "vulture",
+    "jaguar",
+    "jackal"
+   ],
+   "winning_count": 60,
+   "trap_clues": 363
+  },
+  {
+   "targets": [
+    "mango",
+    "banana",
+    "apple"
+   ],
+   "trap": "lollipop",
+   "others": [
+    "hammer",
+    "cloud",
+    "doctor",
+    "train",
+    "sock",
+    "window",
+    "river",
+    "drum"
+   ],
+   "best_clue": "pear",
+   "winning_clues": [
+    "pear",
+    "blueberry",
+    "peach",
+    "apricot",
+    "strawberry",
+    "orange",
+    "juice",
+    "raisin",
+    "grapefruit",
+    "cherry"
+   ],
+   "winning_count": 134,
+   "trap_clues": 464
+  },
+  {
+   "targets": [
+    "rain",
+    "cloud",
+    "thunder"
+   ],
+   "trap": "water",
+   "others": [
+    "lion",
+    "spoon",
+    "book",
+    "carrot",
+    "shirt",
+    "bicycle",
+    "garden",
+    "teacher"
+   ],
+   "best_clue": "storm",
+   "winning_clues": [
+    "storm",
+    "wind",
+    "breeze",
+    "gust",
+    "sleet",
+    "tornado",
+    "mist",
+    "lightning",
+    "meteor",
+    "gale"
+   ],
+   "winning_count": 57,
+   "trap_clues": 520
+  },
+  {
+   "targets": [
+    "piano",
+    "guitar",
+    "drum"
+   ],
+   "trap": "pedal",
+   "others": [
+    "tiger",
+    "potato",
+    "window",
+    "river",
+    "shoe",
+    "bus",
+    "pencil",
+    "milk"
+   ],
+   "best_clue": "bass",
+   "winning_clues": [
+    "bass",
+    "xylophone",
+    "tambourine",
+    "trumpet",
+    "tabla",
+    "flute",
+    "cymbal",
+    "harmonium",
+    "violin",
+    "music"
+   ],
+   "winning_count": 48,
+   "trap_clues": 504
+  },
+  {
+   "targets": [
+    "doctor",
+    "nurse",
+    "hospital"
+   ],
+   "trap": "ill",
+   "others": [
+    "elephant",
+    "kite",
+    "bread",
+    "cloud",
+    "mountain",
+    "ball",
+    "chair",
+    "rocket"
+   ],
+   "best_clue": "clinic",
+   "winning_clues": [
+    "clinic",
+    "surgeon",
+    "medicine",
+    "pharmacy",
+    "ambulance",
+    "vet",
+    "pharmacist",
+    "dentist",
+    "gown",
+    "soldier"
+   ],
+   "winning_count": 38,
+   "trap_clues": 299
+  },
+  {
+   "targets": [
+    "car",
+    "bus",
+    "train"
+   ],
+   "trap": "stop",
+   "others": [
+    "apple",
+    "monkey",
+    "pillow",
+    "flower",
+    "book",
+    "hammer",
+    "cake",
+    "ocean"
+   ],
+   "best_clue": "wagon",
+   "winning_clues": [
+    "wagon",
+    "passenger",
+    "taxi",
+    "lorry",
+    "ride",
+    "tram",
+    "truck",
+    "rickshaw",
+    "aeroplane",
+    "bicycle"
+   ],
+   "winning_count": 58,
+   "trap_clues": 386
+  },
+  {
+   "targets": [
+    "kite",
+    "bird",
+    "butterfly"
+   ],
+   "trap": "wind",
+   "others": [
+    "carrot",
+    "desk",
+    "soap",
+    "river",
+    "cow",
+    "sock",
+    "bread",
+    "clock"
+   ],
+   "best_clue": "dragonfly",
+   "winning_clues": [
+    "dragonfly",
+    "feather",
+    "wing",
+    "seagull",
+    "eagle",
+    "heron",
+    "dove",
+    "moth",
+    "parrot",
+    "pigeon"
+   ],
+   "winning_count": 67,
+   "trap_clues": 502
+  },
+  {
+   "targets": [
+    "cricket",
+    "football",
+    "tennis"
+   ],
+   "trap": "referee",
+   "others": [
+    "onion",
+    "temple",
+    "cloud",
+    "lizard",
+    "window",
+    "milk",
+    "pencil",
+    "bed"
+   ],
+   "best_clue": "baseball",
+   "winning_clues": [
+    "baseball",
+    "rugby",
+    "hockey",
+    "badminton",
+    "volleyball",
+    "kabaddi",
+    "golf",
+    "game",
+    "league",
+    "basketball"
+   ],
+   "winning_count": 46,
+   "trap_clues": 296
+  },
+  {
+   "targets": [
+    "sun",
+    "moon",
+    "star"
+   ],
+   "trap": "shine",
+   "others": [
+    "cow",
+    "spoon",
+    "teacher",
+    "sock",
+    "bread",
+    "drum",
+    "garden",
+    "bus"
+   ],
+   "best_clue": "planet",
+   "winning_clues": [
+    "planet",
+    "sky",
+    "constellation",
+    "eclipse",
+    "orbit",
+    "comet",
+    "telescope",
+    "twilight",
+    "meteor",
+    "galaxy"
+   ],
+   "winning_count": 40,
+   "trap_clues": 463
+  },
+  {
+   "targets": [
+    "bread",
+    "cake",
+    "biscuit"
+   ],
+   "trap": "cereal",
+   "others": [
+    "horse",
+    "river",
+    "guitar",
+    "shoe",
+    "cloud",
+    "pencil",
+    "doctor",
+    "kite"
+   ],
+   "best_clue": "pastry",
+   "winning_clues": [
+    "pastry",
+    "pie",
+    "pudding",
+    "dessert",
+    "crumb",
+    "butter",
+    "bakery",
+    "kheer",
+    "bake",
+    "custard"
+   ],
+   "winning_count": 112,
+   "trap_clues": 395
+  },
+  {
+   "targets": [
+    "winter",
+    "snow",
+    "ice"
+   ],
+   "trap": "summer",
+   "others": [
+    "monkey",
+    "mango",
+    "hammer",
+    "drum",
+    "bus",
+    "pillow",
+    "book",
+    "shirt"
+   ],
+   "best_clue": "frost",
+   "winning_clues": [
+    "frost",
+    "blizzard",
+    "cold",
+    "chilly",
+    "thaw",
+    "sleet",
+    "freeze",
+    "ski",
+    "glacier",
+    "temperature"
+   ],
+   "winning_count": 40,
+   "trap_clues": 421
+  },
+  {
+   "targets": [
+    "shirt",
+    "jacket",
+    "sock"
+   ],
+   "trap": "boot",
+   "others": [
+    "lion",
+    "rain",
+    "potato",
+    "guitar",
+    "bicycle",
+    "clock",
+    "teacher",
+    "river"
+   ],
+   "best_clue": "sweater",
+   "winning_clues": [
+    "sweater",
+    "shawl",
+    "scarf",
+    "fabric",
+    "knit",
+    "hat",
+    "wool",
+    "pyjama",
+    "trousers",
+    "sleeve"
+   ],
+   "winning_count": 88,
+   "trap_clues": 502
+  },
+  {
+   "targets": [
+    "eye",
+    "ear",
+    "nose"
+   ],
+   "trap": "pupil",
+   "others": [
+    "train",
+    "apple",
+    "hammer",
+    "river",
+    "book",
+    "chair",
+    "star",
+    "cow"
+   ],
+   "best_clue": "forehead",
+   "winning_clues": [
+    "forehead",
+    "lip",
+    "cheek",
+    "beak",
+    "chin",
+    "mouth",
+    "elbow",
+    "skin",
+    "whisker",
+    "finger"
+   ],
+   "winning_count": 62,
+   "trap_clues": 287
+  },
+  {
+   "targets": [
+    "ocean",
+    "river",
+    "lake"
+   ],
+   "trap": "seagull",
+   "others": [
+    "pencil",
+    "bread",
+    "guitar",
+    "shirt",
+    "lamp",
+    "monkey",
+    "cake",
+    "road"
+   ],
+   "best_clue": "water",
+   "winning_clues": [
+    "water",
+    "lagoon",
+    "pond",
+    "shore",
+    "boat",
+    "bay",
+    "fish",
+    "harbour",
+    "salmon",
+    "swim"
+   ],
+   "winning_count": 61,
+   "trap_clues": 399
+  },
+  {
+   "targets": [
+    "lion",
+    "tiger",
+    "leopard"
+   ],
+   "trap": "cat",
+   "others": [
+    "spoon",
+    "rain",
+    "book",
+    "sock",
+    "bicycle",
+    "cake",
+    "temple",
+    "drum"
+   ],
+   "best_clue": "cheetah",
+   "winning_clues": [
+    "cheetah",
+    "panther",
+    "rhino",
+    "elephant",
+    "zebra",
+    "jackal",
+    "panda",
+    "jaguar",
+    "zoo",
+    "bear"
+   ],
+   "winning_count": 100,
+   "trap_clues": 524
+  },
+  {
+   "targets": [
+    "temple",
+    "church",
+    "mosque"
+   ],
+   "trap": "tower",
+   "others": [
+    "banana",
+    "kite",
+    "hammer",
+    "ocean",
+    "shoe",
+    "bicycle",
+    "cloud",
+    "milk"
+   ],
+   "best_clue": "shrine",
+   "winning_clues": [
+    "shrine",
+    "gurdwara",
+    "prayer",
+    "village",
+    "monk",
+    "priest",
+    "town",
+    "bazaar",
+    "kneel",
+    "school"
+   ],
+   "winning_count": 29,
+   "trap_clues": 507
+  },
+  {
+   "targets": [
+    "chai",
+    "coffee",
+    "milk"
+   ],
+   "trap": "cardamom",
+   "others": [
+    "tiger",
+    "mountain",
+    "guitar",
+    "shirt",
+    "bus",
+    "pencil",
+    "flower",
+    "hammer"
+   ],
+   "best_clue": "tea",
+   "winning_clues": [
+    "tea",
+    "drink",
+    "chocolate",
+    "yoghurt",
+    "cup",
+    "mug",
+    "juice",
+    "porridge",
+    "dessert",
+    "biscuit"
+   ],
+   "winning_count": 50,
+   "trap_clues": 356
+  },
+  {
+   "targets": [
+    "happy",
+    "smile",
+    "laugh"
+   ],
+   "trap": "party",
+   "others": [
+    "hammer",
+    "river",
+    "carrot",
+    "train",
+    "sock",
+    "cloud",
+    "desk",
+    "horse"
+   ],
+   "best_clue": "cheerful",
+   "winning_clues": [
+    "cheerful",
+    "joy",
+    "jolly",
+    "giggle",
+    "glad",
+    "hug",
+    "sigh",
+    "delighted",
+    "funny",
+    "sing"
+   ],
+   "winning_count": 60,
+   "trap_clues": 474
+  },
+  {
+   "targets": [
+    "rose",
+    "lotus",
+    "tulip"
+   ],
+   "trap": "swan",
+   "others": [
+    "truck",
+    "bread",
+    "hammer",
+    "cloud",
+    "sock",
+    "doctor",
+    "drum",
+    "clock"
+   ],
+   "best_clue": "orchid",
+   "winning_clues": [
+    "orchid",
+    "petal",
+    "flower",
+    "marigold",
+    "lily",
+    "sunflower",
+    "jasmine",
+    "lilac",
+    "daisy",
+    "pink"
+   ],
+   "winning_count": 52,
+   "trap_clues": 462
+  },
+  {
+   "targets": [
+    "ant",
+    "bee",
+    "butterfly"
+   ],
+   "trap": "sunflower",
+   "others": [
+    "chair",
+    "river",
+    "cake",
+    "guitar",
+    "bus",
+    "pencil",
+    "shirt",
+    "moon"
+   ],
+   "best_clue": "insect",
+   "winning_clues": [
+    "insect",
+    "wasp",
+    "moth",
+    "ladybird",
+    "mosquito",
+    "grasshopper",
+    "dragonfly",
+    "jellyfish",
+    "spider",
+    "cockroach"
+   ],
+   "winning_count": 62,
+   "trap_clues": 478
+  },
+  {
+   "targets": [
+    "gold",
+    "silver",
+    "diamond"
+   ],
+   "trap": "pure",
+   "others": [
+    "cow",
+    "rain",
+    "carrot",
+    "drum",
+    "lamp",
+    "pillow",
+    "book",
+    "kite"
+   ],
+   "best_clue": "bangle",
+   "winning_clues": [
+    "bangle",
+    "necklace",
+    "bracelet",
+    "turquoise",
+    "glitter",
+    "blue",
+    "steel",
+    "crown",
+    "ivory",
+    "pink"
+   ],
+   "winning_count": 52,
+   "trap_clues": 323
+  },
+  {
+   "targets": [
+    "monsoon",
+    "rain",
+    "flood"
+   ],
+   "trap": "river",
+   "others": [
+    "piano",
+    "bread",
+    "shoe",
+    "teacher",
+    "lamp",
+    "cat",
+    "pencil",
+    "rocket"
+   ],
+   "best_clue": "storm",
+   "winning_clues": [
+    "storm",
+    "drought",
+    "hurricane",
+    "tornado",
+    "blizzard",
+    "weather",
+    "gale",
+    "soggy",
+    "wet",
+    "hail"
+   ],
+   "winning_count": 49,
+   "trap_clues": 511
+  },
+  {
+   "targets": [
+    "school",
+    "teacher",
+    "student"
+   ],
+   "trap": "blackboard",
+   "others": [
+    "tiger",
+    "mango",
+    "ocean",
+    "drum",
+    "bus",
+    "sock",
+    "cloud",
+    "hammer"
+   ],
+   "best_clue": "pupil",
+   "winning_clues": [
+    "pupil",
+    "classroom",
+    "grade",
+    "class",
+    "homework",
+    "principal",
+    "librarian",
+    "lesson",
+    "maths",
+    "science"
+   ],
+   "winning_count": 55,
+   "trap_clues": 446
+  },
+  {
+   "targets": [
+    "horse",
+    "cow",
+    "goat"
+   ],
+   "trap": "yak",
+   "others": [
+    "piano",
+    "rocket",
+    "spoon",
+    "book",
+    "cloud",
+    "shirt",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "cattle",
+   "winning_clues": [
+    "cattle",
+    "donkey",
+    "ox",
+    "bull",
+    "herd",
+    "mule",
+    "pony",
+    "sheep",
+    "camel",
+    "hoof"
+   ],
+   "winning_count": 82,
+   "trap_clues": 331
+  },
+  {
+   "targets": [
+    "knife",
+    "sword",
+    "axe"
+   ],
+   "trap": "claw",
+   "others": [
+    "monkey",
+    "rain",
+    "bread",
+    "song",
+    "bus",
+    "pillow",
+    "flower",
+    "star"
+   ],
+   "best_clue": "sharpener",
+   "winning_clues": [
+    "sharpener",
+    "trowel",
+    "spade",
+    "sharp",
+    "shovel",
+    "blunt",
+    "javelin",
+    "fork",
+    "spatula",
+    "stick"
+   ],
+   "winning_count": 37,
+   "trap_clues": 601
+  },
+  {
+   "targets": [
+    "rocket",
+    "planet",
+    "astronaut"
+   ],
+   "trap": "gravity",
+   "others": [
+    "carrot",
+    "cow",
+    "hammer",
+    "shoe",
+    "drum",
+    "river",
+    "desk",
+    "cake"
+   ],
+   "best_clue": "orbit",
+   "winning_clues": [
+    "orbit",
+    "moon",
+    "satellite",
+    "space",
+    "comet",
+    "asteroid",
+    "shuttle",
+    "meteor",
+    "constellation",
+    "telescope"
+   ],
+   "winning_count": 34,
+   "trap_clues": 377
+  },
+  {
+   "targets": [
+    "pizza",
+    "burger",
+    "sandwich"
+   ],
+   "trap": "samosa",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "guitar",
+    "train",
+    "sock",
+    "temple",
+    "pencil"
+   ],
+   "best_clue": "sausage",
+   "winning_clues": [
+    "sausage",
+    "cheese",
+    "salad",
+    "meal",
+    "meat",
+    "pancake",
+    "tomato",
+    "lunch",
+    "waffle",
+    "food"
+   ],
+   "winning_count": 61,
+   "trap_clues": 357
+  },
+  {
+   "targets": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "trap": "orange",
+   "others": [
+    "horse",
+    "bread",
+    "drum",
+    "river",
+    "shoe",
+    "clock",
+    "doctor",
+    "mountain"
+   ],
+   "best_clue": "purple",
+   "winning_clues": [
+    "purple",
+    "pink",
+    "green",
+    "white",
+    "maroon",
+    "colour",
+    "violet",
+    "crimson",
+    "scarlet",
+    "black"
+   ],
+   "winning_count": 114,
+   "trap_clues": 509
+  },
+  {
+   "targets": [
+    "ship",
+    "boat",
+    "canoe"
+   ],
+   "trap": "anchor",
+   "others": [
+    "apple",
+    "lion",
+    "pencil",
+    "cake",
+    "pillow",
+    "guitar",
+    "cloud",
+    "shirt"
+   ],
+   "best_clue": "yacht",
+   "winning_clues": [
+    "yacht",
+    "raft",
+    "ferry",
+    "voyage",
+    "rudder",
+    "oar",
+    "submarine",
+    "cabin",
+    "plank",
+    "wagon"
+   ],
+   "winning_count": 76,
+   "trap_clues": 384
+  },
+  {
+   "targets": [
+    "mother",
+    "father",
+    "baby"
+   ],
+   "trap": "cub",
+   "others": [
+    "hammer",
+    "rocket",
+    "carrot",
+    "drum",
+    "river",
+    "sock",
+    "bus",
+    "cloud"
+   ],
+   "best_clue": "son",
+   "winning_clues": [
+    "son",
+    "child",
+    "daughter",
+    "parent",
+    "birthday",
+    "nurse",
+    "brother",
+    "sister",
+    "woman",
+    "age"
+   ],
+   "winning_count": 40,
+   "trap_clues": 490
+  },
+  {
+   "targets": [
+    "chair",
+    "table",
+    "bed"
+   ],
+   "trap": "lamp",
+   "others": [
+    "lion",
+    "rain",
+    "mango",
+    "guitar",
+    "bicycle",
+    "pencil",
+    "star",
+    "cow"
+   ],
+   "best_clue": "sofa",
+   "winning_clues": [
+    "sofa",
+    "couch",
+    "floor",
+    "stool",
+    "room",
+    "veranda",
+    "porch",
+    "cot",
+    "cupboard",
+    "rug"
+   ],
+   "winning_count": 66,
+   "trap_clues": 491
+  },
+  {
+   "targets": [
+    "phone",
+    "computer",
+    "television"
+   ],
+   "trap": "window",
+   "others": [
+    "tiger",
+    "mango",
+    "river",
+    "cake",
+    "sock",
+    "flower",
+    "temple",
+    "hammer"
+   ],
+   "best_clue": "satellite",
+   "winning_clues": [
+    "satellite",
+    "internet",
+    "network",
+    "camera",
+    "video",
+    "home",
+    "cable",
+    "digital",
+    "online",
+    "signal"
+   ],
+   "winning_count": 24,
+   "trap_clues": 560
+  },
+  {
+   "targets": [
+    "desert",
+    "sand",
+    "camel"
+   ],
+   "trap": "fire",
+   "others": [
+    "piano",
+    "bread",
+    "pencil",
+    "shirt",
+    "bus",
+    "pillow",
+    "book",
+    "clock"
+   ],
+   "best_clue": "dune",
+   "winning_clues": [
+    "dune",
+    "ostrich",
+    "lizard",
+    "flamingo",
+    "cactus",
+    "canyon",
+    "tortoise",
+    "snake",
+    "gecko",
+    "scorpion"
+   ],
+   "winning_count": 37,
+   "trap_clues": 464
+  },
+  {
+   "targets": [
+    "fire",
+    "smoke",
+    "flame"
+   ],
+   "trap": "pipe",
+   "others": [
+    "monkey",
+    "mango",
+    "river",
+    "drum",
+    "shoe",
+    "desk",
+    "cloud",
+    "train"
+   ],
+   "best_clue": "burn",
+   "winning_clues": [
+    "burn",
+    "ash",
+    "stove",
+    "candle",
+    "torch",
+    "grill",
+    "light",
+    "glow",
+    "fuel",
+    "heat"
+   ],
+   "winning_count": 40,
+   "trap_clues": 529
+  },
+  {
+   "targets": [
+    "tree",
+    "leaf",
+    "branch"
+   ],
+   "trap": "trunk",
+   "others": [
+    "spoon",
+    "bus",
+    "piano",
+    "cake",
+    "sock",
+    "doctor",
+    "star",
+    "kite"
+   ],
+   "best_clue": "twig",
+   "winning_clues": [
+    "twig",
+    "vine",
+    "banyan",
+    "root",
+    "thorn",
+    "plant",
+    "grove",
+    "orchard",
+    "oak",
+    "fern"
+   ],
+   "winning_count": 54,
+   "trap_clues": 497
+  },
+  {
+   "targets": [
+    "wheel",
+    "engine",
+    "tyre"
+   ],
+   "trap": "seat",
+   "others": [
+    "apple",
+    "lion",
+    "guitar",
+    "pillow",
+    "book",
+    "cloud",
+    "temple",
+    "milk"
+   ],
+   "best_clue": "brake",
+   "winning_clues": [
+    "brake",
+    "car",
+    "motorbike",
+    "truck",
+    "jeep",
+    "lorry",
+    "scooter",
+    "cylinder",
+    "mechanic",
+    "tricycle"
+   ],
+   "winning_count": 54,
+   "trap_clues": 500
+  },
+  {
+   "targets": [
+    "frog",
+    "snake",
+    "lizard"
+   ],
+   "trap": "monkey",
+   "others": [
+    "bread",
+    "piano",
+    "shirt",
+    "bus",
+    "pencil",
+    "star",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "toad",
+   "winning_clues": [
+    "toad",
+    "turtle",
+    "crocodile",
+    "tortoise",
+    "gecko",
+    "spider",
+    "scorpion",
+    "eel",
+    "cockroach",
+    "jellyfish"
+   ],
+   "winning_count": 89,
+   "trap_clues": 526
+  }
+ ],
+ "mpnet": [
+  {
+   "targets": [
+    "lion",
+    "eagle",
+    "shark"
+   ],
+   "trap": "cat",
+   "others": [
+    "piano",
+    "bread",
+    "chair",
+    "river",
+    "pencil",
+    "cloud",
+    "shirt",
+    "bottle"
+   ],
+   "best_clue": "zebra",
+   "winning_clues": [
+    "zebra",
+    "parrot",
+    "hawk",
+    "penguin",
+    "sparrow",
+    "panther",
+    "seagull",
+    "crow",
+    "dolphin",
+    "kingfisher"
+   ],
+   "winning_count": 33,
+   "trap_clues": 902
+  },
+  {
+   "targets": [
+    "mango",
+    "banana",
+    "apple"
+   ],
+   "trap": "juice",
+   "others": [
+    "hammer",
+    "cloud",
+    "doctor",
+    "train",
+    "sock",
+    "window",
+    "river",
+    "drum"
+   ],
+   "best_clue": "domino",
+   "winning_clues": [
+    "domino",
+    "peach",
+    "tomato",
+    "pomegranate",
+    "pear",
+    "plum",
+    "cinnamon",
+    "brick",
+    "guava",
+    "ginger"
+   ],
+   "winning_count": 27,
+   "trap_clues": 566
+  },
+  {
+   "targets": [
+    "rain",
+    "cloud",
+    "thunder"
+   ],
+   "trap": "umbrella",
+   "others": [
+    "lion",
+    "spoon",
+    "book",
+    "carrot",
+    "shirt",
+    "bicycle",
+    "garden",
+    "teacher"
+   ],
+   "best_clue": "tornado",
+   "winning_clues": [
+    "tornado",
+    "humid",
+    "drizzle",
+    "hail",
+    "lightning",
+    "fog",
+    "meteor",
+    "seed",
+    "desert",
+    "snow"
+   ],
+   "winning_count": 26,
+   "trap_clues": 521
+  },
+  {
+   "targets": [
+    "piano",
+    "guitar",
+    "drum"
+   ],
+   "trap": "song",
+   "others": [
+    "tiger",
+    "potato",
+    "window",
+    "river",
+    "shoe",
+    "bus",
+    "pencil",
+    "milk"
+   ],
+   "best_clue": "instrument",
+   "winning_clues": [
+    "instrument",
+    "musician",
+    "violin",
+    "volleyball",
+    "bass",
+    "tambourine",
+    "orchestra",
+    "cymbal",
+    "xylophone",
+    "microscope"
+   ],
+   "winning_count": 12,
+   "trap_clues": 449
+  },
+  {
+   "targets": [
+    "doctor",
+    "nurse",
+    "hospital"
+   ],
+   "trap": "medicine",
+   "others": [
+    "elephant",
+    "kite",
+    "bread",
+    "cloud",
+    "mountain",
+    "ball",
+    "chair",
+    "rocket"
+   ],
+   "best_clue": "surgeon",
+   "winning_clues": [
+    "surgeon",
+    "dentist",
+    "tender",
+    "librarian",
+    "mother",
+    "woman",
+    "wife",
+    "policeman",
+    "lawyer",
+    "shopkeeper"
+   ],
+   "winning_count": 27,
+   "trap_clues": 296
+  },
+  {
+   "targets": [
+    "car",
+    "bus",
+    "train"
+   ],
+   "trap": "road",
+   "others": [
+    "apple",
+    "monkey",
+    "pillow",
+    "flower",
+    "book",
+    "hammer",
+    "cake",
+    "ocean"
+   ],
+   "best_clue": "bicycle",
+   "winning_clues": [
+    "bicycle",
+    "chess",
+    "football",
+    "passenger",
+    "basketball",
+    "ticket",
+    "coat",
+    "subject",
+    "team",
+    "start"
+   ],
+   "winning_count": 20,
+   "trap_clues": 491
+  },
+  {
+   "targets": [
+    "kite",
+    "bird",
+    "butterfly"
+   ],
+   "trap": "pilot",
+   "others": [
+    "carrot",
+    "desk",
+    "soap",
+    "river",
+    "cow",
+    "sock",
+    "bread",
+    "clock"
+   ],
+   "best_clue": "feather",
+   "winning_clues": [
+    "feather",
+    "beak",
+    "seagull",
+    "goose",
+    "balloon",
+    "bugle",
+    "penny",
+    "violin",
+    "crow",
+    "comb"
+   ],
+   "winning_count": 28,
+   "trap_clues": 328
+  },
+  {
+   "targets": [
+    "cricket",
+    "football",
+    "tennis"
+   ],
+   "trap": "stadium",
+   "others": [
+    "onion",
+    "temple",
+    "cloud",
+    "lizard",
+    "window",
+    "milk",
+    "pencil",
+    "bed"
+   ],
+   "best_clue": "badminton",
+   "winning_clues": [
+    "badminton",
+    "rugby",
+    "baseball",
+    "basketball",
+    "match",
+    "golf",
+    "hockey",
+    "oval",
+    "bicycle",
+    "pitch"
+   ],
+   "winning_count": 21,
+   "trap_clues": 635
+  },
+  {
+   "targets": [
+    "sun",
+    "moon",
+    "star"
+   ],
+   "trap": "sky",
+   "others": [
+    "cow",
+    "spoon",
+    "teacher",
+    "sock",
+    "bread",
+    "drum",
+    "garden",
+    "bus"
+   ],
+   "best_clue": "planet",
+   "winning_clues": [
+    "planet",
+    "night",
+    "orbit",
+    "midnight",
+    "shine",
+    "dark",
+    "force",
+    "flag",
+    "circle",
+    "lucky"
+   ],
+   "winning_count": 11,
+   "trap_clues": 733
+  },
+  {
+   "targets": [
+    "bread",
+    "cake",
+    "biscuit"
+   ],
+   "trap": "oven",
+   "others": [
+    "horse",
+    "river",
+    "guitar",
+    "shoe",
+    "cloud",
+    "pencil",
+    "doctor",
+    "kite"
+   ],
+   "best_clue": "sandwich",
+   "winning_clues": [
+    "sandwich",
+    "pastry",
+    "sugar",
+    "flavour",
+    "candy",
+    "soda",
+    "jellyfish",
+    "castle",
+    "cereal",
+    "mustard"
+   ],
+   "winning_count": 52,
+   "trap_clues": 262
+  },
+  {
+   "targets": [
+    "winter",
+    "snow",
+    "ice"
+   ],
+   "trap": "mountain",
+   "others": [
+    "monkey",
+    "mango",
+    "hammer",
+    "drum",
+    "bus",
+    "pillow",
+    "book",
+    "shirt"
+   ],
+   "best_clue": "frost",
+   "winning_clues": [
+    "frost",
+    "cold",
+    "chilly",
+    "thaw",
+    "freeze",
+    "sleet",
+    "heat",
+    "hockey",
+    "melt",
+    "wind"
+   ],
+   "winning_count": 22,
+   "trap_clues": 768
+  },
+  {
+   "targets": [
+    "shirt",
+    "jacket",
+    "sock"
+   ],
+   "trap": "wardrobe",
+   "others": [
+    "lion",
+    "rain",
+    "potato",
+    "guitar",
+    "bicycle",
+    "clock",
+    "teacher",
+    "river"
+   ],
+   "best_clue": "scarf",
+   "winning_clues": [
+    "scarf",
+    "blanket",
+    "shawl",
+    "warm",
+    "khaki",
+    "vest",
+    "wool",
+    "hat",
+    "shoe",
+    "chilly"
+   ],
+   "winning_count": 62,
+   "trap_clues": 236
+  },
+  {
+   "targets": [
+    "spoon",
+    "fork",
+    "plate"
+   ],
+   "trap": "food",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "drum",
+    "bicycle",
+    "pencil",
+    "flower",
+    "shoe"
+   ],
+   "best_clue": "chop",
+   "winning_clues": [
+    "chop",
+    "spatula",
+    "shovel",
+    "leaf",
+    "stump",
+    "pickle",
+    "slice",
+    "chin",
+    "stag",
+    "take"
+   ],
+   "winning_count": 11,
+   "trap_clues": 803
+  },
+  {
+   "targets": [
+    "eye",
+    "ear",
+    "nose"
+   ],
+   "trap": "face",
+   "others": [
+    "train",
+    "apple",
+    "hammer",
+    "river",
+    "book",
+    "chair",
+    "star",
+    "cow"
+   ],
+   "best_clue": "organ",
+   "winning_clues": [
+    "organ",
+    "finger",
+    "tongue",
+    "thumb",
+    "brain",
+    "owl",
+    "nerve",
+    "pupil",
+    "toe",
+    "head"
+   ],
+   "winning_count": 47,
+   "trap_clues": 205
+  },
+  {
+   "targets": [
+    "ocean",
+    "river",
+    "lake"
+   ],
+   "trap": "fish",
+   "others": [
+    "pencil",
+    "bread",
+    "guitar",
+    "shirt",
+    "lamp",
+    "monkey",
+    "cake",
+    "road"
+   ],
+   "best_clue": "basin",
+   "winning_clues": [
+    "basin",
+    "creek",
+    "water",
+    "swamp",
+    "mist",
+    "puddle",
+    "canoe",
+    "waterfall",
+    "glacier",
+    "wet"
+   ],
+   "winning_count": 41,
+   "trap_clues": 477
+  },
+  {
+   "targets": [
+    "hammer",
+    "saw",
+    "drill"
+   ],
+   "trap": "carpenter",
+   "others": [
+    "cat",
+    "mango",
+    "cloud",
+    "song",
+    "bus",
+    "pillow",
+    "doctor",
+    "star"
+   ],
+   "best_clue": "shovel",
+   "winning_clues": [
+    "shovel",
+    "trowel",
+    "yak"
+   ],
+   "winning_count": 3,
+   "trap_clues": 411
+  },
+  {
+   "targets": [
+    "lion",
+    "tiger",
+    "leopard"
+   ],
+   "trap": "zoo",
+   "others": [
+    "spoon",
+    "rain",
+    "book",
+    "sock",
+    "bicycle",
+    "cake",
+    "temple",
+    "drum"
+   ],
+   "best_clue": "panther",
+   "winning_clues": [
+    "panther",
+    "eagle",
+    "fox",
+    "queen",
+    "crow",
+    "mouse",
+    "rocket",
+    "porcupine",
+    "puppy",
+    "bold"
+   ],
+   "winning_count": 61,
+   "trap_clues": 295
+  },
+  {
+   "targets": [
+    "temple",
+    "church",
+    "mosque"
+   ],
+   "trap": "prayer",
+   "others": [
+    "banana",
+    "kite",
+    "hammer",
+    "ocean",
+    "shoe",
+    "bicycle",
+    "cloud",
+    "milk"
+   ],
+   "best_clue": "stadium",
+   "winning_clues": [
+    "stadium",
+    "city",
+    "town",
+    "mall",
+    "choir",
+    "hotel",
+    "clinic",
+    "circus",
+    "fort",
+    "market"
+   ],
+   "winning_count": 25,
+   "trap_clues": 393
+  },
+  {
+   "targets": [
+    "chai",
+    "coffee",
+    "milk"
+   ],
+   "trap": "cup",
+   "others": [
+    "tiger",
+    "mountain",
+    "guitar",
+    "shirt",
+    "bus",
+    "pencil",
+    "flower",
+    "hammer"
+   ],
+   "best_clue": "apricot",
+   "winning_clues": [
+    "apricot",
+    "chapati",
+    "duty",
+    "lemon",
+    "silk",
+    "lentil",
+    "jalebi",
+    "honest",
+    "corn",
+    "coriander"
+   ],
+   "winning_count": 12,
+   "trap_clues": 459
+  },
+  {
+   "targets": [
+    "happy",
+    "smile",
+    "laugh"
+   ],
+   "trap": "party",
+   "others": [
+    "hammer",
+    "river",
+    "carrot",
+    "train",
+    "sock",
+    "cloud",
+    "desk",
+    "horse"
+   ],
+   "best_clue": "cheerful",
+   "winning_clues": [
+    "cheerful",
+    "joy",
+    "giggle",
+    "cry",
+    "frown",
+    "miserable",
+    "hug",
+    "clap",
+    "win",
+    "peace"
+   ],
+   "winning_count": 34,
+   "trap_clues": 394
+  },
+  {
+   "targets": [
+    "rose",
+    "lotus",
+    "tulip"
+   ],
+   "trap": "garden",
+   "others": [
+    "truck",
+    "bread",
+    "hammer",
+    "cloud",
+    "sock",
+    "doctor",
+    "drum",
+    "clock"
+   ],
+   "best_clue": "violet",
+   "winning_clues": [
+    "violet",
+    "orchid",
+    "saffron",
+    "scarlet",
+    "upset",
+    "panda",
+    "dove",
+    "shrine",
+    "pebble",
+    "tabla"
+   ],
+   "winning_count": 10,
+   "trap_clues": 314
+  },
+  {
+   "targets": [
+    "ant",
+    "bee",
+    "butterfly"
+   ],
+   "trap": "spider",
+   "others": [
+    "chair",
+    "river",
+    "cake",
+    "guitar",
+    "bus",
+    "pencil",
+    "shirt",
+    "moon"
+   ],
+   "best_clue": "insect",
+   "winning_clues": [
+    "insect",
+    "wasp",
+    "orchid",
+    "penny",
+    "hive",
+    "trap",
+    "honey",
+    "falcon",
+    "starfish",
+    "mint"
+   ],
+   "winning_count": 18,
+   "trap_clues": 737
+  },
+  {
+   "targets": [
+    "gold",
+    "silver",
+    "diamond"
+   ],
+   "trap": "ring",
+   "others": [
+    "cow",
+    "rain",
+    "carrot",
+    "drum",
+    "lamp",
+    "pillow",
+    "book",
+    "kite"
+   ],
+   "best_clue": "bronze",
+   "winning_clues": [
+    "bronze",
+    "copper",
+    "metal",
+    "miner",
+    "brass",
+    "coal",
+    "marble",
+    "stone",
+    "turquoise",
+    "blue"
+   ],
+   "winning_count": 32,
+   "trap_clues": 343
+  },
+  {
+   "targets": [
+    "monsoon",
+    "rain",
+    "flood"
+   ],
+   "trap": "river",
+   "others": [
+    "piano",
+    "bread",
+    "shoe",
+    "teacher",
+    "lamp",
+    "cat",
+    "pencil",
+    "rocket"
+   ],
+   "best_clue": "storm",
+   "winning_clues": [
+    "storm",
+    "hurricane",
+    "wet",
+    "tornado",
+    "drizzle",
+    "puddle",
+    "fog",
+    "weather",
+    "tsunami",
+    "drought"
+   ],
+   "winning_count": 29,
+   "trap_clues": 376
+  },
+  {
+   "targets": [
+    "school",
+    "teacher",
+    "student"
+   ],
+   "trap": "homework",
+   "others": [
+    "tiger",
+    "mango",
+    "ocean",
+    "drum",
+    "bus",
+    "sock",
+    "cloud",
+    "hammer"
+   ],
+   "best_clue": "class",
+   "winning_clues": [
+    "class",
+    "classroom",
+    "grade",
+    "lesson",
+    "principal",
+    "whiteboard",
+    "photographer",
+    "apartment",
+    "pharmacist",
+    "old"
+   ],
+   "winning_count": 14,
+   "trap_clues": 290
+  },
+  {
+   "targets": [
+    "horse",
+    "cow",
+    "goat"
+   ],
+   "trap": "farm",
+   "others": [
+    "piano",
+    "rocket",
+    "spoon",
+    "book",
+    "cloud",
+    "shirt",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "calf",
+   "winning_clues": [
+    "calf",
+    "camel",
+    "cattle",
+    "antelope",
+    "bison",
+    "elephant",
+    "dog",
+    "giraffe",
+    "brown",
+    "mule"
+   ],
+   "winning_count": 27,
+   "trap_clues": 409
+  },
+  {
+   "targets": [
+    "knife",
+    "sword",
+    "axe"
+   ],
+   "trap": "needle",
+   "others": [
+    "monkey",
+    "rain",
+    "bread",
+    "song",
+    "bus",
+    "pillow",
+    "flower",
+    "star"
+   ],
+   "best_clue": "hammer",
+   "winning_clues": [
+    "hammer",
+    "judo",
+    "tool",
+    "scissors",
+    "wing",
+    "insect",
+    "sledge",
+    "steel",
+    "thorn",
+    "edge"
+   ],
+   "winning_count": 49,
+   "trap_clues": 379
+  },
+  {
+   "targets": [
+    "rocket",
+    "planet",
+    "astronaut"
+   ],
+   "trap": "moon",
+   "others": [
+    "carrot",
+    "cow",
+    "hammer",
+    "shoe",
+    "drum",
+    "river",
+    "desk",
+    "cake"
+   ],
+   "best_clue": "meteor",
+   "winning_clues": [
+    "meteor",
+    "alien",
+    "star",
+    "fuel",
+    "scientist",
+    "ant",
+    "shuttle",
+    "galaxy",
+    "telescope",
+    "sailor"
+   ],
+   "winning_count": 17,
+   "trap_clues": 427
+  },
+  {
+   "targets": [
+    "pizza",
+    "burger",
+    "sandwich"
+   ],
+   "trap": "cheese",
+   "others": [
+    "tiger",
+    "kite",
+    "cloud",
+    "guitar",
+    "train",
+    "sock",
+    "temple",
+    "pencil"
+   ],
+   "best_clue": "restaurant",
+   "winning_clues": [
+    "restaurant",
+    "sausage",
+    "waiter",
+    "fridge",
+    "meat",
+    "tomato",
+    "meal",
+    "dinner",
+    "plate",
+    "chilli"
+   ],
+   "winning_count": 40,
+   "trap_clues": 214
+  },
+  {
+   "targets": [
+    "red",
+    "blue",
+    "yellow"
+   ],
+   "trap": "paint",
+   "others": [
+    "horse",
+    "bread",
+    "drum",
+    "river",
+    "shoe",
+    "clock",
+    "doctor",
+    "mountain"
+   ],
+   "best_clue": "purple",
+   "winning_clues": [
+    "purple",
+    "grey",
+    "colour",
+    "pink",
+    "violet",
+    "maroon",
+    "brown",
+    "green",
+    "orange",
+    "black"
+   ],
+   "winning_count": 66,
+   "trap_clues": 291
+  },
+  {
+   "targets": [
+    "ship",
+    "boat",
+    "canoe"
+   ],
+   "trap": "sailor",
+   "others": [
+    "apple",
+    "lion",
+    "pencil",
+    "cake",
+    "pillow",
+    "guitar",
+    "cloud",
+    "shirt"
+   ],
+   "best_clue": "voyage",
+   "winning_clues": [
+    "voyage",
+    "yacht",
+    "ferry",
+    "raft",
+    "cabin",
+    "harbour",
+    "rudder",
+    "wagon",
+    "trunk",
+    "van"
+   ],
+   "winning_count": 69,
+   "trap_clues": 274
+  },
+  {
+   "targets": [
+    "mother",
+    "father",
+    "baby"
+   ],
+   "trap": "home",
+   "others": [
+    "hammer",
+    "rocket",
+    "carrot",
+    "drum",
+    "river",
+    "sock",
+    "bus",
+    "cloud"
+   ],
+   "best_clue": "child",
+   "winning_clues": [
+    "child",
+    "daughter",
+    "parent",
+    "son",
+    "wife",
+    "sister",
+    "name",
+    "cousin",
+    "husband",
+    "young"
+   ],
+   "winning_count": 21,
+   "trap_clues": 473
+  },
+  {
+   "targets": [
+    "chair",
+    "table",
+    "bed"
+   ],
+   "trap": "room",
+   "others": [
+    "lion",
+    "rain",
+    "mango",
+    "guitar",
+    "bicycle",
+    "pencil",
+    "star",
+    "cow"
+   ],
+   "best_clue": "mat",
+   "winning_clues": [
+    "mat",
+    "spell",
+    "greedy"
+   ],
+   "winning_count": 3,
+   "trap_clues": 854
+  },
+  {
+   "targets": [
+    "phone",
+    "computer",
+    "television"
+   ],
+   "trap": "screen",
+   "others": [
+    "tiger",
+    "mango",
+    "river",
+    "cake",
+    "sock",
+    "flower",
+    "temple",
+    "hammer"
+   ],
+   "best_clue": "internet",
+   "winning_clues": [
+    "internet",
+    "tower",
+    "gym",
+    "couch",
+    "voice",
+    "paper",
+    "web",
+    "instrument",
+    "satellite",
+    "drone"
+   ],
+   "winning_count": 19,
+   "trap_clues": 191
+  },
+  {
+   "targets": [
+    "desert",
+    "sand",
+    "camel"
+   ],
+   "trap": "fire",
+   "others": [
+    "piano",
+    "bread",
+    "pencil",
+    "shirt",
+    "bus",
+    "pillow",
+    "book",
+    "clock"
+   ],
+   "best_clue": "chocolate",
+   "winning_clues": [
+    "chocolate",
+    "straw",
+    "cactus",
+    "pepper",
+    "pyramid",
+    "canyon",
+    "chew",
+    "solid",
+    "seal",
+    "beige"
+   ],
+   "winning_count": 22,
+   "trap_clues": 798
+  },
+  {
+   "targets": [
+    "fire",
+    "smoke",
+    "flame"
+   ],
+   "trap": "candle",
+   "others": [
+    "monkey",
+    "mango",
+    "river",
+    "drum",
+    "shoe",
+    "desk",
+    "cloud",
+    "train"
+   ],
+   "best_clue": "chimney",
+   "winning_clues": [
+    "chimney",
+    "steam",
+    "petrol",
+    "heat",
+    "temperature",
+    "iron",
+    "grill",
+    "smell",
+    "ash",
+    "melt"
+   ],
+   "winning_count": 22,
+   "trap_clues": 586
+  },
+  {
+   "targets": [
+    "tree",
+    "leaf",
+    "branch"
+   ],
+   "trap": "forest",
+   "others": [
+    "spoon",
+    "bus",
+    "piano",
+    "cake",
+    "sock",
+    "doctor",
+    "star",
+    "kite"
+   ],
+   "best_clue": "trunk",
+   "winning_clues": [
+    "trunk",
+    "channel",
+    "hill",
+    "chase",
+    "curve"
+   ],
+   "winning_count": 5,
+   "trap_clues": 346
+  },
+  {
+   "targets": [
+    "wheel",
+    "engine",
+    "tyre"
+   ],
+   "trap": "road",
+   "others": [
+    "apple",
+    "lion",
+    "guitar",
+    "pillow",
+    "book",
+    "cloud",
+    "temple",
+    "milk"
+   ],
+   "best_clue": "vein",
+   "winning_clues": [
+    "vein",
+    "van",
+    "tractor",
+    "boat",
+    "pedal",
+    "image",
+    "torch",
+    "nerve",
+    "wrench",
+    "luck"
+   ],
+   "winning_count": 20,
+   "trap_clues": 517
+  },
+  {
+   "targets": [
+    "frog",
+    "snake",
+    "lizard"
+   ],
+   "trap": "crocodile",
+   "others": [
+    "bread",
+    "piano",
+    "shirt",
+    "bus",
+    "pencil",
+    "star",
+    "cake",
+    "clock"
+   ],
+   "best_clue": "spider",
+   "winning_clues": [
+    "spider",
+    "toad",
+    "rat",
+    "scorpion",
+    "turtle",
+    "leopard",
+    "rabbit",
+    "tortoise",
+    "tomato",
+    "fish"
+   ],
+   "winning_count": 77,
+   "trap_clues": 528
+  }
+ ]
+}

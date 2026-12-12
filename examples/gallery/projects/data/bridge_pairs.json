@@ -1,0 +1,1125 @@
+{
+ "minilm": [
+  {
+   "start": "rain",
+   "target": "coffee",
+   "shortest": 5,
+   "route": [
+    "rain",
+    "wet",
+    "water",
+    "drink",
+    "mug",
+    "coffee"
+   ]
+  },
+  {
+   "start": "monkey",
+   "target": "eagle",
+   "shortest": 5,
+   "route": [
+    "monkey",
+    "chimpanzee",
+    "chisel",
+    "chickpea",
+    "bird",
+    "eagle"
+   ]
+  },
+  {
+   "start": "cheese",
+   "target": "plate",
+   "shortest": 3,
+   "route": [
+    "cheese",
+    "pizza",
+    "domino",
+    "plate"
+   ]
+  },
+  {
+   "start": "mosquito",
+   "target": "wind",
+   "shortest": 4,
+   "route": [
+    "mosquito",
+    "dragonfly",
+    "wing",
+    "gust",
+    "wind"
+   ]
+  },
+  {
+   "start": "rocket",
+   "target": "beetle",
+   "shortest": 5,
+   "route": [
+    "rocket",
+    "engine",
+    "machine",
+    "robot",
+    "ant",
+    "beetle"
+   ]
+  },
+  {
+   "start": "tree",
+   "target": "nurse",
+   "shortest": 5,
+   "route": [
+    "tree",
+    "leaf",
+    "plant",
+    "herb",
+    "medicine",
+    "nurse"
+   ]
+  },
+  {
+   "start": "window",
+   "target": "silver",
+   "shortest": 5,
+   "route": [
+    "window",
+    "glass",
+    "plastic",
+    "metal",
+    "copper",
+    "silver"
+   ]
+  },
+  {
+   "start": "ladder",
+   "target": "wardrobe",
+   "shortest": 5,
+   "route": [
+    "ladder",
+    "rope",
+    "wrap",
+    "cloth",
+    "blouse",
+    "wardrobe"
+   ]
+  },
+  {
+   "start": "silver",
+   "target": "water",
+   "shortest": 5,
+   "route": [
+    "silver",
+    "metal",
+    "steel",
+    "rust",
+    "salt",
+    "water"
+   ]
+  },
+  {
+   "start": "flower",
+   "target": "farm",
+   "shortest": 4,
+   "route": [
+    "flower",
+    "plant",
+    "grow",
+    "harvest",
+    "farm"
+   ]
+  },
+  {
+   "start": "bottle",
+   "target": "wood",
+   "shortest": 4,
+   "route": [
+    "bottle",
+    "glass",
+    "plastic",
+    "cardboard",
+    "wood"
+   ]
+  },
+  {
+   "start": "beetle",
+   "target": "bee",
+   "shortest": 3,
+   "route": [
+    "beetle",
+    "insect",
+    "wasp",
+    "bee"
+   ]
+  },
+  {
+   "start": "bed",
+   "target": "bird",
+   "shortest": 5,
+   "route": [
+    "bed",
+    "morning",
+    "breakfast",
+    "egg",
+    "chicken",
+    "bird"
+   ]
+  },
+  {
+   "start": "piano",
+   "target": "church",
+   "shortest": 4,
+   "route": [
+    "piano",
+    "melody",
+    "sing",
+    "choir",
+    "church"
+   ]
+  },
+  {
+   "start": "farm",
+   "target": "stadium",
+   "shortest": 4,
+   "route": [
+    "farm",
+    "tractor",
+    "lawn",
+    "meadow",
+    "stadium"
+   ]
+  },
+  {
+   "start": "bed",
+   "target": "milk",
+   "shortest": 5,
+   "route": [
+    "bed",
+    "mattress",
+    "foam",
+    "cream",
+    "dairy",
+    "milk"
+   ]
+  },
+  {
+   "start": "balloon",
+   "target": "rain",
+   "shortest": 4,
+   "route": [
+    "balloon",
+    "bubble",
+    "liquid",
+    "wet",
+    "rain"
+   ]
+  },
+  {
+   "start": "knife",
+   "target": "juice",
+   "shortest": 5,
+   "route": [
+    "knife",
+    "sword",
+    "steel",
+    "iron",
+    "blood",
+    "juice"
+   ]
+  },
+  {
+   "start": "branch",
+   "target": "medicine",
+   "shortest": 5,
+   "route": [
+    "branch",
+    "tree",
+    "leaf",
+    "plant",
+    "herb",
+    "medicine"
+   ]
+  },
+  {
+   "start": "ocean",
+   "target": "carpet",
+   "shortest": 5,
+   "route": [
+    "ocean",
+    "earth",
+    "space",
+    "room",
+    "floor",
+    "carpet"
+   ]
+  },
+  {
+   "start": "potato",
+   "target": "puppy",
+   "shortest": 4,
+   "route": [
+    "potato",
+    "carrot",
+    "donkey",
+    "kitten",
+    "puppy"
+   ]
+  },
+  {
+   "start": "axe",
+   "target": "silk",
+   "shortest": 5,
+   "route": [
+    "axe",
+    "skull",
+    "head",
+    "hair",
+    "wax",
+    "silk"
+   ]
+  },
+  {
+   "start": "bark",
+   "target": "baby",
+   "shortest": 5,
+   "route": [
+    "bark",
+    "shepherd",
+    "puppy",
+    "toy",
+    "child",
+    "baby"
+   ]
+  },
+  {
+   "start": "bat",
+   "target": "dog",
+   "shortest": 5,
+   "route": [
+    "bat",
+    "swing",
+    "spanner",
+    "woodpecker",
+    "bark",
+    "dog"
+   ]
+  },
+  {
+   "start": "rocket",
+   "target": "kite",
+   "shortest": 4,
+   "route": [
+    "rocket",
+    "jet",
+    "pilot",
+    "helicopter",
+    "kite"
+   ]
+  },
+  {
+   "start": "juice",
+   "target": "banana",
+   "shortest": 3,
+   "route": [
+    "juice",
+    "pulp",
+    "strawberry",
+    "banana"
+   ]
+  },
+  {
+   "start": "tyre",
+   "target": "grasshopper",
+   "shortest": 3,
+   "route": [
+    "tyre",
+    "pavement",
+    "lawn",
+    "grasshopper"
+   ]
+  },
+  {
+   "start": "saw",
+   "target": "cloud",
+   "shortest": 5,
+   "route": [
+    "saw",
+    "view",
+    "screen",
+    "window",
+    "steam",
+    "cloud"
+   ]
+  },
+  {
+   "start": "potato",
+   "target": "crocodile",
+   "shortest": 4,
+   "route": [
+    "potato",
+    "mushroom",
+    "toad",
+    "lizard",
+    "crocodile"
+   ]
+  },
+  {
+   "start": "party",
+   "target": "wind",
+   "shortest": 5,
+   "route": [
+    "party",
+    "dance",
+    "motion",
+    "force",
+    "air",
+    "wind"
+   ]
+  }
+ ],
+ "numberbatch": [
+  {
+   "start": "ring",
+   "target": "parrot",
+   "shortest": 5,
+   "route": [
+    "ring",
+    "doorbell",
+    "clock",
+    "cuckoo",
+    "bird",
+    "parrot"
+   ]
+  },
+  {
+   "start": "monsoon",
+   "target": "oven",
+   "shortest": 5,
+   "route": [
+    "monsoon",
+    "weather",
+    "climate",
+    "temperature",
+    "thermometer",
+    "oven"
+   ]
+  },
+  {
+   "start": "cloud",
+   "target": "winter",
+   "shortest": 5,
+   "route": [
+    "cloud",
+    "overcast",
+    "rain",
+    "sleet",
+    "snow",
+    "winter"
+   ]
+  },
+  {
+   "start": "mouse",
+   "target": "parrot",
+   "shortest": 5,
+   "route": [
+    "mouse",
+    "rat",
+    "rabbit",
+    "duck",
+    "bird",
+    "parrot"
+   ]
+  },
+  {
+   "start": "rose",
+   "target": "mango",
+   "shortest": 5,
+   "route": [
+    "rose",
+    "pink",
+    "yellow",
+    "orange",
+    "tangerine",
+    "mango"
+   ]
+  },
+  {
+   "start": "thunder",
+   "target": "snow",
+   "shortest": 3,
+   "route": [
+    "thunder",
+    "storm",
+    "blizzard",
+    "snow"
+   ]
+  },
+  {
+   "start": "window",
+   "target": "kitchen",
+   "shortest": 4,
+   "route": [
+    "window",
+    "roof",
+    "chimney",
+    "stove",
+    "kitchen"
+   ]
+  },
+  {
+   "start": "knife",
+   "target": "oven",
+   "shortest": 4,
+   "route": [
+    "knife",
+    "spatula",
+    "ladle",
+    "wok",
+    "oven"
+   ]
+  },
+  {
+   "start": "smile",
+   "target": "nose",
+   "shortest": 3,
+   "route": [
+    "smile",
+    "frown",
+    "forehead",
+    "nose"
+   ]
+  },
+  {
+   "start": "fork",
+   "target": "cotton",
+   "shortest": 4,
+   "route": [
+    "fork",
+    "chopstick",
+    "bamboo",
+    "jute",
+    "cotton"
+   ]
+  },
+  {
+   "start": "bottle",
+   "target": "table",
+   "shortest": 5,
+   "route": [
+    "bottle",
+    "jug",
+    "teapot",
+    "saucer",
+    "tray",
+    "table"
+   ]
+  },
+  {
+   "start": "bee",
+   "target": "parrot",
+   "shortest": 4,
+   "route": [
+    "bee",
+    "hive",
+    "nest",
+    "bird",
+    "parrot"
+   ]
+  },
+  {
+   "start": "bathroom",
+   "target": "bed",
+   "shortest": 3,
+   "route": [
+    "bathroom",
+    "bedroom",
+    "sofa",
+    "bed"
+   ]
+  },
+  {
+   "start": "phone",
+   "target": "screen",
+   "shortest": 5,
+   "route": [
+    "phone",
+    "doorbell",
+    "clock",
+    "watch",
+    "monitor",
+    "screen"
+   ]
+  },
+  {
+   "start": "fish",
+   "target": "river",
+   "shortest": 5,
+   "route": [
+    "fish",
+    "trout",
+    "fisherman",
+    "boat",
+    "canoe",
+    "river"
+   ]
+  },
+  {
+   "start": "bathroom",
+   "target": "lake",
+   "shortest": 4,
+   "route": [
+    "bathroom",
+    "bathtub",
+    "pool",
+    "pond",
+    "lake"
+   ]
+  },
+  {
+   "start": "ball",
+   "target": "thunder",
+   "shortest": 5,
+   "route": [
+    "ball",
+    "tennis",
+    "racket",
+    "noise",
+    "roar",
+    "thunder"
+   ]
+  },
+  {
+   "start": "kite",
+   "target": "owl",
+   "shortest": 3,
+   "route": [
+    "kite",
+    "hawk",
+    "bird",
+    "owl"
+   ]
+  },
+  {
+   "start": "branch",
+   "target": "library",
+   "shortest": 4,
+   "route": [
+    "branch",
+    "office",
+    "desk",
+    "bookshelf",
+    "library"
+   ]
+  },
+  {
+   "start": "ocean",
+   "target": "water",
+   "shortest": 5,
+   "route": [
+    "ocean",
+    "lagoon",
+    "pond",
+    "puddle",
+    "splash",
+    "water"
+   ]
+  },
+  {
+   "start": "purple",
+   "target": "rose",
+   "shortest": 5,
+   "route": [
+    "purple",
+    "pink",
+    "lilac",
+    "flower",
+    "bloom",
+    "rose"
+   ]
+  },
+  {
+   "start": "axe",
+   "target": "hockey",
+   "shortest": 5,
+   "route": [
+    "axe",
+    "sword",
+    "javelin",
+    "judo",
+    "volleyball",
+    "hockey"
+   ]
+  },
+  {
+   "start": "banana",
+   "target": "juice",
+   "shortest": 4,
+   "route": [
+    "banana",
+    "guava",
+    "lychee",
+    "pomegranate",
+    "juice"
+   ]
+  },
+  {
+   "start": "bark",
+   "target": "apple",
+   "shortest": 4,
+   "route": [
+    "bark",
+    "tree",
+    "grove",
+    "orchard",
+    "apple"
+   ]
+  },
+  {
+   "start": "run",
+   "target": "nose",
+   "shortest": 5,
+   "route": [
+    "run",
+    "walk",
+    "trail",
+    "trace",
+    "sniff",
+    "nose"
+   ]
+  },
+  {
+   "start": "ice",
+   "target": "sky",
+   "shortest": 5,
+   "route": [
+    "ice",
+    "glacier",
+    "volcano",
+    "crater",
+    "meteor",
+    "sky"
+   ]
+  },
+  {
+   "start": "tsunami",
+   "target": "television",
+   "shortest": 5,
+   "route": [
+    "tsunami",
+    "flood",
+    "dam",
+    "canal",
+    "channel",
+    "television"
+   ]
+  },
+  {
+   "start": "screen",
+   "target": "biscuit",
+   "shortest": 5,
+   "route": [
+    "screen",
+    "cinema",
+    "popcorn",
+    "candy",
+    "chocolate",
+    "biscuit"
+   ]
+  },
+  {
+   "start": "prayer",
+   "target": "student",
+   "shortest": 5,
+   "route": [
+    "prayer",
+    "shrine",
+    "gurdwara",
+    "guru",
+    "teacher",
+    "student"
+   ]
+  },
+  {
+   "start": "pebble",
+   "target": "bed",
+   "shortest": 5,
+   "route": [
+    "pebble",
+    "marble",
+    "tile",
+    "rug",
+    "sofa",
+    "bed"
+   ]
+  }
+ ],
+ "mpnet": [
+  {
+   "start": "river",
+   "target": "shark",
+   "shortest": 4,
+   "route": [
+    "river",
+    "boat",
+    "submarine",
+    "dolphin",
+    "shark"
+   ]
+  },
+  {
+   "start": "milk",
+   "target": "coffee",
+   "shortest": 3,
+   "route": [
+    "milk",
+    "food",
+    "breakfast",
+    "coffee"
+   ]
+  },
+  {
+   "start": "church",
+   "target": "lily",
+   "shortest": 5,
+   "route": [
+    "church",
+    "priest",
+    "witch",
+    "wizard",
+    "potter",
+    "lily"
+   ]
+  },
+  {
+   "start": "mountain",
+   "target": "car",
+   "shortest": 5,
+   "route": [
+    "mountain",
+    "lake",
+    "pond",
+    "canoe",
+    "wagon",
+    "car"
+   ]
+  },
+  {
+   "start": "rose",
+   "target": "flood",
+   "shortest": 5,
+   "route": [
+    "rose",
+    "saw",
+    "bus",
+    "bridge",
+    "river",
+    "flood"
+   ]
+  },
+  {
+   "start": "tomato",
+   "target": "pizza",
+   "shortest": 4,
+   "route": [
+    "tomato",
+    "cucumber",
+    "curd",
+    "cheese",
+    "pizza"
+   ]
+  },
+  {
+   "start": "window",
+   "target": "bathroom",
+   "shortest": 3,
+   "route": [
+    "window",
+    "door",
+    "wall",
+    "bathroom"
+   ]
+  },
+  {
+   "start": "lamp",
+   "target": "orange",
+   "shortest": 5,
+   "route": [
+    "lamp",
+    "lantern",
+    "dawn",
+    "twilight",
+    "indigo",
+    "orange"
+   ]
+  },
+  {
+   "start": "sky",
+   "target": "book",
+   "shortest": 4,
+   "route": [
+    "sky",
+    "stream",
+    "league",
+    "library",
+    "book"
+   ]
+  },
+  {
+   "start": "frog",
+   "target": "leopard",
+   "shortest": 4,
+   "route": [
+    "frog",
+    "lizard",
+    "rat",
+    "mouse",
+    "leopard"
+   ]
+  },
+  {
+   "start": "bottle",
+   "target": "crane",
+   "shortest": 4,
+   "route": [
+    "bottle",
+    "grape",
+    "jackfruit",
+    "jackal",
+    "crane"
+   ]
+  },
+  {
+   "start": "beetle",
+   "target": "balloon",
+   "shortest": 5,
+   "route": [
+    "beetle",
+    "pumpkin",
+    "squash",
+    "oval",
+    "sphere",
+    "balloon"
+   ]
+  },
+  {
+   "start": "bat",
+   "target": "zoo",
+   "shortest": 4,
+   "route": [
+    "bat",
+    "moth",
+    "worm",
+    "crocodile",
+    "zoo"
+   ]
+  },
+  {
+   "start": "pizza",
+   "target": "desert",
+   "shortest": 5,
+   "route": [
+    "pizza",
+    "pineapple",
+    "grapefruit",
+    "strawberry",
+    "dessert",
+    "desert"
+   ]
+  },
+  {
+   "start": "flower",
+   "target": "purple",
+   "shortest": 3,
+   "route": [
+    "flower",
+    "lily",
+    "violet",
+    "purple"
+   ]
+  },
+  {
+   "start": "bathroom",
+   "target": "school",
+   "shortest": 5,
+   "route": [
+    "bathroom",
+    "bedroom",
+    "apartment",
+    "basement",
+    "gym",
+    "school"
+   ]
+  },
+  {
+   "start": "ball",
+   "target": "sky",
+   "shortest": 5,
+   "route": [
+    "ball",
+    "sphere",
+    "planet",
+    "earth",
+    "world",
+    "sky"
+   ]
+  },
+  {
+   "start": "ladder",
+   "target": "shark",
+   "shortest": 5,
+   "route": [
+    "ladder",
+    "raft",
+    "canoe",
+    "paddle",
+    "rudder",
+    "shark"
+   ]
+  },
+  {
+   "start": "bottle",
+   "target": "rose",
+   "shortest": 5,
+   "route": [
+    "bottle",
+    "jug",
+    "vase",
+    "flower",
+    "bloom",
+    "rose"
+   ]
+  },
+  {
+   "start": "onion",
+   "target": "room",
+   "shortest": 5,
+   "route": [
+    "onion",
+    "mole",
+    "spot",
+    "mat",
+    "floor",
+    "room"
+   ]
+  },
+  {
+   "start": "rabbit",
+   "target": "onion",
+   "shortest": 4,
+   "route": [
+    "rabbit",
+    "turtle",
+    "shell",
+    "mushroom",
+    "onion"
+   ]
+  },
+  {
+   "start": "baby",
+   "target": "balloon",
+   "shortest": 5,
+   "route": [
+    "baby",
+    "honey",
+    "hay",
+    "coal",
+    "gas",
+    "balloon"
+   ]
+  },
+  {
+   "start": "bank",
+   "target": "chair",
+   "shortest": 4,
+   "route": [
+    "bank",
+    "bathroom",
+    "bedroom",
+    "couch",
+    "chair"
+   ]
+  },
+  {
+   "start": "bark",
+   "target": "carrot",
+   "shortest": 5,
+   "route": [
+    "bark",
+    "dog",
+    "wolf",
+    "badger",
+    "pumpkin",
+    "carrot"
+   ]
+  },
+  {
+   "start": "rose",
+   "target": "lamp",
+   "shortest": 3,
+   "route": [
+    "rose",
+    "bloom",
+    "bulb",
+    "lamp"
+   ]
+  },
+  {
+   "start": "jump",
+   "target": "lake",
+   "shortest": 4,
+   "route": [
+    "jump",
+    "swim",
+    "water",
+    "liquid",
+    "lake"
+   ]
+  },
+  {
+   "start": "tulip",
+   "target": "blue",
+   "shortest": 4,
+   "route": [
+    "tulip",
+    "marigold",
+    "lavender",
+    "turquoise",
+    "blue"
+   ]
+  },
+  {
+   "start": "saw",
+   "target": "lion",
+   "shortest": 4,
+   "route": [
+    "saw",
+    "deer",
+    "elk",
+    "bear",
+    "lion"
+   ]
+  },
+  {
+   "start": "rabbit",
+   "target": "canoe",
+   "shortest": 5,
+   "route": [
+    "rabbit",
+    "hare",
+    "noodle",
+    "puddle",
+    "pond",
+    "canoe"
+   ]
+  },
+  {
+   "start": "pebble",
+   "target": "tree",
+   "shortest": 4,
+   "route": [
+    "pebble",
+    "pelican",
+    "woodpecker",
+    "forest",
+    "tree"
+   ]
+  }
+ ]
+}

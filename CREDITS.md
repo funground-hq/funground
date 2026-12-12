@@ -173,6 +173,16 @@ funground and its examples bundle very little. Each file, and where it came from
 These photographs and recordings are the only ones from another source; each is described in full in the `SOURCES.md`
 beside it. No clip-art from another source is in the repository.
 
+The four word games of the projects area (One clue, Odd one out, Meaning dials and Meaning steps) use two sets of data
+from other people. Neither is in the funground package: the games download the big files once and keep them in
+`examples/gallery/projects/data/`.
+
+- **ConceptNet Numberbatch 19.08**, by Luminoso Technologies, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/):
+  the word numbers of the four word games. This data contains semantic vectors from ConceptNet Numberbatch, by
+  Luminoso Technologies, Inc. funground's files hold a changed copy: the words of the games only, as 8-bit whole numbers.
+- **FrequencyWords**, by Hermit Dave, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): used only to choose
+  which words One clue's typed-clue dictionary holds. Its list is not in the repository.
+
 ## Ideas the examples build on
 
 The examples are not copies of anyone's sketches. Many of them build on a well-known technique,

@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 243,
+   "rank": 247,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 231,
+   "rank": 235,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 227,
+   "rank": 231,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 182,
+   "rank": 186,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 171,
+   "rank": 175,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -120,7 +120,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 160,
+   "rank": 162,
    "also": [
     "round",
     "ball",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 155,
+   "rank": 159,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 146,
+   "rank": 150,
    "also": [
     "font size",
     "bigger text",
@@ -201,7 +201,7 @@
    "url": "reference/api/shapes.md#fn-rect",
    "star": true,
    "section": "Shapes",
-   "rank": 122,
+   "rank": 126,
    "also": [
     "rectangle",
     "box",
@@ -233,7 +233,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 111,
+   "rank": 115,
    "also": [
     "outline",
     "border",
@@ -256,7 +256,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_width",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 97,
+   "rank": 101,
    "also": [
     "thickness",
     "thick",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 95,
+   "rank": 98,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -355,7 +355,7 @@
    "url": "reference/api/shapes.md#fn-line",
    "star": true,
    "section": "Shapes",
-   "rank": 58,
+   "rank": 60,
    "also": [
     "segment",
     "connect",
@@ -386,7 +386,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 58,
+   "rank": 59,
    "plain": "Draw shapes with nothing inside, only their outlines.",
    "also": [
     "empty",
@@ -454,12 +454,29 @@
    "url": "reference/api/live_values.md#live-frame_count",
    "star": true,
    "section": "Live values",
-   "rank": 39,
+   "rank": 40,
    "also": [
     "frames",
     "counter",
     "time",
     "ticks"
+   ]
+  },
+  {
+   "name": "key",
+   "kind": "value",
+   "signature": "key",
+   "detail": "str | None",
+   "summary": "The last key that was pressed or released.",
+   "url": "reference/api/live_values.md#live-key",
+   "star": true,
+   "section": "Live values",
+   "rank": 35,
+   "also": [
+    "keyboard",
+    "key pressed",
+    "letter",
+    "typed"
    ]
   },
   {
@@ -492,6 +509,23 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "mouse_x",
+   "kind": "value",
+   "signature": "mouse_x",
+   "detail": "float",
+   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
+   "url": "reference/api/live_values.md#live-mouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 33,
+   "also": [
+    "mouse",
+    "cursor",
+    "pointer",
+    "across"
+   ]
   },
   {
    "name": "saved_state",
@@ -574,23 +608,6 @@
    ]
   },
   {
-   "name": "key",
-   "kind": "value",
-   "signature": "key",
-   "detail": "str | None",
-   "summary": "The last key that was pressed or released.",
-   "url": "reference/api/live_values.md#live-key",
-   "star": true,
-   "section": "Live values",
-   "rank": 31,
-   "also": [
-    "keyboard",
-    "key pressed",
-    "letter",
-    "typed"
-   ]
-  },
-  {
    "name": "load_image",
    "kind": "function",
    "signature": "load_image(path)",
@@ -616,20 +633,20 @@
    }
   },
   {
-   "name": "mouse_x",
+   "name": "mouse_y",
    "kind": "value",
-   "signature": "mouse_x",
+   "signature": "mouse_y",
    "detail": "float",
-   "summary": "The mouse's x position over the canvas, in pixels from the left edge.",
-   "url": "reference/api/live_values.md#live-mouse_x",
+   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
+   "url": "reference/api/live_values.md#live-mouse_y",
    "star": true,
    "section": "Live values",
-   "rank": 29,
+   "rank": 31,
    "also": [
     "mouse",
     "cursor",
     "pointer",
-    "across"
+    "up and down"
    ]
   },
   {
@@ -647,23 +664,6 @@
     "wide",
     "across",
     "screen width"
-   ]
-  },
-  {
-   "name": "mouse_y",
-   "kind": "value",
-   "signature": "mouse_y",
-   "detail": "float",
-   "summary": "The mouse's y position over the canvas, in pixels from the top edge.",
-   "url": "reference/api/live_values.md#live-mouse_y",
-   "star": true,
-   "section": "Live values",
-   "rank": 27,
-   "also": [
-    "mouse",
-    "cursor",
-    "pointer",
-    "up and down"
    ]
   },
   {
@@ -712,6 +712,23 @@
     "tall",
     "up and down",
     "screen height"
+   ]
+  },
+  {
+   "name": "random",
+   "kind": "function",
+   "signature": "random(low=1.0, high=None)",
+   "detail": "(low: float = 1.0, high: float | None = None) -> float",
+   "summary": "Return a random number.",
+   "url": "reference/api/randomness_and_noise.md#fn-random",
+   "star": false,
+   "section": "Randomness and noise",
+   "rank": 24,
+   "also": [
+    "dice",
+    "chance",
+    "roll",
+    "any number"
    ]
   },
   {
@@ -771,23 +788,6 @@
    ]
   },
   {
-   "name": "random",
-   "kind": "function",
-   "signature": "random(low=1.0, high=None)",
-   "detail": "(low: float = 1.0, high: float | None = None) -> float",
-   "summary": "Return a random number.",
-   "url": "reference/api/randomness_and_noise.md#fn-random",
-   "star": false,
-   "section": "Randomness and noise",
-   "rank": 20,
-   "also": [
-    "dice",
-    "chance",
-    "roll",
-    "any number"
-   ]
-  },
-  {
    "name": "random_seed",
    "kind": "function",
    "signature": "random_seed(seed=None)",
@@ -806,6 +806,24 @@
    ]
   },
   {
+   "name": "constrain",
+   "kind": "function",
+   "signature": "constrain(value, low, high)",
+   "detail": "(value: float, low: float, high: float) -> float",
+   "summary": "Keep a number inside a minimum and a maximum.",
+   "url": "reference/api/maths.md#fn-constrain",
+   "star": true,
+   "section": "Maths",
+   "rank": 18,
+   "plain": "Keep a number from going below a low value or above a high one.",
+   "also": [
+    "limit",
+    "clamp",
+    "keep between",
+    "stay inside"
+   ]
+  },
+  {
    "name": "create_button",
    "kind": "function",
    "signature": "create_button(label)",
@@ -821,24 +839,6 @@
     "press",
     "control",
     "switch"
-   ]
-  },
-  {
-   "name": "constrain",
-   "kind": "function",
-   "signature": "constrain(value, low, high)",
-   "detail": "(value: float, low: float, high: float) -> float",
-   "summary": "Keep a number inside a minimum and a maximum.",
-   "url": "reference/api/maths.md#fn-constrain",
-   "star": true,
-   "section": "Maths",
-   "rank": 16,
-   "plain": "Keep a number from going below a low value or above a high one.",
-   "also": [
-    "limit",
-    "clamp",
-    "keep between",
-    "stay inside"
    ]
   },
   {
@@ -884,6 +884,40 @@
     "draw shape",
     "trace"
    ]
+  },
+  {
+   "name": "text_box",
+   "kind": "function",
+   "signature": "text_box(message, x, y, width, height=None, color=None)",
+   "detail": "(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString",
+   "summary": "Draw text wrapped inside a box, and return whatever did not fit.",
+   "url": "reference/api/text_and_fonts.md#fn-text_box",
+   "star": true,
+   "section": "Text and fonts",
+   "rank": 16,
+   "also": [
+    "paragraph",
+    "wrap",
+    "text area",
+    "wrap text"
+   ],
+   "kinds": {
+    "x": {
+     "kind": "pixels"
+    },
+    "y": {
+     "kind": "pixels"
+    },
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    },
+    "color": {
+     "kind": "colour"
+    }
+   }
   },
   {
    "name": "triangle",
@@ -965,38 +999,20 @@
    ]
   },
   {
-   "name": "text_box",
+   "name": "text_width",
    "kind": "function",
-   "signature": "text_box(message, x, y, width, height=None, color=None)",
-   "detail": "(message: object, x: float, y: float, width: float, height: float | None = None, color: Color | None = None) -> str | FormattedString",
-   "summary": "Draw text wrapped inside a box, and return whatever did not fit.",
-   "url": "reference/api/text_and_fonts.md#fn-text_box",
+   "signature": "text_width(message)",
+   "detail": "(message: object) -> float",
+   "summary": "Return how wide some text will be, in pixels.",
+   "url": "reference/api/text_and_fonts.md#fn-text_width",
    "star": true,
    "section": "Text and fonts",
    "rank": 13,
    "also": [
-    "paragraph",
-    "wrap",
-    "text area",
-    "wrap text"
-   ],
-   "kinds": {
-    "x": {
-     "kind": "pixels"
-    },
-    "y": {
-     "kind": "pixels"
-    },
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
-    },
-    "color": {
-     "kind": "colour"
-    }
-   }
+    "measure text",
+    "how wide",
+    "text length"
+   ]
   },
   {
    "name": "create_slider",
@@ -1077,22 +1093,6 @@
      "step": 1
     }
    }
-  },
-  {
-   "name": "text_width",
-   "kind": "function",
-   "signature": "text_width(message)",
-   "detail": "(message: object) -> float",
-   "summary": "Return how wide some text will be, in pixels.",
-   "url": "reference/api/text_and_fonts.md#fn-text_width",
-   "star": true,
-   "section": "Text and fonts",
-   "rank": 12,
-   "also": [
-    "measure text",
-    "how wide",
-    "text length"
-   ]
   },
   {
    "name": "scale",
@@ -1206,6 +1206,56 @@
    ]
   },
   {
+   "name": "key_down",
+   "kind": "function",
+   "signature": "key_down(key)",
+   "detail": "(key: CONSTANTS.KEY | str | int) -> bool",
+   "summary": "Return whether a key is held down right now.",
+   "url": "reference/api/interaction_and_controls.md#fn-key_down",
+   "star": true,
+   "options": {
+    "key": [
+     {
+      "word": "left",
+      "meaning": "The left arrow key."
+     },
+     {
+      "word": "right",
+      "meaning": "The right arrow key."
+     },
+     {
+      "word": "up",
+      "meaning": "The up arrow key."
+     },
+     {
+      "word": "down",
+      "meaning": "The down arrow key."
+     },
+     {
+      "word": "space",
+      "meaning": "The space bar."
+     },
+     {
+      "word": "enter",
+      "meaning": "The Enter (Return) key."
+     },
+     {
+      "word": "escape",
+      "meaning": "The Esc key. On the desktop it also closes the sketch's window."
+     }
+    ]
+   },
+   "section": "Interaction and controls",
+   "rank": 9,
+   "plain": "Ask if a key is being held down right now.",
+   "also": [
+    "is key held",
+    "keyboard",
+    "pressed",
+    "hold"
+   ]
+  },
+  {
    "name": "lerp_color",
    "kind": "function",
    "signature": "lerp_color(c1, c2, amount)",
@@ -1282,53 +1332,21 @@
    ]
   },
   {
-   "name": "key_down",
+   "name": "millis",
    "kind": "function",
-   "signature": "key_down(key)",
-   "detail": "(key: CONSTANTS.KEY | str | int) -> bool",
-   "summary": "Return whether a key is held down right now.",
-   "url": "reference/api/interaction_and_controls.md#fn-key_down",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
    "star": true,
-   "options": {
-    "key": [
-     {
-      "word": "left",
-      "meaning": "The left arrow key."
-     },
-     {
-      "word": "right",
-      "meaning": "The right arrow key."
-     },
-     {
-      "word": "up",
-      "meaning": "The up arrow key."
-     },
-     {
-      "word": "down",
-      "meaning": "The down arrow key."
-     },
-     {
-      "word": "space",
-      "meaning": "The space bar."
-     },
-     {
-      "word": "enter",
-      "meaning": "The Enter (Return) key."
-     },
-     {
-      "word": "escape",
-      "meaning": "The Esc key. On the desktop it also closes the sketch's window."
-     }
-    ]
-   },
-   "section": "Interaction and controls",
+   "section": "Time",
    "rank": 8,
-   "plain": "Ask if a key is being held down right now.",
    "also": [
-    "is key held",
-    "keyboard",
-    "pressed",
-    "hold"
+    "time",
+    "clock",
+    "timer",
+    "milliseconds",
+    "how long"
    ]
   },
   {
@@ -1419,17 +1437,6 @@
    }
   },
   {
-   "name": "millis",
-   "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
-   "star": true,
-   "section": "Time",
-   "rank": 7
-  },
-  {
    "name": "no_loop",
    "kind": "function",
    "signature": "no_loop()",
@@ -1481,6 +1488,28 @@
    ]
   },
   {
+   "name": "pmouse_x",
+   "kind": "value",
+   "signature": "pmouse_x",
+   "detail": "float",
+   "summary": "Where the mouse's x was in the previous frame, in pixels.",
+   "url": "reference/api/live_values.md#live-pmouse_x",
+   "star": true,
+   "section": "Live values",
+   "rank": 6
+  },
+  {
+   "name": "pmouse_y",
+   "kind": "value",
+   "signature": "pmouse_y",
+   "detail": "float",
+   "summary": "Where the mouse's y was in the previous frame, in pixels.",
+   "url": "reference/api/live_values.md#live-pmouse_y",
+   "star": true,
+   "section": "Live values",
+   "rank": 6
+  },
+  {
    "name": "stroke_cap",
    "kind": "function",
    "signature": "stroke_cap(cap)",
@@ -1523,28 +1552,6 @@
     "wipe",
     "nothing"
    ]
-  },
-  {
-   "name": "pmouse_x",
-   "kind": "value",
-   "signature": "pmouse_x",
-   "detail": "float",
-   "summary": "Where the mouse's x was in the previous frame, in pixels.",
-   "url": "reference/api/live_values.md#live-pmouse_x",
-   "star": true,
-   "section": "Live values",
-   "rank": 5
-  },
-  {
-   "name": "pmouse_y",
-   "kind": "value",
-   "signature": "pmouse_y",
-   "detail": "float",
-   "summary": "Where the mouse's y was in the previous frame, in pixels.",
-   "url": "reference/api/live_values.md#live-pmouse_y",
-   "star": true,
-   "section": "Live values",
-   "rank": 5
   },
   {
    "name": "text_to_points",
@@ -10498,7 +10505,7 @@
      "summary": "Add to the vector, in place.",
      "url": "reference/api/class_Vector.md#cls-Vector-add",
      "section": "Vector",
-     "rank": 6,
+     "rank": 7,
      "returns": "Vector"
     },
     {
@@ -10728,7 +10735,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 34,
+     "rank": 37,
      "returns": "FormattedString"
     },
     {
@@ -11459,7 +11466,7 @@
      "summary": "The cell's place in the grid, counted from 0, row by row: row * column_count + col.",
      "url": "reference/api/class_Cell.md#cls-Cell-index",
      "section": "Cell",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "inset",
@@ -11944,7 +11951,7 @@
      "summary": "Read the slider's number, or set it.",
      "url": "reference/api/class_Slider.md#cls-Slider-value",
      "section": "Slider",
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "visible",
@@ -12151,7 +12158,7 @@
      "summary": "Read a colour from any of the forms that funground accepts.",
      "url": "reference/api/class_Color.md#cls-Color-parse",
      "section": "Color",
-     "rank": 0,
+     "rank": 1,
      "returns": "Color"
     },
     {

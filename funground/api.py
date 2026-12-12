@@ -905,6 +905,9 @@ def millis() -> int:
 
         print(f.millis() / 1000, "seconds since the sketch started")
 
+    Blocks:
+        also: time, clock, timer, milliseconds, how long
+
     See also: frame_rate
     """
     return canvas_sketch().millis()

@@ -1,0 +1,443 @@
+[
+ {
+  "color": [
+   247,
+   244,
+   236,
+   255
+  ],
+  "op": "Clear"
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 30
+  },
+  "text": "Odd one out",
+  "x": 40,
+  "y": 18
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "right",
+   "text_size": 16
+  },
+  "text": "Score 0    Streak 0    Best streak 0",
+  "x": 586.8671875,
+  "y": 20
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "right",
+   "text_size": 13
+  },
+  "text": "Puzzle 1 of 40",
+  "x": 769.15234375,
+  "y": 44
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 18
+  },
+  "text": "Which word does not belong with the other three? Click a card, or press 1 to 4.",
+  "x": 40,
+  "y": 62
+ },
+ {
+  "height": 110,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke_width": 1,
+   "text_size": 18
+  },
+  "width": 190,
+  "x": 40,
+  "y": 96
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "1",
+  "x": 50,
+  "y": 104
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "text": "summer",
+  "x": 68.9296875,
+  "y": 128.375
+ },
+ {
+  "height": 110,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "width": 190,
+  "x": 250,
+  "y": 96
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "2",
+  "x": 260,
+  "y": 104
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "text": "jump",
+  "x": 304.671875,
+  "y": 128.375
+ },
+ {
+  "height": 110,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "width": 190,
+  "x": 460,
+  "y": 96
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "3",
+  "x": 470,
+  "y": 104
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "text": "spring",
+  "x": 505.1875,
+  "y": 128.375
+ },
+ {
+  "height": 110,
+  "op": "Rect",
+  "radii": [
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "style": {
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "width": 190,
+  "x": 670,
+  "y": 96
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13
+  },
+  "text": "4",
+  "x": 680,
+  "y": 104
+ },
+ {
+  "color": [
+   38,
+   40,
+   52,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    38,
+    40,
+    52,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_align": "center",
+   "text_size": 32,
+   "text_valign": "center"
+  },
+  "text": "winter",
+  "x": 714.6328125,
+  "y": 128.375
+ },
+ {
+  "color": [
+   120,
+   120,
+   130,
+   255
+  ],
+  "op": "Text",
+  "style": {
+   "fill": [
+    120,
+    120,
+    130,
+    255
+   ],
+   "stroke": null,
+   "stroke_width": 1,
+   "text_size": 13,
+   "text_valign": "bottom"
+  },
+  "text": "Finding the odd one out is an old puzzle. Here a machine plays it too, and you can see the numbers it used.",
+  "x": 40,
+  "y": 574.8671875
+ }
+]

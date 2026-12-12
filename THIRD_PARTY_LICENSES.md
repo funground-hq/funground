@@ -107,6 +107,21 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Word data downloaded by the word games
+
+The four word games of the projects area (`examples/gallery/projects/12_one_clue.py` to `15_meaning_steps.py`) download
+four files once, from the Hugging Face Hub (`funground-hq/word-games-numberbatch`), and keep them in
+`examples/gallery/projects/data/`. Each is checked against its size and SHA-256 before it is kept (the table is in
+`examples/gallery/projects/meaning.py`). No funground package includes them.
+
+| Data | Used by | Licence | Credit and changes |
+|---|---|---|---|
+| `words.txt`, `vectors_numberbatch.bin`, `clue_words.txt`, `clue_vectors_numberbatch.bin` | the four word games | CC BY-SA 4.0 (<https://creativecommons.org/licenses/by-sa/4.0/>) | ConceptNet Numberbatch 19.08, by Luminoso Technologies, Inc. This data contains semantic vectors from ConceptNet Numberbatch, by Luminoso Technologies, Inc. **Changed by funground:** only the words of the games are kept, and each number is made an 8-bit whole number. Share-alike: a copy of these files keeps CC BY-SA 4.0. |
+| The choice of the words in `clue_words.txt` | One clue | CC BY-SA 4.0 | FrequencyWords, by Hermit Dave. It was used only to choose which words the dictionary holds; none of its list is kept. |
+
+The small game files beside them (`clue_boards.json`, `odd_rounds.json`, `dial_words.json`, `bridge_pairs.json` and
+`hidden.txt`) are funground's own, under the examples' licence (MPL 2.0, `examples/LICENSE`).
+
 ## Installed alongside funground-ml
 
 | Package | Licence | Includes |
