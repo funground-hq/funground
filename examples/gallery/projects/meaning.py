@@ -39,9 +39,9 @@ from urllib.request import Request, urlopen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Where the four big files come from. The revision is pinned to a commit once the repository is uploaded.
+# Where the four big files come from: the Hub repository, pinned to the commit that holds them (uploaded 12 Dec 2026).
 HUB = "https://huggingface.co/funground-hq/word-games-numberbatch/resolve/"
-REVISION = "main"
+REVISION = "b03e70bad98936200f099ad325e1e55e5ac3c04f"
 
 # Each file every game needs, by its path beside this file: (its size in bytes, its SHA-256). A file is kept only if
 # both are right. One clue's dictionary is in the same form, in 12_one_clue.py.
