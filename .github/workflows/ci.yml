@@ -62,8 +62,13 @@ on:
         type: boolean
         default: false
 
-concurrency:                              # a newer push cancels the older run
-  group: ci-${{ github.ref }}
+# One run per branch (card ci-runs-twice, 13 Dec 2026). A push to a branch with an open pull request
+# starts both a push run and a pull_request run. Their github.ref differs (refs/heads/<branch> and
+# refs/pull/<n>/merge), so a group keyed on it let both run: two Windows jobs on the same code. Keyed on
+# the branch's name (head_ref for a pull request, ref_name otherwise), the later of the two cancels the
+# earlier; a newer push still cancels the older run.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
