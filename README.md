@@ -7,9 +7,9 @@ in the spirit of [Processing](https://processing.org), [p5.js](https://p5js.org)
 [DrawBot](https://www.drawbot.com). You write a short Python file, run it, and a window opens with
 your picture in it.
 
-> **Status:** 0.1.0 is on PyPI, and so is 0.2.0rc2, the release candidate for 0.2 (see Install).
+> **Status:** 0.2.0 is on PyPI, with funground-ml 0.1.0, the models library (see Install).
 
-**Documentation:** start at the [documentation front door](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/README.md).
+**Documentation:** start at the [documentation front door](https://github.com/funground-hq/funground/blob/v0.2.0/docs/README.md).
 
 ```python
 import funground as f
@@ -30,12 +30,11 @@ f.run()
 
 ## Install
 
-You need Python 3.11 or newer. `python -m pip install funground` installs 0.1.0. funground 0.2.0rc2 is a **release
-candidate**: its [release notes](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/releases/0.2.0rc2.md)
-list what has not yet been tried by hand. Name the version to install it:
+You need Python 3.11 or newer. The [release notes for 0.2.0](https://github.com/funground-hq/funground/blob/v0.2.0/docs/releases/0.2.0.md)
+say what is new in 0.2 and what has not yet been tried by hand.
 
 ```
-python -m pip install funground==0.2.0rc2
+python -m pip install funground
 ```
 
 - **Windows:** nothing else is needed.
@@ -45,22 +44,21 @@ python -m pip install funground==0.2.0rc2
   `sudo apt install libcairo2-dev pkg-config python3-dev`.
 
 The models (a body, a hand and the person in your camera, the words you say, the sounds you make, and a model you
-teach) are a second install, as they need a larger library. Its first release candidate, 0.1.0rc1, goes with
-funground 0.2.0rc2:
+teach) are a second install, as they need a larger library. funground-ml 0.1.0 goes with funground 0.2:
 
 ```
-python -m pip install funground-ml==0.1.0rc1
+python -m pip install funground-ml
 ```
 
 ## Learn
 
-- [User Guide](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/guide/README.md): chapters from your first sketch to animation, interaction,
+- [User Guide](https://github.com/funground-hq/funground/blob/v0.2.0/docs/guide/README.md): chapters from your first sketch to animation, interaction,
   text, pictures and saving your work.
-- [Examples Gallery](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/gallery/README.md): every feature shown in a small sketch, with its picture.
+- [Examples Gallery](https://github.com/funground-hq/funground/blob/v0.2.0/docs/gallery/README.md): every feature shown in a small sketch, with its picture.
 - See every example in a window: `python -m funground.gallery`
-- [Quick Reference](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/reference/Quick_Reference.md): every function on one page.
-- [API reference](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/reference/API.md): every name, with its arguments and an example.
-- [All the documentation](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/README.md): one page that links everything, in the order you need it.
+- [Quick Reference](https://github.com/funground-hq/funground/blob/v0.2.0/docs/reference/Quick_Reference.md): every function on one page.
+- [API reference](https://github.com/funground-hq/funground/blob/v0.2.0/docs/reference/API.md): every name, with its arguments and an example.
+- [All the documentation](https://github.com/funground-hq/funground/blob/v0.2.0/docs/README.md): one page that links everything, in the order you need it.
 
 ## What it can do
 
@@ -79,13 +77,13 @@ and sounds, and learn the things you show them; nothing they see or hear leaves 
 funground draws with [Cairo](https://www.cairographics.org) and opens its window with
 [pygame-ce](https://pyga.me). The project is run as a small software process: sprints with
 reviews, a decision log and architecture decision records, kept by the maintainer.
-To contribute, start with the [developer documentation](https://github.com/funground-hq/funground/blob/v0.2.0rc2/docs/developer/README.md).
+To contribute, start with the [developer documentation](https://github.com/funground-hq/funground/blob/v0.2.0/docs/developer/README.md).
 
 ## Licence
 
 funground is licensed under the **GNU Lesser General Public License, version 2.1 only**
 (`LGPL-2.1-only`), the same family as p5.js, Processing's core library and pygame-ce. See
-[LICENSE](https://github.com/funground-hq/funground/blob/v0.2.0rc2/LICENSE). In short: you may use funground in any project, under any licence. If you
+[LICENSE](https://github.com/funground-hq/funground/blob/v0.2.0/LICENSE). In short: you may use funground in any project, under any licence. If you
 change funground itself and share the result, share those changes under the LGPL too.
 
 **Example code** (the sketches in [examples/](https://github.com/funground-hq/funground/blob/main/examples/README.md)
@@ -95,10 +93,10 @@ write yourself are yours. **The documentation** (the text and pictures of the gu
 Commons Attribution 4.0** (`CC BY 4.0`): share and change it, crediting funground.
 
 funground's dependencies and the bundled DejaVu fonts **keep their own licences**. They are listed
-in [THIRD_PARTY_LICENSES.md](https://github.com/funground-hq/funground/blob/v0.2.0rc2/THIRD_PARTY_LICENSES.md).
+in [THIRD_PARTY_LICENSES.md](https://github.com/funground-hq/funground/blob/v0.2.0/THIRD_PARTY_LICENSES.md).
 
 ## Credits
 
 Where the software, sound methods, raga data, fonts and example ideas come from is in
-[CREDITS.md](https://github.com/funground-hq/funground/blob/v0.2.0rc2/CREDITS.md). funground is developed with AI assistance; [AI-USAGE.md](https://github.com/funground-hq/funground/blob/v0.2.0rc2/AI-USAGE.md)
+[CREDITS.md](https://github.com/funground-hq/funground/blob/v0.2.0/CREDITS.md). funground is developed with AI assistance; [AI-USAGE.md](https://github.com/funground-hq/funground/blob/v0.2.0/AI-USAGE.md)
 describes how.
