@@ -64,3 +64,16 @@ def test_the_golden_tolerance_takes_invisible_edges_and_refuses_a_visible_change
     assert not conftest.golden_matches(base, bytes(edge))      # and without the tolerance, exact
     assert conftest.golden_matches(base, bytes(edge), tolerant=True)            # unless the caller asks for it
     assert not conftest.golden_matches(base, bytes(visible), tolerant=True)
+
+
+def test_the_version_is_the_same_everywhere_and_funground_ml_accepts_it():
+    # A release commit changes the version in pyproject.toml and funground/__init__.py, and funground-ml's bound on
+    # funground (D-152, Releasing.md): a version left behind in one of them, or a bound that refuses this funground,
+    # would only show on PyPI.
+    import funground
+
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    assert funground.__version__ == version, f"funground/__init__.py says {funground.__version__}, pyproject.toml {version}"
+    ml = tomllib.loads((ROOT / "ml" / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    (core,) = [Requirement(r) for r in ml["dependencies"] if canonicalize_name(Requirement(r).name) == "funground"]
+    assert core.specifier.contains(version, prereleases=True), f"funground-ml needs {core}, which refuses funground {version}"
