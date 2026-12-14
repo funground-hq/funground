@@ -6,6 +6,15 @@ maintainer's decision log.
 
 ## Unreleased
 
+## 0.2.0 — 15 December 2026
+
+funground 0.2, from the second release candidate (0.2.0rc2) with the four word games added. Everything under 0.2.0rc2
+and 0.2.0rc1 below is in it. Its [release notes](docs/releases/0.2.0.md) say what is new in 0.2 and what has not yet
+been tried by hand. **funground-ml 0.1.0**, the models library, goes to PyPI with it and needs funground 0.2
+(`funground>=0.2,<0.3`); `ml.doodle_shape()` is still marked provisional in it (D-214), so its shapes and scores may
+change in a later release. `pip install funground` and `pip install funground-ml` now find these versions without
+naming them.
+
 ### New
 - **Four word games.** *One clue*, *Odd one out*, *Meaning dials* (with an optional Arduino Uno) and *Meaning steps* are
   new gallery projects that play with how close words are in meaning, with ConceptNet Numberbatch word numbers
