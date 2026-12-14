@@ -6,7 +6,7 @@ maintainer's decision log.
 
 ## Unreleased
 
-## 0.2.0 — 14 December 2026
+## 0.2.0 — 15 December 2026
 
 funground 0.2, from the second release candidate (0.2.0rc2) with the four word games added. Everything under 0.2.0rc2
 and 0.2.0rc1 below is in it. Its [release notes](docs/releases/0.2.0.md) say what is new in 0.2 and what has not yet
