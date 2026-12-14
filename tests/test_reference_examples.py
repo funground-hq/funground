@@ -44,6 +44,20 @@ SKIPPED: dict[str, str] = {} if _HAS_NUMPY else {
     for owner, _section, _code in EXAMPLES if owner.startswith("ml.")}
 
 
+def _has_arial() -> bool:
+    from funground.typography import system_font
+    try:
+        system_font("Arial")
+    except FileNotFoundError:
+        return False
+    return True
+
+
+# Two examples ask for Arial, which Windows and macOS have and Linux often does not (CI's Linux runners do not).
+if not _has_arial():
+    SKIPPED.update(dict.fromkeys(("f.system_font", "f.text_fallback"), "needs the font Arial, which this computer does not have"))
+
+
 def _write_files(folder: Path) -> None:
     """The files the examples read: photo.jpg, badge.svg, beep.wav, take.gif and DejaVuSans.ttf."""
     from PIL import Image, ImageOps
