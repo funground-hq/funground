@@ -49,7 +49,9 @@ zoom with the arrow keys; `world.view.follow = body` keeps a body in view.
 
 The picture is drawn with ordinary FunGround shapes (each face of each solid is a filled polygon, nearest
 drawn last, shaded by how directly it faces the light), so it works wherever FunGround does, with shadows
-on the floor. `world.body_at(f.mouse_x, f.mouse_y)` tells what is under the mouse.
+on the floor. `world.body_at(f.mouse_x, f.mouse_y)` tells what is under the mouse, and
+`world.drag(f.mouse_x, f.mouse_y, f.is_mouse_pressed)` (called before `look_with_mouse`) lets you pick a
+body up and throw it: it is pulled towards the point under the mouse, at the depth where you grabbed it.
 
 ## Printed parts: solids from Manifold
 

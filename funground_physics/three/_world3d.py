@@ -201,6 +201,10 @@ class Body:
     def remove(self) -> None:
         self._world._remove(self)
 
+    @property
+    def removed(self) -> bool:
+        return self not in self._world._bodies
+
     def __repr__(self) -> str:
         label = self.name or (self.parts[0].kind if self.parts else "body")
         if self._world._built is None or self._world._dirty:
@@ -674,6 +678,38 @@ class World:
         if self.background is not None:
             f.background(*self.background) if isinstance(self.background, tuple) else f.background(self.background)
         self._last_view = draw_frame(frame, scene)
+
+    def drag(self, sx: float, sy: float, pressed: bool, stiffness: float = 80.0) -> Body | None:
+        """Pick bodies up with the mouse: call it in draw() with f.mouse_x, f.mouse_y, f.is_mouse_pressed
+        (before look_with_mouse, which then leaves the view alone while a body is held).
+
+        The held body is pulled towards the point under the mouse, at the depth where it was picked up, by a
+        spring of `stiffness` (1/s^2) with just enough damping not to overshoot; gravity is cancelled while it
+        is held. Returns the body being dragged, or None.
+        """
+        if not pressed:
+            self._drag = None
+            return None
+        origin, direction = self.ray_from_screen(sx, sy)
+        if self._drag is None:
+            body = self.body_at(sx, sy)
+            if body is None or body.kind != "free":
+                return None
+            forward = np.asarray(self.view.camera().target, float) - np.asarray(self.view.camera().eye, float)
+            forward /= np.linalg.norm(forward)
+            depth = float(np.dot(np.asarray(body.position) - origin, forward))   # distance in front of the eye
+            self._drag = (body, depth, forward)
+        body, depth, forward = self._drag
+        if body.removed:
+            self._drag = None
+            return None
+        along = depth / max(1e-6, float(np.dot(direction, forward)))           # the ray meets that depth here
+        target = origin + direction * along
+        position, velocity = np.asarray(body.position), np.asarray(body.velocity)
+        damping = 2 * math.sqrt(stiffness)
+        body.thrust(stiffness * (target - position) - damping * velocity - np.asarray(self.gravity))
+        body.twist(-np.asarray(body.spin) * 5)                                  # and calm its spinning
+        return body
 
     def look_with_mouse(self) -> None:
         """Drag with the mouse (on nothing) to turn the view; the up and down arrows zoom. Call it in draw()."""

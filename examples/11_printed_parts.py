@@ -50,12 +50,13 @@ def setup():
 
 
 def draw():
-    world.look_with_mouse()
+    world.drag(f.mouse_x, f.mouse_y, f.is_mouse_pressed)   # pick bodies up...
+    world.look_with_mouse()                                # ...or drag empty space to look round
     world.update()
     world.draw()
     f.fill("black")
     f.text_size(14)
-    f.text("drag to look round · space drops another part", 16, 26)
+    f.text("drag a part to lift it, or empty space to look round · space drops another", 16, 26)
 
 
 def key_pressed():

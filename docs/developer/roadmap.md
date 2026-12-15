@@ -9,7 +9,7 @@ a discussion with the Manifold session); the rest are engineering.
                       done                      prototype / partial            not started
  2D engine     ████████████████████████
  2D browser    ███████████████████              (runner + phone unchecked)
- 3D engine     ████████████████████             (no 3D drag, no concave)
+ 3D engine     ████████████████████             (no concave meshes yet)
  3D IR         ██████████████                   (not yet agreed with Manifold)
  3D renderers  ██████████  numpy only                                         three.js, GPU
  3D browser    ████        spike                                              
@@ -21,14 +21,11 @@ a discussion with the Manifold session); the rest are engineering.
 
 ### Short (engineering)
 
-1. **3D mouse drag.** `World3D` has `body_at` and a `_drag` slot but no drag yet; a MuJoCo equivalent of the
-   mouse joint (a soft weld to a mocap body, or `xfrc_applied` towards the pointer ray) would make 3D scenes as
-   playable as 2D ones.
-2. **3D `twist` inertia.** It uses mass × 0.01 m²; use the body's inertia
+1. **3D `twist` inertia.** It uses mass × 0.01 m²; use the body's inertia
    (`body_inertia` in the model) so twist means degrees/s² for every shape.
-3. **Interpolated drawing.** Draw bodies between the last two steps by the accumulator's leftover fraction;
+2. **Interpolated drawing.** Draw bodies between the last two steps by the accumulator's leftover fraction;
    smoother on high-refresh screens.
-4. **Learnability of Reach3D.** Linear CEM gets part of the way; a hand controller using the same observation
+3. **Learnability of Reach3D.** Linear CEM gets part of the way; a hand controller using the same observation
    reaches within 8 cm. Try shaping (reward progress), more generations, or present it as the "use a real
    library via `as_gymnasium()`" example.
 
@@ -70,6 +67,6 @@ a discussion with the Manifold session); the rest are engineering.
 
 ## In short
 
-- Fix the 3D hash, recording, drag and twist next.
+- Done since: a stable 3D hash, 3D recording, 3D mouse drag. Twist inertia is next.
 - Then renderers (three.js, GPU) on the shared 3D IR, and MuJoCo in the browser.
 - Decide: the shared IR, funground integration, `delta_time` when recording, the long-term 3D engine.

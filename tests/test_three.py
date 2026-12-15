@@ -261,3 +261,23 @@ def test_only_the_adapter_imports_mujoco():
             if any(n == "mujoco" or n.startswith("mujoco.") for n in names):
                 importers.add(path.name)
     assert importers == {"_mujoco.py"}
+
+
+def test_a_body_can_be_dragged_with_the_mouse():
+    import funground as f
+    f.size(640, 480)
+    world = World(gravity=9.8)
+    world.ground()
+    ball = world.ball((0, 0, 0.5), 0.6)
+    world.view.target, world.view.distance = (0, 0, 0.5), 5
+    world.frame()                                    # the view is set up when the world is drawn
+    sx, sy = 320, 240                                # the canvas centre looks at the view's target
+    assert world.drag(sx, sy, True) is ball
+    for _ in range(90):
+        world.drag(sx, sy - 100, True)               # hold it higher up the screen
+        world.update(1 / 60)
+    assert ball.z > 1.0                              # lifted, against gravity
+    assert world.drag(sx, sy, False) is None
+    for _ in range(90):
+        world.update(1 / 60)
+    assert ball.z < 0.4                              # let go: it falls

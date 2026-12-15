@@ -3,7 +3,7 @@
 # A hinge in 3D turns about an axis (a direction): (0, 0, 1) turns like a lazy Susan, (0, 1, 0) lifts like an
 # elbow. Each joint here has an "angle" motor: give it a target angle (joint.target, in degrees) and it drives
 # there, using at most `strength` force. The arm stands on a fixed post; a box waits to be pushed off its stand.
-# Keys: a/d turn the base, w/s lift the shoulder, q/e bend the elbow. Drag the mouse to look round.
+# Keys: a/d turn the base, w/s lift the shoulder, q/e bend the elbow. Drag the box, or empty space to look round.
 
 import funground as f
 from funground_physics.three import World
@@ -37,7 +37,8 @@ def draw():
     for name, minus, plus in (("base", "a", "d"), ("shoulder", "w", "s"), ("elbow", "q", "e")):
         aims[name] += step * (f.key_down(plus) - f.key_down(minus))
         joints[name].target = aims[name]
-    world.look_with_mouse()
+    world.drag(f.mouse_x, f.mouse_y, f.is_mouse_pressed)   # pick bodies up...
+    world.look_with_mouse()                                # ...or drag empty space to look round
     world.update()
     world.draw()
     f.fill("black")

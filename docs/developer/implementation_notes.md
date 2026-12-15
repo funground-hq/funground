@@ -103,6 +103,16 @@ blob `Shadow` under each non-fixed geom (radius grows and darkness fades with he
 `Segment`s when `show_joints` is on. Mesh geoms are drawn from MuJoCo's compiled vertices (MuJoCo moves a
 mesh to its centre of mass, so the original mesh would be offset), cached per model.
 
+### The mouse
+
+MuJoCo has no mouse joint, so `World.drag(sx, sy, pressed)` makes one from thrust. On press it picks the free
+body under the pointer (`body_at`, a MuJoCo ray) and remembers its *depth*: its distance in front of the eye
+along the camera's forward direction. Each frame the pointer's ray is cut at that depth to give a target,
+and the body gets a thrust of `k·(target − position) − 2√k·velocity − gravity`: a spring with critical
+damping (no overshoot) that also cancels gravity, plus a twist that calms its spin. Because it is an
+acceleration, light and heavy bodies feel alike. `look_with_mouse` leaves the view alone while a body is
+held, so call `drag` first.
+
 ### Traps
 
 | Symptom | Cause | Fix |

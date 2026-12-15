@@ -4,7 +4,7 @@
 #   * units are metres, and z points up (x and y lie along the floor)
 #   * a position is three numbers (x, y, z); a box's size is three numbers too
 #   * you see it through a camera, world.view: drag the mouse to walk round, up/down arrows zoom
-# Press space to drop another shape, r to start again.
+# Drag a body to lift it and throw it. Press space to drop another shape, r to start again.
 
 import funground as f
 from funground_physics.three import World
@@ -37,12 +37,13 @@ def drop():
 
 
 def draw():
-    world.look_with_mouse()
+    world.drag(f.mouse_x, f.mouse_y, f.is_mouse_pressed)   # pick bodies up...
+    world.look_with_mouse()                                # ...or drag empty space to look round
     world.update()
     world.draw()                       # clears the canvas to the sky colour, then draws the scene
     f.fill("black")
     f.text_size(14)
-    f.text(f"{len(world.bodies)} bodies · drag to look round · space drops · r restarts", 16, 26)
+    f.text(f"{len(world.bodies)} bodies · drag one to lift it, or empty space to look round · space drops more", 16, 26)
 
 
 def key_pressed():
