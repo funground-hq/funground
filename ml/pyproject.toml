@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "funground-ml"
-version = "0.1.0"
+version = "0.2.0.dev0"
 description = "The models library for funground: a body, a hand and the person in a camera or a picture, the words you say and the sounds you make, and a model you teach, all on your own computer."
 readme = "README.md"
 license = "LGPL-2.1-only"
@@ -24,8 +24,8 @@ classifiers = [
 
 # Other libraries: the core's bounds (D-100), from the version needed up to the next major version. funground itself:
 # one minor version (D-152), because funground-ml uses funground's internals, which can change in any minor release.
-# 0.1.0 needs funground 0.2 (guess.drawing and the doodle models' internals).
-dependencies = ["funground>=0.2,<0.3", "onnxruntime>=1.31,<2", "numpy>=2,<3", "pillow>=11,<13"]
+# Open between releases: the next release commit sets it to one minor version again (Releasing.md, funground-ml step 2).
+dependencies = ["funground", "onnxruntime>=1.31,<2", "numpy>=2,<3", "pillow>=11,<13"]
 
 [project.urls]
 Homepage = "https://github.com/funground-hq/funground"

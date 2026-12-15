@@ -65,12 +65,14 @@ def test_later_names_say_so_and_earlier_ones_do_not():
     assert "since" not in classes["Picture"]
 
 
-def test_every_later_entry_in_completions_has_the_upcoming_version():
+def test_every_later_entry_in_completions_has_a_later_release_or_the_upcoming_one():
+    # A later release (0.2 once 0.2.0 is in released_names.json) or the version in development; never the first.
     data = completions()
     marked = [e for e in data["names"] if "since" in e]
     marked += [m for c in data["classes"].values() for m in c["members"] if "since" in m]
     assert marked
-    assert {e["since"] for e in marked} == {since.upcoming()}
+    later = {since.short(v) for v in list(since.released())[1:]} | {since.upcoming()}
+    assert {e["since"] for e in marked} <= later
 
 
 def test_the_later_option_word_exists():
