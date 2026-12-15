@@ -1,0 +1,730 @@
+"""The 3D world a learner uses: balls, boxes, capsules, meshes (from Manifold too), joints and motors.
+
+Units: metres, kilograms, seconds, degrees; z is up and the ground is at z = 0 (as in MuJoCo and in 3D printing).
+A position is (x, y, z); a rotation is (around x, around y, around z) in degrees.
+
+The world keeps its own description of bodies, parts and joints, and `_mujoco.py` builds the engine's model from
+it (MuJoCo wants every body in a tree, built at once; a learner adds things in any order). Drawing goes through
+the 3D scene description (`_scene.py`) and the projection renderer (`_render.py`), so it is ordinary funground
+drawing, on every platform funground runs on.
+"""
+from __future__ import annotations
+
+import itertools
+import math
+from collections.abc import Callable, Sequence
+
+import funground as f
+import numpy as np
+
+from . import _mujoco as engine
+from ._math import euler_from_quat, quat_between, quat_from_euler, quat_rotate, quat_to_matrix
+from ._mesh import Mesh, capsule as capsule_mesh, tiles, unit_box, unit_cylinder, unit_sphere
+from ._render import View, draw_frame
+from ._scene import Camera, Frame, Instance, Light, Scene, Segment, Shadow
+
+MAX_STEPS_PER_UPDATE = 8
+_ids = itertools.count(1)
+
+
+def rgba(color) -> tuple[float, float, float, float]:
+    """Any funground colour ("tomato", "#F05A45", (255, 99, 71), f.hsb(...)) as four numbers 0..1."""
+    c = f.color(*color) if isinstance(color, tuple) else f.color(color)
+    return c.r / 255, c.g / 255, c.b / 255, c.a / 255
+
+
+class Part:
+    """One shape of a body, in the body's own frame."""
+
+    __slots__ = ("kind", "size", "position", "quat", "color", "density", "friction", "bounce", "mesh")
+
+    def __init__(self, kind, size, position=(0, 0, 0), quat=(1, 0, 0, 0), color="tomato", density=1.0,
+                 friction=0.8, bounce=0.0, mesh: Mesh | None = None) -> None:
+        self.kind = kind
+        self.size = tuple(float(s) for s in size)
+        self.position = tuple(float(p) for p in position)
+        self.quat = tuple(float(q) for q in quat)
+        self.color = rgba(color)
+        self.density = density
+        self.friction = friction
+        self.bounce = bounce
+        self.mesh = mesh
+
+
+class Body:
+    """A thing in the 3D world. Made by the world (world.ball, world.box, ...)."""
+
+    def __init__(self, world: "World", kind: str, position, quat) -> None:
+        self._world = world
+        self.id = next(_ids)
+        self.kind = kind                    # "free", "fixed" or "scripted"
+        self.parts: list[Part] = []
+        self._start_pos = np.asarray(position, dtype=float)
+        self._start_quat = np.asarray(quat, dtype=float)
+        self._force = np.zeros(3)
+        self._torque_accel = np.zeros(3)
+        self.data = None
+        self.name = ""
+        self.visible = True
+        self.outline = False
+
+    def _add(self, part: Part) -> "Body":
+        self.parts.append(part)
+        self._world._changed()
+        return self
+
+    def add_ball(self, position, diameter: float, **material) -> "Body":
+        """Another ball, at `position` in the body's own frame: bodies can be made of several shapes."""
+        return self._add(Part("ball", (diameter,), position, **material))
+
+    def add_box(self, position, size, rotation=(0, 0, 0), **material) -> "Body":
+        return self._add(Part("box", size, position, quat_from_euler(*rotation), **material))
+
+    # ---- where it is
+    @property
+    def built(self):
+        return self._world._ensure()
+
+    @property
+    def position(self) -> tuple[float, float, float]:
+        return tuple(float(v) for v in engine.body_pose(self.built, self)[0])
+
+    @property
+    def quaternion(self) -> tuple[float, float, float, float]:
+        return tuple(float(v) for v in engine.body_pose(self.built, self)[1])
+
+    @property
+    def rotation(self) -> tuple[float, float, float]:
+        """(around x, around y, around z) in degrees."""
+        return euler_from_quat(engine.body_pose(self.built, self)[1])
+
+    @property
+    def x(self) -> float:
+        return self.position[0]
+
+    @property
+    def y(self) -> float:
+        return self.position[1]
+
+    @property
+    def z(self) -> float:
+        return self.position[2]
+
+    @property
+    def up(self) -> tuple[float, float, float]:
+        """The body's own z axis in the world: (0, 0, 1) while it stands as it was made."""
+        return tuple(float(v) for v in quat_rotate(engine.body_pose(self.built, self)[1], (0, 0, 1)))
+
+    def direction(self, local=(1, 0, 0)) -> tuple[float, float, float]:
+        """A direction given in the body's own frame, in the world now (its 'forward' is (1, 0, 0))."""
+        return tuple(float(v) for v in quat_rotate(engine.body_pose(self.built, self)[1], local))
+
+    def move_to(self, position, rotation=None) -> None:
+        """Jump to a position (and rotation, in degrees). Only for bodies not joined to anything."""
+        b = self.built
+        quat = engine.body_pose(b, self)[1] if rotation is None else quat_from_euler(*rotation)
+        engine.set_body_pose(b, self, np.asarray(position, dtype=float), quat)
+
+    @property
+    def velocity(self) -> tuple[float, float, float]:
+        """Metres a second."""
+        return tuple(float(v) for v in engine.body_velocity(self.built, self)[0])
+
+    @velocity.setter
+    def velocity(self, value) -> None:
+        b = self.built
+        engine.set_body_velocity(b, self, np.asarray(value, dtype=float), engine.body_velocity(b, self)[1])
+
+    @property
+    def spin(self) -> tuple[float, float, float]:
+        """How fast it turns about the world's x, y and z axes, in degrees a second."""
+        return tuple(math.degrees(float(v)) for v in engine.body_velocity(self.built, self)[1])
+
+    @spin.setter
+    def spin(self, value) -> None:
+        b = self.built
+        engine.set_body_velocity(b, self, engine.body_velocity(b, self)[0], np.radians(np.asarray(value, float)))
+
+    @property
+    def speed(self) -> float:
+        return float(np.linalg.norm(self.velocity))
+
+    @property
+    def mass(self) -> float:
+        return engine.mass(self.built, self)
+
+    # ---- moving it
+    def push(self, velocity_change) -> None:
+        """Change its velocity at once by (vx, vy, vz) metres a second (a kick, a jump), whatever its mass."""
+        v = np.asarray(self.velocity) + np.asarray(velocity_change, dtype=float)
+        self.velocity = v
+
+    def thrust(self, acceleration) -> None:
+        """Accelerate it by (ax, ay, az) metres a second squared during this frame's update. Call every frame."""
+        self._force += np.asarray(acceleration, dtype=float)
+
+    def twist(self, acceleration) -> None:
+        """Turn it faster about the world's x, y and z axes, in degrees a second squared, this frame."""
+        self._torque_accel += np.radians(np.asarray(acceleration, dtype=float))
+
+    def _apply_pending(self) -> None:
+        if not (self._force.any() or self._torque_accel.any()):
+            return
+        b = self.built
+        m = engine.subtree_mass(b, self)
+        # a torque of mass * r^2 * alpha would need the inertia; mass * 0.1 m^2 gives a usable feel for learners
+        engine.apply_force(b, self, self._force * m, self._torque_accel * m * 0.01)
+
+    def _clear_pending(self) -> None:
+        self._force[:] = 0
+        self._torque_accel[:] = 0
+
+    @property
+    def color(self):
+        return self.parts[0].color if self.parts else (1, 1, 1, 1)
+
+    @color.setter
+    def color(self, value) -> None:
+        """The colour of every part. Takes effect at once (drawing reads it from here)."""
+        c = rgba(value)
+        for p in self.parts:
+            p.color = c
+        b = self._world._built
+        if b is not None:
+            for gid, (owner, _part) in b.geom_owner.items():
+                if owner is self:
+                    b.model.geom_rgba[gid] = c
+
+    def touching(self) -> list["Body"]:
+        return [other for a, other in self._world._pairs_now() if a is self]
+
+    def remove(self) -> None:
+        self._world._remove(self)
+
+    def __repr__(self) -> str:
+        label = self.name or (self.parts[0].kind if self.parts else "body")
+        if self._world._built is None or self._world._dirty:
+            return f"<Body3D {label} #{self.id}>"            # never build the model just to print a body
+        x, y, z = self.position
+        return f"<Body3D {label} at ({x:.2f}, {y:.2f}, {z:.2f})>"
+
+
+class Joint:
+    """A joint between a body (`a`) and the body it hangs from (`b`, or the world). Angles in degrees.
+
+    motor: None, "speed" (target in degrees a second), "angle" (target in degrees, a servo) or "torque"
+    (target in newton-metres). Set `joint.target` each frame to drive it.
+    """
+
+    def __init__(self, world, kind, a, b, point, axis, limits, motor, strength, damping) -> None:
+        self._world = world
+        self.id = next(_ids)
+        self.kind = kind
+        self.a, self.b = a, b
+        self.point = np.asarray(point, dtype=float)
+        self.axis = np.asarray(axis, dtype=float) / np.linalg.norm(axis)
+        self.limits = limits
+        self.motor = motor
+        self.strength = float(strength)
+        self.damping = float(damping)
+        self._target = 0.0
+        self.visible = True
+
+    def _unit(self) -> float:
+        return math.radians(1) if self.kind == "hinge" else 1.0
+
+    @property
+    def angle(self) -> float:
+        """A hinge's angle in degrees (a slider's position in metres), from where it started."""
+        q, _ = engine.joint_state(self._world._ensure(), self)
+        return q / self._unit()
+
+    position = angle
+
+    @property
+    def speed(self) -> float:
+        _, v = engine.joint_state(self._world._ensure(), self)
+        return v / self._unit()
+
+    @property
+    def target(self) -> float:
+        return self._target
+
+    @target.setter
+    def target(self, value: float) -> None:
+        if self.motor is None:
+            raise ValueError("this joint has no motor: make it with motor='speed', 'angle' or 'torque'")
+        self._target = float(value)
+        b = self._world._built
+        if b is not None:
+            engine.set_control(b, self, self._control())
+
+    def _control(self) -> float:
+        if self.motor == "torque":
+            return max(-self.strength, min(self.strength, self._target))
+        return self._target * self._unit()
+
+    @property
+    def force(self) -> float:
+        """The force (or torque) the motor applied in the last step."""
+        return engine.actuator_force(self._world._ensure(), self) if self.motor else 0.0
+
+    def __repr__(self) -> str:
+        return f"<Joint3D {self.kind} {self.a!r} to {self.b!r}>"
+
+
+class Eye:
+    """The camera, as a person thinks of one: it looks at `target` from `distance` away, turned `around`
+    degrees about the up axis and raised `above` degrees over the ground."""
+
+    def __init__(self, target=(0, 0, 0.5), distance=6.0, around=-60.0, above=25.0, fov=45.0) -> None:
+        self.target = tuple(float(v) for v in target)
+        self.distance = distance
+        self.around = around
+        self.above = above
+        self.fov = fov
+        self.follow: Body | None = None
+
+    @property
+    def eye(self) -> tuple[float, float, float]:
+        a, b = math.radians(self.around), math.radians(self.above)
+        tx, ty, tz = self.target
+        return (tx + self.distance * math.cos(b) * math.cos(a), ty + self.distance * math.cos(b) * math.sin(a),
+                tz + self.distance * math.sin(b))
+
+    def look(self, eye, target) -> None:
+        """Put the camera at `eye`, looking at `target`."""
+        d = np.asarray(eye, dtype=float) - np.asarray(target, dtype=float)
+        self.target = tuple(float(v) for v in target)
+        self.distance = float(np.linalg.norm(d))
+        self.around = math.degrees(math.atan2(d[1], d[0]))
+        self.above = math.degrees(math.asin(d[2] / self.distance))
+
+    def orbit(self, around: float = 0.0, above: float = 0.0) -> None:
+        self.around += around
+        self.above = max(-89.0, min(89.0, self.above + above))
+
+    def zoom(self, factor: float) -> None:
+        self.distance = max(0.2, self.distance * factor)
+
+    def camera(self) -> Camera:
+        if self.follow is not None and not self.follow._world._removed(self.follow):
+            x, y, z = self.follow.position
+            self.target = (x, y, max(z, 0.3))
+        return Camera(self.eye, self.target, (0.0, 0.0, 1.0), self.fov)
+
+
+class World:
+    """A 3D physics world, drawn with funground.
+
+    world = World()
+    world.ground()
+    ball = world.ball((0, 0, 2), 0.4, bounce=0.7)
+    then, in draw(): world.update(); world.draw()   (drag with the mouse to look around: world.look_with_mouse())
+    """
+
+    def __init__(self, gravity: float | Sequence[float] = 9.8, step_size: float = 1 / 60, substeps: int = 8) -> None:
+        self.step_size = float(step_size)
+        self.substeps = int(substeps)
+        self.speed = 1.0
+        self.running = True
+        self.time = 0.0
+        self.steps = 0
+        self.view = Eye()
+        self.light = Light()
+        self.background = (236, 240, 244)
+        self.shadows = True
+        self.show_joints = False
+        self.on_touch: Callable[[Body, Body], None] | None = None
+        self._gravity = self._gravity_vector(gravity)
+        self._bodies: list[Body] = []
+        self._joints: list[Joint] = []
+        self._ground_parts: list[Part] = []
+        self._ground_size = 0.0
+        self._built = None
+        self._dirty = True
+        self._waiting = 0.0
+        self._touching: set[tuple[Body, Body]] = set()
+        self._touches: list[tuple[Body, Body]] = []
+        self._scene = Scene()
+        self._last_view: View | None = None
+        self._drag = None
+
+    # ---- gravity and the model
+    @staticmethod
+    def _gravity_vector(g) -> tuple[float, float, float]:
+        if isinstance(g, (int, float)):
+            return (0.0, 0.0, -float(g))
+        gx, gy, gz = g
+        return float(gx), float(gy), float(gz)
+
+    @property
+    def gravity(self) -> tuple[float, float, float]:
+        """As (x, y, z) in metres a second squared. Set a number for straight down."""
+        return self._gravity
+
+    @gravity.setter
+    def gravity(self, value) -> None:
+        self._gravity = self._gravity_vector(value)
+        if self._built is not None:
+            engine.set_gravity(self._built, self._gravity)
+
+    @property
+    def native(self):
+        """(MuJoCo model, MuJoCo data): the escape hatch. They are replaced when bodies are added."""
+        b = self._ensure()
+        return b.model, b.data
+
+    @property
+    def bodies(self) -> list[Body]:
+        return list(self._bodies)
+
+    @property
+    def joints(self) -> list[Joint]:
+        return list(self._joints)
+
+    def _changed(self) -> None:
+        self._dirty = True
+
+    def _ensure(self):
+        if self._dirty or self._built is None:
+            self._rebuild()
+        return self._built
+
+    def _rebuild(self) -> None:
+        old = self._built
+        saved_bodies, saved_joints = {}, {}
+        if old is not None:
+            for body in self._bodies:
+                if body in old.body_ids and engine.is_free(old, body):
+                    saved_bodies[body] = (*engine.body_pose(old, body), *engine.body_velocity(old, body))
+            for joint in self._joints:
+                if joint in old.joint_ids:
+                    saved_joints[joint] = engine.joint_state(old, joint)
+        self._built = engine.build(self, self.substeps)
+        self._dirty = False
+        b = self._built
+        for joint, (q, v) in saved_joints.items():
+            engine.set_joint_state(b, joint, q, v)
+        for body, (pos, quat, lin, ang) in saved_bodies.items():
+            engine.set_body_pose(b, body, pos, quat)
+            engine.set_body_velocity(b, body, lin, ang)
+        for joint in self._joints:
+            if joint.motor is not None:
+                engine.set_control(b, joint, joint._control())
+        if old is not None:
+            b.data.time = old.data.time
+        engine.forward(b)
+
+    # ---- making things
+    def _new(self, kind, position, quat) -> Body:
+        body = Body(self, kind, position, quat)
+        self._bodies.append(body)
+        self._changed()
+        return body
+
+    @staticmethod
+    def _kind(fixed: bool, scripted: bool) -> str:
+        if fixed and scripted:
+            raise ValueError("a body can be fixed or scripted, not both")
+        return "fixed" if fixed else "scripted" if scripted else "free"
+
+    def ground(self, size: float = 20.0, tiles: int = 20, colors=("#dfe6ec", "#c8d2db"), friction: float = 1.0,
+               bounce: float = 0.0) -> None:
+        """A flat floor at z = 0, `size` metres square, drawn as a chequerboard."""
+        self._ground_parts.append(Part("plane", (size,), color=colors[0], friction=friction, bounce=bounce))
+        self._ground_size = size
+        self._ground_tiles = tiles
+        self._ground_colors = (rgba(colors[0]), rgba(colors[1]))
+        self._changed()
+
+    def ball(self, position, diameter: float, *, color="tomato", density: float = 1.0, friction: float = 0.8,
+             bounce: float = 0.0, fixed: bool = False, scripted: bool = False) -> Body:
+        """A ball by its centre and diameter, in metres."""
+        if diameter <= 0:
+            raise ValueError("a ball's diameter must be above 0")
+        body = self._new(self._kind(fixed, scripted), position, (1, 0, 0, 0))
+        return body._add(Part("ball", (diameter,), color=color, density=density, friction=friction, bounce=bounce))
+
+    def box(self, position, size, *, rotation=(0, 0, 0), color="steelblue", density: float = 1.0,
+            friction: float = 0.8, bounce: float = 0.0, fixed: bool = False, scripted: bool = False) -> Body:
+        """A box by its centre; size is (along x, along y, along z) in metres."""
+        if len(size) != 3 or min(size) <= 0:
+            raise ValueError("a box's size is three numbers above 0: (x, y, z)")
+        body = self._new(self._kind(fixed, scripted), position, quat_from_euler(*rotation))
+        return body._add(Part("box", size, color=color, density=density, friction=friction, bounce=bounce))
+
+    def _along(self, kind, start, end, thickness, color, density, friction, bounce, fixed, scripted) -> Body:
+        a, b = np.asarray(start, dtype=float), np.asarray(end, dtype=float)
+        length = float(np.linalg.norm(b - a))
+        if length <= 0 or thickness <= 0:
+            raise ValueError(f"a {kind} needs two different ends and a thickness above 0")
+        quat = quat_between((0, 0, 1), b - a)
+        body = self._new(self._kind(fixed, scripted), (a + b) / 2, quat)
+        return body._add(Part(kind, (length, thickness), color=color, density=density, friction=friction,
+                              bounce=bounce))
+
+    def capsule(self, start, end, thickness: float, *, color="goldenrod", density: float = 1.0,
+                friction: float = 0.8, bounce: float = 0.0, fixed: bool = False, scripted: bool = False) -> Body:
+        """A rod with round ends, from `start` to `end` (the centres of its ends)."""
+        return self._along("capsule", start, end, thickness, color, density, friction, bounce, fixed, scripted)
+
+    def cylinder(self, start, end, diameter: float, *, color="mediumseagreen", density: float = 1.0,
+                 friction: float = 0.8, bounce: float = 0.0, fixed: bool = False, scripted: bool = False) -> Body:
+        """A cylinder from the centre of one flat end to the centre of the other."""
+        return self._along("cylinder", start, end, diameter, color, density, friction, bounce, fixed, scripted)
+
+    def mesh(self, position, mesh, *, rotation=(0, 0, 0), color="orchid", density: float = 1.0,
+             friction: float = 0.8, bounce: float = 0.0, fixed: bool = False, scripted: bool = False) -> Body:
+        """A body of any shape: a Mesh, a manifold3d Manifold, or (vertices, triangles).
+
+        It collides as its convex hull (the shape a sheet of cling film would make round it): a cup collides as
+        if it were full. It is drawn exactly. Split a dented shape into convex pieces for exact collisions.
+        """
+        if not isinstance(mesh, Mesh):
+            mesh = Mesh(*mesh) if isinstance(mesh, tuple) else Mesh.from_manifold(mesh)
+        body = self._new(self._kind(fixed, scripted), position, quat_from_euler(*rotation))
+        return body._add(Part("mesh", (1,), color=color, density=density, friction=friction, bounce=bounce,
+                              mesh=mesh))
+
+    def _remove(self, body: Body) -> None:
+        if body in self._bodies:
+            for j in [j for j in self._joints if body in (j.a, j.b)]:
+                self._joints.remove(j)
+            self._bodies.remove(body)
+            self._changed()
+
+    def _removed(self, body: Body) -> bool:
+        return body not in self._bodies
+
+    # ---- joints
+    def _join(self, kind, a, b, point, axis, limits, motor, strength, damping) -> Joint:
+        if motor not in (None, "speed", "angle", "torque"):
+            raise ValueError("motor is None, 'speed', 'angle' or 'torque'")
+        if a.kind != "free":
+            raise ValueError("the first body of a joint must be a free body (it is the one that moves)")
+        if b is a:
+            raise ValueError("a body cannot be joined to itself")
+        joint = Joint(self, kind, a, b, point, axis, limits, motor, strength, damping)
+        self._joints.append(joint)
+        self._changed()
+        return joint
+
+    def hinge(self, a: Body, b: Body | None, point, axis=(0, 1, 0), *, limits=None, motor=None,
+              strength: float = 10.0, damping: float = 0.05) -> Joint:
+        """Let `a` turn about an axis through `point` on `b` (None: the world), like a door on its hinge."""
+        return self._join("hinge", a, b, point, axis, limits, motor, strength, damping)
+
+    def slider(self, a: Body, b: Body | None, point, axis=(1, 0, 0), *, limits=None, motor=None,
+               strength: float = 100.0, damping: float = 0.5) -> Joint:
+        """Let `a` slide along an axis (limits in metres)."""
+        return self._join("slider", a, b, point, axis, limits, motor, strength, damping)
+
+    def ball_joint(self, a: Body, b: Body | None, point, *, damping: float = 0.05) -> Joint:
+        """Let `a` turn every way about `point`, like a shoulder."""
+        return self._join("ball", a, b, point, (0, 0, 1), None, None, 0.0, damping)
+
+    def weld(self, a: Body, b: Body | None) -> Joint:
+        """Fix `a` to `b` (or to the world) where it is now."""
+        return self._join("weld", a, b, a._start_pos, (0, 0, 1), None, None, 0.0, 0.0)
+
+    # ---- time
+    def step(self) -> None:
+        b = self._ensure()
+        for body in self._bodies:
+            body._apply_pending()
+        engine.step(b, self.substeps)
+        engine.clear_forces(b)
+        engine.forward(b)              # MuJoCo's positions lag its state by a step until this recomputes them
+        self.time += self.step_size
+        self.steps += 1
+        now = set(self._pairs_now())
+        begun = [p for p in now - self._touching
+                 if p[1] is GROUND or (p[0] is not GROUND and p[0].id < p[1].id)]
+        self._touching = now
+        begun.sort(key=lambda p: (p[0].id, p[1].id))
+        self._touches.extend(begun)
+        if self.on_touch is not None:
+            for a, bb in begun:
+                self.on_touch(a, bb)
+
+    def update(self, seconds: float | None = None) -> int:
+        """Move on by this frame's time (f.delta_time unless given), in fixed steps. Returns the steps taken."""
+        self._touches = []
+        if not self.running:
+            for body in self._bodies:
+                body._clear_pending()
+            return 0
+        seconds = f.delta_time if seconds is None else seconds
+        self._waiting = min(self._waiting + max(seconds, 0.0) * self.speed, MAX_STEPS_PER_UPDATE * self.step_size)
+        steps = 0
+        while self._waiting >= self.step_size - 1e-9:
+            self.step()
+            self._waiting -= self.step_size
+            steps += 1
+        for body in self._bodies:
+            body._clear_pending()
+        return steps
+
+    def reset(self) -> None:
+        """Back to how everything was made, the clock to 0."""
+        self._built = None
+        self._dirty = True
+        self.time, self.steps, self._waiting = 0.0, 0, 0.0
+        self._touching, self._touches = set(), []
+        self._ensure()
+
+    def snapshot(self) -> dict:
+        b = self._ensure()
+        return {"qpos": b.data.qpos.copy(), "qvel": b.data.qvel.copy(), "time": self.time, "steps": self.steps,
+                "model": b.model}
+
+    def restore(self, snap: dict) -> None:
+        b = self._ensure()
+        if snap["model"] is not b.model:
+            raise ValueError("this snapshot was taken before bodies were added or removed")
+        b.data.qpos[:] = snap["qpos"]
+        b.data.qvel[:] = snap["qvel"]
+        engine.forward(b)
+        self.time, self.steps = snap["time"], snap["steps"]
+
+    def state_hash(self) -> int:
+        return engine.state_hash(self._ensure())
+
+    # ---- what touches what
+    def _pairs_now(self) -> list[tuple[Body, Body]]:
+        b = self._ensure()
+        pairs = []
+        for g1, g2 in engine.contacts(b):
+            o1, o2 = b.geom_owner.get(g1, (None, None))[0], b.geom_owner.get(g2, (None, None))[0]
+            if o1 is not None and o2 is not None and o1 is not o2:
+                pairs += [(o1, o2), (o2, o1)]
+            elif o1 is not None and o2 is None:
+                pairs.append((o1, self._ground_marker()))
+            elif o2 is not None and o1 is None:
+                pairs.append((o2, self._ground_marker()))
+        return pairs
+
+    def _ground_marker(self):
+        return GROUND
+
+    def touches(self) -> list[tuple[Body, Body]]:
+        """Pairs of bodies that began to touch during the last update (the ground is `GROUND`)."""
+        return list(self._touches)
+
+    def on_ground(self, body: Body) -> bool:
+        return (body, GROUND) in set(self._pairs_now())
+
+    # ---- looking and pointing
+    def frame(self) -> tuple[Frame, Scene]:
+        """This moment as a 3D scene description, for any renderer (the projection renderer, three.js...)."""
+        b = self._ensure()
+        fr = Frame()
+        fr.add(self.view.camera())
+        fr.add(self.light)
+        if self._ground_parts:
+            light_tiles, dark_tiles = tiles(self._ground_size, self._ground_tiles)
+            for mesh, color in ((light_tiles, self._ground_colors[0]), (dark_tiles, self._ground_colors[1])):
+                fr.add(Instance(self._scene.keep(mesh), (0.0, 0.0, 0.0), (1, 0, 0, 0, 1, 0, 0, 0, 1), (1, 1, 1),
+                                color, 0, False, 0))
+        types, sizes, positions, matrices, colors, dataids, rbounds = engine.geoms(b)
+        for gid, (owner, part) in b.geom_owner.items():
+            if owner is None or not owner.visible:
+                continue
+            key, scale = self._visual(b, part, int(types[gid]), sizes[gid], int(dataids[gid]))
+            fr.add(Instance(key, tuple(float(v) for v in positions[gid]), tuple(float(v) for v in matrices[gid]),
+                            scale, tuple(float(v) for v in colors[gid]), owner.id, owner.outline, 1))
+            if self.shadows and self._ground_parts and owner.kind != "fixed":
+                x, y, z = positions[gid]
+                r = float(rbounds[gid])
+                height = max(z - r, 0.0)
+                fr.add(Shadow((float(x), float(y), 0.002), r * (1 + height * 0.15), 0.28 / (1 + height)))
+        if self.show_joints:
+            for j in self._joints:
+                if j.kind in ("hinge", "slider"):
+                    p = quat_rotate(engine.body_pose(b, j.a)[1], quat_rotate(_conj(j.a._start_quat), j.point - j.a._start_pos)) + engine.body_pose(b, j.a)[0]
+                    axis = quat_rotate(engine.body_pose(b, j.a)[1], quat_rotate(_conj(j.a._start_quat), j.axis))
+                    fr.add(Segment(tuple(p - axis * 0.25), tuple(p + axis * 0.25), (0.1, 0.1, 0.1, 1), 2.5))
+        return fr, self._scene
+
+    def _visual(self, b, part: Part, gtype: int, size, dataid: int):
+        kind = part.kind
+        if kind == "ball":
+            r = float(size[0])
+            return self._scene.keep(unit_sphere()), (r, r, r)
+        if kind == "box":
+            return self._scene.keep(unit_box()), tuple(float(s) for s in size[:3])
+        if kind == "cylinder":
+            r, h = float(size[0]), float(size[1])
+            return self._scene.keep(unit_cylinder()), (r, r, h)
+        if kind == "capsule":
+            return self._scene.keep(capsule_mesh(round(float(size[1]), 6), round(float(size[0]), 6))), (1, 1, 1)
+        if kind == "mesh":
+            cache = getattr(b, "_mesh_cache", None)
+            if cache is None:
+                cache = b._mesh_cache = {}
+            if dataid not in cache:
+                cache[dataid] = Mesh(*engine.mesh_data(b, dataid))
+            return self._scene.keep(cache[dataid]), (1, 1, 1)
+        raise ValueError(f"cannot draw a {kind}")
+
+    def draw(self) -> None:
+        """Draw the world with funground, on the whole canvas."""
+        frame, scene = self.frame()
+        if self.background is not None:
+            f.background(*self.background) if isinstance(self.background, tuple) else f.background(self.background)
+        self._last_view = draw_frame(frame, scene)
+
+    def look_with_mouse(self) -> None:
+        """Drag with the mouse (on nothing) to turn the view; the up and down arrows zoom. Call it in draw()."""
+        if f.is_mouse_pressed and self._drag is None:
+            self.view.orbit(-(f.mouse_x - f.pmouse_x) * 0.4, (f.mouse_y - f.pmouse_y) * 0.4)
+        if f.key_down("up"):
+            self.view.zoom(0.98)
+        if f.key_down("down"):
+            self.view.zoom(1.02)
+
+    def ray_from_screen(self, sx: float, sy: float) -> tuple[np.ndarray, np.ndarray]:
+        """The line of sight through a point on the canvas: (origin, unit direction) in the world."""
+        view = self._last_view or View(self.view.camera(), f.width, f.height)
+        cam_dir = np.array([(sx - view.cx) / view.focal, -(sy - view.cy) / view.focal, 1.0])
+        world_dir = view.basis.T @ cam_dir
+        return view.eye.copy(), world_dir / np.linalg.norm(world_dir)
+
+    def body_at(self, sx: float, sy: float) -> Body | None:
+        """The body under a point on the canvas (the mouse), or None."""
+        b = self._ensure()
+        origin, direction = self.ray_from_screen(sx, sy)
+        hit = engine.ray(b, origin, direction, exclude_ground=True)
+        if hit is None:
+            return None
+        owner = b.geom_owner.get(hit[0], (None, None))[0]
+        return owner
+
+    def ray(self, origin, direction) -> tuple[Body | None, float] | None:
+        """Look from `origin` along `direction`: (the body it meets, or None for the ground; the distance), or
+        None when it meets nothing."""
+        b = self._ensure()
+        d = np.asarray(direction, dtype=float)
+        d = d / np.linalg.norm(d)
+        hit = engine.ray(b, np.asarray(origin, dtype=float), d)
+        if hit is None:
+            return None
+        return b.geom_owner.get(hit[0], (None, None))[0], hit[1]
+
+
+def _conj(q):
+    return np.array([q[0], -q[1], -q[2], -q[3]])
+
+
+class _Ground:
+    """Stands for the floor in touches()."""
+
+    id = 0
+    kind = "fixed"
+
+    def __repr__(self) -> str:
+        return "<ground>"
+
+
+GROUND = _Ground()
