@@ -9,8 +9,8 @@ Bring it in with one line, then every call says ``solid.``::
     tag.save("tag.3mf")
 
 Lengths are millimetres and z is up, as in a slicer. Angles are degrees. A drawn path or a list of points becomes a
-solid with extrude() or revolve(); its numbers are read as millimetres, and its y is flipped so that it reads the
-same way seen from above as it did on the canvas.
+solid with extrude() or revolve(); its numbers are read as millimetres. A drawn path's y is flipped so that it reads
+the same way seen from above as it did on the canvas; typed (x, y) points count y upward, as on a graph.
 
 The library imports the core, and the core never imports it (ADR-007). The code is in the underscore modules beside
 this file: ``_model`` (the Solid and its tree, plain data), ``_engine`` (the only user of manifold3d), ``_files``
@@ -27,7 +27,7 @@ from ..paths import PathBuilder
 from . import _engine
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
-__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "Solid"]
+__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -77,8 +77,12 @@ def sphere(radius: float, sides: int | None = None) -> Solid:
 
 
 def _polygons(shape) -> tuple:
-    """A drawn path, one list of (x, y) points, or a list of such lists, as outlines in mm with y flipped."""
-    if isinstance(shape, PathBuilder):
+    """A drawn path, one list of (x, y) points, or a list of such lists, as outlines in mm.
+
+    A drawn path's y is flipped, because the canvas counts y downward: the shape reads the same seen from above as
+    it did on the canvas. Typed points are read as on a graph, y upward, so (radius, height) means what it says."""
+    flip = isinstance(shape, PathBuilder)
+    if flip:
         rings = [pts for pts, _closed in contours(shape._path, 0.05)]
     elif isinstance(shape, (list, tuple)) and shape and all(isinstance(p, (list, tuple)) and len(p) == 2
                                                             and not isinstance(p[0], (list, tuple)) for p in shape):
@@ -88,8 +92,9 @@ def _polygons(shape) -> tuple:
     else:
         raise TypeError("the shape must be a path (from f.path() or f.text_path()) or a list of (x, y) points, "
                         f"not {type(shape).__name__}")
-    flipped = [[(number(x, "x"), -number(y, "y")) for x, y in ring] for ring in rings]
-    polys = orient(flipped)
+    sign = -1.0 if flip else 1.0
+    read = [[(number(x, "x"), sign * number(y, "y")) for x, y in ring] for ring in rings]
+    polys = orient(read)
     if not polys:
         raise ValueError("the shape has no area: it needs at least three points that are not in a line")
     return polys
@@ -99,7 +104,8 @@ def extrude(shape, height: float, twist: float = 0, top_scale: float = 1) -> Sol
     """Lift a flat shape straight up into a solid, height millimetres tall.
 
     The shape is a path (f.path(), f.text_path(), f.svg_paths()) or a list of (x, y) points. Its numbers are read
-    as millimetres. Holes in it (the middle of an "o") stay holes. twist turns the top by that many degrees;
+    as millimetres. A path reads as it looks on the canvas, seen from above; typed points count y upward, as on a
+    graph. Holes in it (the middle of an "o") stay holes. twist turns the top by that many degrees;
     top_scale makes the top bigger or smaller than the bottom.
 
     Example:
@@ -116,10 +122,11 @@ def extrude(shape, height: float, twist: float = 0, top_scale: float = 1) -> Sol
 def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
     """Spin a flat shape around the up (z) axis, as on a potter's wheel.
 
-    The shape's x is the distance from the axis and its y the height (up the canvas is up). Use x of 0 or more.
+    The shape is a half outline: its x is the distance from the axis (0 or more) and its y the height. Typed
+    points count y upward; a drawn path is read as it looks on the canvas, so up the canvas is up.
 
     Example:
-        vase = solid.revolve([(0, 0), (20, 0), (12, -40), (16, -60), (0, -60)])
+        vase = solid.revolve([(0, 0), (20, 0), (12, 40), (16, 60), (0, 60)])
     """
     d = number(degrees, "degrees")
     if not 0 < d <= 360:
@@ -158,6 +165,8 @@ def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, til
     Example:
         f.fill("orange")
         solid.draw(tag, f.width / 2, f.height / 2, 300, turn=f.mouse_x)
+
+    See also: render
     """
     if not isinstance(s, Solid):
         raise TypeError(f"draw() needs a solid, not {type(s).__name__}")
@@ -198,3 +207,87 @@ def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, til
         api.stroke(*c)                                 # the same colour hides the seams between triangles
         api.polygon(tri)
     api.pop()
+
+
+# -- the picture --------------------------------------------------------------------------------------------------
+
+def render(s, width: int = 400, height: int | None = None, turn: float = -30, tilt: float = 30,
+           style: str = "shaded", color=None, sun=None, shadow: bool = True, edges: bool | None = None,
+           perspective: float = 0, background=None):
+    """Make a finished picture of a solid: lit by a sun, with a shadow on the floor and smooth curves.
+
+    draw() is quick and follows the mouse; render() takes longer (about half a second) and looks like a photo of
+    the print. Put the picture on the canvas with f.image(), or save it with .save("name.png").
+
+    Arguments:
+        s: a solid, or a list of solids to show together (each can have its own colour).
+        width, height: the picture's size in pixels; height is width if you leave it out.
+        turn, tilt: the view, as in draw(): turn spins round the up axis, tilt=90 looks straight down (a plan),
+            tilt=0 from the side (an elevation).
+        style: "shaded" (colour and shine), "clay" (a white model, as architects make, with outlines) or
+            "lines" (black outlines on white: a drawing).
+        color: the colour, or a list of colours, one for each solid. The current fill colour if you leave it out.
+        sun: where the sun is, as (compass direction, height), in degrees: (180, 30) is low in the south.
+            Leave it out to keep the sun over your left shoulder however you turn.
+        shadow: False for no shadows.
+        edges: True or False to draw outlines or not; "clay" and "lines" have them, "shaded" does not.
+        perspective: how wide the camera sees, in degrees (try 40); 0 keeps parallel lines parallel.
+        background: a colour behind the solid; leave it out for a see-through background.
+
+    Returns:
+        A picture (as from f.create_graphics()), width by height pixels.
+
+    Example:
+        import funground as f
+        from funground import solid
+
+        f.size(400, 400)
+        vase = solid.cylinder(60, 20, top_radius=28) - solid.cylinder(60, 18, top_radius=26).move(0, 0, 2)
+        f.fill("teal")
+        picture = solid.render(vase, 400, 400)
+        f.image(picture, 0, 0)
+
+    See also: draw
+    """
+    from . import _raster
+    from ..picture import Picture
+    from ..color import parse_in_mode
+
+    solids = list(s) if isinstance(s, (list, tuple)) else [s]
+    if not solids:
+        raise ValueError("render() needs at least one solid")
+    for one in solids:
+        if not isinstance(one, Solid):
+            raise TypeError(f"render() needs solids, not {type(one).__name__}")
+    if style not in _raster.STYLES:
+        raise ValueError(f"style must be one of {', '.join(repr(x) for x in _raster.STYLES)}, not {style!r}")
+    w = int(positive(width, "width"))
+    h = w if height is None else int(positive(height, "height"))
+    if isinstance(color, (list, tuple)) and color and not isinstance(color[0], (int, float)):
+        colours = list(color)
+        if len(colours) != len(solids):
+            raise ValueError(f"give one colour for each solid: {len(solids)} solids, {len(colours)} colours")
+    else:
+        colours = [color] * len(solids)
+    current = api.active_sketch()._states.current.fill
+    parts = []
+    for one, colour in zip(solids, colours):
+        if colour is None:
+            rgb = (current.red, current.green, current.blue) if current is not None else (90, 160, 150)
+        else:
+            c = parse_in_mode(colour)
+            rgb = (c.red, c.green, c.blue)
+        points, triangles = _engine.arrays(one)
+        if len(triangles):
+            parts.append((points, triangles, rgb))
+    if not parts:
+        raise ValueError("there is nothing to render: the solid is empty")
+    back = None
+    if background is not None:
+        c = parse_in_mode(background)
+        back = (c.red, c.green, c.blue)
+    if sun is not None:
+        sun = (number(sun[0], "sun direction"), number(sun[1], "sun height"))
+    bgra = _raster.render(parts, w, h, number(turn, "turn"), number(tilt, "tilt"), style, sun, bool(shadow),
+                          edges, number(perspective, "perspective"), back)
+    return Picture.from_pixels(w, h, bgra, "solid")

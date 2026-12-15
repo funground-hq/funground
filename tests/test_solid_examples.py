@@ -1,0 +1,32 @@
+"""The sketches of examples/make/solid/ run as printed and save what they say (S-455 spike)."""
+from __future__ import annotations
+
+import pytest
+
+pytest.importorskip("manifold3d")
+
+from conftest import ROOT, run_sketch
+
+FOLDER = ROOT / "examples" / "make" / "solid"
+SKETCHES = {"name_tag.py": ["name_tag.3mf"],
+            "twisted_vase.py": ["twisted_vase.3mf", "twisted_vase.png"],
+            "parametric_box.py": ["parametric_box.3mf", "parametric_box.png"],
+            "noise_coaster.py": ["noise_coaster.3mf", "noise_coaster.png"],
+            "massing_study.py": ["massing_study.3mf", "massing_study.png"],
+            "house_section.py": ["house_section.3mf", "house_section.png"]}
+
+
+def test_every_sketch_in_the_folder_is_checked():
+    assert sorted(p.name for p in FOLDER.glob("*.py")) == sorted(SKETCHES)
+
+
+@pytest.mark.parametrize("name", sorted(SKETCHES))
+def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
+    monkeypatch.chdir(tmp_path)
+    sketch = tmp_path / name
+    sketch.write_text((FOLDER / name).read_text(encoding="utf-8"), encoding="utf-8")
+    run_sketch(sketch, frames=2)
+    for saved in SKETCHES[name]:
+        assert (tmp_path / saved).stat().st_size > 0, saved
+    assert "printable: False" not in capsys.readouterr().out

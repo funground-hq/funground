@@ -96,9 +96,24 @@ def test_extruded_text_is_printable_and_reads_from_above():
 
 
 def test_revolve_makes_a_round_solid():
-    cup = solid.revolve([(0, 0), (10, 0), (10, -20), (0, -20)], sides=256)
+    cup = solid.revolve([(0, 0), (10, 0), (10, 20), (0, 20)], sides=256)
     assert math.isclose(cup.volume, math.pi * 100 * 20, rel_tol=0.002)
     assert close(cup.size, (20, 20, 20), rel=0.01)
+
+
+def test_typed_points_count_y_up_and_a_drawn_path_reads_as_on_the_canvas():
+    cone = solid.revolve([(0, 0), (10, 0), (0, 20)])              # wide at the bottom, as typed
+    low, high = _engine.bounds(cone)[2], _engine.bounds(cone)[5]
+    assert (low, high) == (0.0, 20.0)
+    wedge = solid.extrude([(0, 0), (10, 0), (0, 5)], 1)            # the point at y=5 is toward +y
+    assert _engine.bounds(wedge)[4] == 5.0
+    f.size(100, 100)
+    p = f.path()
+    p.move_to(0, 0)
+    p.line_to(10, 0)
+    p.line_to(0, 5)                                                # down the canvas ...
+    p.close()
+    assert _engine.bounds(solid.extrude(p, 1))[1] == -5.0          # ... is toward -y seen from above
 
 
 @pytest.mark.parametrize("bad", [lambda: solid.box(0, 1, 1), lambda: solid.cylinder(5, -1),

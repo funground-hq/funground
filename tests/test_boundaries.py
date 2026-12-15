@@ -10,7 +10,7 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent.parent / "funground"
 BACKENDS = {"pygame", "cairo", "skia", "blend2d", "moderngl", "OpenGL", "pathops", "svgelements", "pypdf", "imageio_ffmpeg",
-            "onnxruntime", "manifold3d"}               # onnxruntime: only funground_ml/_runtime.py, outside the core (D-125; ml/tests checks that)
+            "onnxruntime", "manifold3d", "numpy"}               # onnxruntime: only funground_ml/_runtime.py, outside the core (D-125; ml/tests checks that)
 # Which backend each provider directory may import (S-026: pygame is platform-only now).
 # imaging.py reads image files with pygame-ce (ADR-004, D-028).
 ALLOWED = {"platform/": {"pygame"}, "renderers/": {"cairo", "skia", "blend2d", "pygame"}, "export/": {"cairo", "pypdf", "imageio_ffmpeg"},             # pypdf: real PDF text (D-043)
@@ -20,7 +20,8 @@ ALLOWED = {"platform/": {"pygame"}, "renderers/": {"cairo", "skia", "blend2d", "
            "camera/_device.py": {"pygame"},                  # camera input via pygame.camera (D-089)
            "pathops.py": {"pathops"},                        # path booleans (ADR-005, D-037)
            "svg.py": {"svgelements"},                        # SVG import (D-041)
-           "solid/_engine.py": {"manifold3d"}}               # 3D solids (ADR-009, D-220)
+           "solid/_engine.py": {"manifold3d"},               # 3D solids (ADR-009, D-220)
+           "solid/_raster.py": {"numpy"}}                    # the solid picture renderer; numpy comes with manifold3d
 
 
 def _imports(path: Path) -> set[str]:

@@ -1,0 +1,152 @@
+# How the solid library works
+
+> **A spike** on branch `s447-printable-solids` (E-60, ADR-009). Names are provisional until D-222; the structure
+> below is what the library would merge with.
+
+The library has four jobs: describe a solid, compute its geometry, show it, and save it. Each job lives in its own
+module, and only one module touches each outside library.
+
+```mermaid
+flowchart LR
+    U["learner code<br/>solid.box(...) - solid.cylinder(...)"] --> M["_model.py<br/>Solid: an immutable tree<br/>Box, Cylinder, Extrude, Join, Move ..."]
+    M --> E["_engine.py<br/>the only manifold3d importer<br/>tree to mesh, cached"]
+    E --> D["__init__.draw()<br/>painter's algorithm<br/>funground draw ops"]
+    E --> R["_raster.py<br/>the only numpy importer<br/>depth buffer, shadow map"]
+    E --> F["_files.py<br/>3MF and STL<br/>plain Python"]
+    D --> C["the canvas<br/>(Cairo, Canvas2D, PDF, SVG)"]
+    R --> P["a Picture<br/>f.image(), .save('x.png')"]
+    F --> S["the slicer"]
+```
+
+## The solid: a tree of plain data
+
+`Solid` holds a node from `_model.py`: frozen dataclasses such as `Box(width, depth, height, center)`,
+`Extrude(polygons, height, twist, top_scale)`, `Move(child, x, y, z)` and `Join(kind, children)`. Every
+operation returns a new `Solid` around a new node; nothing is ever changed in place. That gives three things:
+
+- **Learners can reuse parts.** `hole` is still the same hole after `plate - hole`.
+- **Geometry is lazy and cached.** `_engine.manifold(solid)` builds the manifold3d object the first time it is
+  needed and keeps it on the solid (`solid._mesh`). The tree is cheap to build, so a sketch can make one every frame.
+- **The tree is printable as text** and comparable, which keeps tests simple.
+
+Outlines go through `orient()` before they reach the engine: outer outlines counter-clockwise, holes clockwise,
+decided by how deeply each is nested (the *even-odd* rule). manifold3d's `CrossSection` fills by the *positive*
+rule, so without this a letter's counter would be filled in.
+
+Drawn paths are flipped in y (the canvas counts y downward) so they read the same from above. Typed point lists
+are not flipped: `(radius, height)` means what it says.
+
+## The engine: manifold3d
+
+[manifold3d](https://github.com/elalish/manifold) (Apache-2.0) does the booleans, extrusions and revolutions and
+guarantees a *manifold* result: every edge shared by exactly two triangles, so the mesh is closed and a slicer can
+tell inside from outside. `_engine.py` is the only module that imports it (the provider boundary in
+`tests/test_boundaries.py`), and its absence gives a one-line message naming `pip install funground[solid]`.
+
+- `batch_boolean` joins many solids in one step, which is much faster than a chain of pairs. This is why the
+  examples cut all holes with one `-`.
+- A twist is built in steps of at most 3 degrees, so a 90-degree twist is a real spiral, not one long slanted step.
+- `arrays(solid)` hands the renderer numpy arrays straight from manifold3d, with no Python lists in between.
+
+## Two renderers
+
+| | `solid.draw()` | `solid.render()` |
+|---|---|---|
+| Output | Filled triangles as funground draw ops | A `Picture` of pixels |
+| Method | *Painter's algorithm*: sort triangles far to near, paint them in order | *Depth buffer*: keep the nearest surface for every pixel |
+| Shading | Flat, one shade per triangle | Smooth corners, a sun, sky and fill light, shine |
+| Shadows | None | Cast shadows and a floor shadow, from a *shadow map* |
+| Where it draws | Any funground target: window, browser, PDF, SVG | Pixels, drawn on any target with `f.image()` |
+| Use it for | Turning the object with the mouse | A finished picture |
+
+`draw()` splits long edges (to a tenth of the object's radius) so the far-to-near sort has small triangles to
+sort. On the five hard models of S-454 it differed from a depth-buffered picture on 0.00% of pixels.
+
+![The quick preview and the rendered picture of two linked rings](images/preview_vs_render.png)
+
+### The render pipeline
+
+`_raster.render()` works in numpy arrays from start to end; no Python loop runs once per triangle or per pixel.
+
+1. **Camera.** A turn about z, then a tilt, as one 3x3 matrix. With `perspective`, points are divided by their
+   distance from the eye; the picture is fitted to the object's projected bounds with a 7% margin.
+2. **Rasterise** (`rasterise()`). Each triangle facing the camera is split into rows of pixels (*scanlines*), and
+   only the pixels between its edges are tested. That makes a long thin triangle cost what it covers, not its whole
+   bounding box. Corner weights are corrected for perspective. `np.minimum.at` keeps the nearest depth per pixel,
+   and the samples that equal it win.
+3. **Normals.** Each corner of each triangle gets the area-weighted mean of the face normals around its point,
+   counting only faces within 35 degrees of its own (the *crease angle*). Curves look smooth and box edges stay
+   sharp.
+4. **Shadow map.** The same rasteriser, seen from the sun, 1024 x 1024, keeping only depth. It is fitted round the
+   object and round the object's shadow on the floor. A point is in shadow when something nearer the sun covers it.
+   Nine neighbouring looks are averaged, which softens the edge (*percentage-closer filtering*). Points step off
+   the surface along their normal first, so a surface does not shadow itself in speckles (*shadow acne*).
+5. **Shading.** Sky light (more from above), a weak fill light opposite the sun, the sun's light (dimmed by the
+   shadow) and a highlight (Blinn-Phong, exponent 48). `clay` uses one warm white, `lines` uses white with no light.
+6. **Floor.** For each empty pixel, a ray from the camera meets the plane under the lowest point. Where that point
+   is in shadow, the pixel becomes see-through black. The floor shadow fades out between about 1.3 and 3.5 times the object's radius from its middle.
+7. **Outlines.** Lines go where neighbouring pixels differ in coverage, jump in depth (more than 3% of the radius),
+   turn more than the crease angle, or belong to different solids.
+8. **Supersampling.** Everything runs at twice the size and every 2 x 2 block is averaged, which smooths the
+   edges. Colour is kept multiplied by alpha (*premultiplied*), as Cairo stores it, so `Picture.from_pixels` takes
+   the bytes as they are.
+
+### How long it takes
+
+The examples' models, 400 x 400 pixels, on the development container (Python 3.13, numpy 2), warm runs:
+
+| Model | Triangles | `draw()` | `render()` shaded | clay | lines |
+|---|---|---|---|---|---|
+| Twisted vase | 23,396 | 289 ms | 727 ms | 764 ms | 226 ms |
+| Noise coaster | 2,896 | 55 ms | 536 ms | 495 ms | 190 ms |
+| Massing study | 1,114 | 178 ms | 519 ms | 509 ms | 152 ms |
+| House section | 416 | 81 ms | about 800 ms | about 800 ms | 206 ms |
+
+The time follows the pixels covered more than the triangles: the house has few triangles but large walls, and
+the shadow map does not skip back faces. The first render of a session also pays numpy's start-up costs (1.7 s on
+the house). In the browser, the Pyodide build of manifold3d ran its calls 8 to 10 times slower than native (S-449),
+and numpy in Pyodide is slower again, so a render there is a few seconds: draw once, not every frame.
+
+## Files
+
+`_files.py` writes both formats in plain Python: no other library.
+
+- **3MF**: a zip with `3D/3dmodel.model` (XML, `unit="millimeter"`), `[Content_Types].xml` and `_rels/.rels`.
+  The slicer gets the right size with no question asked.
+- **STL**: binary, one normal and three corners per triangle. It has no unit; slicers assume millimetres.
+
+Both refuse an empty solid, and both are read back in the tests, where the volume is worked out again from the
+file's triangles.
+
+## In the browser
+
+[funground-manifold-wasm](https://github.com/funground-hq/funground-manifold-wasm) builds manifold3d for Pyodide
+(WebAssembly) with funground-cairo-wasm's toolchain. It needs one patch: no threads, the Python bindings turned on
+under Emscripten, one narrowing cast and no stub generation. The wheel is byte-reproducible (`SOURCE_DATE_EPOCH`),
+and a Node smoke test checks the same numbers as the native wheel. numpy is part of Pyodide. Story S-451 puts the
+wheel into funground-web's runtime.
+
+## Tests
+
+| File | What it checks |
+|---|---|
+| `tests/test_solid.py` | Sizes and volumes; holes; booleans; immutability; extrude with holes and text; revolve; y direction of points and paths; bad values; STL and 3MF read back; the preview's ops; the missing-engine message |
+| `tests/test_solid_render.py` | The rasteriser on hand-made triangles (no gaps, nearer wins, back faces skipped); picture size; colour and transparency; background; occlusion between solids; the shadow; the lines style; the same bytes every time; errors |
+| `tests/test_solid_examples.py` | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
+| `tests/test_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py`, the core never imports the library |
+
+## Adding a primitive
+
+1. A frozen dataclass in `_model.py`, with its numbers checked by `number()` and `positive()`.
+2. A branch in `_engine._build()` that makes the manifold3d object.
+3. A function in `__init__.py` with a docstring in the house format (summary, Arguments, Returns, Example), and its
+   name in `__all__`. **The maintainer approves every public name** (ADR-007), so propose it in the names note first.
+4. Tests: its size and volume against the formula, and a printable check.
+
+## Limits, known and accepted
+
+- **No textures and no transparency** in pictures; one colour per solid.
+- **No reflections, no bounced light** (*global illumination*): the fill light stands in for it.
+- **Outlines are found in pixels**, so a line can break on a very thin sliver seen edge-on.
+- **Not a game engine.** Scenes, cameras that move every frame, and lights as objects are outside ADR-009; a
+  real-time 3D engine is a separate decision (D-223 asks it).

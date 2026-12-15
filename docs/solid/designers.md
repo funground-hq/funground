@@ -1,0 +1,129 @@
+# Forms, patterns and pictures: the solid library for designers
+
+> **A spike.** The names on this page may still change (D-222).
+
+Code is a good tool for forms that follow a rule: a vase whose wall waves seven times and turns as it rises, a
+coaster whose holes swell where the noise is high, a box family with one lid rule. Change a number and the form
+changes everywhere. This page collects the ways to make forms, the ways to show them, and what a printer needs from
+them.
+
+![A twisted green vase with seven waves round its wall](images/twisted_vase.png)
+
+## Forms
+
+### From a profile: `revolve`
+
+Draw half an outline, then spin it round the up axis, as on a potter's wheel. x is the distance from the axis and y
+is the height:
+
+```py
+profile = [(0, 0), (22, 0), (26, 6), (18, 30), (12, 48), (16, 60),
+           (14, 60), (10, 48), (16, 30), (23, 6), (0, 3)]
+cup = solid.revolve(profile, sides=128)
+```
+
+![A profile on the left and the cup it spins into on the right](images/revolve.png)
+
+The profile above has a wall: it goes up the outside and comes back down the inside. A profile that is only the
+outside line makes a full, solid object. `degrees=180` spins only half way, which shows the inside.
+
+### From an outline: `extrude`, with twist and taper
+
+`extrude` lifts a flat shape. `twist` turns its top by some degrees, and `top_scale` makes the top bigger or
+smaller. Hollow it by taking away a smaller copy lifted off the floor:
+
+```py
+outside = solid.extrude(outline(32, 4), 120, twist=90, top_scale=0.8)
+inside = solid.extrude(outline(30, 4), 120, twist=90, top_scale=0.8)
+vase = outside - inside.move(0, 0, 3)             # a 3 mm floor
+```
+
+The whole program, with `outline()` making a circle with seven bumps, is
+[`twisted_vase.py`](../../examples/make/solid/twisted_vase.py). The shape to extrude can be anything that makes an
+outline:
+
+| Shape | How |
+|---|---|
+| A list of points | `[(0, 0), (40, 0), (20, 30)]`: y counts upward, as on a graph |
+| Text | `f.text_path("Hello", 0, 0)`: holes in letters stay holes |
+| A drawn path | `p = f.path()`, then `p.circle(...)`, `p.rect(...)`, curves, booleans |
+| An SVG file | `f.svg_paths("logo.svg")`: a logo from your drawing program |
+
+### From a rule: loops and noise
+
+A loop places many small solids; `sum()` joins them, and one cut takes them all away at once:
+
+```py
+holes = []
+for row in range(-5, 6):
+    for col in range(-5, 6):
+        x, y = (col + 0.5 * (row % 2)) * 9, row * 7.8        # a honeycomb grid
+        r = 1 + 3 * f.noise(x * 0.03, y * 0.03)              # big where the noise is high
+        holes.append(solid.cylinder(6, r, sides=6).move(x, y, -1))
+coaster = solid.cylinder(4, 50) - sum(holes[1:], holes[0])
+```
+
+![A coaster with hexagonal holes, in clay on the left and as a line drawing from above on the right](images/noise_coaster.png)
+
+`f.noise_seed()` picks the pattern: each seed gives another coaster with the same rule
+([`noise_coaster.py`](../../examples/make/solid/noise_coaster.py)).
+
+### From a family: functions
+
+Put the rule in a function and call it for every size.
+[`parametric_box.py`](../../examples/make/solid/parametric_box.py) makes a rounded box and a lid that fits from
+three numbers. The gap between the lid's lip and the box wall (the *clearance*) is one constant, measured once on
+your printer.
+
+![A blue rounded box and a yellow lid with a lip, side by side](images/parametric_box.png)
+
+## Pictures
+
+`solid.render()` makes a finished picture: put it on the canvas with `f.image()` or save it as a PNG.
+
+### Three styles
+
+![Three linked rings in the shaded, clay and lines styles](images/styles.png)
+
+| Style | Looks like | Use it for |
+|---|---|---|
+| `"shaded"` | A photo of the print, with colour and a little shine | Product shots and sharing |
+| `"clay"` | A white study model with outlines | Judging form without colour; presentations |
+| `"lines"` | A line drawing, black on white | Diagrams, instructions and laser engraving |
+
+### Light, shadow and lens
+
+![An arch under the usual sun, a low western sun, and a wide lens](images/lighting.png)
+
+- `sun=(direction, height)` in degrees: the compass direction the light comes from (0 north, 90 east) and how high
+  the sun is. Leave it out and the sun stays over your left shoulder however you turn the object.
+- `shadow=False` takes the floor shadow and the cast shadows away.
+- `perspective=40` looks through a camera lens that sees 40 degrees across. `0` (the usual) keeps parallel lines
+  parallel.
+- `background="white"` fills the background. Without it the picture is see-through except for the object and its
+  shadow, so you can place it on any canvas.
+
+### Colour and several objects
+
+Give a list of solids and a list of colours, one each. They share one picture, light and shadow:
+
+```py
+picture = solid.render([box, lid], 640, 400, color=["cornflowerblue", "gold"], background="white")
+```
+
+Without `color=`, a solid takes the current fill colour (`f.fill("teal")`).
+
+## Designing for a printer
+
+| Rule of thumb | Why |
+|---|---|
+| Walls at least 1.2 mm (three lines of a 0.4 mm nozzle) | Thinner walls print weak or not at all |
+| Overhangs no more than 45 degrees from upright | Each layer must sit mostly on the one below; steeper needs support |
+| 0.2 to 0.4 mm clearance between parts that fit together | Plastic spreads a little; measure once with a test piece |
+| Biggest flat face down | It sticks to the bed and needs no support |
+| Holes and cuts overlap the thing they cut | Faces that only touch leave thin skins and slicer errors |
+| Check `is_printable()` before saving | It is False when the mesh is not closed |
+
+You can measure overhangs from the mesh. On the twisted vase, the steepest underside of the outer wall leans 13
+degrees past upright, well inside 45, so it prints with no support. A deeper wave or a bigger twist makes it
+steeper.

@@ -6,6 +6,7 @@ what a slicer needs; funground never writes mesh booleans of its own (Objects_3D
 """
 from __future__ import annotations
 
+import math
 import sys
 
 from ..capabilities import FungroundError
@@ -44,7 +45,8 @@ def _build(node):
     if isinstance(node, m.Sphere):
         return M.sphere(node.radius, node.sides)
     if isinstance(node, m.Extrude):
-        return _cross_section(node.polygons).extrude(node.height, 0, node.twist, (node.top_scale, node.top_scale))
+        steps = math.ceil(abs(node.twist) / 3)        # a twist is made in steps of 3 degrees at most: a true spiral
+        return _cross_section(node.polygons).extrude(node.height, steps, node.twist, (node.top_scale, node.top_scale))
     if isinstance(node, m.Revolve):
         return _cross_section(node.polygons).revolve(node.sides, node.degrees)
     if isinstance(node, m.Move):
@@ -77,6 +79,13 @@ def mesh(solid: m.Solid, refine: float | None = None) -> tuple[list[tuple[float,
     points = [tuple(float(v) for v in row[:3]) for row in out.vert_properties.tolist()]
     triangles = [tuple(int(i) for i in tri) for tri in out.tri_verts.tolist()]
     return points, triangles
+
+
+def arrays(solid: m.Solid):
+    """The solid's points (an n x 3 array of mm) and triangles (an m x 3 array of point indices), as numpy arrays,
+    for the renderer. numpy comes with manifold3d; this module does not import it."""
+    out = manifold(solid).to_mesh()
+    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
 
 
 def bounds(solid: m.Solid) -> tuple[float, float, float, float, float, float]:
