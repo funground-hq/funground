@@ -58,7 +58,7 @@ def test_every_version_string_is_the_current_one(reference_text):
     """A release changes the version in one place; a version written elsewhere goes stale (S-352: rc1 shipped a
     sentence saying ``"0.1.0"``). Only the history table at the end may name older versions."""
     current = reference_text.split("## What changed since", 1)[0]
-    versions = set(re.findall(r"\b\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?\b", current))
+    versions = set(re.findall(r"\b\d+\.\d+\.\d+(?:(?:a|b|rc)\d+|\.dev\d+)?\b", current))
     assert versions == {funground.__version__}, f"stale versions in the Quick Reference: {versions - {funground.__version__}}"
 
 
