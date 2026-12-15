@@ -56,14 +56,31 @@ def public_names_at(ref: str) -> list[str]:
     raise SystemExit(f"cannot read the public names from funground/__init__.py at {ref}")
 
 
-def class_definitions_at(ref: str) -> dict[str, list[ast.ClassDef]]:
-    """Every class defined anywhere in the package at *ref*, by name."""
+def classes_in(ref: str, paths: list[str]) -> dict[str, list[ast.ClassDef]]:
     found: dict[str, list[ast.ClassDef]] = {}
-    for path in git("ls-tree", "-r", "--name-only", ref, "funground").splitlines():
-        if path.endswith(".py"):
-            for node in ast.walk(ast.parse(git("show", f"{ref}:{path}"))):
-                if isinstance(node, ast.ClassDef):
-                    found.setdefault(node.name, []).append(node)
+    for path in paths:
+        for node in ast.walk(ast.parse(git("show", f"{ref}:{path}"))):
+            if isinstance(node, ast.ClassDef):
+                found.setdefault(node.name, []).append(node)
+    return found
+
+
+def models_library_modules_at(ref: str) -> list[str]:
+    """The modules the models library's __init__.py imports names from at *ref* (``from ._results import Body``): its
+    public classes are there. Other modules may have private classes of the same name (two Heards at v0.2.0)."""
+    if "ml/funground_ml/__init__.py" not in git("ls-tree", "-r", "--name-only", ref, "ml/funground_ml").splitlines():
+        return []
+    tree = ast.parse(git("show", f"{ref}:ml/funground_ml/__init__.py"))
+    modules = [node.module for node in tree.body if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module]
+    return [f"ml/funground_ml/{m.replace('.', '/')}.py" for m in modules]
+
+
+def class_definitions_at(ref: str) -> dict[str, list[ast.ClassDef]]:
+    """Every class defined anywhere in the package at *ref*, by name. The models library's public classes (such as Body
+    and Words, documented with the package's) are added when the package has no class of that name: both have a Clip."""
+    found = classes_in(ref, [p for p in git("ls-tree", "-r", "--name-only", ref, "funground").splitlines() if p.endswith(".py")])
+    for name, nodes in classes_in(ref, models_library_modules_at(ref)).items():
+        found.setdefault(name, nodes)
     return found
 
 
