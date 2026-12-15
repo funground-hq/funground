@@ -15,10 +15,11 @@ authors = [{ name = "Samir Joshi" }]
 dependencies = ["funground", "box2d-python==3.2.0rc1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pillow>=11"]
+dev = ["pytest>=8", "pillow>=11", "gymnasium>=1.0", "numpy>=2"]
+learn = ["gymnasium>=1.0", "numpy>=2"]           # only for as_gymnasium(); the built-in learners need neither
 
 [tool.setuptools]
-packages = ["funground_physics"]
+packages = ["funground_physics", "funground_physics.learn"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
