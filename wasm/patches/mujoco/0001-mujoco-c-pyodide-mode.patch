@@ -23,3 +23,31 @@ index 1680cd5..0557552 100644
    add_subdirectory(wasm)
  endif()
  
+diff --git a/src/engine/engine_util_misc.c b/src/engine/engine_util_misc.c
+index 748e8a5..5b36832 100644
+--- a/src/engine/engine_util_misc.c
++++ b/src/engine/engine_util_misc.c
+@@ -2390,16 +2390,19 @@ const char* mju_writeNumBytes(size_t nbytes) {
+   int i;
+   static mjTHREADLOCAL char message[20];
+   static const char suffix[] = " KMGTPE";
++  // 64-bit arithmetic: with a 32-bit size_t (wasm32), (size_t)1 << 60 is undefined behaviour,
++  // which clang turns into a trap.
++  const uint64_t n = (uint64_t)nbytes;
+   for (i=0; i < 6; i++) {
+-    const size_t bits = (size_t)(1) << (10*(6-i));
+-    if (nbytes >= bits && !(nbytes & (bits - 1))) {
++    const uint64_t bits = (uint64_t)(1) << (10*(6-i));
++    if (n >= bits && !(n & (bits - 1))) {
+       break;
+     }
+   }
+   if (i < 6) {
+-    mjSNPRINTF(message, "%zu%c", nbytes >> (10*(6-i)), suffix[6-i]);
++    mjSNPRINTF(message, "%llu%c", (unsigned long long)(n >> (10*(6-i))), suffix[6-i]);
+   } else {
+-    mjSNPRINTF(message, "%zu", nbytes >> (10*(6-i)));
++    mjSNPRINTF(message, "%llu", (unsigned long long)n);
+   }
+   return message;
+ }

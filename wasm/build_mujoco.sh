@@ -3,25 +3,30 @@
 # See docs/developer/mujoco_pyodide_spike.md for the why of every step.
 #
 # Same toolchain as build_box2d.sh (funground-cairo-wasm's scripts/setup_toolchain.sh):
-#     EMSDK_DIR=... VENV_DIR=... PYODIDE_XBUILDENV_PATH=... WORK=... wasm/build_mujoco.sh
-# Needs github.com, gitlab.com (Eigen) and PyPI. Takes about 15-25 minutes on 4 cores.
-# Leaves dist/mujoco_core-4.1.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl.
+#     EMSDK_DIR=... VENV_DIR=... PYODIDE_XBUILDENV_PATH=... [WORK=...] [DIST=...] wasm/build_mujoco.sh
+# Needs github.com, gitlab.com (Eigen) and PyPI. About 10 minutes on 4 cores.
+# Leaves $DIST/mujoco_core-4.1.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl (about 3.7 MB). Then:
+#     node wasm/mujoco_smoke.mjs PYODIDE_DIR $DIST/mujoco_core-...wasm32.whl wasm/mujoco_bench.py
 #
 # Shape of the build:
 #   1. MuJoCo C (git tag 4.1.0) -> static libmujoco.a with emcmake, Pyodide's compile flags, patch 0001
-#      (no JS bindings, no -pthread, no -fexceptions).
+#      (no JS bindings, no -pthread, no -fexceptions; a 32-bit-size_t fix in mju_writeNumBytes).
 #   2. libmujoco.a + its static deps -> one Emscripten side module libmujoco.so.4.1.0 (--whole-archive so the
 #      mesh decoder plugins that register themselves in static constructors are kept).
-#   3. mujoco-core sdist + patch 0002 (no _simulate/GLFW, no -Werror) -> `pyodide build`; the ten extension
-#      modules link against libmujoco.so.4.1.0, which setup.py copies into the wheel next to them.
+#   3. mujoco-core sdist + patch 0002 (no _simulate/GLFW, no _render/OpenGL, no -Werror, two wasm32 narrowing
+#      casts, -rpath $ORIGIN) -> `pyodide build`; the nine extension modules link against libmujoco.so.4.1.0,
+#      which setup.py copies into the wheel next to them; the loader finds it through the rpath.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$here/.."
 : "${EMSDK_DIR:?the emsdk folder}" "${VENV_DIR:?the Python 3.14 venv with pyodide-build}" "${PYODIDE_XBUILDENV_PATH:?the xbuildenv}"
 MUJOCO_VERSION=4.1.0
 WORK=$(mkdir -p "${WORK:-build/mujoco}" && cd "${WORK:-build/mujoco}" && pwd)
-DIST=$(mkdir -p dist && cd dist && pwd)
+DIST=$(mkdir -p "${DIST:-dist}" && cd "${DIST:-dist}" && pwd)
 JOBS=${JOBS:-$(nproc)}
+# The bindings' source release, fetched with the system Python (the pyodide-build venv has no pip).
+sdist="$WORK/mujoco_core-$MUJOCO_VERSION.tar.gz"
+[ -s "$sdist" ] || python3 -m pip download --no-deps --no-binary :all: "mujoco-core==$MUJOCO_VERSION" -d "$WORK"
 export PATH="$VENV_DIR/bin:$PATH" PYODIDE_XBUILDENV_PATH
 source "$EMSDK_DIR/emsdk_env.sh" >/dev/null 2>&1
 [ "$(pyodide config get pyodide_abi_version)" = "2026_0" ] || { echo "the xbuildenv is not Pyodide 314.0.7"; exit 1; }
@@ -50,12 +55,16 @@ emcc $FLAGS -sSIDE_MODULE=1 -o "$inst/lib/libmujoco.so.$MUJOCO_VERSION" \
   "$L/libccd.a" "$L/libqhullstatic_r.a" "$L/libtinyxml2.a" "$L/libtinyobjloader.a" "$L/libminiz.a"
 
 # 3. bindings
-sdist="$WORK/mujoco_core-$MUJOCO_VERSION.tar.gz"
-[ -s "$sdist" ] || python3 -m pip download --no-deps --no-binary :all: "mujoco-core==$MUJOCO_VERSION" -d "$WORK"
 rm -rf "$WORK/mujoco_core-$MUJOCO_VERSION"
 tar xzf "$sdist" -C "$WORK"
 (cd "$WORK/mujoco_core-$MUJOCO_VERSION" && patch -p1 < "$here/patches/mujoco/0002-mujoco-core-bindings-pyodide.patch")
-export MUJOCO_PYODIDE=1 MUJOCO_PATH="$inst" MUJOCO_PLUGIN_PATH="$inst/plugin"
-export MUJOCO_CMAKE_ARGS="-DMUJOCO_LIBRARY=$inst/lib/libmujoco.so.$MUJOCO_VERSION -DMUJOCO_INCLUDE=$inst/include -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF"
+# setup.py hands CMake the *build* Python's headers and pybind11 asks the build Python for the extension
+# suffix; both are x86_64 here. Override them with the target's (MUJOCO_CMAKE_ARGS come last on the line).
+pyinc=$(pyodide config get cflags | tr ' ' '\n' | sed -n 's/^-I//p' | head -1)
+suffix=.cpython-314-wasm32-emscripten.so
+export MUJOCO_PYODIDE=1 MUJOCO_PATH="$inst" MUJOCO_PLUGIN_PATH="$inst/plugin" SETUPTOOLS_EXT_SUFFIX=$suffix
+export MUJOCO_CMAKE_ARGS="-DMUJOCO_LIBRARY=$inst/lib/libmujoco.so.$MUJOCO_VERSION -DMUJOCO_INCLUDE=$inst/include \
+  -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF -DPython3_INCLUDE_DIR=$pyinc -DPYBIND11_USE_CROSSCOMPILING=ON \
+  -DPYTHON_MODULE_EXTENSION=$suffix"
 (cd "$WORK/mujoco_core-$MUJOCO_VERSION" && pyodide build --outdir "$DIST")
 ls -l "$DIST"/mujoco_core-*pyemscripten_2026_0_wasm32.whl

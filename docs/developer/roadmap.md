@@ -12,7 +12,7 @@ a discussion with the Manifold session); the rest are engineering.
  3D engine     ████████████████████             (no concave meshes yet)
  3D IR         ██████████████                   (not yet agreed with Manifold)
  3D renderers  ██████████  numpy only                                         three.js, GPU
- 3D browser    ████        spike                                              
+ 3D browser    ████████████  MuJoCo wheel works (spike: go)    real browsers, phone, CI
  learning      ██████████████████               (Reach3D hard for CEM)
  docs          ████████████████
 ```
@@ -35,7 +35,7 @@ a discussion with the Manifold session); the rest are engineering.
    cross once per key; each frame sends one float array of instance poses. Measure on a mid-range phone.
 2. **A desktop GPU renderer** (pygfx/wgpu or moderngl) consuming the same IR, for scenes beyond a few thousand
    triangles (the numpy renderer takes 30–40 ms a frame for small scenes).
-3. **MuJoCo in the browser**: finish whichever route the spike recommends ([wasm.md](wasm.md)).
+3. **MuJoCo in the browser**: the Pyodide wheel works (see [wasm.md](wasm.md)); measure real browsers and phones, slim it, build it in CI.
 4. **Concave meshes.** MuJoCo collides meshes as convex hulls. Options: convex decomposition (CoACD) at load
     time, MuJoCo SDF plugins, or **Rapier** (collides triangle meshes; official WASM ≈ 0.85 MB Brotli; Python
     binding is alpha). A bake-off on one scene (a printed cup, a hinged arm) should decide.

@@ -1,5 +1,5 @@
---- a/mujoco/CMakeLists.txt	2026-12-15 19:49:15.800927144 +0000
-+++ b/mujoco/CMakeLists.txt	2026-12-15 19:49:15.837839878 +0000
+--- a/mujoco/CMakeLists.txt
++++ b/mujoco/CMakeLists.txt
 @@ -369,8 +369,7 @@
    if(NOT MSVC)
      target_compile_options(
@@ -10,7 +10,18 @@
                -Wimplicit-fallthrough
                -Wunused
                -Wno-int-in-bool-context
-@@ -420,9 +419,11 @@
+@@ -396,6 +395,10 @@
+         $<TARGET_PROPERTY:mujoco,INSTALL_NAME_DIR>/$<TARGET_FILE_NAME:mujoco>
+         @rpath/$<TARGET_FILE_NAME:mujoco> -add_rpath @loader_path $<TARGET_FILE:${name}>
+     )
++  elseif(EMSCRIPTEN)
++    # CMake's Emscripten platform has no rpath support; ask wasm-ld directly so the dylink.0 section
++    # carries a runtime path and the loader finds libmujoco.so.X next to the module.
++    target_link_options(${name} PRIVATE "-Wl,-rpath,$ORIGIN")
+   elseif(NOT WIN32)
+     set_target_properties(${name} PROPERTIES INSTALL_RPATH $ORIGIN BUILD_WITH_INSTALL_RPATH TRUE)
+   endif()
+@@ -420,9 +423,11 @@
              Eigen3::Eigen
    )
  
@@ -22,7 +33,24 @@
  
    # enum_traits.h, function_traits.h, specs.cc.inc and
    # render_filament_generated.cc.inc are pre-generated into the sdist by
-@@ -602,6 +603,7 @@
+@@ -534,6 +539,8 @@
+     target_compile_options(_functions PRIVATE -fno-aligned-allocation)
+   endif()
+ 
++  # Pyodide: no OpenGL renderer (src/render/classic is not built for Emscripten, so mjr_* do not exist).
++  if(NOT EMSCRIPTEN)
+   mujoco_pybind11_module(_render render.cc)
+   target_link_libraries(
+     _render
+@@ -545,6 +552,7 @@
+             raw
+             structs_header
+   )
++  endif()
+ 
+   mujoco_pybind11_module(_batch batch.cc)
+ 
+@@ -602,6 +610,7 @@
              structs_header
    )
  
@@ -30,7 +58,7 @@
    mujoco_pybind11_module(_simulate simulate.cc)
    target_link_libraries(
      _simulate
-@@ -612,6 +614,7 @@
+@@ -612,6 +621,7 @@
              raw
              structs_header
    )
@@ -38,23 +66,69 @@
  endif()
  
  # The Filament rendering API binding. It needs the Filament C API library, the
-@@ -671,7 +674,6 @@
+@@ -669,9 +679,7 @@
+       _enums
+       _errors
        _functions
-       _render
+-      _render
        _rollout
 -      _simulate
        _specs
        _structs
    )
---- a/setup.py	2026-12-15 19:49:15.809354282 +0000
-+++ b/setup.py	2026-12-15 19:49:15.838071560 +0000
-@@ -412,7 +412,9 @@
+--- a/setup.py
++++ b/setup.py
+@@ -410,9 +410,11 @@
+         CMakeExtension('mujoco._enums'),
+         CMakeExtension('mujoco._errors'),
          CMakeExtension('mujoco._functions'),
-         CMakeExtension('mujoco._render'),
+-        CMakeExtension('mujoco._render'),
          CMakeExtension('mujoco._rollout'),
 +    ] + ([] if os.environ.get('MUJOCO_PYODIDE') else [
++        CMakeExtension('mujoco._render'),
          CMakeExtension('mujoco._simulate'),
 +    ]) + [
          CMakeExtension('mujoco._specs'),
          CMakeExtension('mujoco._structs'),
      ],
+--- a/mujoco/structs_wrappers.cc
++++ b/mujoco/structs_wrappers.cc
+@@ -256,9 +256,9 @@
+       opt(&ptr->opt, owner_),
+       vis(&ptr->vis, owner_),
+       stat(&ptr->stat, owner_) MJMODEL_POINTERS,
+-      text_data_bytes(ptr->text_data, ptr->ntextdata),
+-      names_bytes(ptr->names, ptr->nnames),
+-      paths_bytes(ptr->paths, ptr->npaths),
++      text_data_bytes(ptr->text_data, static_cast<py::ssize_t>(ptr->ntextdata)),
++      names_bytes(ptr->names, static_cast<py::ssize_t>(ptr->nnames)),
++      paths_bytes(ptr->paths, static_cast<py::ssize_t>(ptr->npaths)),
+       indexer_(ptr, owner_) {
+   bool is_newly_inserted = false;
+   {
+@@ -278,9 +278,9 @@
+       opt(&ptr_->opt, owner_),
+       vis(&ptr_->vis, owner_),
+       stat(&ptr_->stat, owner_) MJMODEL_POINTERS,
+-      text_data_bytes(ptr_->text_data, ptr_->ntextdata),
+-      names_bytes(ptr_->names, ptr_->nnames),
+-      paths_bytes(ptr_->paths, ptr_->npaths),
++      text_data_bytes(ptr_->text_data, static_cast<py::ssize_t>(ptr_->ntextdata)),
++      names_bytes(ptr_->names, static_cast<py::ssize_t>(ptr_->nnames)),
++      paths_bytes(ptr_->paths, static_cast<py::ssize_t>(ptr_->npaths)),
+       indexer_(ptr_, owner_) {
+   bool is_newly_inserted = false;
+   {
+--- a/mujoco/batch.cc
++++ b/mujoco/batch.cc
+@@ -557,8 +557,8 @@
+               }
+             }
+             CheckShape(point, {n, 3}, "point");
+-            if (jacp) CheckShape(*jacp, {n, 3, m->nv}, "jacp");
+-            if (jacr) CheckShape(*jacr, {n, 3, m->nv}, "jacr");
++            if (jacp) CheckShape(*jacp, {n, 3, static_cast<py::ssize_t>(m->nv)}, "jacp");
++            if (jacr) CheckShape(*jacr, {n, 3, static_cast<py::ssize_t>(m->nv)}, "jacr");
+             std::vector<int> pos = Positions(ids, nsim);
+             JacArgs args{pos.empty() ? nullptr : pos.data(), point.data(),
+                          jacp ? jacp->mutable_data() : nullptr,

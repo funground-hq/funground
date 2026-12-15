@@ -65,7 +65,9 @@ node wasm/smoke.mjs PYODIDE_DIR dist/box2d_python-3.2.0rc1-cp314-cp314-pyemscrip
 | Threads | none (`HAS_THREADS` is False): no cross-origin isolation needed |
 | 20 balls, 10 s | settled; 96 touches; 20 circles drawn |
 | Step time | **0.034 ms** in WASM vs 0.008 ms native (≈ 4× slower, still far under a frame) |
-| `state_hash`, native Linux x64 vs WASM | **identical** (16019189512025169265): bit-for-bit the same simulation |
+| `state_hash`, native Linux x64 vs WASM | **identical**: bit-for-bit the same simulation (16019189512025169265 with the prototype; 7948960214205891689 with the current code) |
+| Learning layer in Pyodide | CEM learns `Balance` to a perfect 500 in 8.4 s (about 2.5× native) |
+| Step time, current code | 0.047 ms in WASM |
 | Boot / load | Pyodide ≈ 2 s; cffi + wheel 0.2–0.3 s (Node, warm disk) |
 
 The identical hash means a sketch shared from a computer behaves the same in the browser. It should still be
@@ -75,24 +77,54 @@ confirmed on Windows and macOS arm64 before it is promised.
 
 - The wheel inside funground-web's real runner, with real funground (the smoke test uses a stand-in).
 - A real browser, cold cache, and a mid-range phone.
-- The `learn` and `three` subpackages in Pyodide (`learn` is pure Python and should just work; `three` needs
-  numpy, which Pyodide ships, and MuJoCo, below).
+- The `three` subpackage in Pyodide as a whole (it needs numpy, which Pyodide ships, and MuJoCo: below).
+  `learn` is now checked by the smoke test.
+
+**Found by the smoke test: Box2D's 128-world limit.** Box2D v3 keeps at most 128 worlds alive, and the 129th
+comes back already invalid, without an error. A learner resets a world every episode; the old worlds refer to
+their bodies and back, so only Python's cycle collector frees them, and in Pyodide it had not run in time:
+the CEM run died with `DestroyedError` after 128 episodes. Now `World.close()` frees a world at once,
+`Environment.reset()` closes the last episode's world, and the engine runs the collector and retries before
+raising a clear error.
 
 ## 5. 3D: MuJoCo
 
-MuJoCo has no Pyodide wheel. Two routes:
+MuJoCo has no Pyodide wheel. There were two routes:
 
-1. **Build `mujoco-core` for Pyodide** (C++ with pybind11 bindings): the same path as Box2D, harder.
-2. **Use MuJoCo's official JavaScript/WASM build** (`@mujoco/mujoco`, ≈ 1.25 MB Brotli) loaded into the same
-   Web Worker as Pyodide and called through Pyodide's JS bridge, synchronously. Only `three/_mujoco.py` would
-   change (the provider boundary pays off here).
+1. **Build `mujoco-core` for Pyodide**: its C library and pybind11 bindings. This is the Box2D path, but
+   harder.
+2. **Use MuJoCo's official JavaScript/WASM build** (`@mujoco/mujoco`, about 1.25 MB Brotli). It would load
+   into the same Web Worker as Pyodide and be called through Pyodide's JS bridge. Only `three/_mujoco.py`
+   would change.
 
-The spike that tried route 1 reports in **[mujoco_pyodide_spike.md](mujoco_pyodide_spike.md)**, with its
-script `wasm/build_mujoco.sh` and patches in `wasm/patches/mujoco/`. Read that page for the current status;
-this one will be updated when the outcome is settled.
+**Route 1 works. The spike's verdict is go.** The full report is in
+[mujoco_pyodide_spike.md](mujoco_pyodide_spike.md). The build script is `wasm/build_mujoco.sh` (about 10
+minutes on 4 cores); its patches are in `wasm/patches/mujoco/`; its checks are `wasm/mujoco_smoke.mjs`,
+`wasm/mujoco_bench.py` and `wasm/mujoco_upstream_tests.mjs`.
+
+| Measured (Node 22) | Pyodide | Native |
+|---|---|---|
+| Results (a falling ball; a 20-body scene with 50 contacts; MjSpec models) | **bit-identical to native** | |
+| Wheel | 3.67 MB (2.36 MB slimmed); all its WebAssembly ≈ 1.65 MB Brotli | |
+| `import mujoco` | 0.8–1.2 s | 0.1–0.2 s |
+| `mj_step`, 20 bodies, Python loop | 0.085–0.15 ms | 0.03–0.05 ms |
+| MuJoCo's own tests | 392 / 432 pass | all pass |
+
+The failures have two causes. There are no threads, so the default `nthread=0` ("all CPUs") fails;
+`nthread=1` works. And the first-party plugins are not built. The spike also found and fixed a real 32-bit
+bug: `(size_t)1 << 60` in `mju_writeNumBytes` turned every "insufficient arena memory" error into a crash of
+the interpreter. It is worth reporting to MuJoCo upstream.
+
+Still to do (about 2–3 days):
+- measure in real browsers and on a phone
+- slim the wheel
+- build the plugins in statically
+- default `nthread` to 1 in the browser
+- pin the source archive's hash, and build in CI
 
 ## In short
 
 - Box2D builds for Pyodide 314 with funground-cairo-wasm's toolchain, no patches, 14 s, 424 KB.
 - It runs 4× slower than native but bit-identical; still microseconds per step.
-- MuJoCo for the browser is a separate spike; see its page.
+- MuJoCo builds for Pyodide too: bit-identical results at about half to a third of native speed, ≈ 1.65 MB
+  Brotli. Remaining: real browsers, phones, size, CI.
