@@ -9,6 +9,7 @@ Units are MuJoCo's: metres, kilograms, seconds, radians, z up.
 """
 from __future__ import annotations
 
+import hashlib
 import math
 
 import mujoco
@@ -309,8 +310,11 @@ def time(built: Built) -> float:
 
 
 def state_hash(built: Built) -> int:
+    # A stable digest, not hash(): Python salts hash() for bytes differently in every process, so its value could
+    # not be compared between runs or machines.
     d = built.data
-    return hash((d.qpos.tobytes(), d.qvel.tobytes()))
+    digest = hashlib.blake2b(d.qpos.tobytes() + d.qvel.tobytes(), digest_size=8).digest()
+    return int.from_bytes(digest, "little")
 
 
 def set_gravity(built: Built, gravity) -> None:

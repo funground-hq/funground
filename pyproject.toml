@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "funground-physics"
-version = "0.0.1.dev0"
+version = "0.1.0.dev0"
 description = "Physics for funground sketches, games and learning: 2D with Box2D, 3D with MuJoCo (a prototype)."
 readme = "README.md"
 license = "LGPL-2.1-only"

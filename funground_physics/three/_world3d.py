@@ -172,7 +172,7 @@ class Body:
             return
         b = self.built
         m = engine.subtree_mass(b, self)
-        # a torque of mass * r^2 * alpha would need the inertia; mass * 0.1 m^2 gives a usable feel for learners
+        # a torque of mass * r^2 * alpha would need the inertia; mass * 0.01 m^2 gives a usable feel for learners
         engine.apply_force(b, self, self._force * m, self._torque_accel * m * 0.01)
 
     def _clear_pending(self) -> None:

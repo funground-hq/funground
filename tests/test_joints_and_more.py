@@ -342,3 +342,22 @@ def test_flipped_ground_is_a_ceiling():
     ball = world.ball(150, 200, 20)
     run(world, 2)
     assert ball.y == pytest.approx(110, abs=2)
+
+
+def test_a_hinge_counts_its_angle_from_where_it_started():
+    world = World(gravity=0)
+    bar = world.box(130, 113, 62, 12, angle=25)
+    hinge = world.hinge(bar, None, 102, 100, limits=(-50, 0))
+    for _ in range(30):
+        world.step()
+    assert abs(hinge.angle) < 1 and abs(bar.angle - 25) < 1
+
+
+def test_a_weld_keeps_the_angle_between_turned_bodies():
+    world = World(gravity=0)
+    a = world.box(300, 100, 20, 20, angle=30)
+    b = world.box(320, 100, 20, 20, angle=-10)
+    world.weld(a, b, 310, 100)
+    for _ in range(30):
+        world.step()
+    assert abs((a.angle - b.angle) - 40) < 0.5

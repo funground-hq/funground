@@ -46,6 +46,9 @@ def keyboard_action(env):
         if getattr(env, "continuous", True):
             return [l, r]
         return [0, 1, 2, 3][(1 if l > 0.5 else 0) + (2 if r > 0.5 else 0)]
+    if name == "reach3d":
+        a, d = (1.0 if f.key_down("a") else 0.0), (1.0 if f.key_down("d") else 0.0)
+        return [(1.0 if right else 0.0) - (1.0 if left else 0.0), (1.0 if up else 0.0) - (1.0 if down else 0.0), d - a]
     if name in ("reacher", "crawler"):
         return [(1.0 if right else 0.0) - (1.0 if left else 0.0), (1.0 if up else 0.0) - (1.0 if down else 0.0)]
     space_ = env.action_space

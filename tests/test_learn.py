@@ -138,3 +138,20 @@ def test_as_gymnasium_when_available():
     obs, reward, terminated, truncated, _ = env.step(env.action_space.sample())
     from gymnasium.utils.env_checker import check_env
     check_env(make("balance").as_gymnasium(), skip_render_check=True)
+
+
+def test_reach3d_can_be_solved_by_a_simple_controller():
+    pytest.importorskip("mujoco")
+    from funground_physics.learn import Reach3D
+
+    def by_hand(o):
+        clip = lambda v: max(-1.0, min(1.0, v))
+        return [clip(4 * o[6]), clip(-3 * o[8]), clip(3 * o[7])]
+
+    env = Reach3D()
+    env.reset(seed=5)
+    start = env.info()["distance"]
+    obs = env.observe()
+    for _ in range(150):
+        obs, _, _, _, info = env.step(by_hand(obs))
+    assert info["distance"] < min(0.2, start)

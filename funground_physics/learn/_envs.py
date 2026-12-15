@@ -297,3 +297,75 @@ def make(name: str, **options) -> Environment:
         return ENVIRONMENTS[name](**options)
     except KeyError:
         raise ValueError(f"no environment called {name!r}; there are {', '.join(ENVIRONMENTS)}") from None
+
+
+class Reach3D(Environment):
+    """A three-joint arm in 3D (it turns at its base, lifts at its shoulder, bends at its elbow) must touch a
+    floating target with its tip. Actions: the three motors' speeds, -1..1. Reward: minus the distance, in metres.
+    Needs the 3D extra (MuJoCo)."""
+
+    name = "reach3d"
+    max_steps = 200
+    width, height = 640, 480
+    SPEED = 120
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.action_space = Box(-1, 1, 3, names=("base", "shoulder", "elbow"))
+        self.observation_space = Box(-5, 5, 9, names=("base", "shoulder", "elbow", "base speed", "shoulder speed",
+                                                      "elbow speed", "turn to target", "reach to target",
+                                                      "climb to target"))
+
+    def make_world(self):
+        from ..three import World as World3D
+        return World3D(gravity=9.8)
+
+    def build(self, world) -> None:
+        world.ground(size=6, tiles=12)
+        world.view.target, world.view.distance, world.view.above = (0, 0, 0.6), 3.2, 30
+        world.shadows = True
+        self.post = world.cylinder((0, 0, 0), (0, 0, 0.3), 0.18, fixed=True, color="dimgray")
+        self.turret = world.cylinder((0, 0, 0.3), (0, 0, 0.4), 0.16, color="slategray")
+        self.upper = world.capsule((0, 0, 0.45), (0.5, 0, 0.45), 0.07, color="steelblue")
+        self.lower = world.capsule((0.5, 0, 0.45), (0.9, 0, 0.45), 0.06, color="lightsteelblue")
+        self.base = world.hinge(self.turret, None, (0, 0, 0.35), (0, 0, 1), motor="speed", strength=40)
+        self.shoulder = world.hinge(self.upper, self.turret, (0, 0, 0.45), (0, 1, 0), motor="speed", strength=40,
+                                    limits=(-100, 60))
+        self.elbow = world.hinge(self.lower, self.upper, (0.5, 0, 0.45), (0, 1, 0), motor="speed", strength=25,
+                                 limits=(-150, 150))
+        r = self.random
+        aim, reach, height = r.uniform(-math.pi, math.pi), r.uniform(0.45, 0.85), r.uniform(0.2, 1.1)
+        self.target = (math.cos(aim) * reach, math.sin(aim) * reach, height)
+        self.marker = world.ball(self.target, 0.1, scripted=True, color="crimson")
+
+    def tip(self) -> tuple[float, float, float]:
+        x, y, z = self.lower.position
+        dx, dy, dz = self.lower.up                   # a capsule's own z axis runs along it
+        return x + dx * 0.2, y + dy * 0.2, z + dz * 0.2
+
+    def act(self, action) -> None:
+        self.base.target = action[0] * self.SPEED
+        self.shoulder.target = action[1] * self.SPEED
+        self.elbow.target = action[2] * self.SPEED
+
+    def observe(self) -> list[float]:
+        # The target is described the way the arm "feels" it, not in world x/y/z: how far to turn (a wrapped angle),
+        # how much further to reach out, and how much higher to climb. In these terms a simple linear policy can act:
+        # each motor mostly answers one of the three numbers.
+        tx, ty, tz = self.tip()
+        gx, gy, gz = self.target
+        turn = math.atan2(gy, gx) - math.atan2(ty, tx)
+        turn = (turn + math.pi) % (2 * math.pi) - math.pi
+        return [math.radians(self.base.angle) / math.pi, math.radians(self.shoulder.angle) / math.pi,
+                math.radians(self.elbow.angle) / math.pi, self.base.speed / self.SPEED,
+                self.shoulder.speed / self.SPEED, self.elbow.speed / self.SPEED,
+                turn / math.pi, math.hypot(gx, gy) - math.hypot(tx, ty), gz - tz]
+
+    def reward(self) -> float:
+        return -math.dist(self.tip(), self.target)
+
+    def info(self) -> dict:
+        return {"distance": math.dist(self.tip(), self.target)}
+
+
+ENVIRONMENTS["reach3d"] = Reach3D

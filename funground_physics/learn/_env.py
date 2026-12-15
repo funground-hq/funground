@@ -45,7 +45,11 @@ class Environment:
         self._seed: int | None = None
 
     # ---- to fill in
-    def build(self, world: World) -> None:
+    def make_world(self):
+        """A fresh world for each episode: 2D by default; a 3D environment returns a three.World."""
+        return World(gravity=self.gravity, scale=self.scale)
+
+    def build(self, world) -> None:
         """Make the scene in a fresh world. Use self.random for anything random."""
         raise NotImplementedError
 
@@ -76,7 +80,7 @@ class Environment:
             self.random.seed(seed)
         elif self._seed is None:
             self.random.seed()
-        self.world = World(gravity=self.gravity, scale=self.scale)
+        self.world = self.make_world()
         self.build(self.world)
         self.steps = 0
         self.total_reward = 0.0

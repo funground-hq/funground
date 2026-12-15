@@ -138,7 +138,11 @@ class Engine:
         return found
 
     # ---- joints
+    # Box2D measures a joint's angle from `reference_angle` (b's angle less a's), which defaults to 0: two bodies
+    # joined while turned would snap level, and limits would count from level. Joints here keep the angle the
+    # bodies have when joined, so that is their reference.
     def hinge(self, a, b, x: float, y: float, collide: bool, **options):
+        options.setdefault("reference_angle", _relative_angle(a, b))
         return self.native.add_revolute_joint(a, b, anchor=(x, y), collide_connected=collide, **options)
 
     def distance(self, a, b, ax: float, ay: float, bx: float, by: float, collide: bool, **options):
@@ -147,9 +151,11 @@ class Engine:
                                               collide_connected=collide, **options)
 
     def slider(self, a, b, x: float, y: float, axis: tuple[float, float], collide: bool, **options):
+        options.setdefault("reference_angle", _relative_angle(a, b))
         return self.native.add_prismatic_joint(a, b, anchor=(x, y), axis=axis, collide_connected=collide, **options)
 
     def weld(self, a, b, x: float, y: float, collide: bool, **options):
+        options.setdefault("reference_angle", _relative_angle(a, b))
         return self.native.add_weld_joint(a, b, anchor=(x, y), collide_connected=collide, **options)
 
     def wheel(self, a, b, x: float, y: float, axis: tuple[float, float], collide: bool, **options):
@@ -157,6 +163,10 @@ class Engine:
 
     def mouse(self, body, x: float, y: float, max_force: float):
         return self.native.add_mouse_joint(body, (x, y), max_force=max_force, damping_ratio=0.7, hertz=5.0)
+
+
+def _relative_angle(a, b) -> float:
+    return b.rotation - a.rotation
 
 
 # ---- reading and writing one native body (so _world2d never touches a box2d object's attributes)
