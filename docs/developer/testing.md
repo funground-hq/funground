@@ -69,11 +69,13 @@ patches `World.update` to advance 1/60 s a frame. It is for eyes, not for tests:
 node wasm/smoke.mjs PYODIDE_DIR dist/box2d_python-3.2.0rc1-cp314-cp314-pyemscripten_2026_0_wasm32.whl .
 ```
 
-Under Node, it boots Pyodide, loads `cffi`, unpacks the Box2D wheel, copies the top-level
-`funground_physics/*.py` files in, replaces funground with a stand-in that records drawing calls, then drops 20
-balls into a box for 10 simulated seconds. It prints JSON (Box2D version, threads, touches, whether everything
-settled, ms per step, circles drawn, `state_hash`, boot and load times) and exits non-zero if the balls did not
-settle, nothing touched, or not exactly 20 circles were drawn. Compare its `hash` with the same scene run
+Under Node, it boots Pyodide, loads `cffi`, unpacks the Box2D wheel, copies the
+`funground_physics/*.py` and `funground_physics/learn/*.py` files in, replaces funground with a stand-in that records drawing calls, then drops 20
+balls into a box for 10 simulated seconds. Then it trains `Balance` with CEM. It prints JSON: the Box2D
+version, threads, touches, whether everything settled, ms per step, circles drawn, `state_hash`, the CEM
+score and time, and boot and load times. It exits non-zero in four cases: the balls did not settle, nothing
+touched, the number of circles drawn was not exactly 20, or CEM scored under 400. `wasm/mujoco_smoke.mjs`
+does the same for the MuJoCo wheel. Compare its `hash` with the same scene run
 natively to check cross-platform determinism. See [wasm.md](wasm.md).
 
 ## In short

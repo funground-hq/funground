@@ -80,6 +80,8 @@ class Environment:
             self.random.seed(seed)
         elif self._seed is None:
             self.random.seed()
+        if self.world is not None:
+            self.world.close()           # free the last episode's world now: Box2D allows 128 at once
         self.world = self.make_world()
         self.build(self.world)
         self.steps = 0

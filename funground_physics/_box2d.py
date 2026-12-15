@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import gc
+
 import box2d
 
 SUBSTEPS = 4                       # Box2D v3's usual trade of speed for accuracy
@@ -35,13 +37,33 @@ class Hit:
     fraction: float                # how far along the ray, 0 to 1
 
 
+MAX_WORLDS = 128                   # Box2D v3's B2_MAX_WORLDS
+
+
 class Engine:
     """One Box2D world."""
 
     def __init__(self, gravity: tuple[float, float], substeps: int = SUBSTEPS) -> None:
         self.native = box2d.World(gravity=gravity)
+        if not self.native.is_valid:
+            # Box2D keeps at most 128 worlds alive, and the 129th comes back already invalid, without an error.
+            # Worlds no longer used are freed by Python's cycle collector, which may not have run yet
+            # (in Pyodide it runs less often): run it, and try once more.
+            gc.collect()
+            self.native = box2d.World(gravity=gravity)
+            if not self.native.is_valid:
+                raise RuntimeError(f"Box2D allows at most {MAX_WORLDS} worlds at once: call close() on worlds "
+                                   "you no longer need")
         self.substeps = substeps
         self._anchor = None        # a static body at the origin, for joints fixed to the world
+
+    def close(self) -> None:
+        """Free the Box2D world now (it would otherwise wait for Python's garbage collector)."""
+        self.native.destroy()
+
+    @property
+    def closed(self) -> bool:
+        return not self.native.is_valid
 
     # ---- the world
     def step(self, dt: float) -> None:

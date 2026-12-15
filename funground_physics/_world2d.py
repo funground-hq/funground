@@ -197,6 +197,16 @@ class World:
         self._by_native.pop(id(body.native), None)
         self._engine.remove(body.native)
 
+    def close(self) -> None:
+        """Free the engine's world now. Box2D keeps at most 128 worlds alive at once; a program that makes many
+        (a learner resetting thousands of episodes) should close each one it is done with."""
+        self._drag = None
+        self._engine.close()
+
+    @property
+    def closed(self) -> bool:
+        return self._engine.closed
+
     def clear(self) -> None:
         """Remove every body and joint."""
         for body in list(self._bodies):

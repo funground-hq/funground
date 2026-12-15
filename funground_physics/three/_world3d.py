@@ -533,6 +533,11 @@ class World:
         return self._join("weld", a, b, a._start_pos, (0, 0, 1), None, None, 0.0, 0.0)
 
     # ---- time
+    def close(self) -> None:
+        """Let go of the compiled model now (MuJoCo has no limit on worlds; this only frees memory sooner)."""
+        self._built = None
+        self._dirty = True
+
     def step(self) -> None:
         b = self._ensure()
         for body in self._bodies:

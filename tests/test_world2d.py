@@ -151,3 +151,30 @@ def test_only_the_adapter_imports_box2d():
             if any(n == "box2d" or n.startswith("box2d.") for n in names):
                 importers.add(path.name)
     assert importers == {"_box2d.py"}
+
+
+def test_many_worlds_one_after_another():
+    import gc
+    from funground_physics.learn import Balance, run_episode
+    gc.disable()                      # as when the cycle collector has not run (Pyodide runs it less often)
+    try:
+        env = Balance()
+        for seed in range(200):       # more than Box2D's 128 worlds at once
+            run_episode(env, lambda o: 1, seed=seed)
+        for _ in range(200):          # made and dropped, never closed: the engine collects and retries
+            world = World()
+            world.ball(10, 10, 10)    # a body refers back to its world: only the cycle collector frees them
+        assert not world.closed
+    finally:
+        gc.enable()
+
+
+def test_too_many_live_worlds_is_a_clear_error():
+    import pytest
+    kept = []
+    with pytest.raises(RuntimeError, match="128 worlds"):
+        for _ in range(200):
+            kept.append(World())
+    for world in kept:
+        world.close()
+    assert World().closed is False
