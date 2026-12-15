@@ -1,0 +1,60 @@
+--- a/mujoco/CMakeLists.txt	2026-12-15 19:49:15.800927144 +0000
++++ b/mujoco/CMakeLists.txt	2026-12-15 19:49:15.837839878 +0000
+@@ -369,8 +369,7 @@
+   if(NOT MSVC)
+     target_compile_options(
+       ${name}
+-      PRIVATE -Werror
+-              -Wall
++      PRIVATE -Wall
+               -Wimplicit-fallthrough
+               -Wunused
+               -Wno-int-in-bool-context
+@@ -420,9 +419,11 @@
+             Eigen3::Eigen
+   )
+ 
++  if(NOT EMSCRIPTEN)
+   set(SIMULATE_BUILD_EXECUTABLE OFF)
+   set(SIMULATE_GLFW_DYNAMIC_SYMBOLS ON)
+   add_subdirectory(simulate)
++  endif()
+ 
+   # enum_traits.h, function_traits.h, specs.cc.inc and
+   # render_filament_generated.cc.inc are pre-generated into the sdist by
+@@ -602,6 +603,7 @@
+             structs_header
+   )
+ 
++  if(NOT EMSCRIPTEN)
+   mujoco_pybind11_module(_simulate simulate.cc)
+   target_link_libraries(
+     _simulate
+@@ -612,6 +614,7 @@
+             raw
+             structs_header
+   )
++  endif()
+ endif()
+ 
+ # The Filament rendering API binding. It needs the Filament C API library, the
+@@ -671,7 +674,6 @@
+       _functions
+       _render
+       _rollout
+-      _simulate
+       _specs
+       _structs
+   )
+--- a/setup.py	2026-12-15 19:49:15.809354282 +0000
++++ b/setup.py	2026-12-15 19:49:15.838071560 +0000
+@@ -412,7 +412,9 @@
+         CMakeExtension('mujoco._functions'),
+         CMakeExtension('mujoco._render'),
+         CMakeExtension('mujoco._rollout'),
++    ] + ([] if os.environ.get('MUJOCO_PYODIDE') else [
+         CMakeExtension('mujoco._simulate'),
++    ]) + [
+         CMakeExtension('mujoco._specs'),
+         CMakeExtension('mujoco._structs'),
+     ],

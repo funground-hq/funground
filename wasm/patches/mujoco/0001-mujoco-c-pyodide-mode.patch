@@ -1,0 +1,25 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1680cd5..0557552 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -52,6 +52,11 @@ if(NOT EMSCRIPTEN)
+ endif()
+ 
+ if(EMSCRIPTEN)
++  # Pyodide side-module build: the flags (-fPIC, -fwasm-exceptions, SJLJ) come from
++  # `pyodide config get cflags`; JS exceptions (-fexceptions) and -pthread must not be mixed in.
++  option(MUJOCO_PYODIDE "Build libmujoco for linking into Pyodide extension modules" OFF)
++endif()
++if(EMSCRIPTEN AND NOT MUJOCO_PYODIDE)
+   option(MUJOCO_BUILD_TESTS_WASM "Build tests for WASM bindings" ON)
+   option(MUJOCO_BUILD_STUDIO "Build studio for MuJoCo (WASM)" OFF)
+   option(MUJOCO_USE_FILAMENT "Use filament rendering" OFF)
+@@ -184,7 +189,7 @@ if(MUJOCO_USE_FILAMENT)
+   endif()
+ endif()
+ 
+-if(EMSCRIPTEN)
++if(EMSCRIPTEN AND NOT MUJOCO_PYODIDE)
+   add_subdirectory(wasm)
+ endif()
+ 

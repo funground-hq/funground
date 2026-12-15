@@ -1,4 +1,4 @@
-"""funground-physics: physics for funground sketches (a prototype, not yet a released package).
+"""funground-physics: physics for funground sketches, games and learning experiments (a prototype).
 
 2D, with Box2D:
 
@@ -19,11 +19,14 @@
 
     f.run()
 
-`world.native` and `body.native` are the Box2D objects themselves, for anything this small API leaves out.
+`world.native` and `body.native` are the Box2D objects themselves, for anything this API leaves out.
+3D is in `funground_physics.three` and learning environments in `funground_physics.learn`.
 """
 from __future__ import annotations
 
-from ._world2d import Body, World
+from ._body2d import Body
+from ._joints2d import Hinge, Joint, Rod, Slider, Spring, Weld, WheelJoint
+from ._world2d import Hit, World
 
-__all__ = ["World", "Body"]
-__version__ = "0.0.1.dev0"
+__all__ = ["World", "Body", "Hit", "Joint", "Hinge", "Spring", "Rod", "Slider", "Weld", "WheelJoint"]
+__version__ = "0.1.0.dev0"
