@@ -1,0 +1,95 @@
+"""The engine: turns a solid's tree into a closed mesh with manifold3d (S-447, ADR-009).
+
+This is the only file that imports manifold3d (tests/test_boundaries.py). Everything it gives back is plain
+Python: numbers, and lists of points and triangles. manifold3d keeps every result a valid closed solid, which is
+what a slicer needs; funground never writes mesh booleans of its own (Objects_3D_Note.md, "Rejected for now").
+"""
+from __future__ import annotations
+
+import sys
+
+from ..capabilities import FungroundError
+from . import _model as m
+
+_ENGINE = None
+
+
+def _manifold3d():
+    global _ENGINE
+    if _ENGINE is None:
+        try:
+            import manifold3d
+        except ImportError:
+            if sys.platform == "emscripten":
+                raise FungroundError("3D solids need the manifold3d package, and this page has not loaded it. "
+                                     "Run the sketch on a computer, or ask the page's owner to add manifold3d.") from None
+            raise FungroundError("3D solids need one more package. Install it with:  pip install funground[solid]") from None
+        _ENGINE = manifold3d
+    return _ENGINE
+
+
+def _cross_section(polygons):
+    # The polygons arrive already wound for manifold's Positive rule: outlines counter-clockwise, holes clockwise
+    # (_model.orient). The union it performs then gives one clean cross-section.
+    return _manifold3d().CrossSection([list(p) for p in polygons])
+
+
+def _build(node):
+    mf = _manifold3d()
+    M = mf.Manifold
+    if isinstance(node, m.Box):
+        return M.cube((node.width, node.depth, node.height), node.center)
+    if isinstance(node, m.Cylinder):
+        return M.cylinder(node.height, node.radius, node.top_radius, node.sides, node.center)
+    if isinstance(node, m.Sphere):
+        return M.sphere(node.radius, node.sides)
+    if isinstance(node, m.Extrude):
+        return _cross_section(node.polygons).extrude(node.height, 0, node.twist, (node.top_scale, node.top_scale))
+    if isinstance(node, m.Revolve):
+        return _cross_section(node.polygons).revolve(node.sides, node.degrees)
+    if isinstance(node, m.Move):
+        return _build(node.child).translate((node.x, node.y, node.z))
+    if isinstance(node, m.Turn):
+        return _build(node.child).rotate((node.x, node.y, node.z))
+    if isinstance(node, m.Scale):
+        return _build(node.child).scale((node.x, node.y, node.z))
+    if isinstance(node, m.Join):
+        parts = [_build(c) for c in node.children]
+        op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
+        return M.batch_boolean(parts, op)
+    raise TypeError(f"not a solid: {node!r}")
+
+
+def manifold(solid: m.Solid):
+    """The manifold3d object for *solid*, built once and kept on the solid."""
+    if solid._mesh is None:
+        solid._mesh = _build(solid._node)
+    return solid._mesh
+
+
+def mesh(solid: m.Solid, refine: float | None = None) -> tuple[list[tuple[float, float, float]], list[tuple[int, int, int]]]:
+    """The solid's points (in mm) and triangles (three point indices each, counter-clockwise seen from outside).
+    With *refine*, long edges are split until none is longer than that many millimetres (for the preview)."""
+    man = manifold(solid)
+    if refine:
+        man = man.refine_to_length(refine)
+    out = man.to_mesh()
+    points = [tuple(float(v) for v in row[:3]) for row in out.vert_properties.tolist()]
+    triangles = [tuple(int(i) for i in tri) for tri in out.tri_verts.tolist()]
+    return points, triangles
+
+
+def bounds(solid: m.Solid) -> tuple[float, float, float, float, float, float]:
+    man = manifold(solid)
+    if man.is_empty():
+        return (0.0,) * 6
+    return tuple(float(v) for v in man.bounding_box())
+
+
+def volume(solid: m.Solid) -> float:
+    return float(manifold(solid).volume())
+
+
+def is_printable(solid: m.Solid) -> bool:
+    man = manifold(solid)
+    return man.status() == _manifold3d().Error.NoError and not man.is_empty()
