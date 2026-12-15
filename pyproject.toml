@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funground-physics"
+version = "0.0.1.dev0"
+description = "Physics for funground sketches: 2D with Box2D (a prototype)."
+readme = "README.md"
+license = "LGPL-2.1-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"          # box2d-python 3.2 needs 3.12; funground itself keeps 3.11
+authors = [{ name = "Samir Joshi" }]
+# box2d-python 3.2.0rc1 is a release candidate, pinned on purpose until 3.2.0 is out (see docs/investigation.md).
+dependencies = ["funground", "box2d-python==3.2.0rc1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pillow>=11"]
+
+[tool.setuptools]
+packages = ["funground_physics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
