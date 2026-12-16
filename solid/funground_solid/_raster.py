@@ -162,33 +162,49 @@ PREVIEW_LIGHT = np.array([-0.45, 0.6, -0.66])           # toward the light, in (
 PREVIEW_LEVELS = 48                                     # shades a preview can use
 
 
-def preview(V, F, centre, scale, x, y, turn, tilt):
+def preview(V, F, centre, scale, x, y, turn, tilt, part=None):
     """The quick preview's triangles, ready to paint far to near (the *painter's algorithm*).
 
-    Returns runs of (shade, triangles): consecutive triangles in painting order that have the same shade, each
-    triangle three (x, y) canvas points. A shade is rounded to one of PREVIEW_LEVELS steps, so a run can be painted
-    as one path with one colour: the same picture as painting its triangles one by one, with far fewer calls.
+    Returns runs of (part, shade, triangles): consecutive triangles in painting order that belong to one part (the
+    number in *part*, one per triangle; all 0 if None) and have the same shade, each triangle three (x, y) canvas
+    points. A shade is rounded to one of PREVIEW_LEVELS steps, so a run can be painted as one path with one colour:
+    the same picture as painting its triangles one by one, with far fewer calls.
+
+    The limit of painting far to near: each triangle is sorted by its middle, so where two triangles overlap in
+    depth (parts that pass through each other, or long thin triangles side by side) the nearer may be painted
+    first and hidden. render() uses a depth buffer and has no such limit.
     """
+    if part is None:
+        part = np.zeros(len(F), dtype=np.int64)
     M = _basis(turn, tilt)
     view = (V - centre) @ M.T
     fn, _area = face_normals(V, F)
     nv = fn @ M.T
     front = nv[:, 2] < 0                                  # facing the camera
-    F, nv = F[front], nv[front]
+    F, nv, part = F[front], nv[front], np.asarray(part)[front]
     shade = 0.35 + 0.65 * np.clip(nv @ PREVIEW_LIGHT, 0.0, 1.0)
     level = np.round(shade * PREVIEW_LEVELS).astype(np.int64)
     depth = view[F, 2].sum(1)
     order = np.argsort(-depth, kind="stable")             # far first
-    F, level = F[order], level[order]
+    F, level, part = F[order], level[order], part[order]
     pts = np.empty((len(F), 3, 2))
     pts[..., 0] = x + view[F, 0] * scale
     pts[..., 1] = y - view[F, 1] * scale
     if not len(F):
         return []
-    cuts = np.flatnonzero(np.diff(level)) + 1
+    cuts = np.flatnonzero((np.diff(level) != 0) | (np.diff(part) != 0)) + 1
     starts = np.r_[0, cuts]
     ends = np.r_[cuts, len(F)]
-    return [(level[a] / PREVIEW_LEVELS, pts[a:b].tolist()) for a, b in zip(starts, ends)]
+    return [(int(part[a]), level[a] / PREVIEW_LEVELS, pts[a:b].tolist()) for a, b in zip(starts, ends)]
+
+
+def preview_parts(meshes, centre, scale, x, y, turn, tilt):
+    """preview() for several meshes, (points, triangles) each, painted together far to near: part i is meshes[i]."""
+    V = np.concatenate([v for v, _ in meshes])
+    offsets = np.cumsum([0] + [len(v) for v, _ in meshes])
+    F = np.concatenate([np.asarray(f, dtype=np.int64) + o for (_, f), o in zip(meshes, offsets[:-1])])
+    part = np.concatenate([np.full(len(f), i, dtype=np.int64) for i, (_, f) in enumerate(meshes)])
+    return preview(V, F, np.asarray(centre, dtype=float), scale, x, y, turn, tilt, part)
 
 
 # -- the picture --------------------------------------------------------------------------------------------------

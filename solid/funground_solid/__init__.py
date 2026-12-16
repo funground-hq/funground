@@ -161,12 +161,46 @@ def _preview_mesh(s: Solid, scale: float):
     return resource.vertices.astype("float64") / _resource.METRES_PER_MM, resource.triangles
 
 
-def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, tilt: float = 30) -> None:
+def _solids(s, name: str) -> list[Solid]:
+    """One solid, or a list of them, as a list; anything else is a clear error."""
+    solids = list(s) if isinstance(s, (list, tuple)) else [s]
+    if not solids:
+        raise ValueError(f"{name}() needs at least one solid")
+    for one in solids:
+        if not isinstance(one, Solid):
+            raise TypeError(f"{name}() needs a solid, not {type(one).__name__}")
+    return solids
+
+
+def _colours(color, count: int) -> list:
+    """The colour argument as one colour (or None) for each of *count* solids."""
+    if isinstance(color, (list, tuple)) and color and not isinstance(color[0], (int, float)):
+        if len(color) != count:
+            raise ValueError(f"give one colour for each solid: {count} solids, {len(color)} colours")
+        return list(color)
+    return [color] * count
+
+
+def _rgb(colour) -> tuple[int, int, int]:
+    """A colour as (r, g, b); None is the current fill colour (teal if there is none)."""
+    from funground.color import parse_in_mode
+    if colour is None:
+        current = api.active_sketch()._states.current.fill
+        return (current.red, current.green, current.blue) if current is not None else (90, 160, 150)
+    c = parse_in_mode(colour)
+    return (c.red, c.green, c.blue)
+
+
+def draw(s, x: float, y: float, size: float = 200, turn: float = -30, tilt: float = 30, color=None) -> None:
     """Draw a solid on the canvas, shaded, so you can see it while you make it.
 
     It is drawn in the current fill colour, centred on (x, y) and fitted to a square size pixels wide. turn spins
     it about its up axis and tilt is how far you look down on it, both in degrees: tilt=90 looks straight down,
     0 from the side. Turn it with the mouse by giving turn=f.mouse_x.
+
+    Give a list of solids to draw them together, placed where move() and turn() put them, and a list of colours
+    to give each its own. The quick preview paints far to near, so solids that pass through each other can show
+    the wrong one in front where they cross; render() always gets it right.
 
     Example:
         f.fill("orange")
@@ -174,20 +208,27 @@ def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, til
 
     See also: render
     """
-    if not isinstance(s, Solid):
-        raise TypeError(f"draw() needs a solid, not {type(s).__name__}")
-    radius = _preview_cache(s)["radius"]
+    solids = _solids(s, "draw")
+    rgbs = [_rgb(c) for c in _colours(color, len(solids))]
+    x, y = number(x, "x"), number(y, "y")
+    turn, tilt = number(turn, "turn"), number(tilt, "tilt")
+    if len(solids) == 1:
+        cache = _preview_cache(solids[0])
+        centre, radius = cache["centre"], cache["radius"]
+    else:                                              # fit the box round all of them
+        boxes = [_engine.bounds(one) for one in solids]
+        lo = [min(b[i] for b in boxes) for i in range(3)]
+        hi = [max(b[i + 3] for b in boxes) for i in range(3)]
+        centre = tuple((a + b) / 2 for a, b in zip(lo, hi))
+        radius = 0.5 * math.dist(lo, hi) or 1.0
     scale = number(size, "size") / (2 * radius)
-    points, triangles = _preview_mesh(s, scale)
-    centre = _preview_cache(s)["centre"]
+    meshes = [_preview_mesh(one, scale) for one in solids]
     from . import _raster
-    runs = _raster.preview(points, triangles, centre, scale, number(x, "x"), number(y, "y"),
-                           number(turn, "turn"), number(tilt, "tilt"))
-    colour = api.active_sketch()._states.current.fill
-    r, g, b = (colour.red, colour.green, colour.blue) if colour is not None else (90, 160, 150)
+    runs = _raster.preview_parts(meshes, centre, scale, x, y, turn, tilt)
     api.push()
     api.stroke_width(1)
-    for shade, tris in runs:
+    for part, shade, tris in runs:
+        r, g, b = rgbs[part]
         c = (round(r * shade), round(g * shade), round(b * shade))
         api.fill(*c)
         api.stroke(*c)                                 # the same colour hides the seams between triangles
@@ -272,30 +313,14 @@ def render(s, width: int = 400, height: int | None = None, turn: float = -30, ti
     from funground.picture import Picture
     from funground.color import parse_in_mode
 
-    solids = list(s) if isinstance(s, (list, tuple)) else [s]
-    if not solids:
-        raise ValueError("render() needs at least one solid")
-    for one in solids:
-        if not isinstance(one, Solid):
-            raise TypeError(f"render() needs solids, not {type(one).__name__}")
+    solids = _solids(s, "render")
     if style not in _raster.STYLES:
         raise ValueError(f"style must be one of {', '.join(repr(x) for x in _raster.STYLES)}, not {style!r}")
     w = int(positive(width, "width"))
     h = w if height is None else int(positive(height, "height"))
-    if isinstance(color, (list, tuple)) and color and not isinstance(color[0], (int, float)):
-        colours = list(color)
-        if len(colours) != len(solids):
-            raise ValueError(f"give one colour for each solid: {len(solids)} solids, {len(colours)} colours")
-    else:
-        colours = [color] * len(solids)
-    current = api.active_sketch()._states.current.fill
     parts = []
-    for one, colour in zip(solids, colours):
-        if colour is None:
-            rgb = (current.red, current.green, current.blue) if current is not None else (90, 160, 150)
-        else:
-            c = parse_in_mode(colour)
-            rgb = (c.red, c.green, c.blue)
+    for one, colour in zip(solids, _colours(color, len(solids))):
+        rgb = _rgb(colour)
         resource = _resource.mesh_resource(one)               # the same mesh three.js and physics get (FS-S-001)
         points = resource.vertices.astype("float64") / _resource.METRES_PER_MM
         triangles = resource.triangles

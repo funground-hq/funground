@@ -89,3 +89,87 @@ def test_the_preview_resource_says_it_was_simplified():
 def test_it_needs_a_solid():
     with pytest.raises(TypeError, match="needs a solid"):
         solid.mesh_resource("cup")
+
+
+# -- the contract: draw() and render() read the same resource a 3D scene gets (FS-S-002) ---------------------------
+
+def _wire_mesh(resource) -> dict:
+    """A mesh message as physics' wire format v1 writes it (FP-ADR-0022): base64 little-endian float32 and uint32."""
+    import base64
+    return {"v": 1, "type": "mesh", "key": resource.key,
+            "vertices": base64.b64encode(resource.vertices.astype("<f4").tobytes()).decode("ascii"),
+            "triangles": base64.b64encode(resource.triangles.astype("<u4").tobytes()).decode("ascii")}
+
+
+def test_the_resource_crosses_the_wire_unchanged():
+    import base64
+    r = solid.mesh_resource(_cup())
+    message = _wire_mesh(r)
+    v = np.frombuffer(base64.b64decode(message["vertices"]), dtype="<f4").reshape(-1, 3)
+    t = np.frombuffer(base64.b64decode(message["triangles"]), dtype="<u4").reshape(-1, 3)
+    assert np.array_equal(v, r.vertices) and np.array_equal(t, r.triangles)
+    assert _resource.content_key(v, t) == message["key"] == r.key
+
+
+def _spy(monkeypatch):
+    seen = []
+    real = _resource.mesh_resource
+
+    def spy(s, tolerance=0.0, refine=0.0):
+        out = real(s, tolerance, refine)
+        seen.append((tolerance, out))
+        return out
+    monkeypatch.setattr(_resource, "mesh_resource", spy)
+    return seen
+
+
+def test_render_draws_exactly_the_resource_a_scene_would_get(monkeypatch):
+    seen = _spy(monkeypatch)
+    cup = _cup()
+    solid.render(cup, 64)
+    assert [(tol, r.key) for tol, r in seen] == [(0.0, solid.mesh_resource(cup).key)]
+
+
+def test_draw_draws_a_simplified_resource_of_the_same_solid_and_says_so(monkeypatch):
+    seen = _spy(monkeypatch)
+    import funground as f
+    f.size(200, 200)
+    solid.draw(_cup(), 100, 100, 150)
+    ((tolerance, r),) = seen
+    assert tolerance > 0 and any("simplified for the preview" in line for line in r.approximations)
+
+
+# -- draw() with several solids ------------------------------------------------------------------------------------
+
+def _fills():
+    from funground import api, ir
+    return [op for op in api.active_sketch().frame.ops if isinstance(op, ir.FillPath)]
+
+
+def test_draw_takes_a_list_of_solids_each_in_its_own_colour():
+    import funground as f
+    f.size(200, 200)
+    left, right = solid.box(20, 20, 20).move(-30, 0, 0), solid.sphere(10).move(30, 0, 10)
+    solid.draw([left, right], 100, 100, 180, color=["red", "blue"])
+    reds = [op for op in _fills() if op.color.red > op.color.blue]
+    blues = [op for op in _fills() if op.color.blue > op.color.red]
+    assert reds and blues
+    assert max(x for op in reds for x in _xs(op)) < 100 < min(x for op in blues for x in _xs(op))
+
+
+def _xs(op):
+    return [p[0] for p in op.path.points()]
+
+
+def test_draw_wants_one_colour_for_each_solid():
+    import funground as f
+    f.size(100, 100)
+    with pytest.raises(ValueError, match="one colour for each solid: 2 solids, 3 colours"):
+        solid.draw([_cup(), _cup()], 50, 50, color=["red", "green", "blue"])
+
+
+def test_draw_says_what_it_needs():
+    with pytest.raises(TypeError, match="draw\\(\\) needs a solid, not str"):
+        solid.draw(["cup"], 0, 0)
+    with pytest.raises(ValueError, match="needs at least one solid"):
+        solid.draw([], 0, 0)
