@@ -87,6 +87,9 @@ Two findings:
 
 | Story | Change | Why |
 |---|---|---|
+| FP-61 | Names are read from the model's name table in one pass, not with `model.body(name)` each | in Pyodide the per-name accessor was most of what remained: 5.3 → 4.7 ms for 40 bodies |
+| FP-61 | Scripted bodies' targets are carried across both kinds of rebuild | a full rebuild used to send a moved scripted body back to where it was made |
+| FP-61 | Found a platform difference in `math.cos`, not in the incremental path; fixed by ADR-0027 | the new add-and-remove scene gave different hashes natively and in Pyodide; a box made at 63° started with a quaternion one bit apart |
 
 ## In short
 

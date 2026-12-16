@@ -18,6 +18,7 @@ import math
 from collections.abc import Callable, Iterable
 
 from . import _box2d as engine
+from ._exact import cos_sin_degrees
 from ._body2d import Body
 from ._box2d import ALL_LAYERS
 from ._joints2d import Hinge, Joint, Rod, Slider, Spring, Weld, WheelJoint
@@ -289,7 +290,8 @@ class World:
         at most `strength` newtons.
         """
         na, nb = self._pair(a, b)
-        axis = (math.cos(math.radians(direction)), -math.sin(math.radians(direction)))
+        c, s = cos_sin_degrees(direction)               # the same bits everywhere (_exact)
+        axis = (c, -s)
         options: dict = dict(max_motor_force=strength)
         if motor_speed is not None:
             options.update(enable_motor=True, target_motor_speed=self._to_m(motor_speed))

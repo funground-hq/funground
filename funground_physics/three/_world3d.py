@@ -23,6 +23,7 @@ except ImportError:
 
 from . import _colors, _mujoco as engine
 from ._math import euler_from_quat, quat_between, quat_from_euler, quat_rotate, quat_to_matrix
+from .._exact import norm as _exact_norm
 from ._mesh import Mesh, capsule as capsule_mesh, tiles, unit_box, unit_cylinder, unit_sphere
 from ._render import View, draw_frame
 from ._scene import Camera, Frame, Instance, Light, Scene, Segment, Shadow
@@ -86,7 +87,7 @@ class Body:
 
     def _add(self, part: Part) -> "Body":
         self.parts.append(part)
-        self._world._changed()
+        self._world._changed(self)
         return self
 
     def add_ball(self, position, diameter: float, **material) -> "Body":
@@ -190,7 +191,7 @@ class Body:
         b = self.built
         m = engine.subtree_mass(b, self)
         # torque = inertia x angular acceleration, so twist means the same degrees/s^2 for every shape and size
-        torque = engine.inertia(b, self) @ self._torque_accel if self._torque_accel.any() else np.zeros(3)
+        torque = engine.inertia_times(b, self, self._torque_accel) if self._torque_accel.any() else np.zeros(3)
         engine.apply_force(b, self, self._force * m, torque)
 
     def _clear_pending(self) -> None:
@@ -244,7 +245,7 @@ class Joint:
         self.kind = kind
         self.a, self.b = a, b
         self.point = np.asarray(point, dtype=float)
-        self.axis = np.asarray(axis, dtype=float) / np.linalg.norm(axis)
+        self.axis = np.asarray(axis, dtype=float) / _exact_norm(axis)
         self.limits = limits
         self.motor = motor
         self.strength = float(strength)
@@ -373,6 +374,9 @@ class World:
         self._drag = None
         self.smooth = True                  # draw between the last two steps (ADR-0021)
         self._previous = None               # (geom positions, geom matrices, built) before the last step
+        self._incremental = True            # add and remove free bodies by recompiling (ADR-0026)
+        self._full_change = False           # a change since the last build that only a full rebuild can apply
+        self._builds = {"full": 0, "incremental": 0}
         self._alpha = 1.0                   # how far the clock is into the next step: 1 draws the newest state
 
     # ---- gravity and the model
@@ -408,8 +412,12 @@ class World:
     def joints(self) -> list[Joint]:
         return list(self._joints)
 
-    def _changed(self) -> None:
+    def _changed(self, body: "Body | None" = None) -> None:
+        """Something in the description changed. Only a new body getting its parts can be applied by
+        recompiling (ADR-0026); anything else, or a change to a body already built, needs a full rebuild."""
         self._dirty = True
+        if body is None or (self._built is not None and body in self._built.body_ids):
+            self._full_change = True
 
     def _ensure(self):
         if self._dirty or self._built is None:
@@ -418,35 +426,41 @@ class World:
 
     def _rebuild(self) -> None:
         old = self._built
-        saved_bodies, saved_joints = {}, {}
-        if old is not None:
-            for body in self._bodies:
-                if body in old.body_ids and engine.is_free(old, body):
-                    saved_bodies[body] = (*engine.body_pose(old, body), *engine.body_velocity(old, body))
-            for joint in self._joints:
-                if joint in old.joint_ids:
-                    saved_joints[joint] = engine.joint_state(old, joint)
+        if old is not None and self._incremental and not self._full_change:
+            current = set(self._bodies)
+            added = [body for body in self._bodies if body not in old.body_ids]
+            removed = [body for body in old.body_ids if body not in current]
+            joined = {j.a for j in self._joints} | {j.b for j in self._joints}
+            if not joined.intersection(added):
+                self._built = engine.update(old, self, added, removed)
+                self._builds["incremental"] += 1
+                self._after_build(old)
+                return
         self._built = engine.build(self, self.substeps)
-        self._dirty = False
-        self._previous = None                # the geoms are numbered afresh: nothing to blend from
+        self._builds["full"] += 1
+        if old is not None:
+            engine.copy_state(old, self._built, self._bodies, self._joints)
+        self._after_build(old)
+
+    def _after_build(self, old) -> None:
+        """What both ways of building finish with, so that they give the same world (ADR-0026)."""
         b = self._built
-        for joint, (q, v) in saved_joints.items():
-            engine.set_joint_state(b, joint, q, v)
-        for body, (pos, quat, lin, ang) in saved_bodies.items():     # one forward() at the end, not two a body
-            engine.set_body_pose(b, body, pos, quat, forward=False)
-            engine.set_body_velocity(b, body, lin, ang, forward=False)
+        self._dirty = False
+        self._full_change = False
+        self._previous = None                # the geoms are numbered afresh: nothing to blend from
+        if old is not None:
+            engine.copy_targets(old, b)
+            b.data.time = old.data.time
         for joint in self._joints:
             if joint.motor is not None:
                 engine.set_control(b, joint, joint._control())
-        if old is not None:
-            b.data.time = old.data.time
         engine.forward(b)
 
     # ---- making things
     def _new(self, kind, position, quat) -> Body:
         body = Body(self, kind, position, quat)
         self._bodies.append(body)
-        self._changed()
+        self._changed(body)
         return body
 
     @staticmethod
@@ -482,7 +496,7 @@ class World:
 
     def _along(self, kind, start, end, thickness, color, density, friction, bounce, fixed, scripted) -> Body:
         a, b = np.asarray(start, dtype=float), np.asarray(end, dtype=float)
-        length = float(np.linalg.norm(b - a))
+        length = _exact_norm(b - a)
         if length <= 0 or thickness <= 0:
             raise ValueError(f"a {kind} needs two different ends and a thickness above 0")
         quat = quat_between((0, 0, 1), b - a)
@@ -528,15 +542,18 @@ class World:
             raise ValueError('collide is "hull", "pieces" or a list of convex pieces')
         body.parts.append(Part("mesh", (1,), mesh=mesh, collide=False, **{**material, "density": 0.0}))
         body.parts.extend(pieces)
-        self._changed()
+        self._changed(body)
         return body
 
     def _remove(self, body: Body) -> None:
         if body in self._bodies:
-            for j in [j for j in self._joints if body in (j.a, j.b)]:
+            joints = [j for j in self._joints if body in (j.a, j.b)]
+            for j in joints:
                 self._joints.remove(j)
             self._bodies.remove(body)
-            self._changed()
+            self._dirty = True
+            if joints:
+                self._full_change = True
 
     def _removed(self, body: Body) -> bool:
         return body not in self._bodies

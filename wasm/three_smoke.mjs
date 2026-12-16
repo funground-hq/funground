@@ -47,10 +47,11 @@ const result = {
   same_state_hash: browser.state_hash === native.state_hash,
   same_cup: browser.cup_state_hash === native.cup_state_hash && browser.cup_pieces === native.cup_pieces &&
             browser.cup_ball_in,
+  same_churn: browser.churn_state_hash === native.churn_state_hash,
   unwanted_modules: loaded,
   boot_ms: Math.round(t1 - t0), numpy_and_mujoco_ms: Math.round(t2 - t1), scene_ms: Math.round(t3 - t2),
 };
 console.log(JSON.stringify(result, null, 1));
-const ok = result.same_state_hash && result.same_cup && loaded.length === 0;
+const ok = result.same_state_hash && result.same_cup && result.same_churn && loaded.length === 0;
 console.log(ok ? "3D in Pyodide: passed" : "3D in Pyodide: FAILED");
 process.exit(ok ? 0 : 1);

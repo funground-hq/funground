@@ -9,6 +9,8 @@ import math
 
 import numpy as np
 
+from .._exact import cos_sin_degrees, cross, dot, mat_vec, norm
+
 
 def quat_from_euler(rx: float, ry: float, rz: float) -> np.ndarray:
     """Turn about x, then y, then z (all in degrees, about the world's fixed axes)."""
@@ -20,11 +22,11 @@ def quat_from_euler(rx: float, ry: float, rz: float) -> np.ndarray:
 
 def quat_from_axis_angle(axis, degrees: float) -> np.ndarray:
     a = np.asarray(axis, dtype=float)
-    n = np.linalg.norm(a)
+    n = norm(a)
     if n == 0:
         raise ValueError("an axis must not be (0, 0, 0)")
-    half = math.radians(degrees) / 2
-    return np.concatenate(([math.cos(half)], a / n * math.sin(half)))
+    c, s = cos_sin_degrees(degrees / 2)               # the same bits on every computer (_exact)
+    return np.concatenate(([c], a / n * s))
 
 
 def quat_mul(a, b) -> np.ndarray:
@@ -41,11 +43,11 @@ def quat_conj(q) -> np.ndarray:
 
 
 def quat_rotate(q, v) -> np.ndarray:
-    return quat_to_matrix(q) @ np.asarray(v, dtype=float)
+    return np.array(mat_vec(quat_to_matrix(q), v))
 
 
 def quat_to_matrix(q) -> np.ndarray:
-    w, x, y, z = np.asarray(q, dtype=float) / np.linalg.norm(q)
+    w, x, y, z = np.asarray(q, dtype=float) / norm(q)
     return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
                      [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
                      [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
@@ -73,15 +75,14 @@ def pose_mul(pos_a, quat_a, pos_b, quat_b) -> tuple[np.ndarray, np.ndarray]:
 
 def quat_between(u, v) -> np.ndarray:
     """The shortest rotation taking direction u to direction v."""
-    u = np.asarray(u, dtype=float) / np.linalg.norm(u)
-    v = np.asarray(v, dtype=float) / np.linalg.norm(v)
-    d = float(np.dot(u, v))
+    u = np.asarray(u, dtype=float) / norm(u)
+    v = np.asarray(v, dtype=float) / norm(v)
+    d = dot(u, v)
     if d > 1 - 1e-12:
         return np.array([1.0, 0, 0, 0])
     if d < -1 + 1e-12:
-        other = np.array([1.0, 0, 0]) if abs(u[0]) < 0.9 else np.array([0, 1.0, 0])
-        axis = np.cross(u, other)
-        return np.concatenate(([0.0], axis / np.linalg.norm(axis)))
-    axis = np.cross(u, v)
-    q = np.concatenate(([1 + d], axis))
-    return q / np.linalg.norm(q)
+        other = (1.0, 0.0, 0.0) if abs(u[0]) < 0.9 else (0.0, 1.0, 0.0)
+        axis = np.array(cross(u, other))
+        return np.concatenate(([0.0], axis / norm(axis)))
+    q = np.array([1 + d, *cross(u, v)])
+    return q / norm(q)

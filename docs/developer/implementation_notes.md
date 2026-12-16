@@ -139,6 +139,35 @@ mesh to its centre of mass, so the original mesh would be offset), cached per mo
 - **What it cannot do:** see a wall thinner than a cell (raise `detail`); give smooth curves (steps one cell
   high); hold an open or self-crossing mesh (the parity test needs a closed surface).
 
+### Adding and removing bodies (FP-61, DD-004, ADR-0026)
+
+```
+ change ──▶ World._changed(body)    a new body getting its parts: nothing more
+                                    anything else (ground, a joint, a part on a built body): _full_change
+ _ensure ──▶ _rebuild ─┬─ only free bodies added/removed, no new joints ──▶ engine.update(): edit the kept
+                       │                                                    MjSpec, spec.recompile(model, data)
+                       └─ otherwise ──▶ engine.build() + copy_state() (raw qpos/qvel slices per free body)
+             both ──▶ _after_build(): time, motor controls, scripted targets, warm start cleared, mj_forward
+```
+
+- **The copy was quadratic.** `set_body_pose` and `set_body_velocity` each ran `mj_forward`, so copying N
+  bodies cost 2N full forward passes. Now they take `forward=False`, and one pass runs at the end.
+- **Exact copies.** Reading a pose back from `xquat` and a velocity from `mj_objectVelocity`, then setting them,
+  rounded the last bits. Copying `qpos`/`qvel` slices is exact, which is what makes the two paths
+  bit-identical (`test_incremental_and_full_rebuilds_agree`).
+- **Names in one pass.** `_names()` reads `model.names` at `name_bodyadr` and the like: in WebAssembly,
+  `model.body(name)` per body cost more than the recompile.
+- `World._builds` counts both kinds of build, for tests and measurement; `World._incremental = False` turns
+  the fast path off.
+
+### Exact arithmetic (ADR-0027)
+
+The numbers we hand to an engine come from `funground_physics/_exact.py`, not from `math.sin`/`math.cos` or
+small numpy products. `cos_sin_degrees` reduces the angle exactly in degrees (`fmod`, then a multiple of 90),
+turns at most 45° into radians with one multiplication, and evaluates fdlibm's kernels, which use only `+`
+and `×`. The rule covers start rotations, joint axes, capsule lengths, the twist torque and the 2D slider
+axis. `test_rotations_do_not_use_the_platform_trig` makes `math.sin` raise while rotations are made.
+
 ### The mouse
 
 MuJoCo has no mouse joint, so `World.drag(sx, sy, pressed)` makes one from thrust. On press it picks the free
@@ -168,6 +197,8 @@ in parallel on a desktop, run separate processes *around* the package (for examp
 | A mesh resting on the floor at z = −0.0002 | soft contacts allow tiny penetration | tolerance in the test. |
 | A bouncy ball didn't bounce | MuJoCo has no restitution | `bounce_solref` (D9). |
 | Faces too dark from the default camera | the light came from behind the camera | default `Light.direction = (-0.35, 0.6, -1)`: over the camera's shoulder. |
+| A rebuild after adding one body took 30 ms for 80 bodies natively | the state copy ran `mj_forward` twice per body | one `mj_forward` at the end; exact `qpos`/`qvel` copies (FP-61) |
+| The same scene, native and Pyodide, gave different hashes after a box was made at 63° | `math.cos` (glibc vs musl) differs in the last bit | `_exact.cos_sin_degrees` from `+` and `×` only (ADR-0027) |
 | funground refused `stroke_width(0.5)` | funground requires stroke widths ≥ 1 | the renderer strokes each triangle in its own colour at width 1, which also hides hairline seams. |
 
 ## 3. The learning layer

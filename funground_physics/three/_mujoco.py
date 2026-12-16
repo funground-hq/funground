@@ -15,6 +15,8 @@ import math
 import mujoco
 import numpy as np
 
+from .._exact import dot, mat_vec
+
 from ._math import pose_inverse, pose_mul, quat_rotate
 
 GEOM = {"ball": mujoco.mjtGeom.mjGEOM_SPHERE, "box": mujoco.mjtGeom.mjGEOM_BOX,
@@ -56,6 +58,8 @@ def build(world, substeps: int) -> Built:
     spec.compiler.degree = False
     spec.visual.global_.offwidth = 640
     meshes: dict[str, str] = {}
+    geom_parts: dict[str, tuple] = {}                    # geom name -> (world body or None, part), in build order
+    spec_bodies: dict = {}                               # world body -> its MjsBody, for deleting (FP-61)
 
     parent_joint = {}                                    # child body -> the joint that holds it
     for joint in world._joints:
@@ -69,45 +73,18 @@ def build(world, substeps: int) -> Built:
         parent = joint.b if joint is not None else None
         children.setdefault(parent, []).append(body)
 
-    body_ids, joint_ids, specs_of = {}, {}, {}
-    geom_names = []
-
     def add(body, parent_spec, parent_pose):
-        joint = parent_joint.get(body)
-        pos, quat = body._start_pos, body._start_quat
-        rel_pos, rel_quat = pose_mul(*pose_inverse(*parent_pose), pos, quat)
-        sb = parent_spec.add_body(name=f"b{body.id}", pos=list(rel_pos), quat=list(rel_quat))
-        if body.kind == "scripted":
-            sb.mocap = True
-        elif joint is None and body.kind == "free":
-            sb.add_freejoint(name=f"free{body.id}")
-        elif joint is not None and joint.kind != "weld":
-            local_point = quat_rotate(pose_inverse(pos, quat)[1], np.asarray(joint.point) - pos)
-            local_axis = quat_rotate(pose_inverse(pos, quat)[1], joint.axis)
-            sj = sb.add_joint(name=f"j{joint.id}", type=JOINT[joint.kind], pos=list(local_point),
-                              axis=list(local_axis))
-            if joint.limits is not None:
-                lo, hi = joint.limits
-                scale = math.radians(1) if joint.kind == "hinge" else 1.0
-                sj.limited = mujoco.mjtLimited.mjLIMITED_TRUE
-                sj.range = [lo * scale, hi * scale]
-            sj.damping = [joint.damping, 0.0, 0.0]          # MuJoCo 4: linear, then higher-order terms
-            sj.armature = 0.01
-        for k, part in enumerate(body.parts):
-            g = _add_geom(spec, sb, part, meshes)
-            g.name = f"g{body.id}_{k}"
-            geom_names.append((g.name, body, part))
-        body_ids[body] = None
-        specs_of[body] = sb
+        spec_bodies[body] = sb = _add_body(spec, parent_spec, parent_pose, body, parent_joint.get(body), meshes,
+                                           geom_parts)
         for child in children.get(body, []):
-            add(child, sb, (pos, quat))
+            add(child, sb, (body._start_pos, body._start_quat))
 
     for part_index, part in enumerate(world._ground_parts):
         g = _add_geom(spec, spec.worldbody, part, meshes)
         g.name = f"ground{part_index}"
-        geom_names.append((g.name, None, part))
+        geom_parts[g.name] = (None, part)
     for body in children.get(None, []):
-        add(body, spec.worldbody, (np.zeros(3), np.array([1.0, 0, 0, 0])))
+        add(body, spec.worldbody, _ORIGIN)
 
     for joint in world._joints:
         if joint.motor is None or joint.kind not in ("hinge", "slider"):
@@ -128,20 +105,105 @@ def build(world, substeps: int) -> Built:
 
     model = spec.compile()
     data = mujoco.MjData(model)
-    built_spec = spec
-    for body in list(body_ids):
-        body_ids[body] = model.body(f"b{body.id}").id
-    for joint in world._joints:
-        if joint.kind != "weld":
-            joint_ids[joint] = model.joint(f"j{joint.id}").id
-    actuator_ids = {j: model.actuator(f"a{j.id}").id for j in world._joints
-                    if j.motor is not None and j.kind in ("hinge", "slider")}
-    geom_owner = {model.geom(name).id: (body, part) for name, body, part in geom_names}
-    mocap_ids = {b: int(model.body_mocapid[body_ids[b]]) for b in body_ids if b.kind == "scripted"}
+    built = _index(world, model, data, spec, meshes, geom_parts, spec_bodies)
     mujoco.mj_forward(model, data)
-    built = Built(model, data, body_ids, joint_ids, actuator_ids, geom_owner, mocap_ids)
-    built.spec = built_spec                  # kept for measuring and for incremental changes (FP-61)
     return built
+
+
+_ORIGIN = (np.zeros(3), np.array([1.0, 0, 0, 0]))
+
+
+def _add_body(spec, parent_spec, parent_pose, body, joint, meshes, geom_parts):
+    """One body of the world, its joint to its parent (if any) and its geoms, into the spec."""
+    pos, quat = body._start_pos, body._start_quat
+    rel_pos, rel_quat = pose_mul(*pose_inverse(*parent_pose), pos, quat)
+    sb = parent_spec.add_body(name=f"b{body.id}", pos=list(rel_pos), quat=list(rel_quat))
+    if body.kind == "scripted":
+        sb.mocap = True
+    elif joint is None and body.kind == "free":
+        sb.add_freejoint(name=f"free{body.id}")
+    elif joint is not None and joint.kind != "weld":
+        local_point = quat_rotate(pose_inverse(pos, quat)[1], np.asarray(joint.point) - pos)
+        local_axis = quat_rotate(pose_inverse(pos, quat)[1], joint.axis)
+        sj = sb.add_joint(name=f"j{joint.id}", type=JOINT[joint.kind], pos=list(local_point),
+                          axis=list(local_axis))
+        if joint.limits is not None:
+            lo, hi = joint.limits
+            scale = math.radians(1) if joint.kind == "hinge" else 1.0
+            sj.limited = mujoco.mjtLimited.mjLIMITED_TRUE
+            sj.range = [lo * scale, hi * scale]
+        sj.damping = [joint.damping, 0.0, 0.0]          # MuJoCo 4: linear, then higher-order terms
+        sj.armature = 0.01
+    for k, part in enumerate(body.parts):
+        g = _add_geom(spec, sb, part, meshes)
+        g.name = f"g{body.id}_{k}"
+        geom_parts[g.name] = (body, part)
+    return sb
+
+
+def _names(model, addresses) -> dict[str, int]:
+    """name -> index for one kind of object, read from the model's name table in one pass (much cheaper in
+    WebAssembly than asking model.body(name) for each)."""
+    table = bytes(model.names)
+    out = {}
+    for i, a in enumerate(addresses.tolist()):
+        out[table[a:table.index(b"\0", a)].decode()] = i
+    return out
+
+
+def _index(world, model, data, spec, meshes, geom_parts, spec_bodies) -> Built:
+    """The maps from the world's objects to the compiled model's numbers."""
+    bodies, geoms = _names(model, model.name_bodyadr), _names(model, model.name_geomadr)
+    joints, actuators = _names(model, model.name_jntadr), _names(model, model.name_actuatoradr)
+    body_ids = {body: bodies[f"b{body.id}"] for body in spec_bodies}
+    joint_ids = {j: joints[f"j{j.id}"] for j in world._joints if j.kind != "weld"}
+    actuator_ids = {j: actuators[f"a{j.id}"] for j in world._joints
+                    if j.motor is not None and j.kind in ("hinge", "slider")}
+    geom_owner = {geoms[name]: owner_part for name, owner_part in geom_parts.items()}
+    mocap_ids = {b: int(model.body_mocapid[body_ids[b]]) for b in body_ids if b.kind == "scripted"}
+    built = Built(model, data, body_ids, joint_ids, actuator_ids, geom_owner, mocap_ids)
+    built.spec, built.meshes, built.geom_parts, built.spec_bodies = spec, meshes, geom_parts, spec_bodies
+    return built
+
+
+def update(built: Built, world, added: list, removed: list) -> Built:
+    """Add and remove free-standing bodies (no joints) in the kept spec and recompile it (FP-61, ADR-0026).
+    MuJoCo carries the state of everything that stays. The old Built is used up."""
+    spec = built.spec
+    for body in removed:
+        spec.delete(built.spec_bodies.pop(body))
+        for name in [n for n, (owner, _) in built.geom_parts.items() if owner is body]:
+            del built.geom_parts[name]
+    for body in added:
+        built.spec_bodies[body] = _add_body(spec, spec.worldbody, _ORIGIN, body, None, built.meshes,
+                                            built.geom_parts)
+    model, data = spec.recompile(built.model, built.data)
+    data.qacc_warmstart[:] = 0               # a fresh model has no warm start: so neither path keeps one
+    data.xfrc_applied[:] = 0
+    return _index(world, model, data, spec, built.meshes, built.geom_parts, built.spec_bodies)
+
+
+def copy_state(old: Built, new: Built, bodies, joints) -> None:
+    """After a full rebuild: each free body's position and velocity and each joint's state, copied exactly
+    (raw qpos and qvel). Scripted bodies' targets: copy_targets, for both ways of building."""
+    for body in bodies:
+        if body not in old.body_ids or body not in new.body_ids:
+            continue                         # new since the last build: it starts where it was made
+        a, b = _free_adr(old, body), _free_adr(new, body)
+        if a is not None and b is not None:
+            new.data.qpos[b[0]:b[0] + 7] = old.data.qpos[a[0]:a[0] + 7]
+            new.data.qvel[b[1]:b[1] + 6] = old.data.qvel[a[1]:a[1] + 6]
+    for joint in joints:
+        if joint in old.joint_ids and joint in new.joint_ids:
+            set_joint_state(new, joint, *joint_state(old, joint))
+
+
+def copy_targets(old: Built, new: Built) -> None:
+    """Scripted bodies keep where they were moved to (MuJoCo's mocap targets)."""
+    for body, k in new.mocap_ids.items():
+        if body in old.mocap_ids:
+            new.data.mocap_pos[k] = old.data.mocap_pos[old.mocap_ids[body]]
+            new.data.mocap_quat[k] = old.data.mocap_quat[old.mocap_ids[body]]
 
 
 def _add_geom(spec, parent, part, meshes):
@@ -266,6 +328,16 @@ def inertia(built: Built, body) -> np.ndarray:
     i = built.body_ids[body]
     rotation = built.data.ximat[i].reshape(3, 3)
     return rotation @ np.diag(built.model.body_inertia[i]) @ rotation.T
+
+
+def inertia_times(built: Built, body, vector) -> np.ndarray:
+    """inertia(body) @ vector, as R (I * (R^T v)) in plain arithmetic: the same bits on every computer (no
+    BLAS, so no fused multiply-adds on one machine and not another)."""
+    i = built.body_ids[body]
+    r = built.data.ximat[i].reshape(3, 3).tolist()
+    moments = built.model.body_inertia[i].tolist()
+    local = [moments[k] * dot((r[0][k], r[1][k], r[2][k]), vector) for k in range(3)]
+    return np.array(mat_vec(r, local))
 
 
 def subtree_mass(built: Built, body) -> float:

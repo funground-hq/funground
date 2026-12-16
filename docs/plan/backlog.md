@@ -1,6 +1,6 @@
 # Backlog
 
-Stories not yet planned into a sprint, roughly in order of value. Each one moves into a sprint page when planned (FP-61, FP-62 and FP-63 are in [Sprint 5](sprint-05.md)).
+Stories not yet planned into a sprint, roughly in order of value. Each one moves into a sprint page when planned (FP-61 and FP-63 were done in [Sprint 5](sprint-05.md)).
 
 | Story | What | Epic | Points |
 |---|---|---|---|
@@ -15,3 +15,6 @@ Stories not yet planned into a sprint, roughly in order of value. Each one moves
 | FP-58 | Move to the new repository; switch CI on; copy sprint summaries to Lekhagar | E7 | 1 |
 | FP-59 | Box2D: leave the release-candidate pin once box2d-python 3.2.0 is final | E1 | 1 |
 | FP-60 | Report the 32-bit shift bug in `mju_writeNumBytes` to MuJoCo upstream | E4 | 1 |
+| FP-62 | Measure the browser demo on real phones (a mid-range Android, an iPhone); check the 4× estimate of FP-41 (carried over from Sprint 5: needs a person with the phones) | E4 | 2 |
+| FP-64 | Ask MuJoCo upstream whether its own `sin`/`cos` can be made the same on every platform (ADR-0027's remaining risk) | E7 | 1 |
+

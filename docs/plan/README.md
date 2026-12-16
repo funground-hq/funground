@@ -23,7 +23,7 @@ The work is organised as **epics** (big goals) → **sprints** (one working sess
 | [2](sprint-02.md) | Process in place; harden what exists | 11 | closed |
 | [3](sprint-03.md) | See the 3D world in the browser | 18 | closed |
 | [4](sprint-04.md) | Richer 3D: dented solids, and a phone budget | 9 | closed |
-| [5](sprint-05.md) | Lighter and faster in the browser | 7 | planned |
+| [5](sprint-05.md) | Lighter and faster in the browser | 7 (5 done) | closed |
 
 The [backlog](backlog.md) holds stories not yet planned into a sprint.
 
@@ -32,7 +32,7 @@ The [backlog](backlog.md) holds stories not yet planned into a sprint.
  Sprint 2 ████            process · CI · smooth drawing · inertia · pinned builds          closed
  Sprint 3 ██████          3D wire format · three.js viewer · 3D in Pyodide · browser demo  closed
  Sprint 4 ███             dented solids · phone budget · browser docs                     closed
- Sprint 5 ███             faster wire messages · no rebuilds on add/remove
+ Sprint 5 ██▌             faster wire messages · no rebuilds on add/remove · exact maths   closed
 ```
 
 **In short:** seven epics. Sprint 1 built most of the engine. Sprints 2–4 add process and hardening, then 3D

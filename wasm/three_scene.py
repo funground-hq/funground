@@ -63,9 +63,20 @@ ball = cup_world.ball((0.01, 0, 0.8), 0.15)
 for _ in range(120):
     cup_world.step()
 
+# FP-61: bodies added and removed on the way (the incremental path, ADR-0026) must give the same world too.
+churn = three.World()
+churn.ground()
+churn_bodies = [churn.ball((i * 0.3 - 1, 0, 1 + i * 0.2), 0.25) for i in range(8)]
+for k in range(10):
+    for _ in range(15):
+        churn.step()
+    churn_bodies.append(churn.box((0.1 * k - 0.5, 0.2, 2.5), (0.3, 0.2, 0.2), rotation=(7 * k, 0, 0)))
+    churn_bodies.pop(0).remove()
+
 print(json.dumps({"python": platform.python_version(), "platform": platform.machine() or platform.system(),
                   "state_hash": f"{state_hash:016x}", "ms_per_step": round(ms_per_step, 3),
                   "ms_per_frame_message": round(ms_per_frame_message, 3), "frame_bytes": frame_bytes,
                   "first_messages_bytes": len(json.dumps(first)), "steps": world.steps,
                   "cup_pieces": len(pieces), "cup_ms_to_split": round(ms_to_split, 2),
-                  "cup_state_hash": f"{cup_world.state_hash():016x}", "cup_ball_in": ball.z < 0.4}))
+                  "cup_state_hash": f"{cup_world.state_hash():016x}", "cup_ball_in": ball.z < 0.4,
+                  "churn_state_hash": f"{churn.state_hash():016x}", "churn_builds": churn._builds}))

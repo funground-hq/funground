@@ -28,7 +28,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0014](0014-no-numpy-in-the-2d-and-learning-core.md) | No numpy in the 2D and learning core | Accepted | 1 |
 | [ADR-0015](0015-tiny-pure-python-learners.md) | Tiny pure-Python learners | Accepted | 1 |
 | [ADR-0016](0016-gymnasium-shaped-not-gymnasium-dependent.md) | Gymnasium-shaped, not Gymnasium-dependent | Accepted | 1 |
-| [ADR-0017](0017-determinism.md) | Determinism | Accepted | 1 |
+| [ADR-0017](0017-determinism.md) | Determinism | Accepted; extended by ADR-0027 | 1 |
 | [ADR-0018](0018-a-separate-distribution.md) | A separate distribution | Accepted | 1 |
 | [ADR-0019](0019-process-in-the-repository.md) | Plans, designs and decisions live in the repository | Accepted | 2 |
 | [ADR-0020](0020-temporary-home-on-a-branch.md) | A temporary home on a branch of funground-hq/funground | Accepted (temporary) | 2 |
@@ -38,6 +38,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0024](0024-the-3d-core-runs-without-funground.md) | The physics and learning core runs without FunGround installed | Accepted | 3 |
 | [ADR-0025](0025-dented-solids-collide-as-boxes-from-voxels.md) | Dented solids collide as boxes made from voxels; better tools are opt-in | Accepted | 4 |
 | [ADR-0026](0026-add-and-remove-bodies-by-recompiling-the-kept-spec.md) | Add and remove free bodies by recompiling the kept MjSpec | Accepted | 5 |
+| [ADR-0027](0027-numbers-for-the-engines-come-from-exact-arithmetic.md) | Numbers we give the engines come from exact arithmetic, not the platform's maths library | Accepted | 5 |
 
 **In short:** one decision per file, numbered, with a status. Change a decision by superseding it, never by
 deleting it.

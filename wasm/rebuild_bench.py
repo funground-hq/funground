@@ -1,7 +1,7 @@
 """FP-61: what adding a body costs, natively and in Pyodide (by wasm/run_py.mjs). Prints one JSON line.
 
 A world of N bodies resting in a heap; then one ball is added, as a sketch would. Measured: the whole rebuild
-(Python builds an MjSpec, MuJoCo compiles it, the state is copied over), and its parts; and MuJoCo's own
+(Python builds an MjSpec, MuJoCo compiles it, the state is copied over) and its parts; MuJoCo's own
 incremental route, MjSpec.recompile, which keeps the spec and copies the state itself.
 """
 import json
@@ -57,6 +57,6 @@ for n in (10, 40, 80):
         nonlocal_model = spec.recompile(model, data)
         return nonlocal_model
     recompile = ms(lambda: recompile_one())
-    out[n] = {"rebuild_ms": whole, "build_ms": build_only, "compile_ms": compile_only,
+    out[n] = {"add_a_body_ms": whole, "build_ms": build_only, "compile_ms": compile_only,
               "python_ms": round(build_only - compile_only, 2), "recompile_ms": recompile}
 print(json.dumps(out))

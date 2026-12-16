@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; extended by [ADR-0027](0027-numbers-for-the-engines-come-from-exact-arithmetic.md) (exact arithmetic for what we give the engines) |
 | Date | 2026-12-15 (recorded after the fact, in Sprint 1) |
 | Sprint | 1 |
 | Was | D17 in the old `docs/developer/decisions.md` |
