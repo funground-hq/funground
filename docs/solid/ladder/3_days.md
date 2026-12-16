@@ -25,6 +25,8 @@ It starts with a cup already drawn, the one physics' example uses, and reports:
 
 ```
 65 g of PLA if printed solid · leans 49° before it tips · printable: True
+· weight (typical): PLA at 1.24 g/cm³, 100% solid; a print with infill weighs less
+· lean (your prediction): a solid cup of one material, tipped on the edge of its base; day 2's physics world measures its own balance point from the mesh it is given
 ```
 
 **Leans 49° before it tips.** Every object has a **balance point** (its *centre of mass*): it behaves as if all its
@@ -45,6 +47,10 @@ Open physics' [example 20, "Print and drop"](https://github.com/funground-hq/fun
 (install funground-physics as its page says). Replace its `PROFILE` line with yours and run it. Your cup stands in a
 physics world with its real weight, worked out from the same solid. Press **b** to drop a steel ball into it; drag
 the cup to tilt it.
+
+First read what the physics world says about your cup: its mass, and where it puts the balance point. The physics
+world works these out itself, from the mesh it is given and its own density, and it is the physics world that
+decides whether the cup tips. Compare them with your day-1 numbers: if they differ, say why before you go on.
 
 Test your predictions:
 

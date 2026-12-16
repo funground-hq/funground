@@ -31,12 +31,19 @@ cup = solid.revolve(outside())
 holds = solid.revolve(inside()).volume / 1000          # mm³ to millilitres (cm³)
 grams = cup.volume / 1000 * PLA                        # if printed solid, with no air inside
 readout = f"holds {holds:.0f} ml · {grams:.0f} g of PLA if printed solid · printable: {cup.is_printable()}"
+# what the two numbers assume: the weight is typical, not measured (ADR-P3); the capacity is a model of the inside
+assumptions = [
+    f"weight (typical): PLA at {PLA} g/cm³, 100% solid; a print with infill weighs less",
+    "holds: filled to the brim, inside the flat-sided wall the computer makes (see 3_hours.md)",
+]
 
 
 def setup():
     f.size(500, 500)
     cup.save("cup_spark.3mf")
     print(readout)
+    for line in assumptions:
+        print("·", line)
 
 
 def draw():
@@ -45,7 +52,9 @@ def draw():
     solid.draw(cup, f.width / 2, f.height / 2 - 20, 360, turn=f.mouse_x, tilt=25)
     f.fill(40)
     f.text_size(16)
-    f.text(readout, 20, f.height - 24)
+    f.text(readout, 20, f.height - 44)
+    f.text_size(12)
+    f.text(assumptions[0], 20, f.height - 22)
 
 
 f.run()

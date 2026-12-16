@@ -50,6 +50,17 @@ def test_spark_reads_out_what_the_cup_holds_and_weighs(tmp_path, monkeypatch):
     assert sketch["readout"] == "holds 222 ml · 64 g of PLA if printed solid · printable: True"
 
 
+def test_spark_says_what_its_numbers_assume(tmp_path, monkeypatch):
+    weight, holds = _load("cup_spark.py", tmp_path, monkeypatch)["assumptions"]
+    assert weight.startswith("weight (typical): PLA at 1.24 g/cm³, 100% solid") and "infill weighs less" in weight
+    assert holds.startswith("holds: filled to the brim, inside the flat-sided wall")
+
+
+def test_design_says_its_numbers_are_predictions(tmp_path, monkeypatch):
+    weight, lean = _load("cup_profile.py", tmp_path, monkeypatch)["ASSUMPTIONS"]
+    assert weight.startswith("weight (typical)") and lean.startswith("lean (your prediction)")
+
+
 @pytest.mark.parametrize("change, holds, weighs", [
     (("WALL = 2.5 ", "WALL = 4 "), "less", "more"),
     (("HEIGHT = 80 ", "HEIGHT = 120 "), "more", "more"),

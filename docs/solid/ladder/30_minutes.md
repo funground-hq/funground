@@ -12,7 +12,13 @@ and right to turn it. Under it, and in the terminal, the sketch prints:
 
 ```
 holds 222 ml · 64 g of PLA if printed solid · printable: True
+· weight (typical): PLA at 1.24 g/cm³, 100% solid; a print with infill weighs less
+· holds: filled to the brim, inside the flat-sided wall the computer makes (see 3_hours.md)
 ```
+
+The two lines starting with · say what the numbers assume. The weight is **typical**: worked out from a usual
+density for PLA, not weighed. The capacity is a **model** of the space inside. Neither is wrong, but each could
+differ from a real cup, and these lines say how. The [3-hour](3_hours.md) and [3-day](3_days.md) rungs test both.
 
 - **holds**: how much drink fits inside, in millilitres. The sketch measures the space inside the wall.
 - **g of PLA**: how heavy the cup would be in PLA, the usual printing plastic, if it were printed with no air

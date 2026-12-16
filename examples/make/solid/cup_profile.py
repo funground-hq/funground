@@ -58,6 +58,14 @@ def report(profile):
             f" · printable: {cup.is_printable()}")
 
 
+# what the numbers assume: both are predictions to test on days 2 and 3, not measurements (ADR-P3)
+ASSUMPTIONS = [
+    f"weight (typical): PLA at {PLA} g/cm³, 100% solid; a print with infill weighs less",
+    "lean (your prediction): a solid cup of one material, tipped on the edge of its base; "
+    "day 2's physics world measures its own balance point from the mesh it is given",
+]
+
+
 profile = list(PROFILE)
 cup = make_cup(profile)
 
@@ -65,6 +73,8 @@ cup = make_cup(profile)
 def setup():
     f.size(800, 480)
     print(report(profile))
+    for line in ASSUMPTIONS:
+        print("·", line)
 
 
 def draw():
@@ -104,6 +114,8 @@ def key_pressed():
         cup.save("cup_profile.3mf")
         print("PROFILE =", profile)
         print(report(profile))
+        for line in ASSUMPTIONS:
+            print("·", line)
     cup = _try_cup()
 
 
