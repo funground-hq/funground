@@ -48,7 +48,7 @@ video = ["imageio-ffmpeg>=0.5,<1"]        # an ffmpeg for MP4 export (D-045 = B)
 [tool.setuptools]
 packages = ["funground", "funground.platform", "funground.renderers", "funground.export",
             "funground.sound", "funground.sangeet", "funground.camera", "funground.ml",
-            "funground.examples", "funground.gallery_images"]
+            "funground.examples", "funground.gallery_images", "funground.core_contracts"]
 
 # The gallery examples ship without moving (S-103, D-049): the build maps the repository's
 # own folders into the package. `funground/examples/` holds <area>/NN_name.py with its data/
