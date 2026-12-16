@@ -77,11 +77,18 @@ ground's bounds. Changes from the design are listed in DD-002, "Changes while bu
 desktop's 3D sketches run unchanged.
 
 **Acceptance criteria**
-- [ ] `wasm/three_smoke.mjs` loads the MuJoCo wheel and numpy, builds a scene, and steps it 300 times
-- [ ] its `state_hash` equals native's for the same scene
-- [ ] it reports the time per step and per frame serialisation
+- [x] `wasm/three_smoke.mjs` loads the MuJoCo wheel and numpy, builds a scene, and steps it 300 times
+- [x] its `state_hash` equals native's for the same scene
+- [x] it reports the time per step and per frame serialisation
 
-**Design:** DD-002 · **ADRs:** — · **Status:** planned
+**Design:** DD-002 · **ADRs:** — · **Status:** done
+
+**Done notes:** `wasm/three_scene.py` (one scene, run both ways) and `wasm/three_smoke.mjs`. The `state_hash` is
+the same, `c79e9b5e4827f6b0`, from native x86_64 Python 3.13 and from wasm32 Python 3.14 in Pyodide. In Pyodide a
+step of 20 bodies takes 1.57 ms (native 0.39–0.53 ms), and a frame's wire messages 0.16–0.23 ms. Found while
+building: importing `funground_physics.three` loaded the top-level package, which imported Box2D. Its 2D names now
+load on first use (`test_3d_loads_without_box2d`), so the 3D page loads neither Box2D nor cffi. Details are in
+[wasm.md](../developer/wasm.md).
 
 ### FP-34: An end-to-end browser demo (points: 5)
 

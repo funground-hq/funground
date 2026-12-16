@@ -121,6 +121,24 @@ refuses any other archive. `SLIM=1 wasm/build_mujoco.sh` also writes a slim copy
 wheel's RECORD. The slim copy is 2.58 MB instead of 3.67 MB, and `mujoco_smoke.mjs` gives the same results
 from it: the same `qpos`, the same contact hash.
 
+**The package's own 3D world in Pyodide (FP-33).** `wasm/three_smoke.mjs` loads numpy and the slim MuJoCo
+wheel, copies `funground_physics` in, and runs `wasm/three_scene.py`: 20 bodies fall on a floor for 300 steps.
+The same file runs natively, and the two `state_hash`es must be equal. They are: `c79e9b5e4827f6b0` from
+x86_64 Python 3.13 and from wasm32 Python 3.14. Neither FunGround nor Box2D is loaded (ADR-0024): the package's
+top-level 2D names now load when first used, so a 3D-only page does not download Box2D and cffi.
+
+| Measured (Node 22, this scene) | Pyodide | Native |
+|---|---|---|
+| Pyodide start | 1.7–1.9 s | |
+| numpy + the MuJoCo wheel | 0.67 s | |
+| `world.step()` (8 substeps, 20 bodies) | 1.57 ms | 0.39–0.53 ms |
+| one frame as wire messages | 0.16–0.23 ms | 0.33–0.49 ms |
+| one frame message | 3679 bytes | 3679 bytes |
+| the first messages (4 meshes and a frame) | 52974 bytes | |
+
+The hash is printed as hex text: it is a 64-bit number, and JavaScript's `JSON.parse` rounds integers above
+2⁵³, which made an early version of the check compare rounded numbers.
+
 Still to do:
 - measure in real browsers and on a phone
 - build the plugins in statically
@@ -133,3 +151,4 @@ Still to do:
 - It runs 4× slower than native but bit-identical; still microseconds per step.
 - MuJoCo builds for Pyodide too: bit-identical results at about half to a third of native speed, ≈ 1.65 MB
   Brotli. Remaining: real browsers, phones, size, CI.
+- The package's 3D world runs in Pyodide unchanged and bit-identical to native: 1.6 ms a step for 20 bodies.

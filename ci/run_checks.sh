@@ -4,6 +4,7 @@
 #   ci/run_checks.sh --browser  also the Pyodide smoke tests and the headless-Chromium checks of web/
 #                               (needs Node, Playwright, `cd web && npm ci` and a Pyodide distribution; see docs/developer/wasm.md)
 set -euo pipefail
+export PYTHON="${PYTHON:-python}"     # the browser checks compare against, and serve with, this Python
 cd "$(dirname "$0")/.."
 echo "== tests"
 python -m pytest -q

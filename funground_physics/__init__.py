@@ -24,9 +24,31 @@
 """
 from __future__ import annotations
 
-from ._body2d import Body
-from ._joints2d import Hinge, Joint, Rod, Slider, Spring, Weld, WheelJoint
-from ._world2d import Hit, World
+from typing import TYPE_CHECKING
+
+_2D = {"World": "_world2d", "Hit": "_world2d", "Body": "_body2d", "Joint": "_joints2d", "Hinge": "_joints2d",
+       "Spring": "_joints2d", "Rod": "_joints2d", "Slider": "_joints2d", "Weld": "_joints2d", "WheelJoint": "_joints2d"}
+
+
+def __getattr__(name):
+    # The 2D names import Box2D, so they load when first asked for: `from funground_physics import three` then
+    # needs neither Box2D nor its cffi, which a 3D-only browser page would otherwise download for nothing.
+    if name in _2D:
+        from importlib import import_module
+        value = getattr(import_module(f".{_2D[name]}", __name__), name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__():
+    return sorted([*globals(), *_2D])
+
+
+if TYPE_CHECKING:
+    from ._body2d import Body
+    from ._joints2d import Hinge, Joint, Rod, Slider, Spring, Weld, WheelJoint
+    from ._world2d import Hit, World
 
 __all__ = ["World", "Body", "Hit", "Joint", "Hinge", "Spring", "Rod", "Slider", "Weld", "WheelJoint"]
 __version__ = "0.1.0.dev0"

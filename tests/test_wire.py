@@ -119,3 +119,15 @@ def test_the_colour_fallback_matches_funground():
     for value in ((255, 99, 71), (10, 20), (1, 2, 3, 4), "#AABBCC80", "0xff6347", "Light Blue", f.hsb(200, 60, 90)):
         c = f.color(*value) if isinstance(value, tuple) else f.color(value)
         assert parse(value) == (c.r / 255, c.g / 255, c.b / 255, c.a / 255), value
+
+
+def test_3d_loads_without_box2d():
+    # A 3D-only page (the browser demo) should not have to download Box2D and cffi.
+    code = ("import sys; sys.modules['box2d'] = None\n"
+            "from funground_physics import three\n"
+            "w = three.World(); w.ground(); w.ball((0, 0, 1), 0.5); w.update(1 / 60)\n"
+            "assert three.WireSender().messages(w)\n"
+            "import funground_physics\n"
+            "try:\n    funground_physics.World\nexcept ImportError:\n    print('ok')\n")
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert result.stdout.strip().endswith("ok"), result.stderr
