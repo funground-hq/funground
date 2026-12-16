@@ -139,44 +139,36 @@ OVERHANG = 45      # degrees past upright a face may lean before it needs suppor
 
 
 def _overhangs(solid, size) -> Explanation:
-    """Faces that lean out over nothing more than OVERHANG degrees past upright, and are not on the bed.
-
-    Each layer is laid on the one below; a face that leans out further than 45 degrees has too little underneath,
-    and a flat ceiling has nothing. The full mesh is read through its arrays' own methods (numpy is imported only
-    in _raster.py)."""
-    from . import _engine
-    points, triangles = _engine.arrays(solid)
-    a, b, c = points[triangles[:, 0]], points[triangles[:, 1]], points[triangles[:, 2]]
-    u, v = b - a, c - a
-    nx = u[:, 1] * v[:, 2] - u[:, 2] * v[:, 1]
-    ny = u[:, 2] * v[:, 0] - u[:, 0] * v[:, 2]
-    nz = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
-    double_area = (nx * nx + ny * ny + nz * nz) ** 0.5
-    bottom = float(points[:, 2].min())
-    on_bed = (a[:, 2] < bottom + 0.01) & (b[:, 2] < bottom + 0.01) & (c[:, 2] < bottom + 0.01)
-    # a face leans more than OVERHANG past upright when its outward normal points down by more than that
-    leans = nz < -math.sin(math.radians(OVERHANG)) * double_area - 1e-9 * double_area
-    bad = leans & ~on_bed & (double_area > 0)
+    """Faces that lean out over nothing more than OVERHANG degrees past upright, and are not on the bed, measured
+    by _orient.measure; and whether another side would need less support (FS-S-015)."""
+    from . import _engine, _orient
+    found = _orient.measure(*_engine.arrays(solid))
     limit_value = Value("overhang.max", OVERHANG, "°", "the usual rule for FDM printers")
-    if not bad.any():
+    if not found["overhang"]:
         return Explanation("result", f"no face leans out more than {OVERHANG}° past upright, except on the bed: "
                            "it prints without supports", [limit_value], subject="overhangs")
-    area = float(double_area[bad].sum()) / 2
-    worst = math.degrees(math.asin(min(1.0, float((-nz[bad] / double_area[bad]).max()))))
-    low = float(min(a[bad][:, 2].min(), b[bad][:, 2].min(), c[bad][:, 2].min())) - bottom
-    high = float(max(a[bad][:, 2].max(), b[bad][:, 2].max(), c[bad][:, 2].max())) - bottom
-    area_text = sig(area)
-    worst_text = sig(worst, 2)
-    low_text, low_value = _mm("height.low", low)
-    high_text, high_value = _mm("height.high", high)
+    _, better, _ = _orient.best(solid)
+    area_text = sig(found["overhang"])
+    worst_text = sig(found["worst"], 2)
+    low_text, low_value = _mm("height.low", found["low"])
+    high_text, high_value = _mm("height.high", found["high"])
     flat = " (90° is a flat ceiling)" if float(worst_text) >= 89 else ""
     where = f"at {low_text} mm up" if low_text == high_text else f"between {low_text} and {high_text} mm up"
+    values = [limit_value, Value("area", float(area_text), "mm²", si=float(area_text) / 1e6),
+              Value("worst", float(worst_text), "°"), Value("flat", 90, "°"), low_value, high_value]
+    advice = "unless the slicer can bridge them, or turn the part so they face up"
+    if better["overhang"] < found["overhang"] - max(1.0, 0.01 * found["overhang"]):
+        if better["overhang"]:
+            better_text = sig(better["overhang"])
+            values.append(Value("area.best_side", float(better_text), "mm²", si=float(better_text) / 1e6))
+            advice = (f"unless the slicer can bridge them. On its best side it needs {better_text} mm² of supports "
+                      "instead: .lay_flat() turns it")
+        else:
+            advice = "unless the slicer can bridge them. On another side it needs none: .lay_flat() turns it"
+    else:
+        advice = "unless the slicer can bridge them: no other side needs less, so supports needed"
     return Explanation("diagnostic", f"{area_text} mm² of faces lean out more than {OVERHANG}° past upright, up to "
-                       f"{worst_text}°{flat}, {where}: they need supports, unless "
-                       "the slicer can bridge them, or turn the part so they face up",
-                       [limit_value, Value("area", float(area_text), "mm²", si=float(area_text) / 1e6),
-                        Value("worst", float(worst_text), "°"), Value("flat", 90, "°"), low_value, high_value],
-                       subject="overhangs")
+                       f"{worst_text}°{flat}, {where}: they need supports, {advice}", values, subject="overhangs")
 
 
 def _thin_walls(solid, printer, size) -> Explanation:

@@ -187,3 +187,9 @@ def narrowest(solid: m.Solid, axis: str, h: float, width: float) -> float:
         else:
             lo = mid
     return hi
+
+
+def hull_arrays(solid: m.Solid):
+    """The convex hull's mesh, as arrays: its biggest flat faces are the sides a part can lie on (FS-S-015)."""
+    out = manifold(solid).hull().to_mesh()
+    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")

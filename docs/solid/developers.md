@@ -190,6 +190,13 @@ twelve times on up to twelve of the flagged slices to say how thin. Each directi
 closer than 0.2 mm (a common layer height); something smaller than the spacing in two directions can slip between
 slices, and the sentence says the widest spacing used when nothing is found.
 
+**Lay it flat** (`_orient.py`, FS-S-015). The sides tried are the box's six directions and the 20 biggest flat
+faces of the convex hull (`_engine.hull_arrays`), without repeats. For each, `down(n)` finds the `turn(x, y, 0)`
+that points it straight down; the mesh's points are turned by the same matrix (checked against the engine's
+`turn`) and measured as the overhang check measures them (`_orient.measure`, which `_checks._overhangs` now
+uses too). Least overhang wins, within 1 mm² or 1%; then most area on the bed; then the lowest; then no turn at
+all. A ball, which no side helps, stays as it is.
+
 **SVG at true size** (`_svg.py`, FS-S-014). Core's reader (`funground/svg.py`, unchanged) fits the viewBox into the
 width and height and gives CSS pixels with every transform applied; `_svg` multiplies by 25.4/96 when the root's
 width or height has a physical unit. Without one it reads the file's habit: 72 to the inch when an "Adobe
@@ -235,6 +242,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_thin_walls.py` | Thin walls: a thin cup wall, a thin floor, a fin and a pin each fail; a box, a ball, a cone and a 2 mm cup pass; the thinnest wall and where it is; the limit follows the nozzle; the twisted vase example keeps its wall |
 | `solid/tests/test_solid_overhangs.py` | Overhangs: a T's flat ceiling, a ball's underside and a wide cone on its point each fail; a box, a cone on its base, a narrow cone on its point, a 45° step and the T upside down pass; how much, how steep and where |
 | `solid/tests/test_solid_svg.py` | SVG files from eleven drawing programs' habits (`solid/tests/svg/README.md`: two made by the program, nine by hand): each at its true size and with its hole; pixel files warn, others do not; Illustrator's points; `width=`; a white background is paper; y reads from above |
+| `solid/tests/test_solid_lay_flat.py` | Lay it flat: a T, a wide cone on its point, an L bracket and a mushroom each need supports as they stand and none laid flat, with their volume kept and on the bed; a box lies on its biggest face; a ball stays as it is and check says supports needed; the turn matches the engine's |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |
