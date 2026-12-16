@@ -22,6 +22,7 @@
 // Python (in a worker) steps the world and sends wire messages; three.js (here) draws them. DD-002.
 //   ?pyodide=/pyodide/  where Pyodide is served    ?wheel=URL  the MuJoCo wheel
 //   ?sketch=demo_world.py                           ?check=1    keep the drawing buffer, for tools/check_demo.mjs
+//   every parameter also reaches the sketch, as the dict `options` (strings)
 import { Viewer } from "./viewer.js";
 
 const params = new URLSearchParams(location.search);
@@ -31,7 +32,8 @@ const statusLine = document.getElementById("status");
 const viewer = new Viewer(canvas, { preserveDrawingBuffer: params.has("check") });
 const worker = new Worker("./worker.js", { type: "module" });
 
-const demo = window.demo = { ready: false, error: null, timings: null, frames: 0, stepMs: 0, wireMs: 0, worstStepMs: 0,
+const demo = window.demo = { ready: false, error: null, timings: null, frames: 0, stepMs: 0, wireMs: 0, worstStepMs: 0, pageMs: 0,
+                             steps: 0, physicsMs: 0,
                              fps: 0, snapshot };
 function snapshot() {                          // the picture, 80 x 50, as numbers: for the check's "did it move?"
   const small = Object.assign(document.createElement("canvas"), { width: 80, height: 50 });
@@ -58,8 +60,12 @@ worker.onmessage = ({ data }) => {
   else if (data.type === "error") { demo.error = data.text; statusLine.textContent = "error: " + data.text; console.error(data.text); }
   else if (data.type === "ready") { demo.ready = true; demo.timings = data.timings; }
   else if (data.type === "messages") {
+    const t = performance.now();
     for (const message of JSON.parse(data.json)) viewer.apply(message);
     viewer.render();
+    demo.pageMs += performance.now() - t;        // the page's own work: decode, place, issue draw calls
+    demo.steps += data.steps;
+    demo.physicsMs += data.stepMs;
     inFlight = false;
     demo.frames++; fpsFrames++;
     demo.stepMs = 0.9 * demo.stepMs + 0.1 * data.stepMs;
@@ -78,7 +84,8 @@ worker.onmessage = ({ data }) => {
 
 worker.postMessage({ type: "start", pyodide: here(params.get("pyodide") ?? "/pyodide/"),
                      wheel: here(params.get("wheel") ?? "/wheels/mujoco_core-4.1.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"),
-                     package: here("/funground_physics.zip"), sketch: here(params.get("sketch") ?? "demo_world.py") });
+                     package: here("/funground_physics.zip"), sketch: here(params.get("sketch") ?? "demo_world.py"),
+                     options: Object.fromEntries(params) });
 requestAnimationFrame(loop);
 </script>
 </body>

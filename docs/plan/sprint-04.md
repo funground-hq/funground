@@ -43,10 +43,18 @@ chapter 5 explains the three ways to collide.
 how many bodies a phone can take.
 
 **Acceptance criteria**
-- [ ] a script measures frames per second at 4× CPU throttling and a phone viewport, for 10, 30 and 60 bodies
-- [ ] the results and a recommended body budget are in `docs/developer/wasm.md`
+- [x] a script measures frames per second at 4× CPU throttling and a phone viewport, for 10, 30 and 60 bodies
+- [x] the results and a recommended body budget are in `docs/developer/wasm.md`
 
-**Design:** none needed · **ADRs:** — · **Status:** planned
+**Design:** none needed · **ADRs:** — · **Status:** done
+
+**Done notes:** `tools/phone_budget.mjs` and `web/budget_world.py`. The worker now reports its steps per tick and
+the page its own time per frame, and the page's query string reaches the sketch as `options`. Found while
+measuring: Chromium's CPU throttle does not slow Web Workers, and headless frame rates measure the software GPU,
+not the phone. So the worker's phone cost is estimated (4×) and the real-phone check is backlog FP-62.
+**Budget: up to 20 moving bodies at 60 fps on a mid-range phone, up to 40 at 30 fps.** Details are in
+[wasm.md](../developer/wasm.md).
+
 
 ### FP-42: The learner's guide covers the browser (points: 2)
 

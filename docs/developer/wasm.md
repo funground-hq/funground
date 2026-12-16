@@ -139,8 +139,37 @@ top-level 2D names now load when first used, so a 3D-only page does not download
 The hash is printed as hex text: it is a 64-bit number, and JavaScript's `JSON.parse` rounds integers above
 2⁵³, which made an early version of the check compare rounded numbers.
 
+**A phone budget (FP-41).** `tools/phone_budget.mjs` opens the demo at a phone's size (390 × 844, 2×
+pixels) with `web/budget_world.py`: N shapes in a resting pile, which keeps every contact busy. It measures each
+side on its own, because a single "frames per second" figure misleads here:
+
+- Chromium's CPU throttle (`Emulation.setCPUThrottlingRate`) slows the **page** but not the **Web Worker**:
+  the physics time did not change at 4×. So the worker's phone cost is *estimated* as 4× this machine. That is
+  Chromium's own preset for a mid-tier phone.
+- Headless Chromium draws with a software GPU (SwiftShader), which caps the frame rate at 6–15 fps at this size.
+  A phone's GPU draws a few dozen meshes easily. Frame rates here are not a phone's.
+- A slow frame makes the next tick run several physics steps, so the time is counted **per physics step**.
+
+| bodies | worker, here: a physics step + a frame's messages | worker, est. mid-range phone (4×) | page, 4× throttled: decode + draw calls | fits a 60 Hz frame (16.7 ms) on a phone? |
+|---|---|---|---|---|
+| 10 | 1.1 + 0.95 = 2.1 ms | ≈ 8 ms | 3.4 ms | yes |
+| 30 | 2.5 + 1.6 = 4.1 ms | ≈ 16 ms | 4.6 ms | only just: no headroom |
+| 60 | 5.4 + 2.2 = 7.6 ms | ≈ 30 ms | 7.0 ms | no: about 30 fps |
+| 90 | 8.7 + 3.0 = 11.7 ms | ≈ 47 ms | 10.9 ms | no: about 20 fps |
+
+**Budget:** on a mid-range phone, **up to 20 moving bodies** for a smooth 60 fps, **up to 40** at 30 fps.
+Above 60 bodies, desktop only. When the worker falls behind, the world slows down rather than stuttering:
+`update()` runs at most 8 steps a frame (ADR-0003).
+
+**Levers**, measured natively:
+- `World(substeps=4)` makes a step about 30 % cheaper (0.96 → 0.67 ms for 30 bodies), with stiffer contacts
+  being a little less stable.
+- The frame's messages cost 1–3 ms in WebAssembly, a third of the budget. They are built in Python, per
+  instance; building them with numpy is backlog story FP-63.
+- Adding or removing a body rebuilds the model (FP-61).
+
 Still to do:
-- measure in real browsers and on a phone
+- measure on a real phone (FP-62); the 4× factor is an estimate
 - build the plugins in statically
 - default `nthread` to 1 in the browser
 - build in CI
@@ -152,3 +181,4 @@ Still to do:
 - MuJoCo builds for Pyodide too: bit-identical results at about half to a third of native speed, ≈ 1.65 MB
   Brotli. Remaining: real browsers, phones, size, CI.
 - The package's 3D world runs in Pyodide unchanged and bit-identical to native: 1.6 ms a step for 20 bodies.
+- Phone budget (estimated): up to 20 moving bodies at 60 fps, up to 40 at 30 fps.

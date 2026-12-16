@@ -16,3 +16,5 @@ Stories not yet planned into a sprint, roughly in order of value. Each one moves
 | FP-59 | Box2D: leave the release-candidate pin once box2d-python 3.2.0 is final | E1 | 1 |
 | FP-60 | Report the 32-bit shift bug in `mju_writeNumBytes` to MuJoCo upstream | E4 | 1 |
 | FP-61 | 3D: add and remove bodies without a full model rebuild (a pool of parked bodies, or MjSpec attach). A rebuild costs about 20 ms in the browser for 40 bodies (Sprint 3) | E2, E4 | 3 |
+| FP-62 | Measure the browser demo on real phones (a mid-range Android, an iPhone); check the 4× estimate of FP-41 | E4 | 2 |
+| FP-63 | Build the wire messages with numpy instead of per instance in Python: they cost 1–3 ms a frame in WebAssembly, a third of a phone's budget | E4, E5 | 2 |
