@@ -15,8 +15,18 @@ from ._env import Environment
 from ._envs import ENVIRONMENTS, Balance, Crawler, Drone, Reach3D, Reacher, make
 from ._learners import (LinearPolicy, QTable, cross_entropy, evaluate, hill_climb, q_learning, random_search,
                         run_episode)
-from ._play import Player, keyboard_action, play
 from ._spaces import Box, Discrete
+
+
+
+def __getattr__(name):
+    # The player opens a FunGround window, so it is imported only when asked for: training needs no FunGround
+    # (ADR-0024).
+    if name in ("Player", "play", "keyboard_action"):
+        from . import _play
+        return getattr(_play, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = ["Environment", "Box", "Discrete", "Balance", "Drone", "Reacher", "Crawler", "Reach3D", "make", "ENVIRONMENTS",
            "LinearPolicy", "QTable", "random_search", "hill_climb", "cross_entropy", "q_learning", "evaluate",

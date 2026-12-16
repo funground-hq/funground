@@ -1,4 +1,4 @@
-# ADR-0024: The 3D core runs without FunGround installed
+# ADR-0024: The physics and learning core runs without FunGround installed
 
 | | |
 |---|---|
@@ -14,17 +14,22 @@
 - Headless RL training does not need drawing either.
 
 **Decision.**
-- **Lazy import:** `three` imports FunGround only where it draws or reads input or the frame clock.
+- **Lazy import:** the whole package imports FunGround only where it draws, reads input or reads the frame
+  clock. That covers the 2D world and its drawing module, the 3D world and its renderer, the learning
+  environments' `draw_extras`, and the `Player`, `play` and `keyboard_action` exports, which load on first use.
 - **Colours:** parsed by FunGround when it is installed (unchanged behaviour). Without it, a built-in parser
-  takes the same forms: CSS colour names, `#rgb`, `#rrggbb`, `#rrggbbaa`, tuples of 0–255, and objects with
-  `r`, `g`, `b`, `a`.
+  uses FunGround's own table of 665 X11 names, copied by `tools/sync_colornames.py`, and the same forms:
+  `#rrggbb`, `#rrggbbaa`, `0x…`, tuples of 0–255, and objects with `r`, `g`, `b`, `a`. Note that FunGround's
+  names are X11's, not CSS's: `gray` is 190 and `green` is (0, 255, 0).
 - **The clock:** without FunGround, `update()` needs its `seconds` argument.
 
+Found while building: `import funground_physics.three` imported the parent package, and with it the 2D
+drawing module. So the rule had to cover the whole package, not just `three`.
+
 **Consequences.**
-- The world, the physics and the wire format work in a bare Python with numpy and MuJoCo: a browser worker,
-  a training server.
-- A second colour parser: a test checks it agrees with FunGround's on every CSS name.
-- The 2D package is unchanged: it already imports FunGround only to draw.
+- 2D, 3D, learning and the wire format work in a bare Python: a browser worker, a training server.
+  `test_physics_and_learning_run_without_funground` checks this with FunGround hidden.
+- A second colour parser: `test_the_colour_fallback_matches_funground` checks every name and form.
 
 **Alternatives.**
 - **A stand-in `funground` module in the browser:** it hides real dependencies, and every new FunGround call

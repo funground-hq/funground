@@ -14,10 +14,14 @@ import itertools
 import math
 from collections.abc import Callable, Sequence
 
-import funground as f
 import numpy as np
 
-from . import _mujoco as engine
+try:                                   # only drawing, input and the frame clock need FunGround (ADR-0024)
+    import funground as f
+except ImportError:
+    f = None
+
+from . import _colors, _mujoco as engine
 from ._math import euler_from_quat, quat_between, quat_from_euler, quat_rotate, quat_to_matrix
 from ._mesh import Mesh, capsule as capsule_mesh, tiles, unit_box, unit_cylinder, unit_sphere
 from ._render import View, draw_frame
@@ -29,6 +33,8 @@ _ids = itertools.count(1)
 
 def rgba(color) -> tuple[float, float, float, float]:
     """Any funground colour ("tomato", "#F05A45", (255, 99, 71), f.hsb(...)) as four numbers 0..1."""
+    if f is None:
+        return _colors.parse(color)
     c = f.color(*color) if isinstance(color, tuple) else f.color(color)
     return c.r / 255, c.g / 255, c.b / 255, c.a / 255
 
@@ -583,7 +589,10 @@ class World:
             for body in self._bodies:
                 body._clear_pending()
             return 0
-        seconds = f.delta_time if seconds is None else seconds
+        if seconds is None:
+            if f is None:
+                raise TypeError("without FunGround there is no frame clock: pass update() the seconds")
+            seconds = f.delta_time
         self._waiting = min(self._waiting + max(seconds, 0.0) * self.speed, MAX_STEPS_PER_UPDATE * self.step_size)
         steps = 0
         while self._waiting >= self.step_size - 1e-9:

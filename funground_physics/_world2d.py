@@ -21,7 +21,6 @@ from . import _box2d as engine
 from ._body2d import Body
 from ._box2d import ALL_LAYERS
 from ._joints2d import Hinge, Joint, Rod, Slider, Spring, Weld, WheelJoint
-from . import _draw2d
 
 MAX_STEPS_PER_UPDATE = 8           # after a long pause (a dragged window), catch up at most this much
 
@@ -536,4 +535,5 @@ class World:
 
     def draw(self, *, joints: bool = True) -> None:
         """Draw every body (and, unless joints=False, every joint) with funground."""
+        from . import _draw2d                # drawing needs FunGround; the physics does not (ADR-0024)
         _draw2d.draw_world(self, joints)

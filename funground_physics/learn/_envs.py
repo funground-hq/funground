@@ -11,7 +11,10 @@ from __future__ import annotations
 
 import math
 
-import funground as f
+try:                                       # only draw_extras() needs FunGround (ADR-0024)
+    import funground as f
+except ImportError:
+    f = None
 
 from ._env import Environment
 from ._spaces import Box, Discrete

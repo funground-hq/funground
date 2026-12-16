@@ -12,7 +12,10 @@ from __future__ import annotations
 
 import math
 
-import funground as f
+try:                                   # the 3D core works without FunGround; only drawing needs it (ADR-0024)
+    import funground as f
+except ImportError:
+    f = None
 import numpy as np
 
 from ._scene import Camera, Frame, Instance, Light, Scene, Segment, Shadow
@@ -63,6 +66,8 @@ def _shade(color, brightness: np.ndarray) -> np.ndarray:
 def draw_frame(frame: Frame, scene: Scene, width: float | None = None, height: float | None = None,
                background=None) -> View:
     """Draw a Frame on the current funground canvas (or page). Returns the View, for picking and labels."""
+    if f is None:
+        raise ImportError("drawing with the projection renderer needs FunGround: pip install funground")
     width = f.width if width is None else width
     height = f.height if height is None else height
     cameras = frame.of(Camera)

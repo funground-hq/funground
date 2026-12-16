@@ -35,7 +35,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0021](0021-draw-a-blend-of-the-last-two-steps.md) | Draw a blend of the last two physics steps | Accepted | 2 |
 | [ADR-0022](0022-a-wire-format-for-the-3d-ir.md) | A versioned wire format for the 3D IR: JSON with base64 float32 arrays | Accepted | 3 |
 | [ADR-0023](0023-physics-in-a-worker-three-js-on-the-page.md) | In the browser, physics runs in a Web Worker and three.js draws on the page | Accepted | 3 |
-| [ADR-0024](0024-the-3d-core-runs-without-funground.md) | The 3D core runs without FunGround installed | Accepted | 3 |
+| [ADR-0024](0024-the-3d-core-runs-without-funground.md) | The physics and learning core runs without FunGround installed | Accepted | 3 |
 
 **In short:** one decision per file, numbered, with a status. Change a decision by superseding it, never by
 deleting it.

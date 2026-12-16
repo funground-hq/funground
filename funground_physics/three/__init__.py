@@ -25,7 +25,8 @@ from __future__ import annotations
 from ._mesh import Mesh
 from ._render import View, draw_frame
 from ._scene import Camera, Frame, Instance, Light, Scene, Segment, Shadow
+from ._wire import WireSender, from_wire, to_wire
 from ._world3d import GROUND, Body, Eye, Joint, Part, World
 
 __all__ = ["World", "Body", "Joint", "Part", "Eye", "GROUND", "Mesh", "Frame", "Scene", "Camera", "Light",
-           "Instance", "Segment", "Shadow", "View", "draw_frame"]
+           "Instance", "Segment", "Shadow", "View", "draw_frame", "WireSender", "to_wire", "from_wire"]
