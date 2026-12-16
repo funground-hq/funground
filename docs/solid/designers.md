@@ -137,9 +137,9 @@ print(solid.check(tag, "Prusa MINI+"))
 
 ```
 on Prusa MINI+, in PLA:
-  PROBLEM     too big for the bed: 300 x 20 x 3 mm, and Prusa MINI+'s bed is 180 x 180 x 180 mm (the maker's published figures). Make it smaller with .scale(), or print it in parts
+  PROBLEM     too big for the bed: 300 x 20 x 3 mm, and Prusa MINI+'s bed is 180 x 180 x 180 mm (typical for this printer, not yet checked: check yours). Make it smaller with .scale(), or print it in parts
   ok          no wall thinner than 0.8 mm (two widths of a 0.4 mm nozzle), slicing it up, across and along, at most 2 mm apart
-  ok          Prusa MINI+'s nozzle reaches 280 °C; PLA prints at 190 to 220 °C (a common spool)
+  ok          Prusa MINI+'s nozzle reaches 280 °C (typical for this printer, not yet checked: check yours); PLA prints at 190 to 220 °C (a common spool)
   not checked faces that lean out over nothing, and so need supports, are not looked for yet
   not checked how the slicer fills it, bridges, and whether the first layer sticks: the slicer's preview shows these
 ```
@@ -154,7 +154,8 @@ slice shrinks every wall by half the limit and grows it back. A wall thinner tha
 come back. A ball's top layers and a cone's tip are narrow in one direction only and print fine, so a spot counts
 only where two directions agree. The sentence says how thin the thinnest wall is, and between which heights.
 
-A printer's numbers are its maker's published figures; a material's are typical of a common spool, and your spool's
+A printer's numbers are typical for it, as its maker publishes them, but not yet checked against the makers' pages:
+check yours. A material's are typical of a common spool, and your spool's
 label may differ.
 
 You can measure overhangs from the mesh. On the twisted vase, the steepest underside of the outer wall leans 13

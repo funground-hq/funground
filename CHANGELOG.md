@@ -6,6 +6,12 @@ maintainer's decision log.
 
 ## Unreleased
 
+### Fixed
+- **The twisted vase example kept its 2 mm wall only on paper** (funground-solid, not yet released). Its inside began
+  on the floor without the outside's twist and taper at that height, so the bumps slid past each other and the wall
+  was 0.45 to 0.57 mm on one side of each bump. The new thin-wall check found it; the wall is now 1.2 to 1.5 mm, and
+  a test checks every example's saved object. (FS-S-012)
+
 ## 0.2.0 — 15 December 2026
 
 funground 0.2, from the second release candidate (0.2.0rc2) with the four word games added. Everything under 0.2.0rc2
