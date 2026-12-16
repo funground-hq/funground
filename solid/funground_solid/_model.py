@@ -44,6 +44,7 @@ class Extrude:
     height: float
     twist: float
     top_scale: float
+    flattened: float = 0.0         # mm: how far the outline's flat segments sit from a drawn path's curves (0: typed points)
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +52,7 @@ class Revolve:
     polygons: tuple[Polygon, ...]
     degrees: float
     sides: int
+    flattened: float = 0.0         # mm, as for Extrude
 
 
 @dataclass(frozen=True, slots=True)

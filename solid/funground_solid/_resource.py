@@ -69,39 +69,55 @@ def _gap(radius: float, sides: int) -> float:
     return radius * (1 - math.cos(math.pi / sides))
 
 
+def _flat_segments(node, scale: float) -> list[str]:
+    """The line for an outline drawn as a path: its curves became flat segments (0 for typed points: none)."""
+    if not node.flattened:
+        return []
+    return [f"the drawn shape's curves are flat segments: at most {node.flattened * scale:.3g} mm off the curve"]
+
+
 def _approximations(node, scale: float = 1.0) -> list[str]:
-    """Each place in the tree where the mesh is not the asked-for shape, with its size in mm after scaling."""
+    """Each place in the tree where the mesh is not the asked-for shape, with its size in mm after scaling.
+
+    *scale* is the largest scale factor above the node, so under a scale that differs by axis, a size here is the
+    most it can be ("up to", "at most"), never less than the real one."""
     if isinstance(node, m.Cylinder):
         r = max(node.radius, node.top_radius) * scale
-        return [f"a round side of radius {r:g} mm is {node.sides} flat faces: at most {_gap(r, node.sides):.3g} mm inside the circle"]
+        return [f"a round side of radius up to {r:g} mm is {node.sides} flat faces: "
+                f"at most {_gap(r, node.sides):.3g} mm inside the circle"]
     if isinstance(node, m.Sphere):
         r = node.radius * scale
-        return [f"a sphere of radius {r:g} mm is flat faces in {node.sides} steps round: at most {_gap(r, node.sides):.3g} mm inside"]
+        return [f"a sphere of radius up to {r:g} mm is flat faces in {node.sides} steps round: "
+                f"at most {_gap(r, node.sides):.3g} mm inside"]
     if isinstance(node, m.Revolve):
         r = max((abs(x) for poly in node.polygons for x, _ in poly), default=0.0) * scale
-        return [f"a revolved shape of radius {r:g} mm turns in {node.sides} steps a full turn: "
-                f"at most {_gap(r, node.sides):.3g} mm inside the true curve"]
-    if isinstance(node, m.Extrude) and node.twist:
-        steps = math.ceil(abs(node.twist) / 3)              # as _engine._build makes it
-        r = max((math.hypot(x, y) for poly in node.polygons for x, y in poly), default=0.0) * scale
-        step = abs(node.twist) / steps
-        return [f"a {node.twist:g} degree twist is {steps} straight steps of {step:.3g} degrees: "
-                f"at most {r * (1 - math.cos(math.radians(step) / 2)):.3g} mm off the true spiral"]
+        return [f"a revolved shape of radius up to {r:g} mm turns in {node.sides} steps a full turn: "
+                f"at most {_gap(r, node.sides):.3g} mm inside the true curve"] + _flat_segments(node, scale)
+    if isinstance(node, m.Extrude):
+        lines = _flat_segments(node, scale)
+        if node.twist:
+            steps = math.ceil(abs(node.twist) / 3)          # as _engine._build makes it
+            r = max((math.hypot(x, y) for poly in node.polygons for x, y in poly), default=0.0) * scale
+            step = abs(node.twist) / steps
+            lines.append(f"a {node.twist:g} degree twist is {steps} straight steps of {step:.3g} degrees: "
+                         f"at most {r * (1 - math.cos(math.radians(step) / 2)):.3g} mm off the true spiral")
+        return lines
     if isinstance(node, (m.Move, m.Turn)):
         return _approximations(node.child, scale)
     if isinstance(node, m.Scale):
         return _approximations(node.child, scale * max(node.x, node.y, node.z))
     if isinstance(node, m.Join):
         return [line for child in node.children for line in _approximations(child, scale)]
-    return []                                               # a box, or an extrude without twist: flat, exact
+    return []                                               # a box: flat, exact
 
 
 def mesh_resource(solid: m.Solid, tolerance: float = 0.0, refine: float = 0.0) -> MeshResource:
     """The solid's mesh in metres, keyed by its content and labelled with what it approximates.
 
-    *tolerance* and *refine* (both mm) are for the quick preview: details smaller than *tolerance* are merged away
-    and edges longer than *refine* are split. Both are said in ``approximations``; with neither, the mesh is the
-    engine's full one. Kept on the solid, so asking again costs nothing.
+    *tolerance* and *refine* (both mm) are for the quick preview: details smaller than *tolerance* are merged away,
+    which changes the shape and is said in ``approximations``; edges longer than *refine* are split, which adds
+    points on the same surface and changes no shape, so it is not. With neither, the mesh is the engine's full
+    one. Kept on the solid, so asking again costs nothing.
     """
     if not isinstance(solid, m.Solid):
         raise TypeError(f"mesh_resource() needs a solid, not {type(solid).__name__}")

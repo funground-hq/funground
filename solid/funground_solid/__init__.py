@@ -79,14 +79,50 @@ def sphere(radius: float, sides: int | None = None) -> Solid:
     return Solid(Sphere(positive(radius, "radius"), _sides(sides)))
 
 
-def _polygons(shape) -> tuple:
-    """A drawn path, one list of (x, y) points, or a list of such lists, as outlines in mm.
+_FLATNESS = 0.05      # mm: a drawn path's curves become flat segments no further than this from the curve
+
+
+def _gap(fine, coarse) -> float:
+    """The furthest any point of *fine* (the curve, finely sampled) lies from the polyline *coarse*.
+
+    Both rings run the same way round the same curve, so the nearest segment is found by walking forward from the
+    last one, not by searching them all."""
+    def distance(p, a, b):
+        ax, ay = b[0] - a[0], b[1] - a[1]
+        length2 = ax * ax + ay * ay
+        t = 0.0 if length2 == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / length2))
+        return math.hypot(p[0] - a[0] - t * ax, p[1] - a[1] - t * ay)
+
+    segments = list(zip(coarse, coarse[1:] + coarse[:1]))
+    worst, at = 0.0, 0
+    for p in fine:
+        best, best_at = distance(p, *segments[at]), at
+        for step in range(1, 4):                          # the next few segments: a fine point never skips more
+            k = (at + step) % len(segments)
+            d = distance(p, *segments[k])
+            if d < best:
+                best, best_at = d, k
+        at = best_at
+        worst = max(worst, best)
+    return worst
+
+
+def _polygons(shape) -> tuple[tuple, float]:
+    """A drawn path, one list of (x, y) points, or a list of such lists, as outlines in mm, and how far (mm) the
+    outlines' flat segments sit from a drawn path's curves (0 for typed points, which are the shape itself).
 
     A drawn path's y is flipped, because the canvas counts y downward: the shape reads the same seen from above as
     it did on the canvas. Typed points are read as on a graph, y upward, so (radius, height) means what it says."""
     flip = isinstance(shape, PathBuilder)
+    flattened = 0.0
     if flip:
-        rings = [pts for pts, _closed in contours(shape._path, 0.05)]
+        rings = [pts for pts, _closed in contours(shape._path, _FLATNESS)]
+        fine = [pts for pts, _closed in contours(shape._path, _FLATNESS / 64)]
+        if len(fine) == len(rings):
+            flattened = max((_gap(f_ring, c_ring) for f_ring, c_ring in zip(fine, rings) if len(c_ring) > 1),
+                            default=0.0)
+        else:                                             # cannot happen for one path; say the bound if it does
+            flattened = _FLATNESS
     elif isinstance(shape, (list, tuple)) and shape and all(isinstance(p, (list, tuple)) and len(p) == 2
                                                             and not isinstance(p[0], (list, tuple)) for p in shape):
         rings = [shape]
@@ -100,7 +136,7 @@ def _polygons(shape) -> tuple:
     polys = orient(read)
     if not polys:
         raise ValueError("the shape has no area: it needs at least three points that are not in a line")
-    return polys
+    return polys, flattened
 
 
 def extrude(shape, height: float, twist: float = 0, top_scale: float = 1) -> Solid:
@@ -119,7 +155,8 @@ def extrude(shape, height: float, twist: float = 0, top_scale: float = 1) -> Sol
     s = number(top_scale, "top_scale")
     if s < 0:
         raise ValueError("top_scale must be 0 or more")
-    return Solid(Extrude(_polygons(shape), positive(height, "height"), t, s))
+    polys, flattened = _polygons(shape)
+    return Solid(Extrude(polys, positive(height, "height"), t, s, flattened))
 
 
 def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
@@ -135,7 +172,8 @@ def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
     if not 0 < d <= 360:
         raise ValueError("degrees must be more than 0 and at most 360")
     # revolve spins about the 2D y axis, which becomes z: the drawing's up stays up.
-    return Solid(Revolve(_polygons(shape), d, _sides(sides)))
+    polys, flattened = _polygons(shape)
+    return Solid(Revolve(polys, d, _sides(sides), flattened))
 
 
 # -- the preview --------------------------------------------------------------------------------------------------
@@ -268,6 +306,8 @@ def mesh_resource(s: Solid) -> MeshResource:
 
     See also: render
     """
+    if isinstance(s, Solid) and not _engine.is_printable(s):
+        raise ValueError("this solid is empty, so it has no mesh. Check that a cut (-) did not remove everything")
     return _resource.mesh_resource(s)
 
 

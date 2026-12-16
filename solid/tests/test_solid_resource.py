@@ -69,7 +69,7 @@ def test_round_sides_say_how_far_the_flat_faces_fall_inside():
 
 def test_scale_carries_into_the_size_of_the_gap():
     (line,) = solid.mesh_resource(solid.sphere(10, sides=32).scale(2)).approximations
-    assert "radius 20 mm" in line and "0.0963 mm" in line            # 20 * (1 - cos(pi / 32))
+    assert "radius up to 20 mm" in line and "0.0963 mm" in line            # 20 * (1 - cos(pi / 32))
 
 
 def test_a_twist_says_its_steps_and_a_revolve_its_sides():
@@ -77,7 +77,7 @@ def test_a_twist_says_its_steps_and_a_revolve_its_sides():
     (twist,) = solid.mesh_resource(solid.extrude(square, 30, twist=90)).approximations
     assert "30 straight steps of 3 degrees" in twist
     (turned,) = solid.mesh_resource(solid.revolve([(5, 0), (15, 0), (15, 20), (5, 20)], sides=24)).approximations
-    assert "24 steps" in turned and "radius 15 mm" in turned
+    assert "24 steps" in turned and "radius up to 15 mm" in turned
 
 
 def test_the_preview_resource_says_it_was_simplified():
@@ -183,11 +183,15 @@ def test_the_render_docstring_says_the_smoothing_is_display_only():
 
 def test_drawing_never_changes_what_is_saved_or_checked(tmp_path):
     import funground as f
-    cup = _cup()
-    before = (solid.mesh_resource(cup).key, cup.is_printable(), cup.volume)
+    drawn = _cup()
     f.size(100, 100)
-    solid.draw(cup, 50, 50, 20)                      # a tiny drawing: a coarse simplification
-    assert (solid.mesh_resource(cup).key, cup.is_printable(), cup.volume) == before
+    solid.draw(drawn, 50, 50, 20)                    # a tiny drawing first: a coarse simplification is made
+    never_drawn = _cup()                             # the same solid, made fresh, with nothing kept on it
+    after = (solid.mesh_resource(drawn).key, drawn.is_printable(), drawn.volume)
+    assert after == (solid.mesh_resource(never_drawn).key, never_drawn.is_printable(), never_drawn.volume)
+    drawn.save(tmp_path / "drawn.stl")
+    never_drawn.save(tmp_path / "fresh.stl")
+    assert (tmp_path / "drawn.stl").read_bytes() == (tmp_path / "fresh.stl").read_bytes()
 
 
 def test_each_kind_of_approximation_has_its_size_in_mm():
@@ -197,3 +201,48 @@ def test_each_kind_of_approximation_has_its_size_in_mm():
              + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).move(-30, 0, 0))
     lines = solid.mesh_resource(model).approximations
     assert len(lines) == 4 and all(" mm" in line and "at most" in line for line in lines)
+
+
+# -- review fixes on #37 -------------------------------------------------------------------------------------------
+
+def _drawn_circle(diameter):
+    import funground as f
+    p = f.path()
+    p.circle(0, 0, diameter)
+    return p
+
+
+def test_a_drawn_curve_is_not_exact_and_says_how_far_its_flat_segments_are():
+    r = solid.mesh_resource(solid.extrude(_drawn_circle(40), 5))
+    assert not r.exact
+    (line,) = r.approximations
+    assert line.startswith("the drawn shape's curves are flat segments: at most") and line.endswith(" mm off the curve")
+    gap = float(line.split("at most ")[1].split(" mm")[0])
+    assert 0.001 < gap <= 0.05                       # within the flattening tolerance, and measured, not zero
+
+
+def test_typed_points_are_the_shape_itself():
+    r = solid.mesh_resource(solid.extrude([(0, 0), (20, 0), (20, 10), (0, 10)], 5))
+    assert r.exact and r.approximations == ()
+
+
+def test_a_revolved_drawn_profile_says_both_its_steps_and_its_flat_segments():
+    import funground as f
+    p = f.path()
+    p.ellipse(15, -10, 10, 16)
+    lines = solid.mesh_resource(solid.revolve(p)).approximations
+    assert len(lines) == 2 and "steps a full turn" in lines[0] and "flat segments" in lines[1]
+
+
+def test_the_flat_segment_gap_scales_with_the_solid():
+    base = solid.extrude(_drawn_circle(40), 5)
+    (small,) = solid.mesh_resource(base).approximations
+    (big,) = solid.mesh_resource(base.scale(10)).approximations
+    size = lambda line: float(line.split("at most ")[1].split(" mm")[0])
+    assert size(big) == pytest.approx(10 * size(small), rel=0.01)
+
+
+def test_an_empty_solid_has_no_mesh_and_says_so():
+    empty = solid.box(10, 10, 10) - solid.box(50, 50, 50).move(-20, -20, -20)
+    with pytest.raises(ValueError, match="this solid is empty, so it has no mesh"):
+        solid.mesh_resource(empty)
