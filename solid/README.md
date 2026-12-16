@@ -30,7 +30,7 @@ f.show()
 
 | Make | See | Save |
 |---|---|---|
-| `box`, `cylinder`, `sphere`, `extrude`, `revolve` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")` or `.stl` |
+| `box`, `cylinder`, `sphere`, `extrude`, `revolve` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")` or `.stl`; `.glb` for a 3D viewer |
 | `+` join, `-` cut, `&` keep the overlap | `solid.render()`: a picture with a sun and shadows; styles shaded, clay, lines | `picture.save("name.png")` |
 | `.move`, `.turn`, `.scale`, `.size`, `.volume`, `.is_printable()` | any view: `turn`, `tilt`, `perspective`, `sun` | |
 

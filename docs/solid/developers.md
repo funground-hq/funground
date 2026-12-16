@@ -26,6 +26,11 @@ flowchart LR
     E --> D["__init__.draw()<br/>painter's algorithm<br/>funground draw ops"]
     E --> R["_raster.py<br/>the only numpy importer<br/>depth buffer, shadow map"]
     E --> F["_files.py<br/>3MF and STL<br/>plain Python"]
+    E --> X["_resource.py<br/>mesh_resource: metres, float32<br/>content key, approximations"]
+    X --> D
+    X --> R
+    X --> G["_files.py: GLB<br/>for 3D viewers"]
+    X --> W["a 3D scene, a physics world<br/>(the same key)"]
     D --> C["the canvas<br/>(Cairo, Canvas2D, PDF, SVG)"]
     R --> P["a Picture<br/>f.image(), .save('x.png')"]
     F --> S["the slicer"]
@@ -62,6 +67,30 @@ manifold3d is a dependency of funground-solid, so it is always there; if an inst
 - A twist is built in steps of at most 3 degrees, so a 90-degree twist is a real spiral, not one long slanted step.
 - `arrays(solid)` hands the renderer numpy arrays straight from manifold3d, with no Python lists in between.
 
+## The mesh for others: `mesh_resource` (FS-S-001)
+
+A solid measures in millimetres, because slicers do. A 3D scene and a physics world measure in metres, z up
+(physics FP-ADR-0002; core's scene model, Runtime_Architecture.md §5). `solid.mesh_resource(s)` is the one place
+the two meet. It returns a `MeshResource`:
+
+| Field | What it is |
+|---|---|
+| `key` | 16 hex digits: sha1 of the float32 vertices, then the int32 triangles. Physics computes the same key for the same mesh, so a renderer gets each mesh once |
+| `vertices` | n x 3 float32, metres, z up |
+| `triangles` | m x 3 int32, counter-clockwise seen from outside |
+| `exact` | True when the mesh is the asked-for shape, apart from float32 rounding |
+| `approximations` | one sentence each, with its size in mm, worked out from the solid's tree: round sides as flat faces, sphere and revolve steps, twist steps, the preview's simplification |
+| `rounding` | the most float32 moved any point, in mm (about 2e-6 mm for a 40 mm cup) |
+
+It is made once and kept on the solid. `vertices, triangles = resource` unpacks it into the pair a physics world's
+`mesh()` takes. `draw()` and `render()` read it too, so the pictures show the mesh a scene would get; the tests
+check this, and that the mesh crosses physics' wire format v1 bit for bit.
+
+**What is exact and what is close.** `is_printable()`, `volume` and the 3MF and STL files use the full float64
+mesh: exact. The mesh itself approximates round things with flat faces; `approximations` says by how much.
+`draw()` also drops details under half a pixel, and `render()` shades faces meeting at under 35 degrees as one
+smooth curve; neither changes the mesh.
+
 ## Two renderers
 
 | | `solid.draw()` | `solid.render()` |
@@ -72,6 +101,11 @@ manifold3d is a dependency of funground-solid, so it is always there; if an inst
 | Shadows | None | Cast shadows and a floor shadow, from a *shadow map* |
 | Where it draws | Any funground target: window, browser, PDF, SVG | Pixels, drawn on any target with `f.image()` |
 | Use it for | Turning the object with the mouse | A finished picture |
+| Several solids | A list, each in its colour; painted together far to near | A list, each in its colour |
+| Where it can be wrong | Solids that pass through each other, and long thin triangles side by side, can show the far one in front: each triangle is sorted by its middle | Nowhere in the order: every pixel keeps the nearest surface |
+
+`draw()` is the fallback for 3D where a device has no WebGL (Runtime_Architecture.md §7.1, test 7): it needs only
+funground's 2D drawing.
 
 `draw()` first merges away details smaller than half a pixel at the size it is drawn (manifold3d's `simplify`; one
 mesh is kept per doubling of size). Then it splits long edges, to a tenth of the object's radius, so the
@@ -127,16 +161,32 @@ the shadow map does not skip back faces. The first render of a session also pays
 the house). In the browser, the Pyodide build of manifold3d ran its calls 8 to 10 times slower than native (S-449),
 and numpy in Pyodide is slower again, so a render there is a few seconds: draw once, not every frame.
 
+The quick preview's numeric work (the mesh once, then projecting, shading and sorting each frame) was timed in
+Pyodide 314.0.7 under Node with `solid/tools/time_preview_pyodide.mjs` (FS-S-002), at size 400:
+
+| Model | Triangles | First mesh | Each frame (median) | Native, each frame |
+|---|---|---|---|---|
+| Vase | 7,782 | 33 ms | 11 ms | 7 ms |
+| Twisted box | 3,212 | 9 ms | 5 ms | 2 ms |
+| Coaster | 1,986 | 12 ms | 3 ms | 1 ms |
+
+Not in these numbers: the 2D drawing that turns the paths into pixels, which natively is most of `draw()`'s time.
+
 ## Files
 
-`_files.py` writes both formats in plain Python: no other library.
+`_files.py` writes all three formats in plain Python: no other library.
 
 - **3MF**: a zip with `3D/3dmodel.model` (XML, `unit="millimeter"`), `[Content_Types].xml` and `_rels/.rels`.
   The slicer gets the right size with no question asked.
 - **STL**: binary, one normal and three corners per triangle. It has no unit; slicers assume millimetres.
 
-Both refuse an empty solid, and both are read back in the tests, where the volume is worked out again from the
-file's triangles.
+- **GLB** (FS-S-004): binary glTF 2.0, for 3D viewers, web pages and game engines, not for printing. It holds the
+  mesh resource's bytes exactly (metres, float32), with no normals, so a viewer shades the flat faces that would
+  print. glTF counts y as up, so its one node carries a quarter turn about x; the mesh's `extras` carry its key,
+  units and approximations. The Khronos glTF validator gave a vase 0 errors, 0 warnings.
+
+All three refuse an empty solid. 3MF and STL are read back in the tests, where the volume is worked out again from
+the file's triangles; GLB is read back by the spec's layout and compared with the mesh resource byte for byte.
 
 ## In the browser
 
@@ -153,6 +203,8 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid.py` | Sizes and volumes; holes; booleans; immutability; extrude with holes and text; revolve; y direction of points and paths; bad values; STL and 3MF read back; the preview's ops; the missing-engine message |
 | `solid/tests/test_solid_render.py` | The rasteriser on hand-made triangles (no gaps, nearer wins, back faces skipped); picture size; colour and transparency; background; occlusion between solids; the shadow; the lines style; the same bytes every time; errors |
 | `tests/test_solid_examples.py` (core, skipped without funground-solid) | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
+| `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
+| `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |
 | `tests/test_boundaries.py`, `tests/test_play.py` (core) | The core never imports manifold3d, numpy or the library; without funground-solid, `from funground import solid` says it is a separate install |
 

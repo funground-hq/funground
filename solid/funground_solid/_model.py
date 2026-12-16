@@ -171,7 +171,9 @@ class Solid:
         return _engine.is_printable(self)
 
     def save(self, path: str) -> None:
-        """Save the solid for a slicer: a .3mf file (recommended: it says the units are millimetres) or a .stl file."""
+        """Save the solid for a slicer: a .3mf file (recommended: it says the units are millimetres) or a .stl file.
+
+        Or save it as a .glb file to look at in a 3D viewer, a web page or a game engine (not for printing)."""
         from . import _files
         _files.save(self, path)
 

@@ -1,11 +1,18 @@
-"""Saving a solid for a slicer: 3MF and STL, written in plain Python (S-447, ADR-009).
+"""Saving a solid: 3MF and STL for a slicer, GLB for a 3D viewer, written in plain Python (S-447, ADR-009, FS-S-004).
 
-Both formats hold a finished mesh of triangles. 3MF is a zip of XML that says its unit (millimetres), so a slicer
-never guesses the size; STL is the oldest format every slicer reads, and has no unit at all (by custom, mm).
-No library is needed to write either.
+3MF and STL hold a finished mesh of triangles. 3MF is a zip of XML that says its unit (millimetres), so a slicer
+never guesses the size; STL is the oldest format every slicer reads, and has no unit at all (by custom, mm). Both
+are written from the full float64 mesh.
+
+GLB is binary glTF 2.0, the format web pages, game engines and 3D viewers read (Runtime_Architecture.md §5.1). It
+is for looking at, not printing: it holds the solid's mesh resource exactly (metres, float32, _resource.py), so its
+bytes are the ones a scene and physics get, and it says in ``extras`` what the mesh approximates. glTF counts y as
+up; the one node turns the scene's z-up into y-up, so the mesh bytes stay unchanged.
+No library is needed to write any of them.
 """
 from __future__ import annotations
 
+import json
 import math
 import struct
 import zipfile
@@ -54,15 +61,63 @@ def model_xml(points, triangles) -> str:
             '<build><item objectid="1"/></build></model>')
 
 
+_Z_UP_TO_Y_UP = [-math.sqrt(0.5), 0.0, 0.0, math.sqrt(0.5)]     # a quarter turn about x: (x, y, z) -> (x, z, -y)
+
+
+def _padded(data: bytes, filler: bytes) -> bytes:
+    return data + filler * (-len(data) % 4)
+
+
+def glb_bytes(resource, name: str = "solid") -> bytes:
+    """A binary glTF 2.0 file with one mesh: the resource's float32 points (metres) and uint32 triangles.
+
+    No normals: a viewer then shades each triangle flat (glTF 2.0 §3.7.2.1), which is the shape that would print.
+    """
+    positions = resource.vertices.astype("<f4").tobytes()
+    indices = resource.triangles.astype("<u4").tobytes()
+    lo = [float(v) for v in resource.vertices.min(axis=0)]
+    hi = [float(v) for v in resource.vertices.max(axis=0)]
+    gltf = {
+        "asset": {"version": "2.0", "generator": "funground-solid"},
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0, "name": name, "rotation": _Z_UP_TO_Y_UP}],
+        "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": 0}, "indices": 1, "material": 0}],
+                    "extras": {"funground": {"key": resource.key, "units": "m", "up": "z",
+                                             "exact": resource.exact,
+                                             "approximations": list(resource.approximations),
+                                             "rounding_mm": resource.rounding}}}],
+        "materials": [{"name": "clay", "pbrMetallicRoughness": {"baseColorFactor": [0.85, 0.83, 0.79, 1.0],
+                                                                "metallicFactor": 0.0, "roughnessFactor": 0.8}}],
+        "buffers": [{"byteLength": len(positions) + len(indices)}],
+        "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(positions), "target": 34962},
+                        {"buffer": 0, "byteOffset": len(positions), "byteLength": len(indices), "target": 34963}],
+        "accessors": [{"bufferView": 0, "componentType": 5126, "count": len(resource.vertices), "type": "VEC3",
+                       "min": lo, "max": hi},
+                      {"bufferView": 1, "componentType": 5125, "count": 3 * len(resource.triangles), "type": "SCALAR"}],
+    }
+    text = _padded(json.dumps(gltf, separators=(",", ":")).encode("utf-8"), b" ")
+    binary = _padded(positions + indices, b"\0")
+    total = 12 + 8 + len(text) + 8 + len(binary)
+    return b"".join([struct.pack("<4sII", b"glTF", 2, total),
+                     struct.pack("<I4s", len(text), b"JSON"), text,
+                     struct.pack("<I4s", len(binary), b"BIN\0"), binary])
+
+
 def save(solid, path: str) -> None:
     if not isinstance(path, (str, Path)):
         raise TypeError(f"the file name must be text, such as \"tag.3mf\", not {type(path).__name__}")
     target = Path(path)
     kind = target.suffix.lower()
-    if kind not in (".3mf", ".stl"):
-        raise ValueError(f"a solid is saved as .3mf or .stl, not {kind or 'a name with no ending'}: try \"{target.stem}.3mf\"")
+    if kind not in (".3mf", ".stl", ".glb"):
+        raise ValueError(f"a solid is saved as .3mf or .stl (to print) or .glb (to look at), "
+                         f"not {kind or 'a name with no ending'}: try \"{target.stem}.3mf\"")
     if not _engine.is_printable(solid):
         raise ValueError("this solid is empty, so there is nothing to save. Check that a cut (-) did not remove everything")
+    if kind == ".glb":
+        from ._resource import mesh_resource
+        target.write_bytes(glb_bytes(mesh_resource(solid), target.stem))
+        return
     points, triangles = _engine.mesh(solid)
     if kind == ".stl":
         target.write_bytes(stl_bytes(points, triangles))
