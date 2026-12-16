@@ -124,6 +124,14 @@ damping (no overshoot) that also cancels gravity, plus a twist that calms its sp
 acceleration, light and heavy bodies feel alike. `look_with_mouse` leaves the view alone while a body is
 held, so call `drag` first.
 
+### One thread only (FP-25)
+
+Pyodide has no threads. MuJoCo's `rollout` and `Batch` default to one thread per CPU, so they fail there
+(the spike measured this). The package must never use them, nor `threading` or `multiprocessing`: everything
+steps in the calling thread. `test_nothing_asks_mujoco_for_threads` enforces the rule. To train many episodes
+in parallel on a desktop, run separate processes *around* the package (for example Stable-Baselines3's
+`SubprocVecEnv`), never inside it.
+
 ### Traps
 
 | Symptom | Cause | Fix |

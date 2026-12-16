@@ -315,3 +315,18 @@ def test_3d_smooth_drawing_moves_evenly_and_leaves_physics_alone():
         xs = [inst.position[0] for inst in frame.of(Instance) if inst.id == ball.id]
         assert xs and abs(xs[0] - drawn[-1]) < 1e-9
     assert hashes[0] == hashes[1]
+
+
+def test_nothing_asks_mujoco_for_threads():
+    # FP-25: Pyodide has no threads. MuJoCo's rollout and Batch default to one thread per CPU and fail there,
+    # so the package must never use them (nor threads of its own).
+    package = pathlib.Path(__file__).resolve().parent.parent / "funground_physics"
+    banned = {"rollout", "Batch", "nthread", "threading", "ThreadPoolExecutor", "multiprocessing"}
+    for path in package.rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+        names |= {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
+        names |= {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
+                  for a in n.names}
+        names |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
+        assert not names & banned, f"{path.name} uses {names & banned}"
