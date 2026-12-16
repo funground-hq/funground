@@ -20,7 +20,7 @@
 - [ ] it works without extra packages; a better decomposition is used when one is installed
 - [ ] the learner's guide chapter 5 and example 11 show it
 
-**Design:** DD-003 (written at the start of FP-40) · **ADRs:** ADR-0024 · **Status:** planned
+**Design:** DD-003 (written at the start of FP-40) · **ADRs:** ADR-0025 (written with DD-003) · **Status:** planned
 
 ### FP-41: A phone budget for the browser demo (points: 2)
 

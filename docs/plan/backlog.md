@@ -15,3 +15,4 @@ Stories not yet planned into a sprint, roughly in order of value. Each one moves
 | FP-58 | Move to the new repository; switch CI on; copy sprint summaries to Lekhagar | E7 | 1 |
 | FP-59 | Box2D: leave the release-candidate pin once box2d-python 3.2.0 is final | E1 | 1 |
 | FP-60 | Report the 32-bit shift bug in `mju_writeNumBytes` to MuJoCo upstream | E4 | 1 |
+| FP-61 | 3D: add and remove bodies without a full model rebuild (a pool of parked bodies, or MjSpec attach). A rebuild costs about 20 ms in the browser for 40 bodies (Sprint 3) | E2, E4 | 3 |

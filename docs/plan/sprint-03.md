@@ -5,7 +5,7 @@
 | Dates | 2026-12-16 |
 | Goal | A 3D physics world runs in the browser's Python, and three.js draws it from the renderer-independent 3D IR |
 | Capacity | 18 points |
-| Status | in progress |
+| Status | closed |
 
 ```
    Web Worker (Pyodide)                                  page (main thread)
@@ -96,13 +96,56 @@ load on first use (`test_3d_loads_without_box2d`), so the 3D page loads neither 
 the whole path is proven.
 
 **Acceptance criteria**
-- [ ] `web/demo.html` starts Pyodide in a Web Worker, runs a falling-shapes world, and streams frames to the viewer
-- [ ] checked in headless Chromium: bodies move between two screenshots; the frame rate is measured and recorded
-- [ ] `tools/serve_web.py` serves it locally with the right headers and paths
+- [x] `web/demo.html` starts Pyodide in a Web Worker, runs a falling-shapes world, and streams frames to the viewer
+- [x] checked in headless Chromium: bodies move between two screenshots; the frame rate is measured and recorded
+- [x] `tools/serve_web.py` serves it locally with the right headers and paths
 
-**Design:** DD-002 · **ADRs:** ADR-0023 · **Status:** planned
+**Design:** DD-002 · **ADRs:** ADR-0023 · **Status:** done
+
+**Done notes:** `web/demo.html`, `web/worker.js`, `web/demo_world.py`, `tools/serve_web.py`, `tools/check_demo.mjs`;
+how to run it is in [web/README.md](../../web/README.md). Measured in headless Chromium with software WebGL
+(SwiftShader), 800 × 500:
+
+| | |
+|---|---|
+| ready (Pyodide 1.8–2.0 s, numpy + MuJoCo 0.54–0.58 s, package + sketch 1.1–1.2 s) | 3.4–3.8 s |
+| first frame on screen, from opening the page | 4.0–4.5 s |
+| frames per second (25–40 shapes) | 42–43 |
+| a tick's physics, average / worst in a second | 6.4 ms / 23 ms |
+| a tick's wire messages | 1.2–1.8 ms |
+| pixels changed in 5–8 s | 40–42 % |
+
+The worst ticks are the ones that add a shape: adding or removing a body rebuilds the MuJoCo model
+(ADR-0010). That is backlog story FP-61.
+
+![The browser demo](../images/browser_demo.png)
+
 
 ## Risks
 
 - Pyodide and the MuJoCo wheel are large: the first load may take seconds. Measure it; do not optimise yet.
 - Shadows in three.js need a light frustum sized to the scene. Derive it from the ground size.
+
+## Review
+
+- 5 of 5 stories done, 18 points. Tests: 141 → 142, all passing. New browser checks: `tools/check_viewer.mjs`,
+  `wasm/three_smoke.mjs`, `tools/check_demo.mjs`.
+- The whole path works. Python in a Web Worker steps MuJoCo, turns each frame into about 3.7 KB of wire
+  messages, and three.js on the page draws it at 42 fps, with real lights and shadows, on a software
+  renderer.
+- Pyodide's results are bit-identical to native Python's (the same `state_hash`).
+- Found while building:
+  - The whole package imported FunGround (ADR-0024 widened) and Box2D at load. The 2D names now load on
+    first use, so the 3D page downloads neither Box2D nor cffi.
+  - A 64-bit hash compared in JavaScript is rounded above 2⁵³, so it is printed as hex.
+  - Adding a body costs a full model rebuild: about 20 ms in the browser (FP-61).
+- Checked at close with `ci/run_checks.sh --browser` (2D Pyodide smoke, 3D Pyodide smoke, viewer, demo).
+
+## Retrospective
+
+- **Keep:** a recorded stream for the viewer. The viewer was built and checked without Pyodide in the loop,
+  so the end-to-end story only had to join working parts.
+- **Change:** the design named Python checks for the browser. The tools on hand decide the language: Node's
+  Playwright is installed with its browser. Design docs now get a "Changes while building" table, filled in
+  as the build goes.
+- **Try:** measure the worst frame, not only the average. The average (6 ms) hid the 23 ms rebuilds.

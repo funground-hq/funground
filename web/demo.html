@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>funground-physics: 3D in the browser</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #eceff4; font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #status { position: fixed; left: 12px; bottom: 10px; padding: 4px 8px; border-radius: 6px;
+            background: rgba(255, 255, 255, 0.8); color: #333; font-variant-numeric: tabular-nums; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="status">loading…</div>
+<script type="module">
+// Python (in a worker) steps the world and sends wire messages; three.js (here) draws them. DD-002.
+//   ?pyodide=/pyodide/  where Pyodide is served    ?wheel=URL  the MuJoCo wheel
+//   ?sketch=demo_world.py                           ?check=1    keep the drawing buffer, for tools/check_demo.mjs
+import { Viewer } from "./viewer.js";
+
+const params = new URLSearchParams(location.search);
+const here = (path) => new URL(path, location.href).href;
+const canvas = document.getElementById("view");
+const statusLine = document.getElementById("status");
+const viewer = new Viewer(canvas, { preserveDrawingBuffer: params.has("check") });
+const worker = new Worker("./worker.js", { type: "module" });
+
+const demo = window.demo = { ready: false, error: null, timings: null, frames: 0, stepMs: 0, wireMs: 0, worstStepMs: 0,
+                             fps: 0, snapshot };
+function snapshot() {                          // the picture, 80 x 50, as numbers: for the check's "did it move?"
+  const small = Object.assign(document.createElement("canvas"), { width: 80, height: 50 });
+  const ctx = small.getContext("2d");
+  ctx.drawImage(canvas, 0, 0, 80, 50);
+  return Array.from(ctx.getImageData(0, 0, 80, 50).data);
+}
+let worst = 0, inFlight = false, lastTick = 0, fpsFrames = 0, fpsSince = performance.now();
+
+function ask(now) {
+  inFlight = true;
+  const seconds = lastTick ? (now - lastTick) / 1000 : 1 / 60;
+  lastTick = now;
+  worker.postMessage({ type: "tick", seconds });
+}
+
+function loop(now) {
+  if (demo.ready && !inFlight) ask(now);       // pull: one tick in flight, so frames never queue up
+  requestAnimationFrame(loop);
+}
+
+worker.onmessage = ({ data }) => {
+  if (data.type === "status") statusLine.textContent = data.text;
+  else if (data.type === "error") { demo.error = data.text; statusLine.textContent = "error: " + data.text; console.error(data.text); }
+  else if (data.type === "ready") { demo.ready = true; demo.timings = data.timings; }
+  else if (data.type === "messages") {
+    for (const message of JSON.parse(data.json)) viewer.apply(message);
+    viewer.render();
+    inFlight = false;
+    demo.frames++; fpsFrames++;
+    demo.stepMs = 0.9 * demo.stepMs + 0.1 * data.stepMs;
+    demo.wireMs = 0.9 * demo.wireMs + 0.1 * data.wireMs;
+    worst = Math.max(worst, data.stepMs);
+    const now = performance.now();
+    if (now - fpsSince > 1000) {
+      demo.fps = fpsFrames * 1000 / (now - fpsSince);
+      demo.worstStepMs = worst;
+      fpsFrames = 0; fpsSince = now; worst = 0;
+      statusLine.textContent = `loaded in ${(demo.timings.totalMs / 1000).toFixed(1)} s · ${demo.fps.toFixed(0)} fps · ` +
+        `step ${demo.stepMs.toFixed(1)} ms (worst ${demo.worstStepMs.toFixed(0)}) · messages ${demo.wireMs.toFixed(1)} ms · ${viewer.instanceCount} shapes`;
+    }
+  }
+};
+
+worker.postMessage({ type: "start", pyodide: here(params.get("pyodide") ?? "/pyodide/"),
+                     wheel: here(params.get("wheel") ?? "/wheels/mujoco_core-4.1.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"),
+                     package: here("/funground_physics.zip"), sketch: here(params.get("sketch") ?? "demo_world.py") });
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

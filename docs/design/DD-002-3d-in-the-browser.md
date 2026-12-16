@@ -131,6 +131,11 @@ messages work in a worker that has no FunGround.
 | FP-32 | The viewer ignores `shadows` ops | They are the blob shadows of the flat renderer; three.js casts real shadows from the light. They stay in the format for renderers without shadow maps. |
 | FP-32 | Segment `width` is ignored | WebGL draws lines one pixel wide. Thick lines (three.js `Line2`) can come when something needs them. |
 | FP-32 | Normals are "creased" at 30° | Spheres and capsules shade smoothly and boxes keep sharp edges, from the same triangle list, with no per-mesh flag in the format. |
+| FP-33 | The package's top-level 2D names load on first use | `import funground_physics.three` loaded the parent package, which imported Box2D; the 3D page would download Box2D and cffi for nothing |
+| FP-33 | `state_hash` is compared as hex text | JavaScript rounds integers above 2⁵³ |
+| FP-34 | The worker also sends `status`, `ready` and `error` messages, and receives a `start` message with the URLs | so the page can show loading progress, and the same worker can run any sketch (`demo.html?sketch=…`) |
+| FP-34 | The page gets one JSON string per tick, not objects | one `json.dumps` in Python and one `JSON.parse` in JavaScript cost less than converting nested objects through Pyodide's bridge |
+| FP-34 | The server makes `/funground_physics.zip` on each request | the worker unpacks one file, and an edit to the package is picked up on reload |
 
 ## In short
 

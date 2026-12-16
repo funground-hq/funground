@@ -25,6 +25,9 @@
 
 Found while building: `import funground_physics.three` imported the parent package, and with it the 2D
 drawing module. So the rule had to cover the whole package, not just `three`.
+The same import also loaded Box2D (FP-33), so the package's top-level 2D names (`World`, `Body` and the joints)
+now load on first use too: `from funground_physics import three` needs neither FunGround nor Box2D.
+`test_3d_loads_without_box2d` checks it.
 
 **Consequences.**
 - 2D, 3D, learning and the wire format work in a bare Python: a browser worker, a training server.

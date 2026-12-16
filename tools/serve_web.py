@@ -1,7 +1,8 @@
 """Serve the browser side locally: python tools/serve_web.py [--port 8000] [--mount /url/=DIR ...].
 
 The repository is served at /, so web/demo.html is http://localhost:8000/web/demo.html and the package source is
-under /funground_physics/. --mount adds another directory under a URL prefix, for Pyodide and the wheels, which
+under /funground_physics/, and as one zip at /funground_physics.zip (made fresh on each request, .py files only),
+which the worker unpacks into Pyodide. --mount adds another directory under a URL prefix, for Pyodide and the wheels, which
 live outside the repository:
 
     python tools/serve_web.py --mount /pyodide/=../wasm/pyodide-dist/pyodide --mount /wheels/=../wasm/wheels
@@ -14,7 +15,9 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import io
 import os
+import zipfile
 import sys
 from pathlib import Path
 
@@ -26,6 +29,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                       ".mjs": "text/javascript", ".js": "text/javascript", ".wasm": "application/wasm",
                       ".whl": "application/zip", ".json": "application/json"}
+
+    def do_GET(self) -> None:
+        if self.path.split("?", 1)[0] == "/funground_physics.zip":
+            body = package_zip()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
 
     def translate_path(self, path: str) -> str:
         clean = path.split("?", 1)[0].split("#", 1)[0]
@@ -48,6 +62,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args) -> None:
         if os.environ.get("SERVE_WEB_QUIET") != "1":
             super().log_message(format, *args)
+
+
+def package_zip() -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
+        for path in sorted((ROOT / "funground_physics").rglob("*.py")):
+            z.write(path, path.relative_to(ROOT).as_posix())
+    return buffer.getvalue()
 
 
 def serve(port: int, mounts: dict[str, Path]) -> http.server.ThreadingHTTPServer:
