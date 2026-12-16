@@ -128,6 +128,7 @@ def build(world, substeps: int) -> Built:
 
     model = spec.compile()
     data = mujoco.MjData(model)
+    built_spec = spec
     for body in list(body_ids):
         body_ids[body] = model.body(f"b{body.id}").id
     for joint in world._joints:
@@ -138,7 +139,9 @@ def build(world, substeps: int) -> Built:
     geom_owner = {model.geom(name).id: (body, part) for name, body, part in geom_names}
     mocap_ids = {b: int(model.body_mocapid[body_ids[b]]) for b in body_ids if b.kind == "scripted"}
     mujoco.mj_forward(model, data)
-    return Built(model, data, body_ids, joint_ids, actuator_ids, geom_owner, mocap_ids)
+    built = Built(model, data, body_ids, joint_ids, actuator_ids, geom_owner, mocap_ids)
+    built.spec = built_spec                  # kept for measuring and for incremental changes (FP-61)
+    return built
 
 
 def _add_geom(spec, parent, part, meshes):
@@ -203,7 +206,8 @@ def _free_adr(built: Built, body) -> tuple[int, int] | None:
     return built.model.jnt_qposadr[j], built.model.jnt_dofadr[j]
 
 
-def set_body_pose(built: Built, body, pos, quat) -> None:
+def set_body_pose(built: Built, body, pos, quat, forward: bool = True) -> None:
+    """forward=False leaves the derived quantities stale: for setting many bodies, then forward() once."""
     if body in built.mocap_ids:
         k = built.mocap_ids[body]
         built.data.mocap_pos[k] = pos
@@ -215,10 +219,11 @@ def set_body_pose(built: Built, body, pos, quat) -> None:
     q, _ = adr
     built.data.qpos[q:q + 3] = pos
     built.data.qpos[q + 3:q + 7] = quat
-    mujoco.mj_forward(built.model, built.data)
+    if forward:
+        mujoco.mj_forward(built.model, built.data)
 
 
-def set_body_velocity(built: Built, body, linear, angular) -> None:
+def set_body_velocity(built: Built, body, linear, angular, forward: bool = True) -> None:
     adr = _free_adr(built, body)
     if adr is None:
         raise ValueError("only a free body (one not joined to anything) can be given a velocity directly")
@@ -226,7 +231,8 @@ def set_body_velocity(built: Built, body, linear, angular) -> None:
     built.data.qvel[d:d + 3] = linear
     quat = built.data.qpos[q + 3:q + 7]
     built.data.qvel[d + 3:d + 6] = quat_rotate(np.array([quat[0], -quat[1], -quat[2], -quat[3]]), angular)
-    mujoco.mj_forward(built.model, built.data)
+    if forward:
+        mujoco.mj_forward(built.model, built.data)
 
 
 def apply_force(built: Built, body, force, torque) -> None:

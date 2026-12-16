@@ -432,9 +432,9 @@ class World:
         b = self._built
         for joint, (q, v) in saved_joints.items():
             engine.set_joint_state(b, joint, q, v)
-        for body, (pos, quat, lin, ang) in saved_bodies.items():
-            engine.set_body_pose(b, body, pos, quat)
-            engine.set_body_velocity(b, body, lin, ang)
+        for body, (pos, quat, lin, ang) in saved_bodies.items():     # one forward() at the end, not two a body
+            engine.set_body_pose(b, body, pos, quat, forward=False)
+            engine.set_body_velocity(b, body, lin, ang, forward=False)
         for joint in self._joints:
             if joint.motor is not None:
                 engine.set_control(b, joint, joint._control())

@@ -18,7 +18,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0004](0004-the-provider-boundary.md) | The provider boundary | Accepted | 1 |
 | [ADR-0005](0005-box2d-v3-via-box2d-python-3-2-0rc1.md) | Box2D v3 via box2d-python 3.2.0rc1 | Accepted | 1 |
 | [ADR-0006](0006-ground-chooses-the-chain-direction.md) | `ground()` chooses the chain direction | Accepted | 1 |
-| [ADR-0007](0007-3d-an-engine-neutral-description-rebuilt-lazily.md) | 3D: an engine-neutral description, rebuilt lazily | Accepted | 1 |
+| [ADR-0007](0007-3d-an-engine-neutral-description-rebuilt-lazily.md) | 3D: an engine-neutral description, rebuilt lazily | Accepted; sped up by ADR-0026 | 1 |
 | [ADR-0008](0008-the-3d-scene-ir.md) | The 3D scene IR | Accepted | 1 |
 | [ADR-0009](0009-bounce-on-mujoco-s-soft-contacts.md) | Bounce on MuJoCo's soft contacts | Accepted | 1 |
 | [ADR-0010](0010-motor-strength-the-force-torque-limit.md) | Motor strength = the force/torque limit | Accepted | 1 |
@@ -37,6 +37,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0023](0023-physics-in-a-worker-three-js-on-the-page.md) | In the browser, physics runs in a Web Worker and three.js draws on the page | Accepted | 3 |
 | [ADR-0024](0024-the-3d-core-runs-without-funground.md) | The physics and learning core runs without FunGround installed | Accepted | 3 |
 | [ADR-0025](0025-dented-solids-collide-as-boxes-from-voxels.md) | Dented solids collide as boxes made from voxels; better tools are opt-in | Accepted | 4 |
+| [ADR-0026](0026-add-and-remove-bodies-by-recompiling-the-kept-spec.md) | Add and remove free bodies by recompiling the kept MjSpec | Accepted | 5 |
 
 **In short:** one decision per file, numbered, with a status. Change a decision by superseding it, never by
 deleting it.

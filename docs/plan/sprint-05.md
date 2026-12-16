@@ -45,7 +45,7 @@ The phone budget rises from about 20 to about 30 moving bodies at 60 fps (estima
 - [ ] adding a body to a 40-body world costs under 5 ms in Pyodide (Sprint 3: about 20 ms)
 - [ ] the `state_hash` checks still agree between native and Pyodide
 
-**Design:** DD-004 (written at the start of FP-61) · **ADRs:** one for the chosen way · **Status:** planned
+**Design:** [DD-004](../design/DD-004-adding-bodies-without-a-rebuild.md) · **ADRs:** [ADR-0026](../adr/0026-add-and-remove-bodies-by-recompiling-the-kept-spec.md) · **Status:** planned
 
 ### FP-62: Measure on real phones (points: 2)
 
