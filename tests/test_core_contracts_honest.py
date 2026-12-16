@@ -130,6 +130,23 @@ def test_names_and_citations_are_not_numbers_to_trace():
     assert untraced(e) == []
 
 
+def test_a_number_after_a_hash_is_a_name():
+    # from physics' tests: "box #47" names a body; it is not a quantity
+    e = Explanation("result", "box #47 falls 2.5 m.", [Value("drop", 2.5, "m")], subject="box #47")
+    assert untraced(e) == []
+    assert numbers_in("box #47 and #3, 12 kg") == ["12"]
+
+
+def test_an_engine_s_quoted_words_are_not_claims():
+    # from physics' tests: an engine failure quotes the engine (ADR-014 § 2); its numbers are its own words
+    e = Explanation("engine failure", 'The engine refused the shape at step 3: "at least 4 vertices required ... id 0".',
+                    [Value("step", 3)], step=3, status="mjERR")
+    assert untraced(e) == []
+    unquoted = Explanation("engine failure", "The engine refused the shape: at least 4 vertices required.")
+    assert untraced(unquoted) == ["4"]                                 # outside quotes it is a claim, and untraced
+    assert untraced(Explanation("result", "“id 9” moved 2 m.", [Value("d", 2, "m")])) == []
+
+
 def test_numbers_are_read_as_written():
     assert numbers_in("1,000 ohms, -3 dB, −2 °C, 2.50 V, 1/4 W, R1, 3D") == ["1,000", "-3", "-2", "2.50", "1", "4"]
 

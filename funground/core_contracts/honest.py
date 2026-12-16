@@ -96,12 +96,13 @@ class Explanation:
 
 # A number in running text: not glued to a letter or digit before it (so R1, A0, D13, PLA's "3D" are names, not
 # numbers), with an optional sign, thousands commas and decimals.
-_NUMBER = re.compile(r"(?<![\w.])[-−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])|(?<![\w.])[-−]?\d+(?:\.\d+)?(?![\w])")
+_NUMBER = re.compile(r"(?<![\w.#])[-−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])|(?<![\w.#])[-−]?\d+(?:\.\d+)?(?![\w])")
+_QUOTED = re.compile(r'"[^"]*"|“[^”]*”')                # an engine's own words, quoted (ADR-014 § 2)
 
 
 def numbers_in(text: str) -> list[str]:
-    """The numbers in ``text`` as written: ``"4.6"``, ``"1,000"``, ``"-3"``. A number glued to a letter (R1, 3D) is a
-    name, and a fraction such as 1/4 is two numbers."""
+    """The numbers in ``text`` as written: ``"4.6"``, ``"1,000"``, ``"-3"``. A number glued to a letter (R1, 3D) or
+    after ``#`` (box #47) is a name, and a fraction such as 1/4 is two numbers."""
     return [m.group(0).replace("−", "-") for m in _NUMBER.finditer(text)]
 
 
@@ -120,9 +121,11 @@ def untraced(line) -> list[str]:
 
     Duck-typed: ``line`` is anything with ``text`` and ``values`` (an ``Assumption``, an ``Explanation``, or a build's
     own stand-in). A value traces a number when, rounded to the decimals the text shows, it is that number. Numbers in
-    the ``subject`` and in a value's ``source`` are names and citations, not claims, so they need no value."""
+    the ``subject`` and in a value's ``source`` are names and citations, not claims, so they need no value. Neither
+    do numbers inside double quotes: those are an engine's own words, quoted as it gave them (an engine failure,
+    ADR-014 § 2), such as "at least 4 vertices required ... id 0"."""
     values = list(getattr(line, "values", ()) or ())
     quoted = " ".join([getattr(line, "subject", "") or ""] + [v.source for v in values if getattr(v, "source", None)])
     cited = set(numbers_in(quoted))
-    return [token for token in numbers_in(line.text)
+    return [token for token in numbers_in(_QUOTED.sub(" ", line.text))
             if token not in cited and not any(_shown(v.value, token) for v in values)]
