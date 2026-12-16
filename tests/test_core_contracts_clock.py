@@ -5,7 +5,7 @@ import random
 
 import pytest
 
-from funground._simulation import CAP_STEPS, Clock
+from funground.core_contracts import CAP_STEPS, Clock
 
 H = 1 / 60
 
@@ -133,7 +133,7 @@ def test_a_step_while_running_is_on_top_of_what_the_frame_owes():
 def test_the_clock_is_not_on_f_and_imports_no_engine():
     import funground as f
     assert not hasattr(f, "Clock")
-    import funground._simulation.clock as module
+    import funground.core_contracts.clock as module
     source = open(module.__file__, encoding="utf-8").read()
     imports = [line for line in source.splitlines() if line.startswith(("import ", "from "))]
     assert imports == ["from __future__ import annotations"]
