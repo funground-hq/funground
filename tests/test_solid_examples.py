@@ -20,6 +20,8 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "moon_lithophane.py": ["moon_lithophane.3mf", "moon_lithophane.png"],
             "cloud_tag.py": ["cloud_tag.3mf", "cloud_tag.png"],      # shape to print (FS-S-022): test_solid_shape_to_print.py
             "leaf_set.py": ["leaf_set.3mf", "leaf_set.png"],
+            "phone_stand.py": ["phone_stand.3mf", "phone_stand.png"],
+            "fit_test.py": ["fit_test.3mf", "fit_test.png"],
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}
