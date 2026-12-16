@@ -44,11 +44,12 @@ def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path,
     """The thin-wall check (FS-S-012) on what each example saves. It found the twisted vase's wall 0.45 mm thin on
     one side of each bump, where the example promised 2 mm; the example now keeps its wall."""
     from funground import solid
-    from funground_solid import _model
+    from funground_solid import _files
     monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
     monkeypatch.chdir(tmp_path)
     made = []
-    monkeypatch.setattr(_model.Solid, "save", lambda self, path, *a, **k: made.append(self))
+    # part.save() and solid.save([...]) both end here: one entry per solid saved
+    monkeypatch.setattr(_files, "save_parts", lambda parts, path: made.extend(one for one, _n, _c in parts))
     run_sketch(FOLDER / name, frames=1)
     assert made, name
     for part in made:

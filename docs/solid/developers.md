@@ -181,6 +181,14 @@ Not in these numbers: the 2D drawing that turns the paths into pixels, which nat
 
 `_files.py` writes all three formats in plain Python: no other library.
 
+**Names and colours in the 3MF** (FS-S-018). `objects_xml` writes each solid as its own `<object>` and build
+`<item>`, with no transform, so it stays where it was built. A colour goes in one `<basematerials>` group of the 3MF
+core spec, with one `<base displaycolor="#RRGGBBFF">` for each coloured object, which points at it with `pid` and
+`pindex`. That is the core spec's own colour, which any reader may use. Slicers keep filament choices in their own
+config files, which funground does not write. The file's stem is its `Title` metadata. Several solids are refused
+for STL (no objects, no colours) and GLB. `solid.save([...])` and `part.save(color=, name=)` both call
+`_files.save_parts`.
+
 **Thin walls** (`_engine.thin_spots`, FS-S-012). The solid is sliced every `step` mm along z, and along x and y by
 turning it first. Each slice is opened, as image processing says: shrunk by half the limit with mitred corners,
 then grown back. Pieces that do not come back (bigger than a twentieth of the limit squared, to ignore polygon
@@ -264,6 +272,8 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_lay_flat.py` | Lay it flat: a T, a wide cone on its point, an L bracket and a mushroom each need supports as they stand and none laid flat, with their volume kept and on the bed; a box lies on its biggest face; a ball stays as it is and check says supports needed; the turn matches the engine's |
 | `solid/tests/test_solid_stamp.py` | Stamp: raised, pressed and through by depth; on each of six sides the drawing reads as seen from that side (a mark shows which way round); `at=`; on a ball the stamp follows the surface; text and an SVG; a drawing past the edge warns how much; a cup's inner floor is marked, as its line says; the lines are traceable and the solid's own kept; mistakes said plainly |
 | `solid/tests/test_solid_relief.py` | Relief and lithophane: lightness from black to white as the eye sees it; a plate of one colour has the thickness the rule gives; lighter is higher (relief) or thinner (lithophane), and the picture's top is at the back; size from the width and the picture's proportions; points no finer than the pixels or 0.2 mm; a file by name; the lines are traceable, the light model is labelled simplified and the range typical and not printed; it joins and passes the print checks; mistakes |
+| `solid/tests/test_solid_3mf.py` | The 3MF: several solids as separate objects with names and `basematerials` colours (`pid`, `pindex`), each where it was built, nothing moved; one solid's colour, name and the file's title; no colour, no material; some coloured, some not; names escaped and numbered; `printer=` warns per part; mistakes; STL and GLB still save one |
+| `solid/tests/test_solid_slicers.py` | PrusaSlicer and Slic3r, where installed: `--info` sizes of three objects, and a cone sliced to G-code is the right way up (wide layers at the bottom, its tip on top, 30 mm tall). Skipped where they are not installed; CI does not install them |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |

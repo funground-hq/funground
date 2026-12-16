@@ -41,10 +41,10 @@ f.show()
 
 | Make | See | Save |
 |---|---|---|
-| `box`, `cylinder` (and cones), `sphere` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")`: millimetres, opens in every slicer |
+| `box`, `cylinder` (and cones), `sphere` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")`: millimetres, opens in every slicer; `color=` and `name=` go with it |
 | `extrude`: a drawing or points lifted up, with twist and taper | `solid.render()`: a finished picture with a sun, shadows and smooth curves | `.save("name.stl")`: the older format; `.save("name.glb")`: to look at in a 3D viewer |
 | `revolve`: a profile spun round an axis | three styles: `"shaded"`, `"clay"`, `"lines"` | `picture.save("name.png")`: the picture |
-| `+` join, `-` cut, `&` keep the overlap | any view: `turn`, `tilt`, `perspective`, `sun` | |
+| `+` join, `-` cut, `&` keep the overlap | any view: `turn`, `tilt`, `perspective`, `sun` | `solid.save([a, b], "set.3mf", color=[...])`: several parts, each apart |
 | `.move`, `.turn`, `.scale`, `.size`, `.volume`, `.is_printable()` | several solids, each in its colour | |
 
 ## The words
@@ -62,6 +62,7 @@ f.show()
 
 ## Where things are
 
+- In the slicer, the three settings that matter: [slicer.md](slicer.md).
 - The examples: [`examples/make/solid/`](../../examples/make/solid/). Each runs as printed and saves its 3MF and a picture.
 - The decision and its reasons: ADR-009 (printable solids, accepted 15 Dec) and D-220, in the maintainer's records.
 - The pictures on these pages are made by `tools/make_solid_images.py`, never drawn by hand.
