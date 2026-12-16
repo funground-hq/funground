@@ -39,11 +39,17 @@ v1, the pull protocol, the files and a test for each criterion.
 frames can cross from the worker to the page.
 
 **Acceptance criteria**
-- [ ] each mesh is sent once (by its content key); later frames refer to it by key
-- [ ] `from_wire` round-trips to equal `Frame` and `Mesh` objects (test)
-- [ ] a frame of a 20-body scene is under 4 KB of JSON (measured)
+- [x] each mesh is sent once (by its content key); later frames refer to it by key
+- [x] `from_wire` round-trips to equal `Frame` and `Mesh` objects (test)
+- [x] a frame of a 20-body scene is under 4 KB of JSON (measured)
 
-**Design:** DD-002 · **ADRs:** ADR-0022 · **Status:** planned
+**Design:** DD-002 · **ADRs:** ADR-0022 · **Status:** done
+
+**Done notes:** `three/_wire.py` (`to_wire`, `from_wire`, `WireSender`), tests in `tests/test_wire.py`.
+Measured: a 20-body frame is **3645 bytes**; the first frame with 4 meshes is 22875 bytes. Making the worker
+run without FunGround showed that the whole package, not only `three`, imported FunGround at load time:
+ADR-0024 now covers the package. Colour names fall back to a copy of FunGround's own (X11) table, kept in step
+by `tools/sync_colornames.py`.
 
 ### FP-32: A three.js viewer for the wire format (points: 5)
 
