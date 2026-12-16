@@ -1,0 +1,9 @@
+{
+  "name": "funground-physics-web",
+  "private": true,
+  "description": "The browser side of funground-physics: the three.js viewer and the Pyodide worker (DD-002)",
+  "type": "module",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

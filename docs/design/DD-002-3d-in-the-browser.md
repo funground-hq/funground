@@ -111,9 +111,9 @@ messages work in a worker that has no FunGround.
 | meshes sent once | `test_wire_sends_each_mesh_once` |
 | round trip | `test_wire_round_trips_a_frame` (equal after float32 rounding) |
 | < 4 KB a frame for 20 bodies | `test_wire_frame_is_small`, measured size recorded |
-| viewer draws the stream | Playwright: `tools/check_viewer.py` loads `web/viewer_check.html` with a recorded stream; checks pixel colours under two known bodies; saves a screenshot |
+| viewer draws the stream | Playwright: `tools/check_viewer.mjs` loads `web/viewer_check.html` with a stream recorded by `tools/record_stream.py`; checks pixel colours under three known bodies and that a newer version is refused; saves a screenshot |
 | 3D in Pyodide | `wasm/three_smoke.mjs`: same `state_hash` as native |
-| end to end | Playwright: `tools/check_demo.py` opens `demo.html`; two screenshots differ where bodies fall; fps recorded |
+| end to end | Playwright: `tools/check_demo.mjs` opens `demo.html`; two screenshots differ where bodies fall; fps recorded |
 
 ## Risks and open questions
 
@@ -122,6 +122,15 @@ messages work in a worker that has no FunGround.
 - **Shadows:** a directional light's shadow camera must cover the ground; it is sized from the ground's
   instance bounds.
 - **To agree with the Manifold session (FP-52):** this format is the proposal for the shared 3D IR.
+
+## Changes while building
+
+| Story | Change | Why |
+|---|---|---|
+| FP-32 | The browser checks are Node scripts (`tools/*.mjs`), not Python | Playwright for Node is what the machines and CI images have with a browser; Playwright for Python would need its own browser download. The page logic is JavaScript either way. |
+| FP-32 | The viewer ignores `shadows` ops | They are the blob shadows of the flat renderer; three.js casts real shadows from the light. They stay in the format for renderers without shadow maps. |
+| FP-32 | Segment `width` is ignored | WebGL draws lines one pixel wide. Thick lines (three.js `Line2`) can come when something needs them. |
+| FP-32 | Normals are "creased" at 30° | Spheres and capsules shade smoothly and boxes keep sharp edges, from the same triangle list, with no per-mesh flag in the format. |
 
 ## In short
 

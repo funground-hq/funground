@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>funground-physics: viewer check</title>
+<style>html, body { margin: 0; background: #222; } canvas { display: block; width: 800px; height: 500px; }</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<script type="module">
+// Draws a recorded stream (tools/record_stream.py) and looks at the pixels under known bodies.
+// The result is in window.checkResult, for tools/check_viewer.mjs.
+import { Viewer } from "./viewer.js";
+
+function chroma([r, g, b]) { const s = r + g + b || 1; return [r / s, g / s, b / s]; }
+
+try {
+  const stream = await (await fetch(new URLSearchParams(location.search).get("stream") ?? "check/stream.json")).json();
+  const canvas = document.getElementById("view");
+  const viewer = new Viewer(canvas, { preserveDrawingBuffer: true, pixelRatio: 1 });
+  for (const message of stream.messages) viewer.apply(message);
+  viewer.render();
+
+  const copy = document.createElement("canvas");
+  copy.width = canvas.width; copy.height = canvas.height;
+  const ctx = copy.getContext("2d");
+  ctx.drawImage(canvas, 0, 0);
+  const scale = canvas.width / canvas.getBoundingClientRect().width;
+  const bodies = stream.expect.map((body) => {
+    const [x, y] = viewer.project(...body.position).map((v) => Math.round(v * scale));
+    const data = ctx.getImageData(x - 2, y - 2, 5, 5).data;
+    const sum = [0, 0, 0];
+    for (let i = 0; i < data.length; i += 4) for (let c = 0; c < 3; c++) sum[c] += data[i + c] / 255;
+    const seen = sum.map((v) => v / 25);
+    const want = chroma(body.color), got = chroma(seen);
+    const distance = Math.hypot(...want.map((v, i) => v - got[i]));
+    return { name: body.name, at: [x, y], seen: seen.map((v) => +v.toFixed(3)), distance: +distance.toFixed(3),
+             ok: distance < 0.12 };
+  });
+  let refusesNewer = false;
+  try { viewer.apply({ v: 2, type: "frame" }); } catch { refusesNewer = true; }
+  window.checkResult = { ok: bodies.every((b) => b.ok) && refusesNewer, refusesNewer, bodies, instances: viewer.instanceCount,
+                         meshes: viewer.geometries.size, frame: viewer.frame.n };
+} catch (error) {
+  window.checkResult = { ok: false, error: String(error.stack || error) };
+}
+</script>
+</body>
+</html>

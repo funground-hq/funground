@@ -57,11 +57,19 @@ by `tools/sync_colornames.py`.
 with real lighting and shadows.
 
 **Acceptance criteria**
-- [ ] `web/viewer.js` draws a recorded stream: meshes, instances, colours, camera, light, ground, shadows
-- [ ] checked in headless Chromium: a screenshot shows the scene, and the pixels under known bodies have their colours
-- [ ] it converts z-up (ours) to y-up (three.js) in one place
+- [x] `web/viewer.js` draws a recorded stream: meshes, instances, colours, camera, light, ground, shadows
+- [x] checked in headless Chromium: a screenshot shows the scene, and the pixels under known bodies have their colours
+- [x] it converts z-up (ours) to y-up (three.js) in one place
 
-**Design:** DD-002 · **ADRs:** ADR-0023 · **Status:** planned
+**Design:** DD-002 · **ADRs:** ADR-0023 · **Status:** done
+
+**Done notes:** `web/viewer.js` (three.js 0.187, from npm via `web/package.json`), `web/viewer_check.html`,
+`tools/record_stream.py`, `tools/check_viewer.mjs` (headless Chromium with software WebGL). The pixels under the
+red box, blue ball and green capsule are within 0.04–0.07 of their colours' chroma (the limit is 0.12). z-up
+becomes y-up in one matrix, `Z_UP`, used by the root group and `zUp()`. The shadow camera is sized from the
+ground's bounds. Changes from the design are listed in DD-002, "Changes while building".
+
+![The viewer check](../images/viewer_check.png)
 
 ### FP-33: The 3D world in Pyodide (points: 3)
 

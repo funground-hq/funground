@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The checks of the Definition of Done, runnable by hand until CI is switched on (ADR-0020).
 #   ci/run_checks.sh            tests (which include running the quick examples) and the docs' links
-#   ci/run_checks.sh --browser  also the Pyodide smoke tests (needs Node and a Pyodide distribution; see docs/developer/wasm.md)
+#   ci/run_checks.sh --browser  also the Pyodide smoke tests and the headless-Chromium checks of web/
+#                               (needs Node, Playwright, `cd web && npm ci` and a Pyodide distribution; see docs/developer/wasm.md)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 echo "== tests"
@@ -16,6 +17,13 @@ if [[ "${1:-}" == "--browser" ]]; then
   if [[ -n "${MUJOCO_WHEEL:-}" && -f wasm/three_smoke.mjs ]]; then
     echo "== 3D in Pyodide"
     node wasm/three_smoke.mjs "$PYODIDE_DIR" "$MUJOCO_WHEEL" .
+  fi
+  echo "== the three.js viewer in Chromium"
+  python tools/record_stream.py
+  node tools/check_viewer.mjs
+  if [[ -n "${MUJOCO_WHEEL:-}" && -f tools/check_demo.mjs ]]; then
+    echo "== the 3D demo end to end in Chromium"
+    node tools/check_demo.mjs
   fi
 fi
 echo "== all checks passed"
