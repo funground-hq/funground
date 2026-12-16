@@ -114,6 +114,31 @@ blob `Shadow` under each non-fixed geom (radius grows and darkness fades with he
 `Segment`s when `show_joints` is on. Mesh geoms are drawn from MuJoCo's compiled vertices (MuJoCo moves a
 mesh to its centre of mass, so the original mesh would be offset), cached per model.
 
+### Dented solids (FP-40, DD-003)
+
+`world.mesh(..., collide="pieces")` gives the body one drawn, non-colliding mesh part (`Part.collide=False`:
+`contype = conaffinity = 0`, density 0, geom group 1) and one hidden box part per piece (`Part.visible=False`).
+`frame()` skips hidden parts, so renderers and the wire format see only the real shape.
+
+`_pieces.box_pieces` makes the boxes:
+
+```
+ grid: cell = longest side / detail      parity along z per column          greedy merge, fixed order
+ ┌┬┬┬┬┬┐                                 crossings below a cell's centre:   x first, then y rows,
+ ├┼┼┼┼┼┤  columns nudged by ~1e-4 cell   odd → inside                       then z layers
+ └┴┴┴┴┴┘  so a ray never runs along an   (np.add.at into a parity array,
+          edge or through a vertex        then a cumulative sum along z)
+```
+
+- **Cost:** 3–8 ms for a cup of 250 triangles and 21 ms for a ring of 1280 natively; 14 ms for a square cup
+  in Pyodide. It is cached by (mesh key, detail, most), so rebuilds do not repeat it. It adds no measurable step
+  cost: a cup of 45 boxes holding 9 balls steps in 0.26 ms against 0.25 ms as a hull. MuJoCo's broad phase
+  only tests the boxes near a ball.
+- **The same everywhere:** a fixed order and no randomness. `wasm/three_smoke.mjs` checks that Pyodide gives
+  the same pieces and the same `state_hash` for a ball in a cup.
+- **What it cannot do:** see a wall thinner than a cell (raise `detail`); give smooth curves (steps one cell
+  high); hold an open or self-crossing mesh (the parity test needs a closed surface).
+
 ### The mouse
 
 MuJoCo has no mouse joint, so `World.drag(sx, sy, pressed)` makes one from thrust. On press it picks the free

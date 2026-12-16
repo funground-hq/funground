@@ -64,9 +64,36 @@ cup = Manifold.cylinder(0.5, 0.3, 0.34, 32) - Manifold.cylinder(0.5, 0.25, 0.29,
 world.mesh((0, 0, 1), cup, color="tomato")
 ```
 
-It is drawn exactly as built. It collides as its *convex hull*: the shape cling film would make if
-stretched round it, so the cup collides as if it were full. For exact collisions with a dented shape,
-build it from several convex pieces.
+It is drawn exactly as built. How it **collides** is your choice:
+
+```
+   the solid             collide="hull" (default)        collide="pieces"
+   │       │               ┌───────┐                       ┌┐     ┌┐
+   │   ●   │               │   ●   │ ← the ball sits       ││  ●  ││ ← the ball falls in
+   └───────┘               └───────┘   on an invisible lid └┴─────┴┘
+```
+
+- **`collide="hull"`**, the default: it collides as its *convex hull*, the shape cling film would make if
+  stretched round it. That is fast and fine for nuts, gears and blocks, but a cup collides as if it were full.
+- **`collide="pieces"`**: it is split into boxes that fill it, so a cup holds a ball:
+
+  ```python
+  world.mesh((0, 0, 0.3), cup, collide="pieces")
+  ```
+
+  The split lays a grid of small cubes (*voxels*, the 3D cousin of pixels) over the solid, keeps the cubes
+  whose centres are inside, and merges them into at most 64 boxes. It takes a few milliseconds and gives the
+  same result on every computer and in the browser. `detail=24` is how many cubes span the solid's longest
+  side. Raise it if thin walls go missing; lower it for speed. A curved inside, like a bowl's, feels slightly
+  stepped, one cube high.
+- **`collide=[piece, piece, ...]`**: your own convex pieces, for example made with Manifold, or with
+  `three.convex_pieces(cup, method="coacd")` when the CoACD library is installed. CoACD fits curved shapes
+  closely but takes seconds and is not available in the browser, so make the pieces once, save them, and
+  pass them in.
+
+Example 11 drops balls into a cup with `collide="pieces"`.
+
+![Example 11: a cup made with Manifold holds balls](../images/11_printed_parts.png)
 
 ## Joints and motors in 3D
 
@@ -94,4 +121,5 @@ elbow.target = 45          # degrees: drive there
 3. In example 12, make the elbow motor `"speed"` and drive it with keys.
 
 **In short:** metres, z up, positions as (x, y, z); balls, boxes, capsules, cylinders and any Manifold
-solid; a camera to look through; hinges about an axis with speed, angle or torque motors.
+solid (a dented one collides as it looks with `collide="pieces"`); a camera to look through; hinges about an
+axis with speed, angle or torque motors.

@@ -163,6 +163,10 @@ def _add_geom(spec, parent, part, meshes):
                           userface=part.mesh.triangles.reshape(-1).tolist())
         args["meshname"] = name
     g = parent.add_geom(**args)
+    if not part.collide:                     # drawn only: no contacts, no mass
+        g.contype = 0
+        g.conaffinity = 0
+        g.group = 1
     solref = bounce_solref(part.bounce)
     if solref is not None:
         g.solref = solref

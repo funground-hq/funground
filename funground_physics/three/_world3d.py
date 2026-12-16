@@ -39,13 +39,21 @@ def rgba(color) -> tuple[float, float, float, float]:
     return c.r / 255, c.g / 255, c.b / 255, c.a / 255
 
 
+def _as_mesh(shape) -> Mesh:
+    if isinstance(shape, Mesh):
+        return shape
+    return Mesh(*shape) if isinstance(shape, tuple) else Mesh.from_manifold(shape)
+
+
 class Part:
     """One shape of a body, in the body's own frame."""
 
-    __slots__ = ("kind", "size", "position", "quat", "color", "density", "friction", "bounce", "mesh")
+    __slots__ = ("kind", "size", "position", "quat", "color", "density", "friction", "bounce", "mesh", "collide",
+                 "visible")
 
     def __init__(self, kind, size, position=(0, 0, 0), quat=(1, 0, 0, 0), color="tomato", density=1.0,
-                 friction=0.8, bounce=0.0, mesh: Mesh | None = None) -> None:
+                 friction=0.8, bounce=0.0, mesh: Mesh | None = None, collide: bool = True,
+                 visible: bool = True) -> None:
         self.kind = kind
         self.size = tuple(float(s) for s in size)
         self.position = tuple(float(p) for p in position)
@@ -55,6 +63,8 @@ class Part:
         self.friction = friction
         self.bounce = bounce
         self.mesh = mesh
+        self.collide = collide              # False: drawn only, no collisions and no mass
+        self.visible = visible              # False: collides and has mass, but is not drawn (a dented solid's pieces)
 
 
 class Body:
@@ -491,17 +501,35 @@ class World:
         return self._along("cylinder", start, end, diameter, color, density, friction, bounce, fixed, scripted)
 
     def mesh(self, position, mesh, *, rotation=(0, 0, 0), color="orchid", density: float = 1.0,
-             friction: float = 0.8, bounce: float = 0.0, fixed: bool = False, scripted: bool = False) -> Body:
-        """A body of any shape: a Mesh, a manifold3d Manifold, or (vertices, triangles).
+             friction: float = 0.8, bounce: float = 0.0, fixed: bool = False, scripted: bool = False,
+             collide="hull", detail: int = 24) -> Body:
+        """A body of any shape: a Mesh, a manifold3d Manifold, or (vertices, triangles). It is drawn exactly.
 
-        It collides as its convex hull (the shape a sheet of cling film would make round it): a cup collides as
-        if it were full. It is drawn exactly. Split a dented shape into convex pieces for exact collisions.
+        How it collides:
+        - collide="hull" (the default): as its convex hull, the shape a sheet of cling film would make round it.
+          Fast, but a cup collides as if it were full.
+        - collide="pieces": as boxes that fill it, so a cup holds a ball (DD-003). `detail` is how many cells of
+          the grid span its longest side: raise it for thin walls, lower it for speed. Needs a closed solid.
+        - collide=[piece, ...]: as your own convex pieces (Meshes, Manifolds or (vertices, triangles)), for
+          example from three.convex_pieces(solid, method="coacd").
         """
-        if not isinstance(mesh, Mesh):
-            mesh = Mesh(*mesh) if isinstance(mesh, tuple) else Mesh.from_manifold(mesh)
+        from ._pieces import box_pieces
+        mesh = _as_mesh(mesh)
         body = self._new(self._kind(fixed, scripted), position, quat_from_euler(*rotation))
-        return body._add(Part("mesh", (1,), color=color, density=density, friction=friction, bounce=bounce,
-                              mesh=mesh))
+        material = dict(color=color, density=density, friction=friction, bounce=bounce)
+        if isinstance(collide, str) and collide == "hull":
+            return body._add(Part("mesh", (1,), mesh=mesh, **material))
+        if isinstance(collide, str) and collide == "pieces":
+            pieces = [Part("box", size, position=centre, visible=False, **material)
+                      for centre, size in box_pieces(mesh, detail)]
+        elif isinstance(collide, (list, tuple)) and collide and not isinstance(collide, str):
+            pieces = [Part("mesh", (1,), mesh=_as_mesh(piece), visible=False, **material) for piece in collide]
+        else:
+            raise ValueError('collide is "hull", "pieces" or a list of convex pieces')
+        body.parts.append(Part("mesh", (1,), mesh=mesh, collide=False, **{**material, "density": 0.0}))
+        body.parts.extend(pieces)
+        self._changed()
+        return body
 
     def _remove(self, body: Body) -> None:
         if body in self._bodies:
@@ -692,7 +720,7 @@ class World:
         types, sizes, positions, matrices, colors, dataids, rbounds = engine.geoms(b)
         positions, matrices = self._blended(b, positions, matrices)
         for gid, (owner, part) in b.geom_owner.items():
-            if owner is None or not owner.visible:
+            if owner is None or not owner.visible or not part.visible:
                 continue
             key, scale = self._visual(b, part, int(types[gid]), sizes[gid], int(dataids[gid]))
             fr.add(Instance(key, tuple(float(v) for v in positions[gid]), tuple(float(v) for v in matrices[gid]),

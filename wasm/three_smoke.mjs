@@ -45,10 +45,12 @@ const loaded = py.runPython("import sys; sorted(m for m in ('funground', 'box2d'
 const result = {
   native, pyodide: browser,
   same_state_hash: browser.state_hash === native.state_hash,
+  same_cup: browser.cup_state_hash === native.cup_state_hash && browser.cup_pieces === native.cup_pieces &&
+            browser.cup_ball_in,
   unwanted_modules: loaded,
   boot_ms: Math.round(t1 - t0), numpy_and_mujoco_ms: Math.round(t2 - t1), scene_ms: Math.round(t3 - t2),
 };
 console.log(JSON.stringify(result, null, 1));
-const ok = result.same_state_hash && loaded.length === 0;
+const ok = result.same_state_hash && result.same_cup && loaded.length === 0;
 console.log(ok ? "3D in Pyodide: passed" : "3D in Pyodide: FAILED");
 process.exit(ok ? 0 : 1);

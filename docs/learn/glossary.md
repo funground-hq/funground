@@ -10,6 +10,8 @@
 | bounce | how much speed a body keeps after a hit: 0 none, 1 all (also called restitution) |
 | convex | without dents: a straight line between two points inside stays inside |
 | convex hull | the convex shape round a solid, as cling film stretched round it |
+| convex pieces | convex shapes that together make a dented solid, so that it collides as it looks (`collide="pieces"`) |
+| voxel | a small cube of a 3D grid, the 3D cousin of a pixel |
 | cross-entropy method (CEM) | learning by sampling many policies, keeping the best and sampling near them again |
 | CSG | constructive solid geometry: making solids by adding and cutting simple ones |
 | damping | how quickly a spring's or a body's motion dies away |

@@ -3,8 +3,12 @@
 # Manifold (the manifold3d library) builds solids the way a 3D printer needs them: watertight, made by adding
 # and cutting simple shapes (constructive solid geometry, "CSG"). Here a cup is a cylinder minus a smaller one,
 # a nut is a hexagonal prism minus a cylinder, and a gear is a disc plus teeth. world.mesh() makes a body
-# from any such solid: it is drawn exactly as built. It collides as its "convex hull" - the shape cling film
-# would make stretched round it - so the cup collides as if it were full. Space drops more.
+# from any such solid: it is drawn exactly as built.
+#
+# How it collides is your choice. By default a solid collides as its "convex hull" - the shape cling film would
+# make stretched round it - which is fast, but a cup would collide as if it were full. The cup here uses
+# collide="pieces": it is split into boxes that fill it (from a grid of small cubes, "voxels"), so it holds the
+# balls dropped into it. Space drops another part; b drops a ball into the cup.
 
 import math
 
@@ -43,10 +47,17 @@ COLORS = ("tomato", "goldenrod", "mediumseagreen")
 def setup():
     f.size(640, 480)
     world.ground(size=6, tiles=12)
-    world.view.target, world.view.distance, world.view.above = (0, 0, 0.3), 4.5, 30
-    for i, make in enumerate(MAKERS):
+    world.view.target, world.view.distance, world.view.above = (0, 0, 0.3), 4.5, 48
+    world.mesh((-1, 0, 0.3), cup(), collide="pieces", color=COLORS[0])    # upright, so it can catch balls
+    for i, make in enumerate(MAKERS[1:], start=1):
         world.mesh((i - 1, 0, 0.6), make(), rotation=(f.random(-20, 20), f.random(-20, 20), 0),
                    color=COLORS[i])
+    for k in range(3):
+        drop_ball(1.2 + 0.3 * k)
+
+
+def drop_ball(height=1.5):
+    world.ball((-1 + f.random(-0.08, 0.08), f.random(-0.08, 0.08), height), 0.16, color="steelblue", bounce=0.3)
 
 
 def draw():
@@ -56,14 +67,17 @@ def draw():
     world.draw()
     f.fill("black")
     f.text_size(14)
-    f.text("drag a part to lift it, or empty space to look round · space drops another", 16, 26)
+    f.text("drag a part to lift it, or empty space to look round · space: another part · b: a ball", 16, 26)
 
 
 def key_pressed():
-    if f.key == " ":
+    if f.key == "b":
+        drop_ball()
+    elif f.key == " ":
         i = int(f.random(0, 3))
         world.mesh((f.random(-1, 1), f.random(-1, 1), 2), MAKERS[i](),
-                   rotation=(f.random(0, 90), f.random(0, 90), 0), color=COLORS[i])
+                   rotation=(f.random(0, 90), f.random(0, 90), 0), color=COLORS[i],
+                   collide="pieces" if MAKERS[i] is cup else "hull")
 
 
 f.run()
