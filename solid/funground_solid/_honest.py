@@ -1,4 +1,4 @@
-"""The honest model's lines (core's ADR-P3 §3), for the mesh's approximations.
+"""The honest model's lines (core's ADR-P3 §2 and §3): the mesh's approximations and the print checks' sentences.
 
 An ``Assumption`` is one line of how the mesh is not the asked-for shape: its sentence (``text``), the numbers in
 that sentence (``values``, each as the text shows it, with its unit), its ``label`` and what it is ``about``.
@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 LABELS = ("ideal", "simplified", "typical", "datasheet")
 ABOUTS = ("model", "view", "collision", "print")
+KINDS = ("result", "diagnostic", "engine failure", "unknown")
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,26 @@ class Assumption:
             raise ValueError(f"about is one of {ABOUTS}")
         if self.label not in LABELS:
             raise ValueError(f"label is one of {LABELS}")
+        object.__setattr__(self, "values", tuple(self.values))
+
+    def __str__(self) -> str:
+        return f"{self.subject}: {self.text}" if self.subject else self.text
+
+
+@dataclass(frozen=True)
+class Explanation:
+    """One sentence for a learner (ADR-P3 §2): a result, a diagnostic (a limit broken, with the limit's source), an
+    engine failure, or an unknown (something not checked, said instead of left out)."""
+    kind: str
+    text: str
+    values: tuple[Value, ...] = ()
+    subject: str = ""
+    step: int | None = None
+    status: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.kind not in KINDS:
+            raise ValueError(f"kind is one of {KINDS}")
         object.__setattr__(self, "values", tuple(self.values))
 
     def __str__(self) -> str:
