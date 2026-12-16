@@ -85,7 +85,7 @@ def glb_bytes(resource, name: str = "solid") -> bytes:
         "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": 0}, "indices": 1, "material": 0}],
                     "extras": {"funground": {"key": resource.key, "units": "m", "up": "z",
                                              "exact": resource.exact,
-                                             "approximations": list(resource.approximations),
+                                             "approximations": [str(line) for line in resource.approximations],
                                              "rounding_mm": resource.rounding}}}],
         "materials": [{"name": "clay", "pbrMetallicRoughness": {"baseColorFactor": [0.85, 0.83, 0.79, 1.0],
                                                                 "metallicFactor": 0.0, "roughnessFactor": 0.8}}],

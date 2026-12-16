@@ -293,7 +293,8 @@ def mesh_resource(s: Solid) -> MeshResource:
 
     Returns:
         A MeshResource: key, vertices (n x 3, float32, metres), triangles (m x 3, int32), exact (True or False),
-        approximations (one sentence each) and rounding (how far float32 moved any point, in mm).
+        approximations (one line each: print it for its sentence; line.values holds its numbers) and rounding
+        (how far float32 moved any point, in mm).
 
     Example:
         from funground import solid

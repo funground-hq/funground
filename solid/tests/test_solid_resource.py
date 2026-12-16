@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import re
 
 import numpy as np
+
 import pytest
 
 from funground import solid
-from funground_solid import _engine, _resource
+from funground_solid import _engine, _honest, _resource
 
 
 def _cup():
@@ -64,25 +66,25 @@ def test_round_sides_say_how_far_the_flat_faces_fall_inside():
     r = solid.mesh_resource(solid.cylinder(10, 20))
     assert not r.exact
     (line,) = r.approximations
-    assert "64 flat faces" in line and "0.0241 mm" in line          # 20 * (1 - cos(pi / 64))
+    assert "64 flat faces" in str(line) and "0.0241 mm" in str(line)          # 20 * (1 - cos(pi / 64))
 
 
 def test_scale_carries_into_the_size_of_the_gap():
     (line,) = solid.mesh_resource(solid.sphere(10, sides=32).scale(2)).approximations
-    assert "radius up to 20 mm" in line and "0.0963 mm" in line            # 20 * (1 - cos(pi / 32))
+    assert "radius up to 20 mm" in str(line) and "0.0963 mm" in str(line)            # 20 * (1 - cos(pi / 32))
 
 
 def test_a_twist_says_its_steps_and_a_revolve_its_sides():
     square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
     (twist,) = solid.mesh_resource(solid.extrude(square, 30, twist=90)).approximations
-    assert "30 straight steps of 3 degrees" in twist
+    assert "30 straight steps of 3 degrees" in str(twist)
     (turned,) = solid.mesh_resource(solid.revolve([(5, 0), (15, 0), (15, 20), (5, 20)], sides=24)).approximations
-    assert "24 steps" in turned and "radius up to 15 mm" in turned
+    assert "24 steps" in str(turned) and "radius up to 15 mm" in str(turned)
 
 
 def test_the_preview_resource_says_it_was_simplified():
     r = _resource.mesh_resource(_cup(), 0.25, 2.0)
-    assert any("simplified for the preview" in line and "0.25 mm" in line for line in r.approximations)
+    assert any("simplified for the preview" in str(line) and "0.25 mm" in str(line) for line in r.approximations)
     assert r is not solid.mesh_resource(_cup())
 
 
@@ -136,7 +138,7 @@ def test_draw_draws_a_simplified_resource_of_the_same_solid_and_says_so(monkeypa
     f.size(200, 200)
     solid.draw(_cup(), 100, 100, 150)
     ((tolerance, r),) = seen
-    assert tolerance > 0 and any("simplified for the preview" in line for line in r.approximations)
+    assert tolerance > 0 and any("simplified for the preview" in str(line) for line in r.approximations)
 
 
 # -- draw() with several solids ------------------------------------------------------------------------------------
@@ -200,7 +202,7 @@ def test_each_kind_of_approximation_has_its_size_in_mm():
              + solid.extrude(square, 20, twist=45).move(30, 0, 0)
              + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).move(-30, 0, 0))
     lines = solid.mesh_resource(model).approximations
-    assert len(lines) == 4 and all(" mm" in line and "at most" in line for line in lines)
+    assert len(lines) == 4 and all(" mm" in str(line) and "at most" in str(line) for line in lines)
 
 
 # -- review fixes on #37 -------------------------------------------------------------------------------------------
@@ -216,6 +218,7 @@ def test_a_drawn_curve_is_not_exact_and_says_how_far_its_flat_segments_are():
     r = solid.mesh_resource(solid.extrude(_drawn_circle(40), 5))
     assert not r.exact
     (line,) = r.approximations
+    line = str(line)
     assert line.startswith("the drawn shape's curves are flat segments: at most") and line.endswith(" mm off the curve")
     gap = float(line.split("at most ")[1].split(" mm")[0])
     assert 0.001 < gap <= 0.05                       # within the flattening tolerance, and measured, not zero
@@ -231,14 +234,14 @@ def test_a_revolved_drawn_profile_says_both_its_steps_and_its_flat_segments():
     p = f.path()
     p.ellipse(15, -10, 10, 16)
     lines = solid.mesh_resource(solid.revolve(p)).approximations
-    assert len(lines) == 2 and "steps a full turn" in lines[0] and "flat segments" in lines[1]
+    assert len(lines) == 2 and "steps a full turn" in str(lines[0]) and "flat segments" in str(lines[1])
 
 
 def test_the_flat_segment_gap_scales_with_the_solid():
     base = solid.extrude(_drawn_circle(40), 5)
     (small,) = solid.mesh_resource(base).approximations
     (big,) = solid.mesh_resource(base.scale(10)).approximations
-    size = lambda line: float(line.split("at most ")[1].split(" mm")[0])
+    size = lambda line: float(str(line).split("at most ")[1].split(" mm")[0])
     assert size(big) == pytest.approx(10 * size(small), rel=0.01)
 
 
@@ -246,3 +249,48 @@ def test_an_empty_solid_has_no_mesh_and_says_so():
     empty = solid.box(10, 10, 10) - solid.box(50, 50, 50).move(-20, -20, -20)
     with pytest.raises(ValueError, match="this solid is empty, so it has no mesh"):
         solid.mesh_resource(empty)
+
+
+# -- ADR-P3 lines: each approximation carries its values, label and what it is about -------------------------------
+
+_NUMBER = re.compile(r"(?<![\w.#])-?\d+(?:\.\d+)?(?:e-?\d+)?")
+
+
+def _every_kind():
+    square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
+    return (solid.cylinder(5, 10) + solid.sphere(4).move(0, 0, 8)
+            + solid.extrude(square, 20, twist=45).move(30, 0, 0)
+            + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).move(-30, 0, 0)
+            + solid.extrude(_drawn_circle(20), 3).move(0, 30, 0))
+
+
+def test_each_line_is_an_assumption_whose_values_are_the_numbers_its_sentence_shows():
+    lines = _resource.mesh_resource(_every_kind(), 0.25, 0.0).approximations
+    assert len(lines) == 6
+    for line in lines:
+        assert isinstance(line, _honest.Assumption) and line.label == "simplified"
+        shown = sorted(float(n) for n in _NUMBER.findall(line.text))
+        assert shown == sorted(v.value for v in line.values), line.text
+        for v in line.values:
+            if v.unit == "mm":
+                assert v.si == pytest.approx(v.value / 1000)
+
+
+def test_model_lines_are_about_the_model_and_the_preview_line_about_the_view():
+    lines = _resource.mesh_resource(_cup(), 0.25, 0.0).approximations
+    assert [line.about for line in lines][-1] == "view" and "simplified for the preview" in lines[-1].text
+    assert all(line.about == "model" for line in lines[:-1])
+
+
+def test_a_line_prints_as_its_sentence_and_names_its_numbers():
+    (line,) = solid.mesh_resource(solid.cylinder(10, 20)).approximations
+    assert str(line) == line.text == "a round side of radius up to 20 mm is 64 flat faces: at most 0.0241 mm inside the circle"
+    assert f"{line}" == line.text
+    assert {v.name: (v.value, v.unit) for v in line.values} == {"radius": (20, "mm"), "sides": (64, ""), "gap": (0.0241, "mm")}
+
+
+def test_a_line_keeps_to_the_closed_lists():
+    with pytest.raises(ValueError, match="about is one of"):
+        _honest.Assumption("printer", "simplified", "text")
+    with pytest.raises(ValueError, match="label is one of"):
+        _honest.Assumption("model", "rough", "text")
