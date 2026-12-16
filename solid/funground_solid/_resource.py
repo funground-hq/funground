@@ -24,6 +24,7 @@ from dataclasses import dataclass
 
 from . import _engine
 from . import _model as m
+from ._honest import Assumption, Value
 
 METRES_PER_MM = 0.001
 
@@ -36,14 +37,16 @@ class MeshResource:
     vertices: an n x 3 float32 array of points, in metres.
     triangles: an m x 3 int32 array of point numbers, counter-clockwise seen from outside.
     exact: True when the mesh is the asked-for shape, apart from rounding to float32.
-    approximations: one sentence for each way it is not, each with its size in millimetres.
+    approximations: one line for each way it is not (ADR-P3's Assumption): str(line) is its sentence, with sizes
+        in millimetres; line.values holds those numbers as shown; line.about is "model", or "view" for the
+        preview's simplification; line.label is "simplified".
     rounding: the most any point moved when rounded to float32, in millimetres.
     """
     key: str
     vertices: object
     triangles: object
     exact: bool
-    approximations: tuple[str, ...]
+    approximations: tuple[Assumption, ...]
     rounding: float
 
     units = "m"
@@ -69,38 +72,63 @@ def _gap(radius: float, sides: int) -> float:
     return radius * (1 - math.cos(math.pi / sides))
 
 
-def _flat_segments(node, scale: float) -> list[str]:
+def _shown(x: float, spec: str) -> tuple[str, float]:
+    """A number formatted as the sentence shows it, and that same number back as a float, for its Value."""
+    text = format(x, spec)
+    return text, float(text)
+
+
+def _mm(name: str, shown: float) -> Value:
+    return Value(name, shown, "mm", si=shown / 1000)
+
+
+def _line(text: str, *values: Value, about: str = "model") -> Assumption:
+    return Assumption(about, "simplified", text, values)
+
+
+def _round_side(kind: str, radius: float, sides: int, how: str, where: str) -> Assumption:
+    """The line for a round thing made of flat faces or steps: its radius, its sides, and the gap they leave."""
+    r_text, r = _shown(radius, "g")
+    gap_text, gap = _shown(_gap(radius, sides), ".3g")
+    return _line(f"{kind} of radius up to {r_text} mm {how.format(sides=sides)}: at most {gap_text} mm {where}",
+                 _mm("radius", r), Value("sides", sides), _mm("gap", gap))
+
+
+def _flat_segments(node, scale: float) -> list[Assumption]:
     """The line for an outline drawn as a path: its curves became flat segments (0 for typed points: none)."""
     if not node.flattened:
         return []
-    return [f"the drawn shape's curves are flat segments: at most {node.flattened * scale:.3g} mm off the curve"]
+    gap_text, gap = _shown(node.flattened * scale, ".3g")
+    return [_line(f"the drawn shape's curves are flat segments: at most {gap_text} mm off the curve", _mm("gap", gap))]
 
 
-def _approximations(node, scale: float = 1.0) -> list[str]:
+def _approximations(node, scale: float = 1.0) -> list[Assumption]:
     """Each place in the tree where the mesh is not the asked-for shape, with its size in mm after scaling.
 
     *scale* is the largest scale factor above the node, so under a scale that differs by axis, a size here is the
     most it can be ("up to", "at most"), never less than the real one."""
     if isinstance(node, m.Cylinder):
         r = max(node.radius, node.top_radius) * scale
-        return [f"a round side of radius up to {r:g} mm is {node.sides} flat faces: "
-                f"at most {_gap(r, node.sides):.3g} mm inside the circle"]
+        return [_round_side("a round side", r, node.sides, "is {sides} flat faces", "inside the circle")]
     if isinstance(node, m.Sphere):
         r = node.radius * scale
-        return [f"a sphere of radius up to {r:g} mm is flat faces in {node.sides} steps round: "
-                f"at most {_gap(r, node.sides):.3g} mm inside"]
+        return [_round_side("a sphere", r, node.sides, "is flat faces in {sides} steps round", "inside")]
     if isinstance(node, m.Revolve):
         r = max((abs(x) for poly in node.polygons for x, _ in poly), default=0.0) * scale
-        return [f"a revolved shape of radius up to {r:g} mm turns in {node.sides} steps a full turn: "
-                f"at most {_gap(r, node.sides):.3g} mm inside the true curve"] + _flat_segments(node, scale)
+        return [_round_side("a revolved shape", r, node.sides, "turns in {sides} steps a full turn",
+                            "inside the true curve")] + _flat_segments(node, scale)
     if isinstance(node, m.Extrude):
         lines = _flat_segments(node, scale)
         if node.twist:
             steps = math.ceil(abs(node.twist) / 3)          # as _engine._build makes it
             r = max((math.hypot(x, y) for poly in node.polygons for x, y in poly), default=0.0) * scale
-            step = abs(node.twist) / steps
-            lines.append(f"a {node.twist:g} degree twist is {steps} straight steps of {step:.3g} degrees: "
-                         f"at most {r * (1 - math.cos(math.radians(step) / 2)):.3g} mm off the true spiral")
+            twist_text, twist = _shown(node.twist, "g")
+            step_text, step = _shown(abs(node.twist) / steps, ".3g")
+            gap_text, gap = _shown(r * (1 - math.cos(math.radians(abs(node.twist) / steps) / 2)), ".3g")
+            lines.append(_line(f"a {twist_text} degree twist is {steps} straight steps of {step_text} degrees: "
+                               f"at most {gap_text} mm off the true spiral",
+                               Value("twist", twist, "°"), Value("steps", steps), Value("step", step, "°"),
+                               _mm("gap", gap)))
         return lines
     if isinstance(node, (m.Move, m.Turn)):
         return _approximations(node.child, scale)
@@ -135,7 +163,9 @@ def mesh_resource(solid: m.Solid, tolerance: float = 0.0, refine: float = 0.0) -
     triangles = triangles.astype("int32")
     notes = _approximations(solid._node)
     if tolerance > 0:
-        notes.append(f"simplified for the preview: details under {tolerance:.3g} mm merged away")
+        tol_text, tol = _shown(tolerance, ".3g")
+        notes.append(_line(f"simplified for the preview: details under {tol_text} mm merged away",
+                           _mm("tolerance", tol), about="view"))
     # float32 keeps 24 bits, so a point moves at most half a step at the largest number in the mesh
     rounding = float(abs(points).max()) * 2.0 ** -24 if len(points) else 0.0
     resource = MeshResource(content_key(vertices, triangles), vertices, triangles, not notes, tuple(notes), rounding)

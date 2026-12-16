@@ -49,7 +49,7 @@ def test_it_holds_the_mesh_resource_bytes_exactly(tmp_path):
     assert np.array_equal(v, r.vertices) and np.array_equal(t, r.triangles)
     assert pos["min"] == pytest.approx(r.vertices.min(0).tolist()) and pos["max"] == pytest.approx(r.vertices.max(0).tolist())
     extras = gltf["meshes"][0]["extras"]["funground"]
-    assert extras["key"] == r.key and extras["units"] == "m" and extras["approximations"] == list(r.approximations)
+    assert extras["key"] == r.key and extras["units"] == "m" and extras["approximations"] == [str(line) for line in r.approximations]
 
 
 def test_the_node_turns_z_up_into_glTF_y_up(tmp_path):
