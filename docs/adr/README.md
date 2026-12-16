@@ -22,7 +22,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0008](0008-the-3d-scene-ir.md) | The 3D scene IR | Accepted | 1 |
 | [ADR-0009](0009-bounce-on-mujoco-s-soft-contacts.md) | Bounce on MuJoCo's soft contacts | Accepted | 1 |
 | [ADR-0010](0010-motor-strength-the-force-torque-limit.md) | Motor strength = the force/torque limit | Accepted | 1 |
-| [ADR-0011](0011-meshes-collide-as-their-convex-hull.md) | Meshes collide as their convex hull | Accepted | 1 |
+| [ADR-0011](0011-meshes-collide-as-their-convex-hull.md) | Meshes collide as their convex hull | Accepted; extended by ADR-0025 | 1 |
 | [ADR-0012](0012-scripted-3d-bodies-are-mocap-bodies.md) | Scripted 3D bodies are mocap bodies | Accepted | 1 |
 | [ADR-0013](0013-push-thrust-twist.md) | push, thrust, twist | Accepted | 1 |
 | [ADR-0014](0014-no-numpy-in-the-2d-and-learning-core.md) | No numpy in the 2D and learning core | Accepted | 1 |
@@ -36,6 +36,7 @@ ADRs 1–18 were made in Sprint 1 and recorded after the fact. They were D1–D1
 | [ADR-0022](0022-a-wire-format-for-the-3d-ir.md) | A versioned wire format for the 3D IR: JSON with base64 float32 arrays | Accepted | 3 |
 | [ADR-0023](0023-physics-in-a-worker-three-js-on-the-page.md) | In the browser, physics runs in a Web Worker and three.js draws on the page | Accepted | 3 |
 | [ADR-0024](0024-the-3d-core-runs-without-funground.md) | The physics and learning core runs without FunGround installed | Accepted | 3 |
+| [ADR-0025](0025-dented-solids-collide-as-boxes-from-voxels.md) | Dented solids collide as boxes made from voxels; better tools are opt-in | Accepted | 4 |
 
 **In short:** one decision per file, numbered, with a status. Change a decision by superseding it, never by
 deleting it.

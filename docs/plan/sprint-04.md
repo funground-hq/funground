@@ -5,7 +5,7 @@
 | Dates | 2026-12-16 |
 | Goal | Dented solids collide as they look, and we know how the browser demo fares on a phone-class CPU |
 | Capacity | 9 points |
-| Status | planned |
+| Status | in progress |
 
 ## Stories
 
@@ -14,13 +14,14 @@
 **As** a maker of printed parts, **I want** a cup to hold a ball, **so that** dented solids behave as they look.
 
 **Acceptance criteria**
-- [ ] `world.mesh(..., collide="exact")` splits the solid into convex pieces and collides each one;
+- [ ] `world.mesh(..., collide="pieces")` splits the solid into convex pieces and collides each one;
       the default `collide="hull"` is unchanged
 - [ ] a ball dropped into a cup stays inside it (test)
-- [ ] it works without extra packages; a better decomposition is used when one is installed
+- [ ] it works without extra packages; a better decomposition (CoACD) is available on request, never
+      switched on just because it is installed (changed at design time: ADR-0025)
 - [ ] the learner's guide chapter 5 and example 11 show it
 
-**Design:** DD-003 (written at the start of FP-40) · **ADRs:** ADR-0025 (written with DD-003) · **Status:** planned
+**Design:** [DD-003](../design/DD-003-dented-solids.md) · **ADRs:** [ADR-0025](../adr/0025-dented-solids-collide-as-boxes-from-voxels.md) · **Status:** planned
 
 ### FP-41: A phone budget for the browser demo (points: 2)
 
