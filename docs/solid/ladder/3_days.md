@@ -35,6 +35,9 @@ that edge. The sketch works the balance point out from your outline (its functio
 the angle from the base's radius and the balance point's height. A wider base, or a heavier floor, lets it lean
 further: the same cup with a 40 mm base leans 61°.
 
+**65 g is a typical estimate**, not a measurement: it assumes PLA weighs 1.24 g for every cubic centimetre, and that
+the cup is printed completely solid. Both assumptions are printed under the readout; day 3 shows why the real print weighs less.
+
 Make it yours: change the outline until you like it, and write down its weight and its lean. Press **s**: it saves
 `cup_profile.3mf` and prints your `PROFILE`, a list of (radius, height) points.
 
