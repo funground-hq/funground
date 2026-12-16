@@ -61,6 +61,7 @@ imported, `f.camera` raises an `AttributeError` with the same sentence.
 | `funground/sound/_synth.py` | Sound from numbers (A3, A9): waves, envelopes, notes, plucks, melodies. Plain Python, no device. |
 | `funground/analysis.py` | Onsets, tempo, beats, chroma, chords, key (A5, A6). Plain Python. |
 | `funground/sangeet/_tables.py`, `funground/data/ragas.json` | Ragas and talas: drone, tala, tonic, swara histogram, raga matching (A8). The table names its sources. |
+| `funground/_simulation/clock.py` | `Clock`, simulation time shared by every domain that moves on its own (circuits, physics, a learning loop): fixed steps of `h` (1/60 s), `t = n × h`, at most 8 steps a frame, pause and single step, headless `run` (ADR-P2, proposed). A domain is any object with `advance_to(t)` and `publish()`. Internal: not on `f`, imports nothing. Not yet: ADR-P2's events, controllers and links between domains. Tests: `tests/test_simulation_clock.py`. |
 | `funground/frame_inputs.py` | The registry of inputs the sketch serves each frame (S-247): `register(take, stop)`, `take_all(sketch)`, `stop_all()`. The core never imports a library, so a library registers itself here. |
 | `funground/camera/_device.py` | `Camera` and `Clip` (I4, I5): the device (pygame.camera, or the host's camera), the frame taken once before each `draw()`, recording and saving clips. The only user of `pygame.camera`. |
 | `funground/sound/_microphone.py` | `Microphone` (A4, D-058). Uses pygame's experimental `pygame._sdl2.audio`, in three small functions. |
