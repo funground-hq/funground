@@ -30,3 +30,12 @@ def test_every_source_package_is_in_the_wheel_list():
 
 def test_the_clock_package_is_listed():
     assert "funground.core_contracts" in _listed()
+
+
+def test_the_core_contracts_modules_ship_in_the_listed_package():
+    """The clock (ADR-013) and the honest model (ADR-014) are modules of funground.core_contracts, so the listed
+    package carries them: nothing more to list, as long as no one moves them into a package of their own."""
+    package = ROOT / "funground" / "core_contracts"
+    assert "funground.core_contracts" in _listed()
+    for module in ("clock.py", "honest.py"):
+        assert (package / module).is_file(), module
