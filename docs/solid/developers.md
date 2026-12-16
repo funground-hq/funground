@@ -79,7 +79,7 @@ the two meet. It returns a `MeshResource`:
 | `vertices` | n x 3 float32, metres, z up |
 | `triangles` | m x 3 int32, counter-clockwise seen from outside |
 | `exact` | True when the mesh is the asked-for shape, apart from float32 rounding |
-| `approximations` | one sentence each, with its size in mm, worked out from the solid's tree: round sides as flat faces, sphere and revolve steps, twist steps, the preview's simplification |
+| `approximations` | one line each, worked out from the solid's tree: round sides as flat faces, sphere and revolve steps, twist steps, drawn curves as flat segments, the preview's simplification. Each line is an ADR-P3 assumption: `str(line)` is its sentence, sizes in mm; `line.values` holds every number the sentence shows (name, value, unit; millimetres also as `si` metres); `line.about` is `model`, or `view` for the preview; `line.label` is `simplified` |
 | `rounding` | the most float32 moved any point, in mm (about 2e-6 mm for a 40 mm cup) |
 
 It is made once and kept on the solid. `vertices, triangles = resource` unpacks it into the pair a physics world's
@@ -88,6 +88,9 @@ check this, and that the mesh crosses physics' wire format v1 bit for bit.
 
 **What is exact and what is close.** `is_printable()`, `volume` and the 3MF and STL files use the full float64
 mesh: exact. The mesh itself approximates round things with flat faces; `approximations` says by how much.
+A physics world keeps each line's values, label and `about` when it carries the mesh (funground-physics' honest
+model). The line types (`_honest.py`) stand in for core's ADR-P3 module, with the same names and fields as
+physics' stand-in; they are not public names yet (D-222). The .glb file stores the sentences only.
 `draw()` also drops details under half a pixel, and `render()` shades faces meeting at under 35 degrees as one
 smooth curve; neither changes the mesh.
 
