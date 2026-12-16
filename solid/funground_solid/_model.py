@@ -86,7 +86,16 @@ class Join:
     children: tuple["Node", ...]
 
 
-Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join
+@dataclass(frozen=True, slots=True)
+class Stamp:
+    child: "Node"                  # what the engine builds: the solid with the drawing raised, pressed or cut
+    solid: "Node"                  # the solid before, and the drawing's column: what the mesh approximates
+    drawing: "Node"
+    depth: float
+    how: str                       # "raised", "pressed" or "through"
+
+
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp
 
 
 def number(value, name: str) -> float:
@@ -160,6 +169,22 @@ class Solid:
         faces it could rest on. solid.check() says whether supports are still needed."""
         from . import _orient
         return _orient.lay_flat(self)
+
+    def stamp(self, shape, depth: float = 1, how: str = "raised", side: str = "top", at=(0, 0)) -> "Solid":
+        """A copy with a drawing stamped on one side: raised, pressed in, or cut through.
+
+        shape is a path (f.path(), f.text_path(), solid.svg_shape()) or a list of (x, y) points, in millimetres.
+        how is "raised" (stands up depth mm), "pressed" (sinks in depth mm) or "through" (a hole of that shape).
+        side is "top", "bottom", "front", "back", "left" or "right": the drawing reads as you see it standing in
+        front of that side, its middle at the side's middle, moved by at=(x, y) mm. On a curved or sloping side
+        the stamp follows the surface. If part of the drawing is past the solid's edge, a warning says how much.
+
+        Example:
+            f.text_size(8)
+            tag = solid.box(50, 20, 3).stamp(f.text_path("Asha", 0, 0), 0.6)
+        """
+        from . import _stamp
+        return _stamp.stamp(self, shape, depth, how, side, at)
 
     # -- measuring and saving (the engine does the work) -----------------------------------------------------
     @property

@@ -16,6 +16,7 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "noise_coaster.py": ["noise_coaster.3mf", "noise_coaster.png"],
             "massing_study.py": ["massing_study.3mf", "massing_study.png"],
             "house_section.py": ["house_section.3mf", "house_section.png"],
+            "pebble_stamp.py": ["pebble_stamp.3mf", "pebble_stamp.png"],
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}

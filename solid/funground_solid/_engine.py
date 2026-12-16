@@ -56,6 +56,8 @@ def _build(node):
         return _build(node.child).rotate((node.x, node.y, node.z))
     if isinstance(node, m.Scale):
         return _build(node.child).scale((node.x, node.y, node.z))
+    if isinstance(node, m.Stamp):
+        return _build(node.child)
     if isinstance(node, m.Join):
         parts = [_build(c) for c in node.children]
         op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
@@ -193,3 +195,9 @@ def hull_arrays(solid: m.Solid):
     """The convex hull's mesh, as arrays: its biggest flat faces are the sides a part can lie on (FS-S-015)."""
     out = manifold(solid).hull().to_mesh()
     return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
+
+
+def shadow_area(solid: m.Solid) -> float:
+    """The area of the solid's shadow on the xy-plane, looking straight down, in mm² (FS-S-016)."""
+    man = manifold(solid)
+    return 0.0 if man.is_empty() else float(man.project().area())
