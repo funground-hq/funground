@@ -139,8 +139,8 @@ print(solid.check(tag, "Prusa MINI+"))
 on Prusa MINI+, in PLA:
   PROBLEM     too big for the bed: 300 x 20 x 3 mm, and Prusa MINI+'s bed is 180 x 180 x 180 mm (the maker's published figures). Make it smaller with .scale(), or print it in parts
   ok          no wall thinner than 0.8 mm (two widths of a 0.4 mm nozzle), slicing it up, across and along, at most 2 mm apart
+  ok          no face leans out more than 45° past upright, except on the bed: it prints without supports
   ok          Prusa MINI+'s nozzle reaches 280 °C; PLA prints at 190 to 220 °C (a common spool)
-  not checked faces that lean out over nothing, and so need supports, are not looked for yet
   not checked how the slicer fills it, bridges, and whether the first layer sticks: the slicer's preview shows these
 ```
 
@@ -153,6 +153,12 @@ runs the same checks and warns about each problem, then saves anyway: you decide
 slice shrinks every wall by half the limit and grows it back. A wall thinner than the limit vanishes and does not
 come back. A ball's top layers and a cone's tip are narrow in one direction only and print fine, so a spot counts
 only where two directions agree. The sentence says how thin the thinnest wall is, and between which heights.
+
+**Overhangs** are faces that lean out more than 45 degrees past upright (a flat ceiling leans 90), anywhere but on
+the bed. Each layer is laid on the one below, and such a face has too little underneath. The sentence gives their
+area, the steepest lean and between which heights; often the fix is to turn the part so they face up. A slicer can
+bridge a short flat span between two walls without support, so a window's top or a floor between walls may print
+anyway: the check cannot tell a bridge from an overhang, and says so.
 
 A printer's numbers are its maker's published figures; a material's are typical of a common spool, and your spool's
 label may differ.
