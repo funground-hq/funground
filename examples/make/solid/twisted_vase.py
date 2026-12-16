@@ -30,8 +30,16 @@ def outline(radius, depth, points=180):
 
 
 outside = solid.extrude(outline(RADIUS, DEPTH), HEIGHT, twist=TWIST, top_scale=TOP)
-inside = solid.extrude(outline(RADIUS - WALL, DEPTH), HEIGHT, twist=TWIST, top_scale=TOP)
-vase = outside - inside.move(0, 0, BASE)
+
+# The inside starts on the floor, so it must already be turned and shrunk as much as the outside is at that
+# height, and keep turning at the same rate. Otherwise its bumps slide past the outside's and the wall thins to
+# half a millimetre on one side of each bump (solid.check() finds it).
+start = 1 + (TOP - 1) * BASE / HEIGHT                   # the outside's size at the floor
+rim = 1 + (TOP - 1) * (HEIGHT + 1) / HEIGHT             # ... and 1 mm above the rim, so the cut goes through
+inside = solid.extrude(outline(RADIUS - WALL, DEPTH), HEIGHT - BASE + 1,
+                       twist=TWIST * (HEIGHT - BASE + 1) / HEIGHT, top_scale=rim / start)
+inside = inside.scale(start, start, 1).turn(z=TWIST * BASE / HEIGHT).move(0, 0, BASE)
+vase = outside - inside
 
 vase.save("twisted_vase.3mf")
 print("Saved twisted_vase.3mf:", [round(n, 1) for n in vase.size], "mm, printable:", vase.is_printable())
