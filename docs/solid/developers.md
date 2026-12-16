@@ -31,7 +31,7 @@ flowchart LR
     X --> R
     X --> G["_files.py: GLB<br/>for 3D viewers"]
     X --> W["a 3D scene, a physics world<br/>(the same key)"]
-    E --> K["_checks.py<br/>check(): fits the bed, material<br/>ADR-P3 sentences"]
+    E --> K["_checks.py<br/>check(): fits the bed, thin walls, material<br/>ADR-P3 sentences"]
     K --> PR["_printers.py<br/>printers and materials by name"]
     D --> C["the canvas<br/>(Cairo, Canvas2D, PDF, SVG)"]
     R --> P["a Picture<br/>f.image(), .save('x.png')"]
@@ -194,6 +194,15 @@ Not in these numbers: the 2D drawing that turns the paths into pixels, which nat
 
 `_files.py` writes all three formats in plain Python: no other library.
 
+**Thin walls** (`_engine.thin_spots`, FS-S-012). The solid is sliced every `step` mm along z, and along x and y by
+turning it first. Each slice is opened, as image processing says: shrunk by half the limit with mitred corners,
+then grown back. Pieces that do not come back (bigger than a twentieth of the limit squared, to ignore polygon
+noise) are thinner than the limit. A piece counts only if a slice in another direction loses a piece whose box
+overlaps it, which keeps out a ball's small top layers and a cone's tip. `narrowest` then halves the opening width
+twelve times on up to twelve of the flagged slices to say how thin. Each direction gets 150 slices across the part, never
+closer than 0.2 mm (a common layer height); something smaller than the spacing in two directions can slip between
+slices, and the sentence says the widest spacing used when nothing is found.
+
 - **3MF**: a zip with `3D/3dmodel.model` (XML, `unit="millimeter"`), `[Content_Types].xml` and `_rels/.rels`.
   The slicer gets the right size with no question asked.
 - **STL**: binary, one normal and three corners per triangle. It has no unit; slicers assume millimetres.
@@ -222,6 +231,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_render.py` | The rasteriser on hand-made triangles (no gaps, nearer wins, back faces skipped); picture size; colour and transparency; background; occlusion between solids; the shadow; the lines style; the same bytes every time; errors |
 | `tests/test_solid_examples.py` (core, skipped without funground-solid) | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
 | `solid/tests/test_solid_checks.py` | Printers by name and your own by numbers; each check's outcome shown by a solid that gives it (fits, fits turned, too big, too tall); materials (closed case, nozzle too cool, temperature unknown); checks not built yet stay unknown; every number in every sentence is in its values (ADR-P3 §4); save(printer=) warns and still saves |
+| `solid/tests/test_solid_thin_walls.py` | Thin walls: a thin cup wall, a thin floor, a fin and a pin each fail; a box, a ball, a cone and a 2 mm cup pass; the thinnest wall and where it is; the limit follows the nozzle; the twisted vase example keeps its wall |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_engine_status.py` | Each engine status a solid can reach, through `save()`, `is_printable()` and every other way in; the message guesses no cause; an empty solid is not a failure |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |

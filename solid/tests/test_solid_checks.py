@@ -119,8 +119,8 @@ def test_an_unknown_material_is_refused_with_the_list():
 def test_checks_not_built_yet_are_unknown_never_passed():
     result = solid.check(solid.box(20, 20, 20), "Prusa MK4")
     unknown = {l.subject for l in result.unknowns}
-    assert {"thin walls", "overhangs", "the slicer"} <= unknown
-    assert result.ok and "0.8 mm (two nozzle widths)" in str(result)
+    assert {"overhangs", "the slicer"} <= unknown
+    assert result.ok and "not looked for yet" in str(result)
 
 
 def test_every_line_is_an_explanation_and_every_number_in_it_is_in_its_values():

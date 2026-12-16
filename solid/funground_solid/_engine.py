@@ -157,3 +157,74 @@ def is_printable(solid: m.Solid) -> bool:
     """True for one closed, valid, non-empty mesh. A solid the engine could not make raises EngineFailure instead
     of answering False: "not printable" would be a guess, and the engine gave no answer."""
     return not manifold(solid).is_empty()
+
+
+# -- thin walls (FS-S-012) ---------------------------------------------------------------------------------------
+# A slicer prints a solid one layer at a time, and a nozzle cannot lay a line narrower than itself. So the check
+# slices the solid as a slicer does, and asks of each slice: what is lost if it shrinks by half the limit and grows
+# back? A wall thinner than the limit vanishes when it shrinks, so it does not come back; a thick one does. (This
+# is a morphological "opening"; the corners come back exactly with mitred joins.) A sphere's top layers or a
+# cone's tip are thin in one direction only, and print fine, so a spot counts only where slices in two of the
+# three directions (up, across, along) find it.
+
+_TURN_UP = {"z": (0, 0, 0), "x": (0, -90, 0), "y": (90, 0, 0)}     # turns that bring each axis up to z
+
+
+def _lost(section, width: float):
+    E = _manifold3d()
+    if section.is_empty():
+        return []
+    opened = section.offset(-width / 2, E.JoinType.Miter, 1000).offset(width / 2, E.JoinType.Miter, 1000)
+    return [piece for piece in (section - opened).decompose() if piece.area() > 0.05 * width * width]
+
+
+def _box(axis: str, h: float, step: float, piece) -> tuple[float, ...]:
+    """A lost piece's box in the solid's own (x, y, z), from its slice across *axis* at height *h*."""
+    a0, b0, a1, b1 = piece.bounds()
+    lo, hi = h - step / 2, h + step / 2
+    if axis == "z":
+        return (a0, a1, b0, b1, lo, hi)
+    if axis == "x":                         # turned (0, -90, 0): x' = -z, y' = y
+        return (lo, hi, b0, b1, -a1, -a0)
+    return (a0, a1, lo, hi, -b1, -b0)       # turned (90, 0, 0): x' = x, y' = -z
+
+
+def _overlap(a, b) -> bool:
+    return all(a[2 * i] <= b[2 * i + 1] and b[2 * i] <= a[2 * i + 1] for i in range(3))
+
+
+def thin_spots(solid: m.Solid, width: float, slices: int = 150, least: float = 0.2):
+    """Where *solid* is thinner than *width*: (box, axis, height) for each slice's lost piece that slices in
+    another direction also find. Each direction is sliced *slices* times across the part, but never closer than
+    *least* mm. Returns the spots and the widest spacing used, in mm."""
+    man = manifold(solid)
+    found = {}
+    widest = least
+    for axis, turn in _TURN_UP.items():
+        turned = man.rotate(turn) if axis != "z" else man
+        box = turned.bounding_box()
+        step = max(least, (box[5] - box[2]) / slices)
+        widest = max(widest, step)
+        boxes = []
+        h = box[2] + step / 2
+        while h < box[5]:
+            boxes += [(_box(axis, h, step, piece), axis, h) for piece in _lost(turned.slice(h), width)]
+            h += step
+        found[axis] = boxes
+    spots = [(box, axis, h) for axis, boxes in found.items() for box, _, h in boxes
+             if any(_overlap(box, other) for a2, others in found.items() if a2 != axis for other, _, _ in others)]
+    return spots, widest
+
+
+def narrowest(solid: m.Solid, axis: str, h: float, width: float) -> float:
+    """The narrowest wall in one slice: the smallest opening width that loses something, to width / 4096."""
+    man = manifold(solid)
+    section = (man.rotate(_TURN_UP[axis]) if axis != "z" else man).slice(h)
+    lo, hi = 0.0, width
+    for _ in range(12):
+        mid = (lo + hi) / 2
+        if _lost(section, mid):
+            hi = mid
+        else:
+            lo = mid
+    return hi

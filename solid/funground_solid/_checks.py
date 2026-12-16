@@ -136,11 +136,35 @@ def _material(printer, material) -> list[Explanation]:
 
 # Checks a later story makes real; until then each is said as not checked (SOL-13), never as passed.
 def _not_yet(printer) -> list[Explanation]:
-    wall_text, wall = _mm("wall.min", 2 * printer.nozzle)
-    return [Explanation("unknown", f"walls thinner than {wall_text} mm (two nozzle widths) are not looked for yet",
-                        [wall], subject="thin walls"),
-            Explanation("unknown", "faces that lean out over nothing, and so need supports, are not looked for yet",
+    return [Explanation("unknown", "faces that lean out over nothing, and so need supports, are not looked for yet",
                         subject="overhangs")]
+
+
+def _thin_walls(solid, printer, size) -> Explanation:
+    """Walls thinner than two nozzle widths, found by slicing the solid three ways (_engine.thin_spots)."""
+    from . import _engine
+    limit = 2 * printer.nozzle
+    wall_text, wall = _mm("wall.min", limit, f"two widths of {printer.name}'s nozzle")
+    nozzle_text, nozzle = _mm("nozzle", printer.nozzle, printer.source)
+    spots, step = _engine.thin_spots(solid, limit)  # 150 slices each way, at least 0.2 mm apart
+    step_text, step_value = _mm("step", step)
+    if not spots:
+        return Explanation("result", f"no wall thinner than {wall_text} mm (two widths of a {nozzle_text} mm "
+                           f"nozzle), slicing it up, across and along, at most {step_text} mm apart",
+                           [wall, nozzle, step_value], subject="thin walls")
+    picks = spots[:: max(1, len(spots) // 12)][:12]  # a spread of the slices, to keep the measuring quick
+    thinnest = min(_engine.narrowest(solid, axis, h, limit) for _, axis, h in picks)
+    low = min(box[4] for box, _, _ in spots)
+    high = max(box[5] for box, _, _ in spots)
+    bottom = _engine.bounds(solid)[2]
+    thin_text = sig(thinnest, 2)
+    low_text, low_value = _mm("height.low", max(low - bottom, 0))
+    high_text, high_value = _mm("height.high", min(high - bottom, size[2]))
+    return Explanation("diagnostic", f"walls thinner than {wall_text} mm (two widths of a {nozzle_text} mm nozzle): "
+                       f"the thinnest is about {thin_text} mm, between {low_text} and {high_text} mm up. Thicken "
+                       "them, or they print weak or not at all",
+                       [wall, nozzle, Value("thinnest", float(thin_text), "mm", si=float(thin_text) / 1000),
+                        low_value, high_value], subject="thin walls")
 
 
 ALWAYS_UNKNOWN = ("how the slicer fills it, bridges, and whether the first layer sticks: the slicer's preview "
@@ -158,7 +182,8 @@ def check(solid: m.Solid, printer=None, material: str = "PLA") -> PrintCheck:
         raise ValueError("this solid is empty, so there is nothing to print. "
                          "Check that a cut (-) did not remove everything")
     x0, y0, z0, x1, y1, z1 = _engine.bounds(solid)
-    lines = [_fits_the_bed((x1 - x0, y1 - y0, z1 - z0), p)]
+    size = (x1 - x0, y1 - y0, z1 - z0)
+    lines = [_fits_the_bed(size, p), _thin_walls(solid, p, size)]
     lines += _material(p, mat)
     lines += _not_yet(p)
     lines.append(Explanation("unknown", ALWAYS_UNKNOWN, subject="the slicer"))
