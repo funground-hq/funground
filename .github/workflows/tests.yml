@@ -76,7 +76,7 @@ jobs:
       - name: Test funground-solid
         run: python -m pytest solid/tests --timeout=300
       - name: Test the solid examples
-        run: python -m pytest tests/test_solid_examples.py --timeout=300
+        run: python -m pytest tests/test_solid_examples.py tests/test_solid_ladder.py --timeout=300
       - name: Keep the pictures and op lists that differ from their goldens and snapshots
         if: failure()
         uses: actions/upload-artifact@v4

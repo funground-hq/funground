@@ -9,7 +9,7 @@ Every sketch here is a complete program: run it with `python <file>.py`.
 | [studios/](studios/) | The studios of [guide chapter 19](../docs/guide/19_studios.md) written without the studio words, to compare with `gallery/studios/`. |
 | [session1/](session1/) | The first-lesson sketches, from a first window to transforms and paths. |
 | [make/box/](make/box/) | Three boxes made with the box library (`from funground import box`) and a kerf test to cut first, for [guide project 12](../docs/guide/projects/12_print_a_box.md). |
-| [make/solid/](make/solid/) | **Needs the separate package funground-solid (E-60, D-224; `python -m pip install funground-solid`), not yet released:** six objects to 3D print made with the solid library (`from funground import solid`): a name tag, a twisted vase, a box with a lid, a noise coaster, a 1:500 massing study and a house section. Each saves a 3MF and a picture; the pages are in [docs/solid/](../docs/solid/README.md). |
+| [make/solid/](make/solid/) | **Needs the separate package funground-solid (E-60, D-224; `python -m pip install funground-solid`), not yet released:** six objects to 3D print made with the solid library (`from funground import solid`): a name tag, a twisted vase, a box with a lid, a noise coaster, a 1:500 massing study and a house section, and three cup sketches for the learner ladder ([docs/solid/ladder/](../docs/solid/ladder/README.md)). The six objects each save a 3MF and a picture; the pages are in [docs/solid/](../docs/solid/README.md). |
 | [lessons/](lessons/) | The short sketches of the [lessons](../docs/lessons/README.md). `lessons/board/` talks to an Arduino Uno: its helper `board.py`, and `line_link`, the program for the board. |
 
 ## Licence: use them, and keep the notice on what you pass on
