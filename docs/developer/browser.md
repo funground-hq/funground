@@ -29,7 +29,7 @@ run it is in [web/README.md](../../web/README.md). This page is the map for chan
 
 | File | Role | Checked by |
 |---|---|---|
-| `funground_physics/three/_wire.py` | the IR as messages (format v1); `WireSender` remembers which meshes a receiver has | `tests/test_wire.py` |
+| `funground_physics/three/_wire.py` | the IR as messages (format v1); `WireSender` remembers which meshes a receiver has, and builds frames straight from the world's arrays (`World._draw_arrays`, FP-63), byte-identical to `to_wire(*world.frame())` | `tests/test_wire.py` |
 | `web/viewer.js` | three.js: meshes cached by key, instances reused by slot, a sun with shadow maps sized to the ground | `tools/check_viewer.mjs` (pixel colours under known bodies) |
 | `web/worker.js` | loads Pyodide, numpy, the MuJoCo wheel and the package zip; runs a sketch | `tools/check_demo.mjs` |
 | `web/demo.html` | the page: viewer, worker, status line; query parameters reach the sketch as `options` | `tools/check_demo.mjs` |
@@ -52,7 +52,7 @@ A browser sketch is a module with `setup()`, which returns a `three.World`, and 
 |---|---|---|
 | first frame after opening the page | 4.0–4.5 s (Pyodide ≈ 2 s, numpy + MuJoCo ≈ 0.6 s, package + sketch ≈ 1.1 s) | Sprint 3 |
 | frame message, 20 bodies | ≈ 3.7 KB; the first, with meshes, ≈ 53 KB | FP-31, FP-33 |
-| phone budget (estimated) | up to 20 moving bodies at 60 fps, up to 40 at 30 fps | [wasm.md](wasm.md), FP-41 |
+| phone budget (estimated) | up to 30 moving bodies at 60 fps, up to 40 at 30 fps | [wasm.md](wasm.md), FP-41 |
 | adding or removing a body | rebuilds the model: up to ≈ 20 ms in the browser | FP-34, backlog FP-61 |
 | line widths | ignored: WebGL lines are one pixel wide | DD-002 |
 | `Shadow` ops | ignored: three.js casts real shadows | DD-002 |
@@ -61,4 +61,4 @@ A browser sketch is a module with `setup()`, which returns a `three.World`, and 
 
 Python steps the world in a Web Worker and sends small JSON messages; three.js draws them on the page. The page
 pulls one frame at a time. The limits that matter are the first load (about 4 s) and the phone's CPU, about
-20 bodies at 60 fps.
+30 bodies at 60 fps.

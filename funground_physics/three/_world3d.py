@@ -706,36 +706,91 @@ class World:
         positions, _ = self._blended(b, b.data.geom_xpos, b.data.geom_xmat)
         return tuple(float(v) for v in positions[gids[0]])
 
-    def frame(self) -> tuple[Frame, Scene]:
-        """This moment as a 3D scene description, for any renderer (the projection renderer, three.js...)."""
+    def _draw_table(self, b):
+        """What to draw for each drawable geom of a built model: (geom ids, owners, mesh keys, scales, fixed?).
+        It changes only when the model is rebuilt, so it is kept on the built model."""
+        table = getattr(b, "_draw_table", None)
+        if table is None:
+            types, sizes, _, _, _, dataids, _ = engine.geoms(b)
+            gids, owners, keys, scales = [], [], [], []
+            for gid, (owner, part) in b.geom_owner.items():
+                if owner is None or not part.visible:
+                    continue
+                key, scale = self._visual(b, part, int(types[gid]), sizes[gid], int(dataids[gid]))
+                gids.append(gid)
+                owners.append(owner)
+                keys.append(key)
+                scales.append(scale)
+            table = b._draw_table = (np.array(gids, dtype=np.int64), owners, keys,
+                                     np.array(scales, dtype=float).reshape(-1, 3),
+                                     np.array([o.kind == "fixed" for o in owners], dtype=bool))
+        return table
+
+    def _draw_arrays(self):
+        """This moment as arrays (FP-63): the frame without one Python object per instance.
+
+        Returns (keys, rows, shadows, segments): a mesh key per instance; rows of the wire format's instance
+        layout but with the mesh's position in `keys` in column 0; shadow rows (position 3, radius, darkness);
+        and Segment ops. The floor's tiles come first."""
         b = self._ensure()
-        fr = Frame()
-        fr.add(self.view.camera())
-        fr.add(self.light)
+        gids, owners, keys, scales, fixed = self._draw_table(b)
+        _, _, positions, matrices, colors, _, rbounds = engine.geoms(b)
+        positions, matrices = self._blended(b, positions, matrices)
+        shown = np.array([o.visible for o in owners], dtype=bool)
+        g = gids[shown]
+        rows = np.empty((len(g), 23))
+        rows[:, 1:4] = positions[g]
+        rows[:, 4:13] = matrices[g]
+        rows[:, 13:16] = scales[shown]
+        rows[:, 16:20] = colors[g]
+        rows[:, 20] = [o.id for o, s in zip(owners, shown) if s]
+        rows[:, 21] = 1
+        rows[:, 22] = [1.0 if o.outline else 0.0 for o, s in zip(owners, shown) if s]
+        drawn_keys = [k for k, s in zip(keys, shown) if s]
         if self._ground_parts:
             light_tiles, dark_tiles = tiles(self._ground_size, self._ground_tiles)
-            for mesh, color in ((light_tiles, self._ground_colors[0]), (dark_tiles, self._ground_colors[1])):
-                fr.add(Instance(self._scene.keep(mesh), (0.0, 0.0, 0.0), (1, 0, 0, 0, 1, 0, 0, 0, 1), (1, 1, 1),
-                                color, 0, False, 0))
-        types, sizes, positions, matrices, colors, dataids, rbounds = engine.geoms(b)
-        positions, matrices = self._blended(b, positions, matrices)
-        for gid, (owner, part) in b.geom_owner.items():
-            if owner is None or not owner.visible or not part.visible:
-                continue
-            key, scale = self._visual(b, part, int(types[gid]), sizes[gid], int(dataids[gid]))
-            fr.add(Instance(key, tuple(float(v) for v in positions[gid]), tuple(float(v) for v in matrices[gid]),
-                            scale, tuple(float(v) for v in colors[gid]), owner.id, owner.outline, 1))
-            if self.shadows and self._ground_parts and owner.kind != "fixed":
-                x, y, z = positions[gid]
-                r = float(rbounds[gid])
-                height = max(z - r, 0.0)
-                fr.add(Shadow((float(x), float(y), 0.002), r * (1 + height * 0.15), 0.28 / (1 + height)))
+            floor = np.zeros((2, 23))
+            floor[:, [4, 8, 12, 13, 14, 15]] = 1.0
+            floor[:, 16:20] = self._ground_colors
+            rows = np.vstack([floor, rows])
+            drawn_keys = [self._scene.keep(light_tiles), self._scene.keep(dark_tiles)] + drawn_keys
+        rows[:, 0] = np.arange(len(rows))
+        if self.shadows and self._ground_parts:
+            cast = shown & ~fixed
+            p, r = positions[gids[cast]], rbounds[gids[cast]]
+            height = np.maximum(p[:, 2] - r, 0.0)
+            shadows = np.column_stack([p[:, 0], p[:, 1], np.full(len(p), 0.002), r * (1 + height * 0.15),
+                                       0.28 / (1 + height)])
+        else:
+            shadows = np.zeros((0, 5))
+        segments = []
         if self.show_joints:
             for j in self._joints:
                 if j.kind in ("hinge", "slider"):
-                    p = quat_rotate(engine.body_pose(b, j.a)[1], quat_rotate(_conj(j.a._start_quat), j.point - j.a._start_pos)) + engine.body_pose(b, j.a)[0]
-                    axis = quat_rotate(engine.body_pose(b, j.a)[1], quat_rotate(_conj(j.a._start_quat), j.axis))
-                    fr.add(Segment(tuple(p - axis * 0.25), tuple(p + axis * 0.25), (0.1, 0.1, 0.1, 1), 2.5))
+                    pos, quat = engine.body_pose(b, j.a)
+                    p = quat_rotate(quat, quat_rotate(_conj(j.a._start_quat), j.point - j.a._start_pos)) + pos
+                    axis = quat_rotate(quat, quat_rotate(_conj(j.a._start_quat), j.axis))
+                    segments.append(Segment(tuple(p - axis * 0.25), tuple(p + axis * 0.25), (0.1, 0.1, 0.1, 1), 2.5))
+        return drawn_keys, rows, shadows, segments
+
+    def frame(self) -> tuple[Frame, Scene]:
+        """This moment as a 3D scene description, for any renderer (the projection renderer, three.js...)."""
+        keys, rows, shadows, segments = self._draw_arrays()
+        fr = Frame()
+        fr.add(self.view.camera())
+        fr.add(self.light)
+        _, owners, _, _, fixed = self._draw_table(self._ensure())
+        fixed_ids = {o.id for o, f in zip(owners, fixed) if f}
+        casts = bool(self.shadows and self._ground_parts)
+        shadow_rows = iter(shadows.tolist())
+        for key, row in zip(keys, rows.tolist()):        # shadows follow their instance, as the renderer expects
+            fr.add(Instance(key, tuple(row[1:4]), tuple(row[4:13]), tuple(row[13:16]), tuple(row[16:20]),
+                            int(row[20]), bool(row[22]), int(row[21])))
+            if casts and row[21] == 1 and int(row[20]) not in fixed_ids:
+                x, y, z, radius, darkness = next(shadow_rows)
+                fr.add(Shadow((x, y, z), radius, darkness))
+        for segment in segments:
+            fr.add(segment)
         return fr, self._scene
 
     def _visual(self, b, part: Part, gtype: int, size, dataid: int):

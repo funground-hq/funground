@@ -136,7 +136,7 @@ def update(world, seconds):
 Put it next to `web/demo.html` and open `demo.html?sketch=my_world.py` ([web/README.md](../../web/README.md)
 says how to start the local server). Things to know:
 - The first load takes about 4 seconds: Python itself is being downloaded and started.
-- For phones, keep to about **20 moving bodies** for smooth motion.
+- For phones, keep to about **30 moving bodies** for smooth motion.
 - The mouse and keys do not reach the world yet.
 
 ![The browser demo: Python runs the physics, three.js draws it](../images/browser_demo.png)

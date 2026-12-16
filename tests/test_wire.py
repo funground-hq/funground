@@ -131,3 +131,62 @@ def test_3d_loads_without_box2d():
             "try:\n    funground_physics.World\nexcept ImportError:\n    print('ok')\n")
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
     assert result.stdout.strip().endswith("ok"), result.stderr
+
+
+def _assorted_worlds():
+    plain = World()
+    plain.ball((0, 0, 1), 0.4)
+    yield "no ground", plain
+
+    rich = World()
+    rich.ground(size=6)
+    a = rich.box((0, 0, 1), (0.5, 0.4, 0.3), color="steelblue")
+    b = rich.ball((1, 0, 1.5), 0.3, color="tomato")
+    rich.capsule((-1, 0, 1), (-0.5, 0, 1.2), 0.2)
+    rich.cylinder((0, 1, 0.5), (0, 1, 1), 0.3, fixed=True)
+    rich.hinge(b, a, (0.5, 0, 1.2), (0, 1, 0))
+    rich.show_joints = True
+    hidden = rich.ball((2, 2, 1), 0.3)
+    hidden.visible = False
+    a.outline = True
+    yield "joints, fixed, hidden, outline", rich
+
+    dark = World()
+    dark.ground()
+    dark.shadows = False
+    dark.box((0, 0, 1), (0.3, 0.3, 0.3))
+    dark.background = "midnightblue"
+    yield "no shadows, a background", dark
+
+
+def test_the_fast_path_sends_the_same_messages():
+    # FP-63: WireSender builds the messages from arrays; they must equal to_wire() of the IR, byte for byte.
+    for name, world in _assorted_worlds():
+        sender, slow_sent = WireSender(), set()
+        for k in range(12):
+            world.update(1 / 60 * (0.5 if k % 3 else 1.5))       # uneven frames: blended poses (ADR-0021)
+            frame, scene = world.frame()
+            background = None if world.background is None else from_wire_background(world)
+            slow = to_wire(frame, scene, slow_sent, n=sender.n, time=world.time, background=background)
+            fast = sender.messages(world)
+            assert json.dumps(fast) == json.dumps(slow), name
+
+
+def from_wire_background(world):
+    from funground_physics.three._wire import _background
+    return _background(world.background)
+
+
+def test_the_frame_is_unchanged_by_the_fast_path():
+    # frame() is now made from the same arrays: every op as before, shadows right after their instance.
+    world = World()
+    world.ground()
+    ball = world.ball((0, 0, 1), 0.4)
+    world.box((1, 0, 0.5), (0.4, 0.4, 0.4), fixed=True)
+    world.update(1 / 60)
+    kinds = [type(op).__name__ for op in world.frame()[0].ops]
+    assert kinds[:4] == ["Camera", "Light", "Instance", "Instance"]           # camera, light, the floor's tiles
+    assert kinds[4:6] == ["Instance", "Shadow"]                                # the ball and its shadow
+    assert kinds[6:] == ["Instance"]                                           # the fixed box: no shadow
+    inst = [i for i in world.frame()[0].of(Instance) if i.id == ball.id][0]
+    assert inst.position == pytest.approx(world.drawn_position(ball), abs=1e-9)   # blended (ADR-0021)

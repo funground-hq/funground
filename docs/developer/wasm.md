@@ -157,15 +157,25 @@ side on its own, because a single "frames per second" figure misleads here:
 | 60 | 5.4 + 2.2 = 7.6 ms | ≈ 30 ms | 7.0 ms | no: about 30 fps |
 | 90 | 8.7 + 3.0 = 11.7 ms | ≈ 47 ms | 10.9 ms | no: about 20 fps |
 
-**Budget:** on a mid-range phone, **up to 20 moving bodies** for a smooth 60 fps, **up to 40** at 30 fps.
+After FP-63 (Sprint 5) built the messages from arrays, the same run gives:
+
+| bodies | worker, here: a physics step + a frame's messages | worker, est. mid-range phone (4×) | fits a 60 Hz frame on a phone? |
+|---|---|---|---|
+| 10 | 1.0 + 0.74 = 1.7 ms | ≈ 7 ms | yes |
+| 30 | 2.2 + 0.72 = 2.9 ms | ≈ 12 ms | yes, with headroom |
+| 60 | 5.7 + 0.85 = 6.5 ms | ≈ 26 ms | no: about 35 fps |
+| 90 | 8.1 + 0.88 = 9.0 ms | ≈ 36 ms | no: about 25 fps |
+
+**Budget:** on a mid-range phone, **up to 30 moving bodies** for a smooth 60 fps (20 before FP-63), **up to
+40** at 30 fps.
 Above 60 bodies, desktop only. When the worker falls behind, the world slows down rather than stuttering:
 `update()` runs at most 8 steps a frame (ADR-0003).
 
 **Levers**, measured natively:
 - `World(substeps=4)` makes a step about 30 % cheaper (0.96 → 0.67 ms for 30 bodies), with stiffer contacts
   being a little less stable.
-- The frame's messages cost 1–3 ms in WebAssembly, a third of the budget. They are built in Python, per
-  instance; building them with numpy is backlog story FP-63.
+- The frame's messages cost 1–3 ms in WebAssembly, a third of the budget, while they were built per
+  instance in Python. Built from arrays (FP-63), they cost 0.7–0.9 ms for 10–90 bodies.
 - Adding or removing a body rebuilds the model (FP-61).
 
 Still to do:
@@ -181,4 +191,4 @@ Still to do:
 - MuJoCo builds for Pyodide too: bit-identical results at about half to a third of native speed, ≈ 1.65 MB
   Brotli. Remaining: real browsers, phones, size, CI.
 - The package's 3D world runs in Pyodide unchanged and bit-identical to native: 1.6 ms a step for 20 bodies.
-- Phone budget (estimated): up to 20 moving bodies at 60 fps, up to 40 at 30 fps.
+- Phone budget (estimated): up to 30 moving bodies at 60 fps, up to 40 at 30 fps.

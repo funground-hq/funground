@@ -41,33 +41,54 @@ def mesh_message(mesh: Mesh) -> dict:
 def to_wire(frame: Frame, scene: Scene, sent: set, *, n: int = 0, time: float = 0.0, background=None) -> list[dict]:
     """The messages for one frame: a mesh message for each mesh not yet in `sent` (which is updated), then the
     frame. Keep one `sent` set per receiver."""
-    messages = []
-    keys: list[str] = []
-    index: dict[str, int] = {}
-    instances = []
+    keys, rows, segments, shadows = [], [], [], []
     for inst in frame.of(Instance):
-        if inst.mesh not in index:
-            index[inst.mesh] = len(keys)
-            keys.append(inst.mesh)
-            if inst.mesh not in sent:
-                messages.append(mesh_message(scene.meshes[inst.mesh]))
-                sent.add(inst.mesh)
-        instances.append([index[inst.mesh], *inst.position, *inst.rotation, *inst.scale, *inst.color,
-                          inst.id, inst.layer, 1.0 if inst.outline else 0.0])
+        keys.append(inst.mesh)
+        rows.append([0.0, *inst.position, *inst.rotation, *inst.scale, *inst.color,
+                     inst.id, inst.layer, 1.0 if inst.outline else 0.0])
     cameras, lights = frame.of(Camera), frame.of(Light)
-    camera = cameras[-1] if cameras else Camera((6.0, -6.0, 4.0), (0.0, 0.0, 0.5))
-    light = lights[-1] if lights else Light()
+    return _messages(scene, sent, keys, np.asarray(rows, dtype=float).reshape(-1, INSTANCE_STRIDE),
+                     [[*s.start, *s.end, *s.color, s.width] for s in frame.of(Segment)],
+                     np.asarray([[*s.position, s.radius, s.darkness] for s in frame.of(Shadow)],
+                                dtype=float).reshape(-1, SHADOW_STRIDE),
+                     cameras[-1] if cameras else Camera((6.0, -6.0, 4.0), (0.0, 0.0, 0.5)),
+                     lights[-1] if lights else Light(), n, time, background)
+
+
+def _messages(scene: Scene, sent: set, keys: list[str], rows: np.ndarray, segments: list, shadows: np.ndarray,
+              camera: Camera, light: Light, n: int, time: float, background) -> list[dict]:
+    """Both paths end here: `rows` are instance rows whose column 0 is ignored and set to the index of the row's
+    mesh in the frame's own list of keys (in order of first use)."""
+    messages = []
+    used: list[str] = []
+    index: dict[str, int] = {}
+    column = np.empty(len(keys))
+    for i, key in enumerate(keys):
+        k = index.get(key)
+        if k is None:
+            k = index[key] = len(used)
+            used.append(key)
+            if key not in sent:
+                messages.append(mesh_message(scene.meshes[key]))
+                sent.add(key)
+        column[i] = k
+    rows = np.array(rows, dtype=float, copy=True)
+    rows[:, 0] = column
     messages.append({
         "v": VERSION, "type": "frame", "n": int(n), "time": float(time),
         "camera": [*map(float, camera.eye), *map(float, camera.target), *map(float, camera.up), float(camera.fov)],
         "light": [*map(float, light.direction), float(light.ambient)],
         "background": None if background is None else [float(c) for c in background],
-        "meshes": keys,
-        "instances": _pack(instances, INSTANCE_STRIDE),
-        "segments": _pack([[*s.start, *s.end, *s.color, s.width] for s in frame.of(Segment)], SEGMENT_STRIDE),
-        "shadows": _pack([[*s.position, s.radius, s.darkness] for s in frame.of(Shadow)], SHADOW_STRIDE),
+        "meshes": used,
+        "instances": _encode(rows),
+        "segments": _pack(segments, SEGMENT_STRIDE),
+        "shadows": _encode(shadows),
     })
     return messages
+
+
+def _encode(rows: np.ndarray) -> str:
+    return base64.b64encode(np.ascontiguousarray(rows, dtype="<f4").tobytes()).decode("ascii")
 
 
 def from_wire(messages: list[dict], meshes: dict[str, Mesh]) -> Frame | None:
@@ -106,9 +127,12 @@ class WireSender:
         self.n = 0
 
     def messages(self, world) -> list[dict]:
-        frame, scene = world.frame()
+        """The same messages as to_wire(*world.frame(), ...), built from arrays: no object per instance (FP-63)."""
+        keys, rows, shadows, segments = world._draw_arrays()
         background = None if world.background is None else _background(world.background)
-        out = to_wire(frame, scene, self.sent, n=self.n, time=world.time, background=background)
+        out = _messages(world._scene, self.sent, keys, rows,
+                        [[*s.start, *s.end, *s.color, s.width] for s in segments], shadows,
+                        world.view.camera(), world.light, self.n, world.time, background)
         self.n += 1
         return out
 
