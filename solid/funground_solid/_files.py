@@ -112,7 +112,7 @@ def save(solid, path: str) -> None:
     if kind not in (".3mf", ".stl", ".glb"):
         raise ValueError(f"a solid is saved as .3mf or .stl (to print) or .glb (to look at), "
                          f"not {kind or 'a name with no ending'}: try \"{target.stem}.3mf\"")
-    if not _engine.is_printable(solid):
+    if not _engine.is_printable(solid):        # an engine failure is raised here, with manifold3d's status
         raise ValueError("this solid is empty, so there is nothing to save. Check that a cut (-) did not remove everything")
     if kind == ".glb":
         from ._resource import mesh_resource
