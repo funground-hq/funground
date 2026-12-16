@@ -5,7 +5,7 @@
 | Dates | 2026-12-16 |
 | Goal | A 3D physics world runs in the browser's Python, and three.js draws it from the renderer-independent 3D IR |
 | Capacity | 18 points |
-| Status | planned |
+| Status | in progress |
 
 ```
    Web Worker (Pyodide)                                  page (main thread)
@@ -25,10 +25,13 @@
 **so that** three.js, a GPU renderer or a file can all consume the same stream.
 
 **Acceptance criteria**
-- [ ] DD-002 describes the messages, versioning, the coordinate convention and how meshes are cached
-- [ ] ADR-0022 records the format choice (JSON with base64 typed arrays) and the alternatives
+- [x] DD-002 describes the messages, versioning, the coordinate convention and how meshes are cached
+- [x] ADR-0022 records the format choice (JSON with base64 typed arrays) and the alternatives
 
-**Design:** DD-002 (written in FP-30) · **ADRs:** ADR-0022 · **Status:** planned
+**Design:** [DD-002](../design/DD-002-3d-in-the-browser.md) · **ADRs:** ADR-0022, and ADR-0023 (worker and page), ADR-0024 (3D core without FunGround), which the design needed · **Status:** done
+
+**Done notes:** DD-002 compares the options for the format and for where things run, then specifies messages
+v1, the pull protocol, the files and a test for each criterion.
 
 ### FP-31: Serialise the IR (points: 3)
 
