@@ -174,6 +174,7 @@ class Body:
         w = self._world
         a = engine.get_pose(self.native)[2] if angle is None else -math.radians(angle)
         engine.set_pose(self.native, *w._point_m(x, y), a)
+        w._previous.pop(self, None)          # a jump, not a motion: draw it at the new place at once
 
     @property
     def velocity(self) -> tuple[float, float]:

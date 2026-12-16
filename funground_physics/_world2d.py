@@ -71,6 +71,9 @@ class World:
         self._layers: dict[str, int] = {"default": 1}
         self._ignored: set[frozenset[str]] = set()
         self._drag = None                   # (mouse joint, body) while the mouse drags a body
+        self.smooth = True                  # draw bodies between the last two steps (ADR-0021)
+        self._previous: dict = {}           # body -> its Box2D pose before the last step, for smooth drawing
+        self._alpha = 1.0                   # how far the clock is into the next step: 1 draws the newest state
 
     # ---- the world's own settings
     @property
@@ -362,10 +365,13 @@ class World:
         every step of the frame instead).
         """
         self._step()
+        self._alpha = 1.0
         for body in self._bodies:
             body._clear_pending()
 
     def _step(self) -> None:
+        if self.smooth:
+            self._previous = {body: engine.get_pose(body.native) for body in self._bodies if body.kind != "static"}
         for body in self._bodies:
             body._apply_pending()
         self._engine.step(self.step_size)
@@ -402,6 +408,7 @@ class World:
             self._step()
             self._waiting -= self.step_size
             steps += 1
+        self._alpha = min(1.0, max(0.0, self._waiting / self.step_size))
         for body in self._bodies:
             body._clear_pending()
         return steps
@@ -420,6 +427,7 @@ class World:
                 engine.set_velocity(body.native, *saved[1])
         self.time, self.steps = snapshot["time"], snapshot["steps"]
         self._waiting = 0.0
+        self._previous, self._alpha = {}, 1.0
         self._touches, self._sensed = [], []
 
     def reset(self) -> None:
@@ -429,6 +437,7 @@ class World:
             engine.set_velocity(body.native, 0.0, 0.0, 0.0)
         self.time, self.steps = 0.0, 0
         self._waiting = 0.0
+        self._previous, self._alpha = {}, 1.0
         self._touches, self._sensed = [], []
 
     # ---- what happened
@@ -509,6 +518,22 @@ class World:
         return self._drag[1]
 
     # ---- drawing
+    def drawn_position(self, body: Body) -> tuple[float, float, float]:
+        """Where `body` is drawn this frame, as (x, y, angle): between its last two steps when `smooth` is on.
+
+        body.x and body.y are the newest physics state, up to one step ahead of the drawing; use this to draw
+        labels or effects that should stay on the body.
+        """
+        previous = self._previous.get(body) if self.smooth and self._alpha < 1.0 else None
+        if previous is None:
+            return body.x, body.y, body.angle
+        x0, y0, a0 = previous
+        x1, y1, a1 = engine.get_pose(body.native)
+        t = self._alpha
+        turn = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi          # the shorter way round
+        x, y = self._point_px(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)
+        return x, y, -math.degrees(a0 + turn * t)
+
     def draw(self, *, joints: bool = True) -> None:
         """Draw every body (and, unless joints=False, every joint) with funground."""
         _draw2d.draw_world(self, joints)

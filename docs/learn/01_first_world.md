@@ -62,6 +62,12 @@ world.speed = 0.5        # slow motion
 world.running = False    # paused (world.step() then moves on one step by hand)
 ```
 
+Screens refresh at their own rate (60, 90, 120 times a second…), which does not line up with the 1/60 s
+steps. So the world *draws* each body between its last two steps, by how far the clock is into the next one:
+motion looks smooth on any screen, and the physics is untouched. `world.smooth = False` turns this off. To
+draw something that must stay exactly on a body (a label, a flame), use
+`x, y, angle = world.drawn_position(body)` rather than `body.x`, which is the newest step's value.
+
 ## Things to try
 
 1. Change `bounce=0.6` to `1.0`, then `0`. What does each look like?

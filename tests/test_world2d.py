@@ -188,3 +188,44 @@ def test_thrust_given_before_a_hand_step_acts_for_that_step_only():
         body.thrust(60, 0)            # 60 px/s^2 for half a second: 30 px/s
         world.step()
     assert abs(body.velocity[0] - 30) < 1.5
+
+
+def _steady_world(smooth):
+    world = World(gravity=0)
+    world.smooth = smooth
+    body = world.ball(100, 100, 20)
+    body.velocity = (600, 0)                 # 10 px a step at 60 steps a second
+    return world, body
+
+
+def test_smooth_drawing_moves_evenly_on_a_90_hz_screen():
+    # FP-23: frames of 1/90 s take 0 or 1 steps; the drawn position should still advance evenly.
+    for smooth in (True, False):
+        world, body = _steady_world(smooth)
+        drawn = []
+        for _ in range(30):
+            world.update(1 / 90)
+            drawn.append(world.drawn_position(body)[0])
+        moves = [b - a for a, b in zip(drawn[5:], drawn[6:])]
+        even = max(moves) - min(moves) < 0.1 * (600 / 90)
+        assert even == smooth                # smooth: even; not smooth: judders between 0 and 10 px
+
+
+def test_smooth_drawing_never_changes_the_physics():
+    hashes = []
+    for smooth in (True, False):
+        world, body = _steady_world(smooth)
+        world.ball(300, 100, 30)
+        for _ in range(50):
+            world.update(1 / 90)
+        hashes.append(world.state_hash())
+    assert hashes[0] == hashes[1]
+
+
+def test_a_body_moved_by_code_is_drawn_at_its_new_place_at_once():
+    world, body = _steady_world(True)
+    for _ in range(5):
+        world.update(1 / 90)
+    body.move_to(400, 300)
+    x, y, _ = world.drawn_position(body)
+    assert (round(x), round(y)) == (400, 300)

@@ -294,3 +294,24 @@ def test_twist_means_the_same_turning_for_every_shape():
         world.step()
     for body in (small, big):
         assert body.spin[2] == pytest.approx(45, rel=0.05)
+
+
+def test_3d_smooth_drawing_moves_evenly_and_leaves_physics_alone():
+    # FP-23
+    hashes = []
+    for smooth in (True, False):
+        world = World(gravity=0)
+        world.smooth = smooth
+        ball = world.ball((0, 0, 1), 0.2)
+        ball.velocity = (6, 0, 0)                    # 0.1 m a step
+        drawn = []
+        for _ in range(30):
+            world.update(1 / 90)
+            drawn.append(world.drawn_position(ball)[0])
+        moves = [b - a for a, b in zip(drawn[5:], drawn[6:])]
+        assert (max(moves) - min(moves) < 0.1 * 6 / 90) == smooth
+        hashes.append(world.state_hash())
+        frame, _ = world.frame()                     # the frame uses the same blended pose
+        xs = [inst.position[0] for inst in frame.of(Instance) if inst.id == ball.id]
+        assert xs and abs(xs[0] - drawn[-1]) < 1e-9
+    assert hashes[0] == hashes[1]

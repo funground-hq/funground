@@ -124,6 +124,7 @@ class Body:
         b = self.built
         quat = engine.body_pose(b, self)[1] if rotation is None else quat_from_euler(*rotation)
         engine.set_body_pose(b, self, np.asarray(position, dtype=float), quat)
+        self._world._previous = None         # a jump, not a motion: draw the new place at once
 
     @property
     def velocity(self) -> tuple[float, float, float]:
@@ -354,6 +355,9 @@ class World:
         self._scene = Scene()
         self._last_view: View | None = None
         self._drag = None
+        self.smooth = True                  # draw between the last two steps (ADR-0021)
+        self._previous = None               # (geom positions, geom matrices, built) before the last step
+        self._alpha = 1.0                   # how far the clock is into the next step: 1 draws the newest state
 
     # ---- gravity and the model
     @staticmethod
@@ -408,6 +412,7 @@ class World:
                     saved_joints[joint] = engine.joint_state(old, joint)
         self._built = engine.build(self, self.substeps)
         self._dirty = False
+        self._previous = None                # the geoms are numbered afresh: nothing to blend from
         b = self._built
         for joint, (q, v) in saved_joints.items():
             engine.set_joint_state(b, joint, q, v)
@@ -546,11 +551,14 @@ class World:
         every step of the frame instead).
         """
         self._step()
+        self._alpha = 1.0
         for body in self._bodies:
             body._clear_pending()
 
     def _step(self) -> None:
         b = self._ensure()
+        if self.smooth:
+            self._previous = (b.data.geom_xpos.copy(), b.data.geom_xmat.copy(), b)
         for body in self._bodies:
             body._apply_pending()
         engine.step(b, self.substeps)
@@ -582,6 +590,7 @@ class World:
             self._step()
             self._waiting -= self.step_size
             steps += 1
+        self._alpha = min(1.0, max(0.0, self._waiting / self.step_size))
         for body in self._bodies:
             body._clear_pending()
         return steps
@@ -591,6 +600,7 @@ class World:
         self._built = None
         self._dirty = True
         self.time, self.steps, self._waiting = 0.0, 0, 0.0
+        self._previous, self._alpha = None, 1.0
         self._touching, self._touches = set(), []
         self._ensure()
 
@@ -607,6 +617,7 @@ class World:
         b.data.qvel[:] = snap["qvel"]
         engine.forward(b)
         self.time, self.steps = snap["time"], snap["steps"]
+        self._previous, self._alpha = None, 1.0
 
     def state_hash(self) -> int:
         return engine.state_hash(self._ensure())
@@ -636,6 +647,28 @@ class World:
         return (body, GROUND) in set(self._pairs_now())
 
     # ---- looking and pointing
+    def _blended(self, b, positions, matrices):
+        """Geom poses between the last two steps (ADR-0021): positions linearly; rotation matrices linearly with
+        their columns made unit length again (at a few degrees a step, as good as true rotation blending)."""
+        previous = self._previous
+        if not self.smooth or self._alpha >= 1.0 or previous is None or previous[2] is not b \
+                or previous[0].shape != positions.shape:
+            return positions, matrices
+        t = self._alpha
+        pos = previous[0] + (positions - previous[0]) * t
+        mats = (previous[1] + (matrices - previous[1]) * t).reshape(-1, 3, 3)
+        mats /= np.linalg.norm(mats, axis=1, keepdims=True)          # each column back to length 1
+        return pos, mats.reshape(-1, 9)
+
+    def drawn_position(self, body: Body) -> tuple[float, float, float]:
+        """Where `body` is drawn this frame (its first part's centre): between its last two steps when smooth."""
+        b = self._ensure()
+        gids = [gid for gid, (owner, _part) in b.geom_owner.items() if owner is body]
+        if not gids:
+            return body.position
+        positions, _ = self._blended(b, b.data.geom_xpos, b.data.geom_xmat)
+        return tuple(float(v) for v in positions[gids[0]])
+
     def frame(self) -> tuple[Frame, Scene]:
         """This moment as a 3D scene description, for any renderer (the projection renderer, three.js...)."""
         b = self._ensure()
@@ -648,6 +681,7 @@ class World:
                 fr.add(Instance(self._scene.keep(mesh), (0.0, 0.0, 0.0), (1, 0, 0, 0, 1, 0, 0, 0, 1), (1, 1, 1),
                                 color, 0, False, 0))
         types, sizes, positions, matrices, colors, dataids, rbounds = engine.geoms(b)
+        positions, matrices = self._blended(b, positions, matrices)
         for gid, (owner, part) in b.geom_owner.items():
             if owner is None or not owner.visible:
                 continue

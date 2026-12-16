@@ -22,9 +22,10 @@ def draw_world(world, joints: bool) -> None:
 
 
 def draw_body(body) -> None:
+    x, y, angle = body._world.drawn_position(body)    # between the last two steps, when smooth (ADR-0021)
     f.push()
-    f.translate(body.x, body.y)
-    f.rotate(body.angle)
+    f.translate(x, y)
+    f.rotate(angle)
     if body.look is not None:
         body.look(body)
     else:

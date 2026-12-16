@@ -37,6 +37,14 @@ are mapped to Body pairs, appended to the frame's lists, and passed to `on_touch
 dynamic body under the pointer, moves its target while pressed, and removes it on release. Its force is
 `strength × mass`, so light and heavy bodies feel alike.
 
+### Smooth drawing (FP-23, ADR-0021, DD-001)
+
+`World._step()` records each moving body's Box2D pose before stepping (`_previous`). `update()` ends by setting
+`_alpha = waiting / step_size`, and a hand `step()` sets it to 1. `drawn_position(body)` blends the two poses,
+taking the angle the shorter way round. `_draw2d.draw_body` draws at that pose. Any jump made by code clears
+the body's previous pose: `move_to`, the `x`/`y`/`angle` setters, `reset` and `restore`. The 3D world does the
+same with copies of MuJoCo's `geom_xpos` and `geom_xmat`, and clears them whenever the model is rebuilt.
+
 ### Traps
 
 | Symptom | Cause | Fix |
