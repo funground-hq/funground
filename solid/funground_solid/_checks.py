@@ -135,9 +135,48 @@ def _material(printer, material) -> list[Explanation]:
 
 
 # Checks a later story makes real; until then each is said as not checked (SOL-13), never as passed.
-def _not_yet(printer) -> list[Explanation]:
-    return [Explanation("unknown", "faces that lean out over nothing, and so need supports, are not looked for yet",
-                        subject="overhangs")]
+OVERHANG = 45      # degrees past upright a face may lean before it needs support: the usual rule for FDM printers
+
+
+def _overhangs(solid, size) -> Explanation:
+    """Faces that lean out over nothing more than OVERHANG degrees past upright, and are not on the bed.
+
+    Each layer is laid on the one below; a face that leans out further than 45 degrees has too little underneath,
+    and a flat ceiling has nothing. The full mesh is read through its arrays' own methods (numpy is imported only
+    in _raster.py)."""
+    from . import _engine
+    points, triangles = _engine.arrays(solid)
+    a, b, c = points[triangles[:, 0]], points[triangles[:, 1]], points[triangles[:, 2]]
+    u, v = b - a, c - a
+    nx = u[:, 1] * v[:, 2] - u[:, 2] * v[:, 1]
+    ny = u[:, 2] * v[:, 0] - u[:, 0] * v[:, 2]
+    nz = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+    double_area = (nx * nx + ny * ny + nz * nz) ** 0.5
+    bottom = float(points[:, 2].min())
+    on_bed = (a[:, 2] < bottom + 0.01) & (b[:, 2] < bottom + 0.01) & (c[:, 2] < bottom + 0.01)
+    # a face leans more than OVERHANG past upright when its outward normal points down by more than that
+    leans = nz < -math.sin(math.radians(OVERHANG)) * double_area - 1e-9 * double_area
+    bad = leans & ~on_bed & (double_area > 0)
+    limit_value = Value("overhang.max", OVERHANG, "°", "the usual rule for FDM printers")
+    if not bad.any():
+        return Explanation("result", f"no face leans out more than {OVERHANG}° past upright, except on the bed: "
+                           "it prints without supports", [limit_value], subject="overhangs")
+    area = float(double_area[bad].sum()) / 2
+    worst = math.degrees(math.asin(min(1.0, float((-nz[bad] / double_area[bad]).max()))))
+    low = float(min(a[bad][:, 2].min(), b[bad][:, 2].min(), c[bad][:, 2].min())) - bottom
+    high = float(max(a[bad][:, 2].max(), b[bad][:, 2].max(), c[bad][:, 2].max())) - bottom
+    area_text = sig(area)
+    worst_text = sig(worst, 2)
+    low_text, low_value = _mm("height.low", low)
+    high_text, high_value = _mm("height.high", high)
+    flat = " (90° is a flat ceiling)" if float(worst_text) >= 89 else ""
+    where = f"at {low_text} mm up" if low_text == high_text else f"between {low_text} and {high_text} mm up"
+    return Explanation("diagnostic", f"{area_text} mm² of faces lean out more than {OVERHANG}° past upright, up to "
+                       f"{worst_text}°{flat}, {where}: they need supports, unless "
+                       "the slicer can bridge them, or turn the part so they face up",
+                       [limit_value, Value("area", float(area_text), "mm²", si=float(area_text) / 1e6),
+                        Value("worst", float(worst_text), "°"), Value("flat", 90, "°"), low_value, high_value],
+                       subject="overhangs")
 
 
 def _thin_walls(solid, printer, size) -> Explanation:
@@ -183,8 +222,7 @@ def check(solid: m.Solid, printer=None, material: str = "PLA") -> PrintCheck:
                          "Check that a cut (-) did not remove everything")
     x0, y0, z0, x1, y1, z1 = _engine.bounds(solid)
     size = (x1 - x0, y1 - y0, z1 - z0)
-    lines = [_fits_the_bed(size, p), _thin_walls(solid, p, size)]
+    lines = [_fits_the_bed(size, p), _thin_walls(solid, p, size), _overhangs(solid, size)]
     lines += _material(p, mat)
-    lines += _not_yet(p)
     lines.append(Explanation("unknown", ALWAYS_UNKNOWN, subject="the slicer"))
     return PrintCheck(p, mat, lines)

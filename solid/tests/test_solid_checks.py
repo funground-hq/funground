@@ -116,11 +116,10 @@ def test_an_unknown_material_is_refused_with_the_list():
 
 # -- the honest model ----------------------------------------------------------------------------------------------
 
-def test_checks_not_built_yet_are_unknown_never_passed():
+def test_what_the_checks_leave_to_the_slicer_is_unknown_never_passed():
     result = solid.check(solid.box(20, 20, 20), "Prusa MK4")
-    unknown = {l.subject for l in result.unknowns}
-    assert {"overhangs", "the slicer"} <= unknown
-    assert result.ok and "not looked for yet" in str(result)
+    assert {l.subject for l in result.unknowns} == {"the slicer"}
+    assert result.ok and "bridges" in result.unknowns[0].text
 
 
 def test_every_line_is_an_explanation_and_every_number_in_it_is_in_its_values():

@@ -31,7 +31,7 @@ flowchart LR
     X --> R
     X --> G["_files.py: GLB<br/>for 3D viewers"]
     X --> W["a 3D scene, a physics world<br/>(the same key)"]
-    E --> K["_checks.py<br/>check(): fits the bed, thin walls, material<br/>ADR-P3 sentences"]
+    E --> K["_checks.py<br/>check(): fits the bed, thin walls,<br/>overhangs, material<br/>ADR-P3 sentences"]
     K --> PR["_printers.py<br/>printers and materials by name"]
     D --> C["the canvas<br/>(Cairo, Canvas2D, PDF, SVG)"]
     R --> P["a Picture<br/>f.image(), .save('x.png')"]
@@ -203,6 +203,12 @@ twelve times on up to twelve of the flagged slices to say how thin. Each directi
 closer than 0.2 mm (a common layer height); something smaller than the spacing in two directions can slip between
 slices, and the sentence says the widest spacing used when nothing is found.
 
+**Overhangs** (`_checks._overhangs`, FS-S-013). On the full float64 mesh, each triangle's normal is the cross product
+of two edges. A face needs support when its normal points down by more than 45 degrees (`nz < -sin 45° x |n|`) and
+it is not on the bed (all three corners within 0.01 mm of the lowest point). The arrays come from `_engine.arrays`
+and are used through their own methods, so numpy is still imported only in `_raster.py`. Bridges are not told
+apart: the sentence says "unless the slicer can bridge them".
+
 - **3MF**: a zip with `3D/3dmodel.model` (XML, `unit="millimeter"`), `[Content_Types].xml` and `_rels/.rels`.
   The slicer gets the right size with no question asked.
 - **STL**: binary, one normal and three corners per triangle. It has no unit; slicers assume millimetres.
@@ -232,6 +238,7 @@ wheel into funground-web's runtime.
 | `tests/test_solid_examples.py` (core, skipped without funground-solid) | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
 | `solid/tests/test_solid_checks.py` | Printers by name and your own by numbers; each check's outcome shown by a solid that gives it (fits, fits turned, too big, too tall); materials (closed case, nozzle too cool, temperature unknown); checks not built yet stay unknown; every number in every sentence is in its values (ADR-P3 §4); save(printer=) warns and still saves |
 | `solid/tests/test_solid_thin_walls.py` | Thin walls: a thin cup wall, a thin floor, a fin and a pin each fail; a box, a ball, a cone and a 2 mm cup pass; the thinnest wall and where it is; the limit follows the nozzle; the twisted vase example keeps its wall |
+| `solid/tests/test_solid_overhangs.py` | Overhangs: a T's flat ceiling, a ball's underside and a wide cone on its point each fail; a box, a cone on its base, a narrow cone on its point, a 45° step and the T upside down pass; how much, how steep and where |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_engine_status.py` | Each engine status a solid can reach, through `save()`, `is_printable()` and every other way in; the message guesses no cause; an empty solid is not a failure |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
