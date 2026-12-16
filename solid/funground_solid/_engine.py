@@ -56,6 +56,10 @@ def _build(node):
         return _build(node.child).rotate((node.x, node.y, node.z))
     if isinstance(node, m.Scale):
         return _build(node.child).scale((node.x, node.y, node.z))
+    if isinstance(node, m.Heights):
+        from . import _raster
+        points, triangles = _raster.height_map_mesh(node.thickness, node.cell)
+        return M(mf.Mesh(vert_properties=points, tri_verts=triangles))
     if isinstance(node, m.Stamp):
         return _build(node.child)
     if isinstance(node, m.Join):

@@ -421,3 +421,32 @@ def render(parts, width, height, turn=-30.0, tilt=30.0, style="shaded", sun=None
     out[..., 2] = np.round(rgb[..., 0] * 255)
     out[..., 3] = np.round(alpha * 255)
     return out.tobytes()
+
+
+# -- a height map's mesh (FS-S-017) -------------------------------------------------------------------------------
+
+def height_map_mesh(thickness, cell: float):
+    """A closed mesh for a plate whose thickness (mm) is given on a grid of points *cell* mm apart: a top surface
+    through the points, a flat bottom on the bed and four upright sides. Row 0 is at the back (largest y), so a
+    picture's rows, top first, read as the picture does seen from above. Returns float32 points and uint32
+    triangles, each facing out, as manifold3d's Mesh takes them; numpy builds them here, not in _engine."""
+    T = np.asarray(thickness, dtype=np.float64)
+    R, C = T.shape
+    ys, xs = np.meshgrid((R - 1 - np.arange(R)) * cell, np.arange(C) * cell, indexing="ij")
+    top = np.stack([xs, ys, T], axis=-1).reshape(-1, 3)
+    bottom = np.stack([xs, ys, np.zeros_like(T)], axis=-1).reshape(-1, 3)
+    points = np.concatenate([top, bottom]).astype(np.float32)
+    n = R * C
+
+    idx = np.arange(n).reshape(R, C)
+    p00, p01, p10, p11 = idx[:-1, :-1], idx[:-1, 1:], idx[1:, :-1], idx[1:, 1:]   # p10 is in front of p00
+    up = np.concatenate([np.stack([p10, p11, p01], -1).reshape(-1, 3),
+                         np.stack([p10, p01, p00], -1).reshape(-1, 3)])           # anticlockwise seen from above
+    down = up[:, ::-1] + n
+
+    # the edge all the way round, anticlockwise seen from above: front, right side, back, left side
+    ring = np.concatenate([idx[R - 1, :], idx[R - 2::-1, C - 1], idx[0, C - 2::-1], idx[1:R - 1, 0]])
+    a, b = ring, np.roll(ring, -1)
+    sides = np.concatenate([np.stack([a + n, b + n, b], -1), np.stack([a + n, b, a], -1)])
+    triangles = np.concatenate([up, down, sides]).astype(np.uint32)
+    return points, triangles

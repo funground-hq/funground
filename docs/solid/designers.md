@@ -98,6 +98,38 @@ flat top, a star cut through, and a wave pressed into its sloping side.
 
 ![A grey pebble from above and from the front: raised initials on its flat top, a star-shaped hole, and a wave pressed into its side](images/pebble_stamp.png)
 
+### From a picture: `relief` and `lithophane`
+
+A picture, a photo or a drawing made in code, can become a plate whose thickness follows how light each part is.
+
+```py
+tile = solid.relief("moon.png", 80, depth=3)          # 80 mm wide; light parts stand 3 mm higher than dark
+window = solid.lithophane("cat.jpg", 100)             # thin where light, thick where dark
+```
+
+A **relief** stands up where the picture is light: under light from the side, the picture shows in its shadows.
+`base` is how thick black is (1 mm unless you say). A **lithophane** works the other way round: it is thin where the
+picture is light, so when you hold it up to a window or a lamp the thin parts glow and the picture appears. It is
+0.8 mm where white and 3 mm where black unless you give `thinnest=` and `thickest=`. Print it in white. Both lie on
+the bed with the picture's top at the back, and read the right way round seen from above. The picture can be a
+file name or a picture from `f.load_image()` or `f.create_graphics()`; see-through parts count as white.
+
+What it assumes, in the mesh's lines (`solid.mesh_resource(part).approximations`):
+
+- **The picture becomes points** at most 0.2 mm apart (never more than it has pixels), with straight slopes between.
+  0.2 mm is about half the width of a 0.4 mm nozzle's line, already finer than it prints.
+- **Lightness is CIE L\*,** how light a colour looks to the eye, from black (0) to white (100), not the plain mean of
+  red, green and blue: a pure green counts lighter than a pure blue.
+- **The light model is a straight line.** A lithophane takes light to fade evenly with thickness. Real plastic dims
+  it faster in the first millimetre, and by how much depends on the filament and its colour. 0.8 to 3 mm is a
+  common range for white PLA, **but funground has not printed one to check**: print a small one with your filament
+  and your light first, and change `thinnest` and `thickest` to suit.
+
+[`moon_lithophane.py`](../../examples/make/solid/moon_lithophane.py) draws a moon over hills in code and makes a
+lithophane of it, with a frame that keeps it flat.
+
+![A drawing of a crescent moon over two rows of hills, and the white framed lithophane made from it](images/moon_lithophane.png)
+
 ### From a rule: loops and noise
 
 A loop places many small solids; `sum()` joins them, and one cut takes them all away at once:
