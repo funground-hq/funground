@@ -12,6 +12,7 @@ that they still print what the page says.
 | 30 minutes | [Draw it, lift it, print it](30_minutes.md) | a cloud-shaped key tag | the five steps every print takes: draw, lift, check, lay flat, save |
 | 3 hours | [A leaf from another program](3_hours.md) | a coaster with a leaf pressed in, and a leaf that glows | true size from an SVG, stamps, lithophanes, reading the checks, the slicer |
 | 3 days | [A phone stand in parts that fit](3_days.md) | a phone stand in four parts, and a fit test | design from real numbers, clearance, testing fit on the computer and on the printer, weighing |
+| 3 weeks | [Outline only: a desk display in a case](3_weeks_outline.md) | (a design note, no code yet) an Uno and a 16×2 display in a printed case | proposed with the circuits lane; lists what must exist first |
 
 ```
  draw a shape ──► lift it ──► check it ──► lay it flat ──► save a .3mf ──► slicer ──► printer
