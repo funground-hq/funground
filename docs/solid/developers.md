@@ -69,6 +69,19 @@ manifold3d is a dependency of funground-solid, so it is always there; if an inst
 - A twist is built in steps of at most 3 degrees, so a 90-degree twist is a real spiral, not one long slanted step.
 - `arrays(solid)` hands the renderer numpy arrays straight from manifold3d, with no Python lists in between.
 
+### When the engine gives no answer (FS-S-006)
+
+manifold3d either raises `ManifoldError` while building (an infinite size) or builds a result carrying an error
+status (a point moved by infinity or nan). `_engine.manifold()` is the one place every call goes through, and it
+turns both into `EngineFailure`, a `FungroundError` with `kind = "engine failure"` and `status`, manifold3d's own
+name for it (ADR-P3). The message names the status and guesses no cause: "manifold3d could not make this solid: it
+reported NonFiniteVertex (Non-finite vertex). Nothing was made, so there is nothing to draw, measure or save."
+`is_printable()` raises it rather than answering False, because the engine did not answer. An empty solid is not a
+failure: the engine answered "nothing", and `save()` says the solid is empty.
+
+The statuses a learner's solid can reach, found by trying: `InvalidConstruction`, `NonFiniteVertex` and
+`ResultTooLarge` (`solid/tests/test_solid_engine_status.py`).
+
 ## The mesh for others: `mesh_resource` (FS-S-001)
 
 A solid measures in millimetres, because slicers do. A 3D scene and a physics world measure in metres, z up
@@ -227,6 +240,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_thin_walls.py` | Thin walls: a thin cup wall, a thin floor, a fin and a pin each fail; a box, a ball, a cone and a 2 mm cup pass; the thinnest wall and where it is; the limit follows the nozzle; the twisted vase example keeps its wall |
 | `solid/tests/test_solid_overhangs.py` | Overhangs: a T's flat ceiling, a ball's underside and a wide cone on its point each fail; a box, a cone on its base, a narrow cone on its point, a 45° step and the T upside down pass; how much, how steep and where |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
+| `solid/tests/test_solid_engine_status.py` | Each engine status a solid can reach, through `save()`, `is_printable()` and every other way in; the message guesses no cause; an empty solid is not a failure |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |
 | `tests/test_boundaries.py`, `tests/test_play.py` (core) | The core never imports manifold3d, numpy or the library; without funground-solid, `from funground import solid` says it is a separate install |
