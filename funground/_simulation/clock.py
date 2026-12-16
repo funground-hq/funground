@@ -34,7 +34,7 @@ class Clock:
         if not step > 0:
             raise ValueError(f"a clock's step must be more than 0 seconds (it is {step!r})")
         self._h = float(step)
-        self.scale = float(scale)
+        self.scale = scale
         self.n = 0                              # steps taken
         self.acc = 0.0                          # time owed to the simulation, under one step after each tick
         self.alpha = 0.0                        # how far between the last two published states to draw (§ 4)
@@ -53,6 +53,17 @@ class Clock:
     def t(self) -> float:
         """Simulation time in seconds: ``n × h``, never a running sum."""
         return self.n * self._h
+
+    @property
+    def scale(self) -> float:
+        """How fast simulation time runs against the frame's: 1 real time, 0.5 slow motion, 0 frozen."""
+        return self._scale
+
+    @scale.setter
+    def scale(self, value: float) -> None:
+        if not value >= 0:
+            raise ValueError(f"a clock's scale must be 0 or more (it is {value!r}): time does not run backwards")
+        self._scale = float(value)
 
     # --- domains (§ 8) ------------------------------------------------------------------------------------------
     def add(self, domain) -> None:
@@ -101,7 +112,8 @@ class Clock:
         self.paused = False
 
     def step(self) -> None:
-        """One full step, paused or not: the step button."""
+        """One full step, paused or not: the step button. Running, it leaves ``acc`` as it was, so the step is taken
+        on top of what the next frame owes, never in place of it."""
         self._step()
         self.alpha = 1.0
 

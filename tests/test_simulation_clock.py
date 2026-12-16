@@ -115,6 +115,19 @@ def test_what_is_not_a_domain_or_a_step_is_refused():
         Clock().add(object())
     with pytest.raises(ValueError, match="more than 0"):
         Clock(step=0)
+    with pytest.raises(ValueError, match="0 or more"):
+        Clock(scale=-1)
+    clock = Clock()
+    with pytest.raises(ValueError, match="0 or more"):
+        clock.scale = -0.5
+
+
+def test_a_step_while_running_is_on_top_of_what_the_frame_owes():
+    clock, domain = clock_with_domain()
+    clock.tick(H / 2)
+    clock.step()
+    assert clock.n == 1 and clock.acc == pytest.approx(H / 2)
+    assert clock.tick(H / 2)[0] == 1 and clock.n == 2
 
 
 def test_the_clock_is_not_on_f_and_imports_no_engine():
