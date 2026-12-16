@@ -1,0 +1,84 @@
+# Sprint 3: see the 3D world in the browser
+
+| | |
+|---|---|
+| Dates | 2026-12-16 |
+| Goal | A 3D physics world runs in the browser's Python, and three.js draws it from the renderer-independent 3D IR |
+| Capacity | 18 points |
+| Status | planned |
+
+```
+   Web Worker (Pyodide)                                  page (main thread)
+ ┌──────────────────────────────┐   wire messages     ┌──────────────────────────┐
+ │ three.World ── MuJoCo wheel  │ ──────────────────▶ │ three.js viewer          │
+ │      │ frame()               │  "mesh" once each   │  meshes cached by key    │
+ │      ▼                       │  "frame" per tick   │  instances, camera,      │
+ │ Scene + Frame (the 3D IR) ───┼─▶ to_wire()         │  lights, shadows → WebGL │
+ └──────────────────────────────┘                     └──────────────────────────┘
+```
+
+## Stories
+
+### FP-30: Design the wire format for the 3D IR (points: 2)
+
+**As** a renderer author, **I want** a documented, versioned message format for scenes and frames,
+**so that** three.js, a GPU renderer or a file can all consume the same stream.
+
+**Acceptance criteria**
+- [ ] DD-002 describes the messages, versioning, the coordinate convention and how meshes are cached
+- [ ] ADR-0022 records the format choice (JSON with base64 typed arrays) and the alternatives
+
+**Design:** [DD-002](../design/DD-002-3d-in-the-browser.md) · **ADRs:** ADR-0022 · **Status:** planned
+
+### FP-31: Serialise the IR (points: 3)
+
+**As** the browser runner, **I want** `to_wire(frame, scene, sent)` to give JSON-ready messages, **so that**
+frames can cross from the worker to the page.
+
+**Acceptance criteria**
+- [ ] each mesh is sent once (by its content key); later frames refer to it by key
+- [ ] `from_wire` round-trips to equal `Frame` and `Mesh` objects (test)
+- [ ] a frame of a 20-body scene is under 4 KB of JSON (measured)
+
+**Design:** DD-002 · **ADRs:** ADR-0022 · **Status:** planned
+
+### FP-32: A three.js viewer for the wire format (points: 5)
+
+**As** a learner in the browser, **I want** the 3D world drawn with WebGL, **so that** it is fast and smooth,
+with real lighting and shadows.
+
+**Acceptance criteria**
+- [ ] `web/viewer.js` draws a recorded stream: meshes, instances, colours, camera, light, ground, shadows
+- [ ] checked in headless Chromium: a screenshot shows the scene, and the pixels under known bodies have their colours
+- [ ] it converts z-up (ours) to y-up (three.js) in one place
+
+**Design:** DD-002 · **ADRs:** ADR-0023 · **Status:** planned
+
+### FP-33: The 3D world in Pyodide (points: 3)
+
+**As** a learner in the browser, **I want** `funground_physics.three` to run in Pyodide, **so that** the
+desktop's 3D sketches run unchanged.
+
+**Acceptance criteria**
+- [ ] `wasm/three_smoke.mjs` loads the MuJoCo wheel and numpy, builds a scene, and steps it 300 times
+- [ ] its `state_hash` equals native's for the same scene
+- [ ] it reports the time per step and per frame serialisation
+
+**Design:** DD-002 · **ADRs:** — · **Status:** planned
+
+### FP-34: An end-to-end browser demo (points: 5)
+
+**As** a learner, **I want** to open a page and see 3D physics, run by Python, drawn by three.js, **so that**
+the whole path is proven.
+
+**Acceptance criteria**
+- [ ] `web/demo.html` starts Pyodide in a Web Worker, runs a falling-shapes world, and streams frames to the viewer
+- [ ] checked in headless Chromium: bodies move between two screenshots; the frame rate is measured and recorded
+- [ ] `tools/serve_web.py` serves it locally with the right headers and paths
+
+**Design:** DD-002 · **ADRs:** ADR-0023 · **Status:** planned
+
+## Risks
+
+- Pyodide and the MuJoCo wheel are large: the first load may take seconds. Measure it; do not optimise yet.
+- Shadows in three.js need a light frustum sized to the scene. Derive it from the ground size.

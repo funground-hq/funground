@@ -8,7 +8,7 @@ the way. (Learners who *use* it start in [`docs/learn/`](../learn/).)
 | # | Page | Read it to learn |
 |---|---|---|
 | 1 | [architecture.md](architecture.md) | the layers, the modules, and what happens in one frame |
-| 2 | [decisions.md](decisions.md) | the design decisions (D1–D18), each with its reasons and the alternatives |
+| 2 | [../adr/](../adr/README.md) | the decision records (ADRs), each with its reasons and the alternatives; [decisions.md](decisions.md) is the summary |
 | 3 | [implementation_notes.md](implementation_notes.md) | how each subsystem works inside, and the traps found while building it |
 | 4 | [testing.md](testing.md) | how to run and extend the tests, the determinism checks, the recording tool |
 | 5 | [wasm.md](wasm.md) | building the engines for the browser (Pyodide) and checking them |
