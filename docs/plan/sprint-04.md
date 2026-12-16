@@ -5,7 +5,7 @@
 | Dates | 2026-12-16 |
 | Goal | Dented solids collide as they look, and we know how the browser demo fares on a phone-class CPU |
 | Capacity | 9 points |
-| Status | in progress |
+| Status | closed |
 
 ## Stories
 
@@ -61,6 +61,29 @@ not the phone. So the worker's phone cost is estimated (4×) and the real-phone 
 **As** a learner, **I want** to know how to run 3D sketches in the browser, **so that** I can share them.
 
 **Acceptance criteria**
-- [ ] a section in chapter 5 and a page in the developer docs describe the demo and its limits
+- [x] a section in chapter 5 and a page in the developer docs describe the demo and its limits
 
-**Design:** none needed · **ADRs:** — · **Status:** planned
+**Design:** none needed · **ADRs:** — · **Status:** done
+
+**Done notes:** chapter 5 has "In the browser" (a sketch, how to open it, three limits);
+[developer/browser.md](../developer/browser.md) maps the path of one frame, the files and their checks, and the
+measured limits. Linked from the developer guide's reading order.
+
+## Review
+
+- 3 of 3 stories done, 9 points. Tests: 142 → 152, all passing. `wasm/three_smoke.mjs` now also checks a ball
+  in a cup in Pyodide.
+- Dented solids: `collide="pieces"` holds a ball in a cup on every platform, bit-identical in Pyodide. A split
+  takes milliseconds (CoACD took about 4 s), and the step costs no more than with a hull.
+- Phone budget, estimated: up to 20 moving bodies at 60 fps on a mid-range phone, up to 40 at 30 fps.
+- Changed at design time: "a better decomposition is used when installed" became "available on request"
+  (ADR-0025), because automatic use would make results depend on the machine.
+- Checked at close with `ci/run_checks.sh --browser`: everything passed.
+
+## Retrospective
+
+- **Keep:** measuring before designing. Timing CoACD (4 s, no Pyodide build) settled the design in one step.
+- **Change:** measurement tools can measure the wrong thing quietly. Chromium's CPU throttle skipped the worker,
+  and the frame rate measured the software GPU. Each measurement now says what it does *not* cover.
+- **Try:** real-device runs (FP-62) before promising phone numbers to learners; the guide says "about".
+

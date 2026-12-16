@@ -12,8 +12,9 @@ the way. (Learners who *use* it start in [`docs/learn/`](../learn/).)
 | 3 | [implementation_notes.md](implementation_notes.md) | how each subsystem works inside, and the traps found while building it |
 | 4 | [testing.md](testing.md) | how to run and extend the tests, the determinism checks, the recording tool |
 | 5 | [wasm.md](wasm.md) | building the engines for the browser (Pyodide) and checking them |
-| 6 | [mujoco_pyodide_spike.md](mujoco_pyodide_spike.md) | the MuJoCo-for-Pyodide experiment (written by the spike) |
-| 7 | [roadmap.md](roadmap.md) | open questions and what to do next |
+| 6 | [browser.md](browser.md) | 3D in the browser: the worker, the wire messages, the three.js viewer, and their limits |
+| 7 | [mujoco_pyodide_spike.md](mujoco_pyodide_spike.md) | the MuJoCo-for-Pyodide experiment (written by the spike) |
+| 8 | [roadmap.md](roadmap.md) | open questions and what to do next |
 
 The earlier research, written before most of the code, is in [`../investigation.md`](../investigation.md)
 (Deliverable A: where physics plugs into funground, versions, the first browser build, the 3D engine survey).
@@ -33,9 +34,11 @@ The earlier research, written before most of the code, is in [`../investigation.
  │   ├── _scene.py        the 3D scene IR: Camera, Light, Instance...   │  (extra: [three])
  │   ├── _mesh.py         Mesh (content-hashed), primitives, Manifold   │
  │   ├── _render.py       projection renderer: IR → f.polygon           │
+ │   ├── _wire.py         the IR as wire messages, for other renderers   │
+ │   ├── _pieces.py       dented solids split into boxes (voxels)       │
  │   ├── _math.py         quaternions, Euler angles, poses              │
  │   └── _mujoco.py       ◄── the ONLY module that imports mujoco      ─┘
- └── learn/                                                            ─┐
+ ├── learn/                                                            ─┐
      ├── _env.py          Environment (Gymnasium-shaped)                │  learning
      ├── _spaces.py       Box, Discrete (no numpy)                      │  (no extra needed;
      ├── _envs.py         Balance, Drone, Reacher, Crawler, Reach3D     │   [learn] only for

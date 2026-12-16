@@ -114,6 +114,33 @@ elbow.target = 45          # degrees: drive there
 
 `strength` is the most force the motor may use. `joint.angle`, `joint.speed` and `joint.force` read it.
 
+## In the browser
+
+The same 3D world runs in a web page: Python (Pyodide) steps it in the background, and three.js draws it with
+the phone's or computer's graphics chip. A browser sketch is a file with `setup()` and, if you like,
+`update(world, seconds)`:
+
+```python
+from funground_physics import three
+
+def setup():
+    world = three.World()
+    world.ground()
+    world.ball((0, 0, 2), 0.4, bounce=0.7)
+    return world                       # the page draws it: no world.draw() here
+
+def update(world, seconds):
+    world.update(seconds)              # in the browser, update() is told how much time passed
+```
+
+Put it next to `web/demo.html` and open `demo.html?sketch=my_world.py` ([web/README.md](../../web/README.md)
+says how to start the local server). Things to know:
+- The first load takes about 4 seconds: Python itself is being downloaded and started.
+- For phones, keep to about **20 moving bodies** for smooth motion.
+- The mouse and keys do not reach the world yet.
+
+![The browser demo: Python runs the physics, three.js draws it](../images/browser_demo.png)
+
 ## Things to try
 
 1. In example 10, set `world.gravity = (0, 0, -1.6)` (the Moon) or `(2, 0, -9.8)` (a sideways wind).
@@ -122,4 +149,4 @@ elbow.target = 45          # degrees: drive there
 
 **In short:** metres, z up, positions as (x, y, z); balls, boxes, capsules, cylinders and any Manifold
 solid (a dented one collides as it looks with `collide="pieces"`); a camera to look through; hinges about an
-axis with speed, angle or torque motors.
+axis with speed, angle or torque motors; and the same world runs in a web page, drawn by three.js.
