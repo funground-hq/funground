@@ -1,12 +1,9 @@
 """The thin-wall check (FS-S-012, card FAB-5 "thin walls"): each kind of thin part has a solid that fails it."""
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 
 from funground import solid
-from funground_solid import _model
 
 from test_solid_checks import traceable
 
@@ -62,17 +59,3 @@ def test_save_with_a_printer_warns_about_a_thin_wall(tmp_path):
     with pytest.warns(Warning, match="thin walls: walls thinner than 0.8 mm"):
         _cup(0.5).save(str(tmp_path / "cup.3mf"), printer="Prusa MK4")
 
-
-def test_the_twisted_vase_example_has_the_wall_it_says(monkeypatch, tmp_path):
-    """The check found the example's wall 0.45 mm thin on one side of each bump; the example now keeps it."""
-    import importlib.util
-    root = Path(__file__).resolve().parents[2]
-    spec = importlib.util.spec_from_file_location("funground_tests_conftest", root / "tests" / "conftest.py")
-    runner = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(runner)
-    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
-    monkeypatch.chdir(tmp_path)
-    made = []
-    monkeypatch.setattr(_model.Solid, "save", lambda self, path, *a, **k: made.append(self))
-    runner.run_sketch(root / "examples" / "make" / "solid" / "twisted_vase.py", frames=1)
-    assert _walls(made[0]).kind == "result"

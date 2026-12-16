@@ -35,3 +35,20 @@ def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
     for saved in SKETCHES[name]:
         assert (tmp_path / saved).stat().st_size > 0, saved
     assert "printable: False" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name", sorted(n for n, files in SKETCHES.items() if any(f.endswith(".3mf") for f in files)))
+def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path, monkeypatch):
+    """The thin-wall check (FS-S-012) on what each example saves. It found the twisted vase's wall 0.45 mm thin on
+    one side of each bump, where the example promised 2 mm; the example now keeps its wall."""
+    from funground import solid
+    from funground_solid import _model
+    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
+    monkeypatch.chdir(tmp_path)
+    made = []
+    monkeypatch.setattr(_model.Solid, "save", lambda self, path, *a, **k: made.append(self))
+    run_sketch(FOLDER / name, frames=1)
+    assert made, name
+    for part in made:
+        (walls,) = [line for line in solid.check(part) if line.subject == "thin walls"]
+        assert walls.kind == "result", (name, walls.text)
