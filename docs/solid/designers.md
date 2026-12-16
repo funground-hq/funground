@@ -124,6 +124,34 @@ Without `color=`, a solid takes the current fill colour (`f.fill("teal")`).
 | Holes and cuts overlap the thing they cut | Faces that only touch leave thin skins and slicer errors |
 | Check `is_printable()` before saving | It is False when the mesh is not closed |
 
+### Check it against your printer
+
+Name your printer, and funground checks the part before you save it. Each check says one of three things: **ok**,
+**PROBLEM** (with the number, the limit, and where the limit comes from), or **not checked**, so a check that did
+not run is never counted as passed.
+
+```py
+tag = solid.box(300, 20, 3)
+print(solid.check(tag, "Prusa MINI+"))
+```
+
+```
+on Prusa MINI+, in PLA:
+  PROBLEM     too big for the bed: 300 x 20 x 3 mm, and Prusa MINI+'s bed is 180 x 180 x 180 mm (the maker's published figures). Make it smaller with .scale(), or print it in parts
+  ok          Prusa MINI+'s nozzle reaches 280 °C; PLA prints at 190 to 220 °C (a common spool)
+  not checked walls thinner than 0.8 mm (two nozzle widths) are not looked for yet
+  not checked faces that lean out over nothing, and so need supports, are not looked for yet
+  not checked how the slicer fills it, bridges, and whether the first layer sticks: the slicer's preview shows these
+```
+
+`solid.printers()` lists the printers funground knows. Yours is not there? Give its numbers:
+`solid.printer(bed=(220, 220, 250), nozzle=0.4)`. Materials are `"PLA"` (the default), `"PETG"`, `"ABS"`, `"ASA"`
+and `"TPU"`; ABS and ASA warp in an open printer, and the check says so. `tag.save("tag.3mf", printer="Prusa MINI+")`
+runs the same checks and warns about each problem, then saves anyway: you decide.
+
+A printer's numbers are its maker's published figures; a material's are typical of a common spool, and your spool's
+label may differ.
+
 You can measure overhangs from the mesh. On the twisted vase, the steepest underside of the outer wall leans 13
 degrees past upright, well inside 45, so it prints with no support. A deeper wave or a bigger twist makes it
 steeper.

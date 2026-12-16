@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from numbers import Real
+from pathlib import Path
 
 Polygon = tuple[tuple[float, float], ...]
 
@@ -172,11 +173,21 @@ class Solid:
         from . import _engine
         return _engine.is_printable(self)
 
-    def save(self, path: str) -> None:
+    def save(self, path: str, printer=None, material: str = "PLA") -> None:
         """Save the solid for a slicer: a .3mf file (recommended: it says the units are millimetres) or a .stl file.
 
-        Or save it as a .glb file to look at in a 3D viewer, a web page or a game engine (not for printing)."""
+        Or save it as a .glb file to look at in a 3D viewer, a web page or a game engine (not for printing).
+
+        Give printer (a name from solid.printers()) to check the part first, as solid.check() does: each problem
+        found is shown as a warning, and the file is still saved."""
         from . import _files
+        if printer is not None:
+            import warnings
+            from funground.capabilities import FungroundWarning
+            from . import _checks
+            for line in _checks.check(self, printer, material).problems:
+                warnings.warn(f"before printing {Path(path).name}: {line.subject}: {line.text}", FungroundWarning,
+                              stacklevel=2)
         _files.save(self, path)
 
     def __repr__(self) -> str:

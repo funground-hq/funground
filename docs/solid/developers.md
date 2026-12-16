@@ -31,6 +31,8 @@ flowchart LR
     X --> R
     X --> G["_files.py: GLB<br/>for 3D viewers"]
     X --> W["a 3D scene, a physics world<br/>(the same key)"]
+    E --> K["_checks.py<br/>check(): fits the bed, material<br/>ADR-P3 sentences"]
+    K --> PR["_printers.py<br/>printers and materials by name"]
     D --> C["the canvas<br/>(Cairo, Canvas2D, PDF, SVG)"]
     R --> P["a Picture<br/>f.image(), .save('x.png')"]
     F --> S["the slicer"]
@@ -206,6 +208,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid.py` | Sizes and volumes; holes; booleans; immutability; extrude with holes and text; revolve; y direction of points and paths; bad values; STL and 3MF read back; the preview's ops; the missing-engine message |
 | `solid/tests/test_solid_render.py` | The rasteriser on hand-made triangles (no gaps, nearer wins, back faces skipped); picture size; colour and transparency; background; occlusion between solids; the shadow; the lines style; the same bytes every time; errors |
 | `tests/test_solid_examples.py` (core, skipped without funground-solid) | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
+| `solid/tests/test_solid_checks.py` | Printers by name and your own by numbers; each check's outcome shown by a solid that gives it (fits, fits turned, too big, too tall); materials (closed case, nozzle too cool, temperature unknown); checks not built yet stay unknown; every number in every sentence is in its values (ADR-P3 §4); save(printer=) warns and still saves |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |

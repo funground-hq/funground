@@ -26,11 +26,12 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _engine, _resource
+from . import _checks, _engine, _printers, _resource
 from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
-__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource", "Solid"]
+__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
+           "printer", "printers", "check", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -283,6 +284,70 @@ def draw(s, x: float, y: float, size: float = 200, turn: float = -30, tilt: floa
 
 
 # -- the mesh for others ------------------------------------------------------------------------------------------
+
+def printers() -> tuple[str, ...]:
+    """The names of the 3D printers funground knows, for solid.printer() and solid.check().
+
+    Each one's bed size, nozzle and temperatures are its maker's published figures. Not in the list? Give yours by
+    its numbers: solid.printer(bed=(220, 220, 250), nozzle=0.4).
+
+    Example:
+        for name in solid.printers():
+            print(solid.printer(name))
+
+    See also: printer, check
+    """
+    return _printers.printers()
+
+
+def printer(name: str | None = None, *, bed=None, nozzle: float = 0.4, nozzle_max: float | None = None,
+            bed_max: float | None = None, enclosed: bool | None = None) -> _printers.Printer:
+    """A 3D printer, chosen by its name, or your own given by its bed size and nozzle width.
+
+    Parameters:
+        name: a name from solid.printers(), such as "Prusa MK4" (capitals and spaces do not matter).
+        bed: instead of a name, (width, depth, height) in mm: the biggest part your printer can print.
+        nozzle: your nozzle's width in mm (0.4 on most printers).
+        nozzle_max, bed_max: for your own printer, the hottest its nozzle and bed get, in °C, if you know them.
+        enclosed: for your own printer, True if it has a closed case.
+
+    Returns:
+        A Printer: name, bed, nozzle, nozzle_max and bed_max (the hottest each gets, in °C), enclosed (a closed case)
+        and source (where the numbers come from). With no name and no bed, a typical printer.
+
+    Example:
+        mine = solid.printer("Prusa MK4")
+        print(mine.bed)                      # (250, 210, 220)
+
+    See also: printers, check
+    """
+    return _printers.printer(name, bed=bed, nozzle=nozzle, nozzle_max=nozzle_max, bed_max=bed_max, enclosed=enclosed)
+
+
+def check(s: Solid, printer=None, material: str = "PLA") -> _checks.PrintCheck:
+    """Check a solid before printing it: does it fit the printer, and can the printer print the material?
+
+    Each check gives one sentence: ok (it passed), PROBLEM (a limit is broken, with the number, the limit and where
+    the limit comes from), or not checked (the check did not run, so it is never counted as passed).
+
+    Parameters:
+        s: the solid.
+        printer: a name from solid.printers(), or a printer from solid.printer(); a typical printer if not given.
+        material: "PLA" (the default), "PETG", "ABS", "ASA" or "TPU".
+
+    Returns:
+        A PrintCheck. Print it to read every sentence; .ok is True when no check found a problem, .problems lists
+        the problems and .unknowns the checks that did not run. Each sentence keeps its numbers in .values.
+
+    Example:
+        tag = solid.box(300, 20, 3)
+        result = solid.check(tag, "Prusa MINI+")
+        print(result)                        # PROBLEM  too big for the bed: 300 x 20 x 3 mm ...
+
+    See also: printer, printers
+    """
+    return _checks.check(s, printer, material)
+
 
 def mesh_resource(s: Solid) -> MeshResource:
     """The solid's triangles for a 3D scene, a physics world or a file: in metres, z up, keyed by content.
