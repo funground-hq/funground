@@ -9,10 +9,11 @@
     while acc ≥ h − 1e-9: step(); acc -= h     each step: domains advance to tₙ₊₁, then publish
     alpha = clamp(acc / h, 0, 1)               for drawing only: observations never blend
 
-A domain is any object with ``advance_to(t)`` and ``publish() -> {name: value}`` (§ 8). Time is ``t = n × h``, from
+A domain is any object with ``advance_to(t)`` and ``publish() -> {name: value}`` (§ 8), and, for ``reset()``, a
+``reset()`` that puts it back to its state at t = 0. Time is ``t = n × h``, from
 the integer step count, never summed, so two runs agree to the bit (§ 1).
 
-What is here: §§ 1-3 (time, each frame, pause and single step), headless ``run``, and § 4's step order for domains
+What is here: §§ 1-3 (time, each frame, pause, single step and reset), headless ``run``, and § 4's step order for domains
 (advance, then publish). Not yet: § 4's events and controllers, and § 6's links between domains; they follow the
 first two domains that use them (circuits and physics).
 """
@@ -116,6 +117,23 @@ class Clock:
         on top of what the next frame owes, never in place of it."""
         self._step()
         self.alpha = 1.0
+
+    def reset(self) -> None:
+        """Back to t = 0 (§ 3): the restart button. Every domain must have ``reset()``; if one has not, nothing is
+        changed and a TypeError names it. Then ``n`` and ``acc`` are 0, each domain resets and then publishes, in the
+        order added, so ``latest()`` is each one's state at t = 0, and ``alpha`` is 1 (draw that state as it is).
+        ``dropped_seconds`` starts again from 0. ``paused``, ``scale`` and ``h`` stay as they were: a paused clock
+        resets paused, showing t = 0."""
+        for domain in self._domains:            # check all first: a half-reset clock would be worse than none
+            if not callable(getattr(domain, "reset", None)):
+                raise TypeError(f"the clock cannot reset: its domain {type(domain).__name__} has no reset()")
+        self.n, self.acc = 0, 0.0
+        for domain in self._domains:
+            domain.reset()
+        for domain in self._domains:
+            self._published[id(domain)] = domain.publish()
+        self.alpha = 1.0
+        self.dropped_seconds = 0.0
 
     def run(self, seconds: float) -> int:
         """Headless (tests, learning loops, "run for 10 s"): ``round(seconds / h)`` steps, no frames, no cap.
