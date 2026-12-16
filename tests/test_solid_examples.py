@@ -15,7 +15,10 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "parametric_box.py": ["parametric_box.3mf", "parametric_box.png"],
             "noise_coaster.py": ["noise_coaster.3mf", "noise_coaster.png"],
             "massing_study.py": ["massing_study.3mf", "massing_study.png"],
-            "house_section.py": ["house_section.3mf", "house_section.png"]}
+            "house_section.py": ["house_section.3mf", "house_section.png"],
+            "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
+            "cup_predict.py": [],
+            "cup_profile.py": []}
 
 
 def test_every_sketch_in_the_folder_is_checked():
