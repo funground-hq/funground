@@ -9,7 +9,7 @@ pytest.importorskip("manifold3d")
 import funground as f
 from funground import solid
 from funground.picture import Picture
-from funground.solid import _raster
+from funground_solid import _raster
 
 
 @pytest.fixture(autouse=True)

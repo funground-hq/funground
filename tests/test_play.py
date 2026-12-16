@@ -632,5 +632,10 @@ def test_no_submodule_hides_a_public_name():
             with pytest.raises(ImportError, match="separate install"):
                 importlib.import_module("funground.ml")
             continue
+        if name == "solid" and importlib.util.find_spec("funground_solid") is None:
+            # The solid stub says the same when funground-solid is absent (D-224)
+            with pytest.raises(ImportError, match="pip install funground-solid"):
+                importlib.import_module("funground.solid")
+            continue
         importlib.import_module(f"funground.{name}")
     assert callable(f.variations) and callable(f.keep) and callable(f.area) and callable(f.grid)

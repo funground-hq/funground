@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funground-solid"
+version = "0.1.0.dev0"
+description = "The solid library for funground: make objects to 3D print in code, see them with light and shadow, and save 3MF or STL files for a slicer."
+readme = "README.md"
+license = "LGPL-2.1-only"
+requires-python = ">=3.11"
+authors = [{ name = "Samir Joshi" }]
+keywords = ["creative coding", "education", "3d printing", "3mf", "stl", "solid modelling", "funground"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Education",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+# As funground-ml (D-152, D-224): other libraries from the version needed up to the next major version; funground
+# itself to one minor version at release, because funground-solid uses funground's internals. Open between releases.
+dependencies = ["funground", "manifold3d>=3.2,<5", "numpy>=2,<3"]
+
+[project.urls]
+Homepage = "https://github.com/funground-hq/funground"
+Source = "https://github.com/funground-hq/funground"
+Issues = "https://github.com/funground-hq/funground/issues"
+
+[tool.setuptools]
+packages = ["funground_solid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

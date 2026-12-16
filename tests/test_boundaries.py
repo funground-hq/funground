@@ -19,9 +19,8 @@ ALLOWED = {"platform/": {"pygame"}, "renderers/": {"cairo", "skia", "blend2d", "
            "sound/_microphone.py": {"pygame"},               # microphone input via pygame._sdl2.audio (D-058)
            "camera/_device.py": {"pygame"},                  # camera input via pygame.camera (D-089)
            "pathops.py": {"pathops"},                        # path booleans (ADR-005, D-037)
-           "svg.py": {"svgelements"},                        # SVG import (D-041)
-           "solid/_engine.py": {"manifold3d"},               # 3D solids (ADR-009, D-220)
-           "solid/_raster.py": {"numpy"}}                    # the solid picture renderer; numpy comes with manifold3d
+           "svg.py": {"svgelements"}}                        # SVG import (D-041)
+# manifold3d and numpy: only in funground_solid (solid/, outside the core: D-224; solid/tests checks which module)
 
 
 def _imports(path: Path) -> set[str]:

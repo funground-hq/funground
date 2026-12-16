@@ -69,6 +69,14 @@ jobs:
           FUNGROUND_ML_MODELS: ${{ github.workspace }}/ml/tests/.models
           FUNGROUND_GOLDEN_TOLERANCE: ${{ inputs.newest && '1' || '' }}
         run: python -m pytest tests/test_gallery.py -k models --timeout=300
+      # The solid library (D-224) the same way: the core tests ran without it, so the stub's "separate install" sentence
+      # is tested and the solid examples were skipped; now funground-solid (with manifold3d and numpy) is installed.
+      - name: Install funground-solid (after the core tests, which must run without it)
+        run: python -m pip install -e solid
+      - name: Test funground-solid
+        run: python -m pytest solid/tests --timeout=300
+      - name: Test the solid examples
+        run: python -m pytest tests/test_solid_examples.py --timeout=300
       - name: Keep the pictures and op lists that differ from their goldens and snapshots
         if: failure()
         uses: actions/upload-artifact@v4

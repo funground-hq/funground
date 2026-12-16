@@ -9,10 +9,11 @@ file you can print. It takes about twenty lines.
 
 ## Before you start
 
-Install funground with the solid extra. It brings the geometry engine, manifold3d, with it:
+Install the solid library, a separate package as the models library is. It brings funground and the geometry
+engine, manifold3d, with it:
 
 ```sh
-pip install "funground[solid]"
+python -m pip install funground-solid
 ```
 
 You need a slicer to print: PrusaSlicer, Cura, Bambu Studio and OrcaSlicer are free. If you have no printer, the
@@ -110,7 +111,7 @@ picture.
 
 | What you see | Why, and what to do |
 |---|---|
-| `3D solids need one more package` | Run `pip install "funground[solid]"`. |
+| `The solid library is a separate install` | Run `python -m pip install funground-solid`. |
 | The letters are mirrored or upside down | A drawn path is read as it looks on the canvas, seen from above. Typed points count y upward, as on a graph. |
 | A hole has a thin skin over it | Make the hole taller than the thing it cuts, and start it below. |
 | The slicer says the model has errors | Check `is_printable()`. Pieces that only touch at an edge or a point are a common cause: overlap them a little. |

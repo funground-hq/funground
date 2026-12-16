@@ -1,9 +1,11 @@
-"""The sketches of examples/make/solid/ run as printed and save what they say (S-455 spike)."""
+"""The sketches of examples/make/solid/ run as printed and save what they say (S-455 spike).
+
+They need funground-solid (D-224); without it they are skipped, as the models examples are without funground-ml."""
 from __future__ import annotations
 
 import pytest
 
-pytest.importorskip("manifold3d")
+pytest.importorskip("funground_solid")    # a separate install (D-224): CI runs this after funground-solid
 
 from conftest import ROOT, run_sketch
 

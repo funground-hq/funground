@@ -1,10 +1,12 @@
 # Solids: make 3D objects in code, see them, print them
 
-> **A spike, not yet released.** The `solid` library is on branch `s447-printable-solids` (epic E-60, ADR-009). Its
+> **A spike, not yet released.** The `solid` library, the package funground-solid, is on branch
+> `s447-printable-solids` (epic E-60, ADR-009, D-224). Its
 > names are provisional until the maintainer approves them (decision D-222). The pages here show what it can do
 > today, so the names can be judged on real use.
 
-With `from funground import solid` you build objects for a 3D printer: blocks, cylinders, spheres, shapes lifted
+With `from funground import solid` (install it with `python -m pip install funground-solid`, a separate package as
+funground-ml is) you build objects for a 3D printer: blocks, cylinders, spheres, shapes lifted
 from a drawing, letters, profiles spun on a wheel. You join them, cut holes with them and keep only where they
 overlap. Then you look at the result on the canvas and save a file that a slicer opens.
 

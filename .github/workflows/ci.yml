@@ -18,6 +18,7 @@ on:
     paths:
       - "funground/**"
       - "ml/**"
+      - "solid/**"
       - "tests/**"
       - "examples/**"
       - "tools/**"
@@ -31,6 +32,7 @@ on:
     paths:
       - "funground/**"
       - "ml/**"
+      - "solid/**"
       - "tests/**"
       - "examples/**"
       - "tools/**"

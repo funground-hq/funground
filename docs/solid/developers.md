@@ -3,8 +3,21 @@
 > **A spike** on branch `s447-printable-solids` (E-60, ADR-009). Names are provisional until D-222; the structure
 > below is what the library would merge with.
 
+The library is a separate package, **funground-solid**, in the `solid/` folder of the funground repository, as
+funground-ml is in `ml/` (D-224). The core holds only a stub, `funground/solid/__init__.py`, so that
+`from funground import solid` works when funground-solid is installed and says "a separate install" when it is not.
+The core never imports manifold3d or numpy.
+
+```
+github.com/funground-hq/funground
+├─ funground/solid/__init__.py      the stub in the core
+├─ solid/pyproject.toml             funground-solid: needs funground, manifold3d, numpy
+├─ solid/funground_solid/           the library
+└─ solid/tests/                     its tests (CI runs them after the core's, which run without it)
+```
+
 The library has four jobs: describe a solid, compute its geometry, show it, and save it. Each job lives in its own
-module, and only one module touches each outside library.
+module in `solid/funground_solid/`, and only one module touches each outside library.
 
 ```mermaid
 flowchart LR
@@ -40,8 +53,9 @@ are not flipped: `(radius, height)` means what it says.
 
 [manifold3d](https://github.com/elalish/manifold) (Apache-2.0) does the booleans, extrusions and revolutions and
 guarantees a *manifold* result: every edge shared by exactly two triangles, so the mesh is closed and a slicer can
-tell inside from outside. `_engine.py` is the only module that imports it (the provider boundary in
-`tests/test_boundaries.py`), and its absence gives a one-line message naming `pip install funground[solid]`.
+tell inside from outside. `_engine.py` is the only module that imports it (`solid/tests/test_solid_boundaries.py`).
+manifold3d is a dependency of funground-solid, so it is always there; if an install is broken, the message names
+`pip install --force-reinstall funground-solid`.
 
 - `batch_boolean` joins many solids in one step, which is much faster than a chain of pairs. This is why the
   examples cut all holes with one `-`.
@@ -136,10 +150,11 @@ wheel into funground-web's runtime.
 
 | File | What it checks |
 |---|---|
-| `tests/test_solid.py` | Sizes and volumes; holes; booleans; immutability; extrude with holes and text; revolve; y direction of points and paths; bad values; STL and 3MF read back; the preview's ops; the missing-engine message |
-| `tests/test_solid_render.py` | The rasteriser on hand-made triangles (no gaps, nearer wins, back faces skipped); picture size; colour and transparency; background; occlusion between solids; the shadow; the lines style; the same bytes every time; errors |
-| `tests/test_solid_examples.py` | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
-| `tests/test_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py`, the core never imports the library |
+| `solid/tests/test_solid.py` | Sizes and volumes; holes; booleans; immutability; extrude with holes and text; revolve; y direction of points and paths; bad values; STL and 3MF read back; the preview's ops; the missing-engine message |
+| `solid/tests/test_solid_render.py` | The rasteriser on hand-made triangles (no gaps, nearer wins, back faces skipped); picture size; colour and transparency; background; occlusion between solids; the shadow; the lines style; the same bytes every time; errors |
+| `tests/test_solid_examples.py` (core, skipped without funground-solid) | Every sketch in `examples/make/solid/` runs as printed and saves its files, and none says `printable: False` |
+| `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |
+| `tests/test_boundaries.py`, `tests/test_play.py` (core) | The core never imports manifold3d, numpy or the library; without funground-solid, `from funground import solid` says it is a separate install |
 
 ## Adding a primitive
 

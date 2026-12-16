@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 import sys
 
-from ..capabilities import FungroundError
+from funground.capabilities import FungroundError
 from . import _model as m
 
 _ENGINE = None
@@ -24,7 +24,8 @@ def _manifold3d():
             if sys.platform == "emscripten":
                 raise FungroundError("3D solids need the manifold3d package, and this page has not loaded it. "
                                      "Run the sketch on a computer, or ask the page's owner to add manifold3d.") from None
-            raise FungroundError("3D solids need one more package. Install it with:  pip install funground[solid]") from None
+            raise FungroundError("3D solids need the manifold3d package, which comes with funground-solid. Install it again with:  "
+                                 "python -m pip install --force-reinstall funground-solid") from None
         _ENGINE = manifold3d
     return _ENGINE
 

@@ -17,8 +17,9 @@ pytest.importorskip("manifold3d")
 import funground as f
 from funground import api, ir, solid
 from funground.capabilities import FungroundError
-from funground.solid import _engine, _files
-from funground.solid._model import orient
+import funground_solid
+from funground_solid import _engine, _files
+from funground_solid._model import orient
 
 
 def close(a, b, rel=1e-6):
@@ -200,7 +201,7 @@ def test_missing_engine_names_the_install(monkeypatch):
         return real_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", no_manifold)
-    with pytest.raises(FungroundError, match=r"funground\[solid\]"):
+    with pytest.raises(FungroundError, match=r"pip install --force-reinstall funground-solid"):
         solid.box(1, 1, 1).volume
 
 
@@ -214,5 +215,5 @@ def test_draw_joins_neighbouring_triangles_of_one_shade(monkeypatch):
     solid.draw(box, 100, 100, 150)
     fills = [op for op in api.active_sketch().frame.ops if isinstance(op, ir.FillPath)]
     assert len({op.color for op in fills}) == 3
-    points, triangles, _centre, _radius = solid._preview_mesh(box, 150 / (2 * solid._preview_cache(box)["radius"]))
+    points, triangles, _centre, _radius = funground_solid._preview_mesh(box, 150 / (2 * funground_solid._preview_cache(box)["radius"]))
     assert len(fills) < len(triangles) / 2                 # at most half the triangles face the camera
