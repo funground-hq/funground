@@ -317,7 +317,7 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
 def printers() -> tuple[str, ...]:
     """The names of the 3D printers funground knows, for solid.printer() and solid.check().
 
-    Each one's bed size, nozzle and temperatures are its maker's published figures. Not in the list? Give yours by
+    Each one's bed size, nozzle and temperatures are typical for it, not yet checked: check yours. Not listed? Give yours by
     its numbers: solid.printer(bed=(220, 220, 250), nozzle=0.4).
 
     Example:

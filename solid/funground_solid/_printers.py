@@ -1,9 +1,11 @@
 """Printers and materials, chosen by name (FS-S-011, card FAB-19).
 
 A short table, not a database: the printers a school, a library or a maker space is likely to have, and the
-materials a learner is likely to load. Each number is labelled as the honest model asks (ADR-P3): a printer's
-size and temperatures are its maker's published figures (``datasheet``); a material's temperatures and density
-are typical of a common spool (``typical``), and a learner's own spool may say otherwise on its label.
+materials a learner is likely to load. Each number is labelled as the honest model asks (ADR-P3). A printer's
+size and temperatures are its maker's published figures as remembered, not yet checked against the makers' pages,
+so they are ``typical`` and every sentence quoting them says "check yours"; once checked they can become
+``datasheet``. A material's temperatures and density are typical of a common spool, and a learner's own spool may
+say otherwise on its label.
 
 A printer that is not in the table is given by its numbers: ``solid.printer(bed=(220, 220, 250), nozzle=0.4)``.
 Its temperatures are then not known, and the material check says so instead of guessing.
@@ -13,7 +15,7 @@ from __future__ import annotations
 import difflib
 from dataclasses import dataclass
 
-MAKER = "the maker's published figures"
+MAKER = "the maker's published figure, not yet checked (FS-S-011)"
 SPOOL = "a common spool"
 DEFAULT = "funground's default"
 
@@ -27,6 +29,7 @@ class Printer:
     nozzle_max, bed_max: the hottest the nozzle and the bed can get, in °C (None when not known).
     enclosed: True when the printer has a closed case, which some materials need to keep warm.
     source: where the numbers come from.
+    label: the honest-model label of the numbers: "typical" until checked against the maker's page.
     """
     name: str
     bed: tuple[float, float, float]
@@ -35,6 +38,12 @@ class Printer:
     bed_max: float | None = None
     enclosed: bool | None = None
     source: str = MAKER
+    label: str = "typical"
+
+    @property
+    def said(self) -> str:
+        """Where the numbers come from, as a sentence says it."""
+        return "typical for this printer, not yet checked: check yours" if self.source == MAKER else self.source
 
     def __str__(self) -> str:
         w, d, h = (f"{x:g}" for x in self.bed)
