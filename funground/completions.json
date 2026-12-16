@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 247,
+   "rank": 253,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 235,
+   "rank": 238,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 231,
+   "rank": 235,
    "also": [
     "paper",
     "wipe",
@@ -101,7 +101,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-run",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 175,
+   "rank": 176,
    "plain": "Start the sketch and keep drawing, frame after frame.",
    "also": [
     "start",
@@ -148,7 +148,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text",
    "star": true,
    "section": "Text and fonts",
-   "rank": 159,
+   "rank": 162,
    "also": [
     "say",
     "print",
@@ -178,7 +178,7 @@
    "url": "reference/api/text_and_fonts.md#fn-text_size",
    "star": true,
    "section": "Text and fonts",
-   "rank": 150,
+   "rank": 153,
    "also": [
     "font size",
     "bigger text",
@@ -317,7 +317,7 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 98,
+   "rank": 101,
    "plain": "Choose which side of the point the text sits on.",
    "also": [
     "centre",
@@ -336,7 +336,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-show",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 72,
+   "rank": 77,
    "plain": "Open a window to see what you drew.",
    "also": [
     "open",
@@ -378,6 +378,30 @@
    }
   },
   {
+   "name": "save",
+   "kind": "function",
+   "signature": "save(path, text='live', bleed=0, marks=False, dpi=None)",
+   "detail": "(path: str, *, text: CONSTANTS.SAVE_TEXT = live, bleed: float = 0, marks: bool = False, dpi: float | None = None) -> None",
+   "summary": "Save this frame to a picture or document file.",
+   "url": "reference/api/saving.md#fn-save",
+   "star": true,
+   "section": "Saving",
+   "rank": 60,
+   "also": [
+    "export",
+    "download",
+    "png",
+    "pdf",
+    "dxf",
+    "laser"
+   ],
+   "kinds": {
+    "path": {
+     "kind": "file"
+    }
+   }
+  },
+  {
    "name": "no_fill",
    "kind": "function",
    "signature": "no_fill()",
@@ -394,30 +418,6 @@
     "see-through",
     "outline only"
    ]
-  },
-  {
-   "name": "save",
-   "kind": "function",
-   "signature": "save(path, text='live', bleed=0, marks=False, dpi=None)",
-   "detail": "(path: str, *, text: CONSTANTS.SAVE_TEXT = live, bleed: float = 0, marks: bool = False, dpi: float | None = None) -> None",
-   "summary": "Save this frame to a picture or document file.",
-   "url": "reference/api/saving.md#fn-save",
-   "star": true,
-   "section": "Saving",
-   "rank": 57,
-   "also": [
-    "export",
-    "download",
-    "png",
-    "pdf",
-    "dxf",
-    "laser"
-   ],
-   "kinds": {
-    "path": {
-     "kind": "file"
-    }
-   }
   },
   {
    "name": "translate",
@@ -463,23 +463,6 @@
    ]
   },
   {
-   "name": "key",
-   "kind": "value",
-   "signature": "key",
-   "detail": "str | None",
-   "summary": "The last key that was pressed or released.",
-   "url": "reference/api/live_values.md#live-key",
-   "star": true,
-   "section": "Live values",
-   "rank": 35,
-   "also": [
-    "keyboard",
-    "key pressed",
-    "letter",
-    "typed"
-   ]
-  },
-  {
    "name": "image",
    "kind": "function",
    "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
@@ -488,7 +471,7 @@
    "url": "reference/api/images_and_svg.md#fn-image",
    "star": true,
    "section": "Images and SVG",
-   "rank": 33,
+   "rank": 39,
    "also": [
     "picture",
     "photo",
@@ -511,6 +494,23 @@
    }
   },
   {
+   "name": "key",
+   "kind": "value",
+   "signature": "key",
+   "detail": "str | None",
+   "summary": "The last key that was pressed or released.",
+   "url": "reference/api/live_values.md#live-key",
+   "star": true,
+   "section": "Live values",
+   "rank": 36,
+   "also": [
+    "keyboard",
+    "key pressed",
+    "letter",
+    "typed"
+   ]
+  },
+  {
    "name": "mouse_x",
    "kind": "value",
    "signature": "mouse_x",
@@ -519,7 +519,7 @@
    "url": "reference/api/live_values.md#live-mouse_x",
    "star": true,
    "section": "Live values",
-   "rank": 33,
+   "rank": 34,
    "also": [
     "mouse",
     "cursor",
@@ -544,31 +544,6 @@
     "keep style",
     "push pop"
    ]
-  },
-  {
-   "name": "rotate",
-   "kind": "function",
-   "signature": "rotate(degrees)",
-   "detail": "(degrees: float) -> None",
-   "summary": "Turn later drawing about the current origin.",
-   "url": "reference/api/transforms_and_the_state_stack.md#fn-rotate",
-   "star": true,
-   "section": "Transforms and the state stack",
-   "rank": 32,
-   "plain": "Turn everything you draw next, by a number of degrees.",
-   "also": [
-    "turn",
-    "spin",
-    "twist",
-    "tilt",
-    "angle",
-    "rotation"
-   ],
-   "kinds": {
-    "degrees": {
-     "kind": "angle"
-    }
-   }
   },
   {
    "name": "text_style",
@@ -599,13 +574,38 @@
     ]
    },
    "section": "Text and fonts",
-   "rank": 32,
+   "rank": 33,
    "also": [
     "bold",
     "italic",
     "font style",
     "slanted"
    ]
+  },
+  {
+   "name": "rotate",
+   "kind": "function",
+   "signature": "rotate(degrees)",
+   "detail": "(degrees: float) -> None",
+   "summary": "Turn later drawing about the current origin.",
+   "url": "reference/api/transforms_and_the_state_stack.md#fn-rotate",
+   "star": true,
+   "section": "Transforms and the state stack",
+   "rank": 32,
+   "plain": "Turn everything you draw next, by a number of degrees.",
+   "also": [
+    "turn",
+    "spin",
+    "twist",
+    "tilt",
+    "angle",
+    "rotation"
+   ],
+   "kinds": {
+    "degrees": {
+     "kind": "angle"
+    }
+   }
   },
   {
    "name": "load_image",
@@ -658,12 +658,29 @@
    "url": "reference/api/live_values.md#live-width",
    "star": true,
    "section": "Live values",
-   "rank": 29,
+   "rank": 30,
    "also": [
     "canvas width",
     "wide",
     "across",
     "screen width"
+   ]
+  },
+  {
+   "name": "height",
+   "kind": "value",
+   "signature": "height",
+   "detail": "int",
+   "summary": "The height of the canvas, in pixels.",
+   "url": "reference/api/live_values.md#live-height",
+   "star": true,
+   "section": "Live values",
+   "rank": 26,
+   "also": [
+    "canvas height",
+    "tall",
+    "up and down",
+    "screen height"
    ]
   },
   {
@@ -696,23 +713,6 @@
      "kind": "pixels"
     }
    }
-  },
-  {
-   "name": "height",
-   "kind": "value",
-   "signature": "height",
-   "detail": "int",
-   "summary": "The height of the canvas, in pixels.",
-   "url": "reference/api/live_values.md#live-height",
-   "star": true,
-   "section": "Live values",
-   "rank": 25,
-   "also": [
-    "canvas height",
-    "tall",
-    "up and down",
-    "screen height"
-   ]
   },
   {
    "name": "random",
@@ -1554,6 +1554,40 @@
    ]
   },
   {
+   "name": "noise",
+   "kind": "function",
+   "signature": "noise(x, y=0.0, z=0.0)",
+   "detail": "(x: float, y: float = 0.0, z: float = 0.0) -> float",
+   "summary": "Return a smooth random number from 0 to 1.",
+   "url": "reference/api/randomness_and_noise.md#fn-noise",
+   "star": true,
+   "section": "Randomness and noise",
+   "rank": 5
+  },
+  {
+   "name": "noise_seed",
+   "kind": "function",
+   "signature": "noise_seed(seed)",
+   "detail": "(seed: int) -> None",
+   "summary": "Make noise() repeatable.",
+   "url": "reference/api/randomness_and_noise.md#fn-noise_seed",
+   "star": true,
+   "section": "Randomness and noise",
+   "rank": 5
+  },
+  {
+   "name": "text_path",
+   "kind": "function",
+   "signature": "text_path(message, x, y)",
+   "detail": "(message: object, x: float, y: float) -> PathBuilder",
+   "summary": "Return the outlines of some text as a path.",
+   "url": "reference/api/text_and_fonts.md#fn-text_path",
+   "returns": "PathBuilder",
+   "star": true,
+   "section": "Text and fonts",
+   "rank": 5
+  },
+  {
    "name": "text_to_points",
    "kind": "function",
    "signature": "text_to_points(message, x, y, spacing=5)",
@@ -1644,28 +1678,6 @@
    "rank": 4
   },
   {
-   "name": "noise",
-   "kind": "function",
-   "signature": "noise(x, y=0.0, z=0.0)",
-   "detail": "(x: float, y: float = 0.0, z: float = 0.0) -> float",
-   "summary": "Return a smooth random number from 0 to 1.",
-   "url": "reference/api/randomness_and_noise.md#fn-noise",
-   "star": true,
-   "section": "Randomness and noise",
-   "rank": 4
-  },
-  {
-   "name": "noise_seed",
-   "kind": "function",
-   "signature": "noise_seed(seed)",
-   "detail": "(seed: int) -> None",
-   "summary": "Make noise() repeatable.",
-   "url": "reference/api/randomness_and_noise.md#fn-noise_seed",
-   "star": true,
-   "section": "Randomness and noise",
-   "rank": 4
-  },
-  {
    "name": "polygon",
    "kind": "function",
    "signature": "polygon(points)",
@@ -1729,18 +1741,6 @@
    "url": "reference/api/fill_and_stroke.md#fn-stroke_dash",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 4
-  },
-  {
-   "name": "text_path",
-   "kind": "function",
-   "signature": "text_path(message, x, y)",
-   "detail": "(message: object, x: float, y: float) -> PathBuilder",
-   "summary": "Return the outlines of some text as a path.",
-   "url": "reference/api/text_and_fonts.md#fn-text_path",
-   "returns": "PathBuilder",
-   "star": true,
-   "section": "Text and fonts",
    "rank": 4
   },
   {
@@ -9948,7 +9948,7 @@
      "summary": "Write the sound to a 16-bit WAV file.",
      "url": "reference/api/class_Sound.md#cls-Sound-save",
      "section": "Sound",
-     "rank": 10
+     "rank": 16
     },
     {
      "name": "set_volume",
@@ -10248,7 +10248,7 @@
      "summary": "Save the latest frame as a photo.",
      "url": "reference/api/class_Camera.md#cls-Camera-save",
      "section": "Camera",
-     "rank": 10,
+     "rank": 16,
      "since": "0.2"
     },
     {
@@ -10366,7 +10366,7 @@
      "summary": "Write the frames kept so far to a file.",
      "url": "reference/api/class_Clip.md#cls-Clip-save",
      "section": "Clip",
-     "rank": 10,
+     "rank": 16,
      "since": "0.2"
     },
     {
@@ -10489,7 +10489,7 @@
      "summary": "Write the picture to a file straight away.",
      "url": "reference/api/class_Picture.md#cls-Picture-save",
      "section": "Picture",
-     "rank": 10
+     "rank": 16
     }
    ]
   },
@@ -10735,7 +10735,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 37,
+     "rank": 39,
      "returns": "FormattedString"
     },
     {

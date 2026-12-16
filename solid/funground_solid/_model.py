@@ -1,0 +1,217 @@
+"""The solid model: a description of an object as plain data (S-447, ADR-009).
+
+A Solid holds a tree of small frozen records: shapes (box, cylinder, sphere, extrude, revolve), moves
+(move, turn, scale) and joins (union, difference, intersection). No backend is imported here: the tree is
+turned into a mesh by ``_engine.py``, the only file that imports manifold3d. Keeping the description as data
+means it can be compared in tests and, later, written out for other tools (Objects_3D_Note.md).
+
+Every length is in millimetres, as in a slicer. Angles are in degrees (contract F1).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from numbers import Real
+
+Polygon = tuple[tuple[float, float], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Box:
+    width: float
+    depth: float
+    height: float
+    center: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Cylinder:
+    height: float
+    radius: float
+    top_radius: float
+    sides: int
+    center: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Sphere:
+    radius: float
+    sides: int
+
+
+@dataclass(frozen=True, slots=True)
+class Extrude:
+    polygons: tuple[Polygon, ...]
+    height: float
+    twist: float
+    top_scale: float
+    flattened: float = 0.0         # mm: how far the outline's flat segments sit from a drawn path's curves (0: typed points)
+
+
+@dataclass(frozen=True, slots=True)
+class Revolve:
+    polygons: tuple[Polygon, ...]
+    degrees: float
+    sides: int
+    flattened: float = 0.0         # mm, as for Extrude
+
+
+@dataclass(frozen=True, slots=True)
+class Move:
+    child: "Node"
+    x: float
+    y: float
+    z: float
+
+
+@dataclass(frozen=True, slots=True)
+class Turn:
+    child: "Node"
+    x: float
+    y: float
+    z: float
+
+
+@dataclass(frozen=True, slots=True)
+class Scale:
+    child: "Node"
+    x: float
+    y: float
+    z: float
+
+
+@dataclass(frozen=True, slots=True)
+class Join:
+    kind: str                      # "union", "difference" or "intersection"
+    children: tuple["Node", ...]
+
+
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join
+
+
+def number(value, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise TypeError(f"{name} must be a number, not {type(value).__name__}")
+    return float(value)
+
+
+def positive(value, name: str) -> float:
+    v = number(value, name)
+    if not v > 0:
+        raise ValueError(f"{name} must be more than 0 (it is {v:g})")
+    return v
+
+
+class Solid:
+    """An object you can print: made in code, measured in millimetres.
+
+    You get one from solid.box(), solid.cylinder(), solid.sphere(), solid.extrude() and solid.revolve(). Join
+    solids with + (stick together), - (cut away) and & (keep only the part they share). Move one with move(),
+    turn() and scale(): each gives a new solid and leaves the old one as it was. A solid cannot be changed.
+
+    Draw it on the canvas with solid.draw(), measure it with size and volume, and save it for a slicer with
+    save("name.3mf") or save("name.stl").
+    """
+
+    __slots__ = ("_node", "_mesh", "_preview", "_resources")
+
+    def __init__(self, node: Node) -> None:
+        self._node = node
+        self._mesh = None          # filled by _engine on first use
+        self._preview = None       # the preview's middle and radius, filled by solid.draw() on first use
+        self._resources = None     # mesh resources in metres, by (tolerance, refine): _resource.mesh_resource
+
+    # -- joining ---------------------------------------------------------------------------------------------
+    def _join(self, other, kind: str, sign: str) -> "Solid":
+        if not isinstance(other, Solid):
+            raise TypeError(f"a solid can only be joined to another solid with {sign}, not {type(other).__name__}")
+        return Solid(Join(kind, (self._node, other._node)))
+
+    def __add__(self, other):
+        return self._join(other, "union", "+")
+
+    def __sub__(self, other):
+        return self._join(other, "difference", "-")
+
+    def __and__(self, other):
+        return self._join(other, "intersection", "&")
+
+    # -- moving ----------------------------------------------------------------------------------------------
+    def move(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
+        """A copy moved by x, y and z millimetres. z is up."""
+        return Solid(Move(self._node, number(x, "x"), number(y, "y"), number(z, "z")))
+
+    def turn(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
+        """A copy turned about the x, then y, then z axis, in degrees. turn(z=90) is a quarter turn seen from above."""
+        return Solid(Turn(self._node, number(x, "x"), number(y, "y"), number(z, "z")))
+
+    def scale(self, x: float = 1, y: float | None = None, z: float | None = None) -> "Solid":
+        """A copy made bigger or smaller. One number scales every way; three scale each axis."""
+        sx = positive(x, "x")
+        sy = sx if y is None else positive(y, "y")
+        sz = sx if z is None else positive(z, "z")
+        return Solid(Scale(self._node, sx, sy, sz))
+
+    # -- measuring and saving (the engine does the work) -----------------------------------------------------
+    @property
+    def size(self) -> tuple[float, float, float]:
+        """The width, depth and height of the box around the solid, in millimetres."""
+        from . import _engine
+        x0, y0, z0, x1, y1, z1 = _engine.bounds(self)
+        return (x1 - x0, y1 - y0, z1 - z0)
+
+    @property
+    def volume(self) -> float:
+        """How much material the solid holds, in cubic millimetres."""
+        from . import _engine
+        return _engine.volume(self)
+
+    def is_printable(self) -> bool:
+        """True when the solid is one closed, valid object that a slicer can read; False when it is empty.
+
+        This is exact: it checks the full mesh that save() writes, never the simplified one the preview draws."""
+        from . import _engine
+        return _engine.is_printable(self)
+
+    def save(self, path: str) -> None:
+        """Save the solid for a slicer: a .3mf file (recommended: it says the units are millimetres) or a .stl file.
+
+        Or save it as a .glb file to look at in a 3D viewer, a web page or a game engine (not for printing)."""
+        from . import _files
+        _files.save(self, path)
+
+    def __repr__(self) -> str:
+        return f"<Solid {type(self._node).__name__.lower()}>"
+
+
+def _area(poly) -> float:
+    return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]))
+
+
+def _inside(pt, poly) -> bool:
+    x, y = pt
+    hit = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            hit = not hit
+    return hit
+
+
+def orient(polygons) -> tuple[Polygon, ...]:
+    """Wind each closed outline by how deeply it is nested: an outline counter-clockwise, a hole in it clockwise,
+    an island in the hole counter-clockwise again. This is the even-odd rule, and it is what letters need: the
+    counter of an "o" is a hole whichever way the font drew it."""
+    polys = []
+    for poly in polygons:
+        pts = [(float(x), float(y)) for x, y in poly]
+        if len(pts) > 1 and pts[0] == pts[-1]:
+            pts.pop()
+        if len(pts) >= 3 and abs(_area(pts)) > 1e-12:
+            polys.append(pts)
+    out = []
+    for i, poly in enumerate(polys):
+        depth = sum(1 for j, other in enumerate(polys) if j != i and _inside(poly[0], other))
+        ccw = _area(poly) > 0
+        if ccw != (depth % 2 == 0):
+            poly = poly[::-1]
+        out.append(tuple(poly))
+    return tuple(out)

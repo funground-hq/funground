@@ -1,0 +1,386 @@
+"""The solid library: objects you can 3D print, made in code (S-447 spike, ADR-009, D-224).
+
+This is the separate package ``funground-solid`` (``funground_solid``), as funground-ml is: ``python -m pip install
+funground-solid`` brings it with manifold3d and numpy. Bring it in with one line, then every call says ``solid.``::
+
+    import funground as f
+    from funground import solid
+
+    tag = solid.box(50, 30, 3) - solid.cylinder(10, 4).move(-18, 0, -1)
+    tag.save("tag.3mf")
+
+Lengths are millimetres and z is up, as in a slicer. Angles are degrees. A drawn path or a list of points becomes a
+solid with extrude() or revolve(); its numbers are read as millimetres. A drawn path's y is flipped so that it reads
+the same way seen from above as it did on the canvas; typed (x, y) points count y upward, as on a graph.
+
+The library imports the core, and the core never imports it (ADR-007): ``funground/solid/__init__.py`` in the core
+is a stub that imports this package, or says in one sentence that it is a separate install. The code is in the underscore modules beside
+this file: ``_model`` (the Solid and its tree, plain data), ``_engine`` (the only user of manifold3d), ``_files``
+(3MF and STL) and the preview below. **A spike:** the names here are provisional until the maintainer approves them
+(ADR-007, "the maintainer approves each library's names before it is built").
+"""
+from __future__ import annotations
+
+import math
+
+from funground import api
+from funground.geometry import contours
+from funground.paths import PathBuilder
+from . import _engine, _resource
+from ._resource import MeshResource
+from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
+
+__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource", "Solid"]
+
+_ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
+
+
+def _sides(sides) -> int:
+    if sides is None:
+        return _ROUND
+    if isinstance(sides, bool) or not isinstance(sides, int) or sides < 3:
+        raise ValueError(f"sides must be a whole number, 3 or more (it is {sides!r})")
+    return sides
+
+
+def box(width: float, depth: float, height: float, center: bool = False) -> Solid:
+    """Make a box, width (x) by depth (y) by height (z) millimetres.
+
+    It sits on the bed with one corner at (0, 0, 0). With center=True its middle is at (0, 0, 0).
+
+    Example:
+        plate = solid.box(60, 40, 3)
+    """
+    return Solid(Box(positive(width, "width"), positive(depth, "depth"), positive(height, "height"), bool(center)))
+
+
+def cylinder(height: float, radius: float, top_radius: float | None = None, sides: int | None = None,
+             center: bool = False) -> Solid:
+    """Make a cylinder standing on the bed, height millimetres tall.
+
+    Give top_radius to make a cone (0 for a point). sides is how many flat sides the round edge has; the default
+    is 64. With center=True it is centred on (0, 0, 0) up and down as well.
+
+    Example:
+        hole = solid.cylinder(10, 3)
+    """
+    top = positive(radius, "radius") if top_radius is None else number(top_radius, "top_radius")
+    if top < 0:
+        raise ValueError("top_radius must be 0 or more")
+    return Solid(Cylinder(positive(height, "height"), positive(radius, "radius"), top, _sides(sides), bool(center)))
+
+
+def sphere(radius: float, sides: int | None = None) -> Solid:
+    """Make a ball of this radius, centred on (0, 0, 0).
+
+    Example:
+        bead = solid.sphere(8).move(0, 0, 8)
+    """
+    return Solid(Sphere(positive(radius, "radius"), _sides(sides)))
+
+
+_FLATNESS = 0.05      # mm: a drawn path's curves become flat segments no further than this from the curve
+
+
+def _gap(fine, coarse) -> float:
+    """The furthest any point of *fine* (the curve, finely sampled) lies from the polyline *coarse*.
+
+    Both rings run the same way round the same curve, so the nearest segment is found by walking forward from the
+    last one, not by searching them all."""
+    def distance(p, a, b):
+        ax, ay = b[0] - a[0], b[1] - a[1]
+        length2 = ax * ax + ay * ay
+        t = 0.0 if length2 == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / length2))
+        return math.hypot(p[0] - a[0] - t * ax, p[1] - a[1] - t * ay)
+
+    segments = list(zip(coarse, coarse[1:] + coarse[:1]))
+    worst, at = 0.0, 0
+    for p in fine:
+        best, best_at = distance(p, *segments[at]), at
+        for step in range(1, 4):                          # the next few segments: a fine point never skips more
+            k = (at + step) % len(segments)
+            d = distance(p, *segments[k])
+            if d < best:
+                best, best_at = d, k
+        at = best_at
+        worst = max(worst, best)
+    return worst
+
+
+def _polygons(shape) -> tuple[tuple, float]:
+    """A drawn path, one list of (x, y) points, or a list of such lists, as outlines in mm, and how far (mm) the
+    outlines' flat segments sit from a drawn path's curves (0 for typed points, which are the shape itself).
+
+    A drawn path's y is flipped, because the canvas counts y downward: the shape reads the same seen from above as
+    it did on the canvas. Typed points are read as on a graph, y upward, so (radius, height) means what it says."""
+    flip = isinstance(shape, PathBuilder)
+    flattened = 0.0
+    if flip:
+        rings = [pts for pts, _closed in contours(shape._path, _FLATNESS)]
+        fine = [pts for pts, _closed in contours(shape._path, _FLATNESS / 64)]
+        if len(fine) == len(rings):
+            flattened = max((_gap(f_ring, c_ring) for f_ring, c_ring in zip(fine, rings) if len(c_ring) > 1),
+                            default=0.0)
+        else:                                             # cannot happen for one path; say the bound if it does
+            flattened = _FLATNESS
+    elif isinstance(shape, (list, tuple)) and shape and all(isinstance(p, (list, tuple)) and len(p) == 2
+                                                            and not isinstance(p[0], (list, tuple)) for p in shape):
+        rings = [shape]
+    elif isinstance(shape, (list, tuple)) and shape:
+        rings = list(shape)
+    else:
+        raise TypeError("the shape must be a path (from f.path() or f.text_path()) or a list of (x, y) points, "
+                        f"not {type(shape).__name__}")
+    sign = -1.0 if flip else 1.0
+    read = [[(number(x, "x"), sign * number(y, "y")) for x, y in ring] for ring in rings]
+    polys = orient(read)
+    if not polys:
+        raise ValueError("the shape has no area: it needs at least three points that are not in a line")
+    return polys, flattened
+
+
+def extrude(shape, height: float, twist: float = 0, top_scale: float = 1) -> Solid:
+    """Lift a flat shape straight up into a solid, height millimetres tall.
+
+    The shape is a path (f.path(), f.text_path(), f.svg_paths()) or a list of (x, y) points. Its numbers are read
+    as millimetres. A path reads as it looks on the canvas, seen from above; typed points count y upward, as on a
+    graph. Holes in it (the middle of an "o") stay holes. twist turns the top by that many degrees;
+    top_scale makes the top bigger or smaller than the bottom.
+
+    Example:
+        f.text_size(12)
+        name = solid.extrude(f.text_path("Asha", 0, 0), 2)
+    """
+    t = number(twist, "twist")
+    s = number(top_scale, "top_scale")
+    if s < 0:
+        raise ValueError("top_scale must be 0 or more")
+    polys, flattened = _polygons(shape)
+    return Solid(Extrude(polys, positive(height, "height"), t, s, flattened))
+
+
+def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
+    """Spin a flat shape around the up (z) axis, as on a potter's wheel.
+
+    The shape is a half outline: its x is the distance from the axis (0 or more) and its y the height. Typed
+    points count y upward; a drawn path is read as it looks on the canvas, so up the canvas is up.
+
+    Example:
+        vase = solid.revolve([(0, 0), (20, 0), (12, 40), (16, 60), (0, 60)])
+    """
+    d = number(degrees, "degrees")
+    if not 0 < d <= 360:
+        raise ValueError("degrees must be more than 0 and at most 360")
+    # revolve spins about the 2D y axis, which becomes z: the drawing's up stays up.
+    polys, flattened = _polygons(shape)
+    return Solid(Revolve(polys, d, _sides(sides), flattened))
+
+
+# -- the preview --------------------------------------------------------------------------------------------------
+
+def _preview_cache(s: Solid) -> dict:
+    """The solid's middle and radius, kept on the solid."""
+    if s._preview is None:
+        x0, y0, z0, x1, y1, z1 = _engine.bounds(s)
+        radius = 0.5 * math.dist((x0, y0, z0), (x1, y1, z1)) or 1.0
+        centre = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+        s._preview = {"centre": centre, "radius": radius}
+    return s._preview
+
+
+def _preview_mesh(s: Solid, scale: float):
+    """The preview's mesh for a drawing *scale* pixels per mm, read from the solid's mesh resource (FS-S-001) and
+    turned back into mm. Details under half a pixel are simplified away; long edges are split to a tenth of the
+    radius for the far-to-near sort (S-454)."""
+    radius = _preview_cache(s)["radius"]
+    tolerance = 0.5 / scale if scale > 0 else 0.0
+    bucket = 2.0 ** math.floor(math.log2(tolerance)) if tolerance > 0 else 0.0   # one mesh per doubling of size
+    resource = _resource.mesh_resource(s, bucket, radius / 10)
+    return resource.vertices.astype("float64") / _resource.METRES_PER_MM, resource.triangles
+
+
+def _solids(s, name: str) -> list[Solid]:
+    """One solid, or a list of them, as a list; anything else is a clear error."""
+    solids = list(s) if isinstance(s, (list, tuple)) else [s]
+    if not solids:
+        raise ValueError(f"{name}() needs at least one solid")
+    for one in solids:
+        if not isinstance(one, Solid):
+            raise TypeError(f"{name}() needs a solid, not {type(one).__name__}")
+    return solids
+
+
+def _colours(color, count: int) -> list:
+    """The colour argument as one colour (or None) for each of *count* solids."""
+    if isinstance(color, (list, tuple)) and color and not isinstance(color[0], (int, float)):
+        if len(color) != count:
+            raise ValueError(f"give one colour for each solid: {count} solids, {len(color)} colours")
+        return list(color)
+    return [color] * count
+
+
+def _rgb(colour) -> tuple[int, int, int]:
+    """A colour as (r, g, b); None is the current fill colour (teal if there is none)."""
+    from funground.color import parse_in_mode
+    if colour is None:
+        current = api.active_sketch()._states.current.fill
+        return (current.red, current.green, current.blue) if current is not None else (90, 160, 150)
+    c = parse_in_mode(colour)
+    return (c.red, c.green, c.blue)
+
+
+def draw(s, x: float, y: float, size: float = 200, turn: float = -30, tilt: float = 30, color=None) -> None:
+    """Draw a solid on the canvas, shaded, so you can see it while you make it.
+
+    It is drawn in the current fill colour, centred on (x, y) and fitted to a square size pixels wide. turn spins
+    it about its up axis and tilt is how far you look down on it, both in degrees: tilt=90 looks straight down,
+    0 from the side. Turn it with the mouse by giving turn=f.mouse_x.
+
+    Give a list of solids to draw them together, placed where move() and turn() put them, and a list of colours
+    to give each its own. The quick preview paints far to near, so solids that pass through each other can show
+    the wrong one in front where they cross; render() always gets it right. It also leaves out details smaller
+    than half a pixel, which the printed object keeps: solid.mesh_resource(s).approximations says what else is
+    close rather than exact.
+
+    Example:
+        f.fill("orange")
+        solid.draw(tag, f.width / 2, f.height / 2, 300, turn=f.mouse_x)
+
+    See also: render
+    """
+    solids = _solids(s, "draw")
+    rgbs = [_rgb(c) for c in _colours(color, len(solids))]
+    x, y = number(x, "x"), number(y, "y")
+    turn, tilt = number(turn, "turn"), number(tilt, "tilt")
+    if len(solids) == 1:
+        cache = _preview_cache(solids[0])
+        centre, radius = cache["centre"], cache["radius"]
+    else:                                              # fit the box round all of them
+        boxes = [_engine.bounds(one) for one in solids]
+        lo = [min(b[i] for b in boxes) for i in range(3)]
+        hi = [max(b[i + 3] for b in boxes) for i in range(3)]
+        centre = tuple((a + b) / 2 for a, b in zip(lo, hi))
+        radius = 0.5 * math.dist(lo, hi) or 1.0
+    scale = number(size, "size") / (2 * radius)
+    meshes = [_preview_mesh(one, scale) for one in solids]
+    from . import _raster
+    runs = _raster.preview_parts(meshes, centre, scale, x, y, turn, tilt)
+    api.push()
+    api.stroke_width(1)
+    for part, shade, tris in runs:
+        r, g, b = rgbs[part]
+        c = (round(r * shade), round(g * shade), round(b * shade))
+        api.fill(*c)
+        api.stroke(*c)                                 # the same colour hides the seams between triangles
+        if len(tris) == 1:
+            api.polygon([tuple(p) for p in tris[0]])
+        else:                                          # neighbours in painting order with one shade: one path
+            p = api.path()
+            for tri in tris:
+                p.polygon([tuple(q) for q in tri])
+            api.draw_path(p)
+    api.pop()
+
+
+# -- the mesh for others ------------------------------------------------------------------------------------------
+
+def mesh_resource(s: Solid) -> MeshResource:
+    """The solid's triangles for a 3D scene, a physics world or a file: in metres, z up, keyed by content.
+
+    A solid is measured in millimetres, as for printing; a 3D scene and a physics world measure in metres. This
+    gives the solid's mesh in metres, with a key that is the same whenever the mesh is the same, and says where the
+    mesh is only close to the shape you asked for (round sides are flat faces, for example), and by how much.
+
+    Returns:
+        A MeshResource: key, vertices (n x 3, float32, metres), triangles (m x 3, int32), exact (True or False),
+        approximations (one line each: print it for its sentence; line.values holds its numbers) and rounding
+        (how far float32 moved any point, in mm).
+
+    Example:
+        from funground import solid
+
+        cup = solid.cylinder(40, 20) - solid.cylinder(40, 18).move(0, 0, 2)
+        mesh = solid.mesh_resource(cup)
+        print(mesh.key, len(mesh.triangles))
+        for line in mesh.approximations:
+            print(line)
+
+    See also: render
+    """
+    if isinstance(s, Solid) and not _engine.is_printable(s):
+        raise ValueError("this solid is empty, so it has no mesh. Check that a cut (-) did not remove everything")
+    return _resource.mesh_resource(s)
+
+
+# -- the picture --------------------------------------------------------------------------------------------------
+
+def render(s, width: int = 400, height: int | None = None, turn: float = -30, tilt: float = 30,
+           style: str = "shaded", color=None, sun=None, shadow: bool = True, edges: bool | None = None,
+           perspective: float = 0, background=None):
+    """Make a finished picture of a solid: lit by a sun, with a shadow on the floor and smooth curves.
+
+    draw() is quick and follows the mouse; render() takes longer (about half a second) and looks like a photo of
+    the print. Put the picture on the canvas with f.image(), or save it with .save("name.png").
+
+    Arguments:
+        s: a solid, or a list of solids to show together (each can have its own colour).
+        width, height: the picture's size in pixels; height is width if you leave it out.
+        turn, tilt: the view, as in draw(): turn spins round the up axis, tilt=90 looks straight down (a plan),
+            tilt=0 from the side (an elevation).
+        style: "shaded" (colour and shine), "clay" (a white model, as architects make, with outlines) or
+            "lines" (black outlines on white: a drawing).
+        color: the colour, or a list of colours, one for each solid. The current fill colour if you leave it out.
+        sun: where the sun is, as (compass direction, height), in degrees: (180, 30) is low in the south.
+            Leave it out to keep the sun over your left shoulder however you turn.
+        shadow: False for no shadows.
+        edges: True or False to draw outlines or not; "clay" and "lines" have them, "shaded" does not.
+        perspective: how wide the camera sees, in degrees (try 40); 0 keeps parallel lines parallel.
+        background: a colour behind the solid; leave it out for a see-through background.
+
+    Returns:
+        A picture (as from f.create_graphics()), width by height pixels.
+
+    What the picture does not show: curves look smooth because faces that meet at less than 35 degrees are shaded
+    as one curve, but the print has the flat faces. solid.mesh_resource(s).approximations says how far they are
+    from the true curve (0.024 mm for a radius of 20 mm with the default 64 sides).
+
+    Example:
+        import funground as f
+        from funground import solid
+
+        f.size(400, 400)
+        vase = solid.cylinder(60, 20, top_radius=28) - solid.cylinder(60, 18, top_radius=26).move(0, 0, 2)
+        f.fill("teal")
+        picture = solid.render(vase, 400, 400)
+        f.image(picture, 0, 0)
+
+    See also: draw
+    """
+    from . import _raster
+    from funground.picture import Picture
+    from funground.color import parse_in_mode
+
+    solids = _solids(s, "render")
+    if style not in _raster.STYLES:
+        raise ValueError(f"style must be one of {', '.join(repr(x) for x in _raster.STYLES)}, not {style!r}")
+    w = int(positive(width, "width"))
+    h = w if height is None else int(positive(height, "height"))
+    parts = []
+    for one, colour in zip(solids, _colours(color, len(solids))):
+        rgb = _rgb(colour)
+        resource = _resource.mesh_resource(one)               # the same mesh three.js and physics get (FS-S-001)
+        points = resource.vertices.astype("float64") / _resource.METRES_PER_MM
+        triangles = resource.triangles
+        if len(triangles):
+            parts.append((points, triangles, rgb))
+    if not parts:
+        raise ValueError("there is nothing to render: the solid is empty")
+    back = None
+    if background is not None:
+        c = parse_in_mode(background)
+        back = (c.red, c.green, c.blue)
+    if sun is not None:
+        sun = (number(sun[0], "sun direction"), number(sun[1], "sun height"))
+    bgra = _raster.render(parts, w, h, number(turn, "turn"), number(tilt, "tilt"), style, sun, bool(shadow),
+                          edges, number(perspective, "perspective"), back)
+    return Picture.from_pixels(w, h, bgra, "solid")
