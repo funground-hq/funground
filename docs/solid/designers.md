@@ -49,6 +49,23 @@ outline:
 | A drawn path | `p = f.path()`, then `p.circle(...)`, `p.rect(...)`, curves, booleans |
 | An SVG file | `f.svg_paths("logo.svg")`: a logo from your drawing program |
 
+### From a drawing: `svg_shape`
+
+Draw the outline in the program you know (Inkscape, Illustrator, Figma, Affinity, CorelDRAW), save it as SVG, and
+make it solid:
+
+```py
+logo = solid.svg_shape("logo.svg")           # at its true size in mm
+badge = solid.extrude(logo, 3)
+```
+
+A file whose size is in mm, cm, inches or points comes in at exactly that size. A file in pixels does not say how
+big it is: funground reads 96 pixels to the inch (72 for Illustrator, whose "pixels" are points) and warns with the
+size it got. `solid.svg_shape("logo.svg", width=60)` sets the width in mm instead. What prints is what is dark on
+the page: a white shape cuts a hole, a white background is ignored, and in an outline-only file (for a laser
+cutter) an outline inside another is a hole. It was tested on files in the habits of eleven programs
+(`solid/tests/svg/`).
+
 ### From a rule: loops and noise
 
 A loop places many small solids; `sum()` joins them, and one cut takes them all away at once:

@@ -26,12 +26,12 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource
+from . import _checks, _engine, _printers, _resource, _svg
 from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "Solid"]
+           "printer", "printers", "check", "svg_shape", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -284,6 +284,35 @@ def draw(s, x: float, y: float, size: float = 200, turn: float = -30, tilt: floa
 
 
 # -- the mesh for others ------------------------------------------------------------------------------------------
+
+def svg_shape(file: str, width: float | None = None) -> PathBuilder:
+    """Read a drawing from an SVG file as one shape, at its true size in millimetres, ready for extrude() or revolve().
+
+    Draw a logo, a cookie cutter or a plate in Inkscape, Illustrator, Figma or any program that saves SVG, then make
+    it solid. A file whose size is in mm, cm, inches or points comes in at exactly that size. A file in pixels does
+    not say how big it is: it is read at 96 pixels to the inch (72 for Adobe Illustrator, which means points), and
+    a warning says the size it got. Give width to choose the size yourself.
+
+    What would print is what is dark on the page: shapes are painted in order, a coloured or black one adds, a
+    white one takes away, and a white background is ignored. Outlines with no fill (a laser-cutting file) count by
+    what they enclose; an outline inside another is a hole.
+
+    Parameters:
+        file: the SVG file. A relative name is looked for next to your sketch first, then in the current folder.
+        width: the shape's width in mm. The height follows, keeping its proportions.
+
+    Returns:
+        A path, as from f.path() or f.text_path(), in millimetres, where the drawing was on its page.
+
+    Example:
+        logo = solid.svg_shape("logo.svg", width=60)
+        badge = solid.extrude(logo, 3)
+        badge.save("badge.3mf")
+
+    See also: extrude, revolve
+    """
+    return _svg.svg_shape(file, width)
+
 
 def printers() -> tuple[str, ...]:
     """The names of the 3D printers funground knows, for solid.printer() and solid.check().

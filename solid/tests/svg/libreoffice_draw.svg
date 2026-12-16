@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.2" width="100mm" height="50mm" viewBox="0 0 10000 5000" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xmlns:ooo="http://xml.openoffice.org/svg/export" xml:space="preserve">
+ <g class="SlideGroup">
+  <g class="Page">
+   <rect class="BoundingBox" stroke="none" fill="rgb(255,255,255)" x="0" y="0" width="10000" height="5000"/>
+   <g class="com.sun.star.drawing.PolyPolygonShape">
+    <path fill="rgb(114,159,207)" stroke="none" d="M1000,1000 H9000 V4000 H1000 Z M2500,2500 A500,500 0 1 1 3500,2500 A500,500 0 1 1 2500,2500 Z"/>
+   </g>
+  </g>
+ </g>
+</svg>
