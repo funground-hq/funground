@@ -173,3 +173,27 @@ def test_draw_says_what_it_needs():
         solid.draw(["cup"], 0, 0)
     with pytest.raises(ValueError, match="needs at least one solid"):
         solid.draw([], 0, 0)
+
+
+# -- honest labels (FS-S-003) ----------------------------------------------------------------------------------------
+
+def test_the_render_docstring_says_the_smoothing_is_display_only():
+    assert "35 degrees" in solid.render.__doc__ and "the print has the flat faces" in solid.render.__doc__
+
+
+def test_drawing_never_changes_what_is_saved_or_checked(tmp_path):
+    import funground as f
+    cup = _cup()
+    before = (solid.mesh_resource(cup).key, cup.is_printable(), cup.volume)
+    f.size(100, 100)
+    solid.draw(cup, 50, 50, 20)                      # a tiny drawing: a coarse simplification
+    assert (solid.mesh_resource(cup).key, cup.is_printable(), cup.volume) == before
+
+
+def test_each_kind_of_approximation_has_its_size_in_mm():
+    square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
+    model = (solid.cylinder(5, 10) + solid.sphere(4).move(0, 0, 8)
+             + solid.extrude(square, 20, twist=45).move(30, 0, 0)
+             + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).move(-30, 0, 0))
+    lines = solid.mesh_resource(model).approximations
+    assert len(lines) == 4 and all(" mm" in line and "at most" in line for line in lines)

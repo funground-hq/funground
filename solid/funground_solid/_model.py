@@ -164,7 +164,9 @@ class Solid:
         return _engine.volume(self)
 
     def is_printable(self) -> bool:
-        """True when the solid is one closed, valid object that a slicer can read; False when it is empty."""
+        """True when the solid is one closed, valid object that a slicer can read; False when it is empty.
+
+        This is exact: it checks the full mesh that save() writes, never the simplified one the preview draws."""
         from . import _engine
         return _engine.is_printable(self)
 

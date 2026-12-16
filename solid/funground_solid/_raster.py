@@ -217,6 +217,8 @@ def render(parts, width, height, turn=-30.0, tilt=30.0, style="shaded", sun=None
            perspective=0.0, background=None, ss=2, crease=35.0):
     """Render *parts*, a list of (points, triangles, (r, g, b)) in mm, to premultiplied BGRA bytes.
 
+    *crease* (degrees) is display only: corners where faces meet at less than it are shaded as one smooth curve,
+    so a 64-sided cylinder looks round. The mesh is not changed; its flat faces are what prints (FS-S-003).
     *sun* is (azimuth, altitude) in degrees, azimuth clockwise from +y (north); None puts it behind the viewer's
     left shoulder, wherever the camera turns. *background* is (r, g, b) or None for transparent, where the
     shadow is left as see-through grey. *perspective* is the field of view in degrees; 0 draws without it.

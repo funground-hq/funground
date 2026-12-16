@@ -200,7 +200,9 @@ def draw(s, x: float, y: float, size: float = 200, turn: float = -30, tilt: floa
 
     Give a list of solids to draw them together, placed where move() and turn() put them, and a list of colours
     to give each its own. The quick preview paints far to near, so solids that pass through each other can show
-    the wrong one in front where they cross; render() always gets it right.
+    the wrong one in front where they cross; render() always gets it right. It also leaves out details smaller
+    than half a pixel, which the printed object keeps: solid.mesh_resource(s).approximations says what else is
+    close rather than exact.
 
     Example:
         f.fill("orange")
@@ -296,6 +298,10 @@ def render(s, width: int = 400, height: int | None = None, turn: float = -30, ti
 
     Returns:
         A picture (as from f.create_graphics()), width by height pixels.
+
+    What the picture does not show: curves look smooth because faces that meet at less than 35 degrees are shaded
+    as one curve, but the print has the flat faces. solid.mesh_resource(s).approximations says how far they are
+    from the true curve (0.024 mm for a radius of 20 mm with the default 64 sides).
 
     Example:
         import funground as f
