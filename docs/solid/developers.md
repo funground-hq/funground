@@ -190,6 +190,14 @@ twelve times on up to twelve of the flagged slices to say how thin. Each directi
 closer than 0.2 mm (a common layer height); something smaller than the spacing in two directions can slip between
 slices, and the sentence says the widest spacing used when nothing is found.
 
+**SVG at true size** (`_svg.py`, FS-S-014). Core's reader (`funground/svg.py`, unchanged) fits the viewBox into the
+width and height and gives CSS pixels with every transform applied; `_svg` multiplies by 25.4/96 when the root's
+width or height has a physical unit. Without one it reads the file's habit: 72 to the inch when an "Adobe
+Illustrator" generator comment is in the first 2 KB, else 96, and warns. Shapes are painted in order with path
+booleans: a fill adds unless all of red, green and blue are 242 or more (paper), which subtracts; closed outlines
+with no fill are combined with xor, so nesting makes holes. The result is one `PathBuilder`, flipped by `extrude`
+like any drawn path.
+
 **Overhangs** (`_checks._overhangs`, FS-S-013). On the full float64 mesh, each triangle's normal is the cross product
 of two edges. A face needs support when its normal points down by more than 45 degrees (`nz < -sin 45° x |n|`) and
 it is not on the bed (all three corners within 0.01 mm of the lowest point). The arrays come from `_engine.arrays`
@@ -226,6 +234,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_checks.py` | Printers by name and your own by numbers; each check's outcome shown by a solid that gives it (fits, fits turned, too big, too tall); materials (closed case, nozzle too cool, temperature unknown); checks not built yet stay unknown; every number in every sentence is in its values (ADR-P3 §4); save(printer=) warns and still saves |
 | `solid/tests/test_solid_thin_walls.py` | Thin walls: a thin cup wall, a thin floor, a fin and a pin each fail; a box, a ball, a cone and a 2 mm cup pass; the thinnest wall and where it is; the limit follows the nozzle; the twisted vase example keeps its wall |
 | `solid/tests/test_solid_overhangs.py` | Overhangs: a T's flat ceiling, a ball's underside and a wide cone on its point each fail; a box, a cone on its base, a narrow cone on its point, a 45° step and the T upside down pass; how much, how steep and where |
+| `solid/tests/test_solid_svg.py` | SVG files from eleven drawing programs' habits (`solid/tests/svg/README.md`: two made by the program, nine by hand): each at its true size and with its hole; pixel files warn, others do not; Illustrator's points; `width=`; a white background is paper; y reads from above |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |

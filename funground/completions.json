@@ -11038,7 +11038,7 @@
      "summary": "Make a new path that is this path scaled about the point (0, 0).",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-scale",
      "section": "PathBuilder",
-     "rank": 5,
+     "rank": 6,
      "returns": "PathBuilder"
     },
     {
