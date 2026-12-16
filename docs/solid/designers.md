@@ -137,10 +137,10 @@ print(solid.check(tag, "Prusa MINI+"))
 
 ```
 on Prusa MINI+, in PLA:
-  PROBLEM     too big for the bed: 300 x 20 x 3 mm, and Prusa MINI+'s bed is 180 x 180 x 180 mm (the maker's published figures). Make it smaller with .scale(), or print it in parts
+  PROBLEM     too big for the bed: 300 x 20 x 3 mm, and Prusa MINI+'s bed is 180 x 180 x 180 mm (typical for this printer, not yet checked: check yours). Make it smaller with .scale(), or print it in parts
   ok          no wall thinner than 0.8 mm (two widths of a 0.4 mm nozzle), slicing it up, across and along, at most 2 mm apart
   ok          no face leans out more than 45° past upright, except on the bed: it prints without supports
-  ok          Prusa MINI+'s nozzle reaches 280 °C; PLA prints at 190 to 220 °C (a common spool)
+  ok          Prusa MINI+'s nozzle reaches 280 °C (typical for this printer, not yet checked: check yours); PLA prints at 190 to 220 °C (a common spool)
   not checked how the slicer fills it, bridges, and whether the first layer sticks: the slicer's preview shows these
 ```
 
@@ -160,7 +160,8 @@ area, the steepest lean and between which heights; often the fix is to turn the 
 bridge a short flat span between two walls without support, so a window's top or a floor between walls may print
 anyway: the check cannot tell a bridge from an overhang, and says so.
 
-A printer's numbers are its maker's published figures; a material's are typical of a common spool, and your spool's
+A printer's numbers are typical for it, as its maker publishes them, but not yet checked against the makers' pages:
+check yours. A material's are typical of a common spool, and your spool's
 label may differ.
 
 You can measure overhangs from the mesh. On the twisted vase, the steepest underside of the outer wall leans 13
