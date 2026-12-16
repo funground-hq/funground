@@ -147,7 +147,7 @@ def test_the_three_day_path_end_to_end(tmp_path, monkeypatch):
     assert cup.is_printable()
     resource = solid.mesh_resource(cup)                                    # day 2: what physics takes
     assert resource.units == "m" and not resource.exact
-    assert any("48 steps" in line for line in resource.approximations)
+    assert any("48 steps" in str(line) for line in resource.approximations)
     cup.save(tmp_path / "cup_profile.3mf")                                 # day 3: what the slicer reads
     with zipfile.ZipFile(tmp_path / "cup_profile.3mf") as z:
         model = z.read("3D/3dmodel.model").decode()
