@@ -18,6 +18,8 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "house_section.py": ["house_section.3mf", "house_section.png"],
             "pebble_stamp.py": ["pebble_stamp.3mf", "pebble_stamp.png"],
             "moon_lithophane.py": ["moon_lithophane.3mf", "moon_lithophane.png"],
+            "cloud_tag.py": ["cloud_tag.3mf", "cloud_tag.png"],      # shape to print (FS-S-022): test_solid_shape_to_print.py
+            "leaf_set.py": ["leaf_set.3mf", "leaf_set.png"],
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}
@@ -33,6 +35,8 @@ def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     sketch = tmp_path / name
     sketch.write_text((FOLDER / name).read_text(encoding="utf-8"), encoding="utf-8")
+    for drawing in FOLDER.glob("*.svg"):         # a drawing a sketch reads, such as leaf.svg, sits beside it
+        (tmp_path / drawing.name).write_bytes(drawing.read_bytes())
     run_sketch(sketch, frames=2)
     for saved in SKETCHES[name]:
         assert (tmp_path / saved).stat().st_size > 0, saved
