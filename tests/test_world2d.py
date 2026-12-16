@@ -178,3 +178,13 @@ def test_too_many_live_worlds_is_a_clear_error():
     for world in kept:
         world.close()
     assert World().closed is False
+
+
+def test_thrust_given_before_a_hand_step_acts_for_that_step_only():
+    # FP-22: thrust and twist did not clear after world.step(), so a loop of thrust + step piled them up.
+    world = World(gravity=0)
+    body = world.ball(100, 100, 20)
+    for _ in range(30):
+        body.thrust(60, 0)            # 60 px/s^2 for half a second: 30 px/s
+        world.step()
+    assert abs(body.velocity[0] - 30) < 1.5

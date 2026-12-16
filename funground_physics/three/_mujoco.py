@@ -247,6 +247,17 @@ def mass(built: Built, body) -> float:
     return float(built.model.body_mass[built.body_ids[body]])
 
 
+def inertia(built: Built, body) -> np.ndarray:
+    """The body's rotational inertia about its centre of mass, as a 3x3 matrix in the world frame (kg m^2).
+
+    MuJoCo stores it as three principal moments in the body's inertial frame; ximat turns that frame into the
+    world's: I_world = R diag(I) R^T.
+    """
+    i = built.body_ids[body]
+    rotation = built.data.ximat[i].reshape(3, 3)
+    return rotation @ np.diag(built.model.body_inertia[i]) @ rotation.T
+
+
 def subtree_mass(built: Built, body) -> float:
     return float(built.model.body_subtreemass[built.body_ids[body]])
 

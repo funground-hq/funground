@@ -1,5 +1,8 @@
 # Roadmap and open questions
 
+> The work itself is now planned in [`docs/plan/`](../plan/README.md) as sprints and stories; this page keeps
+> the state of things and the open questions. Items below name their story where one exists.
+
 What is done, what is next, and what needs someone's decision. Items marked **decide** need the maintainer (or
 a discussion with the Manifold session); the rest are engineering.
 
@@ -21,11 +24,9 @@ a discussion with the Manifold session); the rest are engineering.
 
 ### Short (engineering)
 
-1. **3D `twist` inertia.** It uses mass × 0.01 m²; use the body's inertia
-   (`body_inertia` in the model) so twist means degrees/s² for every shape.
-2. **Interpolated drawing.** Draw bodies between the last two steps by the accumulator's leftover fraction;
+1. **Interpolated drawing.** Draw bodies between the last two steps by the accumulator's leftover fraction;
    smoother on high-refresh screens.
-3. **Learnability of Reach3D.** Linear CEM gets part of the way; a hand controller using the same observation
+2. **Learnability of Reach3D.** Linear CEM gets part of the way; a hand controller using the same observation
    reaches within 8 cm. Try shaping (reward progress), more generations, or present it as the "use a real
    library via `as_gymnasium()`" example.
 
@@ -67,6 +68,6 @@ a discussion with the Manifold session); the rest are engineering.
 
 ## In short
 
-- Done since: a stable 3D hash, 3D recording, 3D mouse drag. Twist inertia is next.
+- Done since: a stable 3D hash, 3D recording, 3D mouse drag. Twist inertia done (FP-22).
 - Then renderers (three.js, GPU) on the shared 3D IR, and MuJoCo in the browser.
 - Decide: the shared IR, funground integration, `delta_time` when recording, the long-term 3D engine.

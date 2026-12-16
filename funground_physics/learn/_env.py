@@ -100,9 +100,7 @@ class Environment:
             action = int(action)
         for _ in range(self.frame_skip):
             self.act(action)
-            self.world.step()
-            for body in self.world._bodies:
-                body._clear_pending()
+            self.world.step()            # thrust given by act() acts for this one step
         self.steps += 1
         reward = float(self.reward())
         terminated = bool(self.done())

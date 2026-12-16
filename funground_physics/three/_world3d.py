@@ -172,8 +172,9 @@ class Body:
             return
         b = self.built
         m = engine.subtree_mass(b, self)
-        # a torque of mass * r^2 * alpha would need the inertia; mass * 0.01 m^2 gives a usable feel for learners
-        engine.apply_force(b, self, self._force * m, self._torque_accel * m * 0.01)
+        # torque = inertia x angular acceleration, so twist means the same degrees/s^2 for every shape and size
+        torque = engine.inertia(b, self) @ self._torque_accel if self._torque_accel.any() else np.zeros(3)
+        engine.apply_force(b, self, self._force * m, torque)
 
     def _clear_pending(self) -> None:
         self._force[:] = 0
@@ -539,6 +540,16 @@ class World:
         self._dirty = True
 
     def step(self) -> None:
+        """One fixed step of step_size seconds, paused or not: for stepping by hand.
+
+        Thrust and twist given since the last step act during this one, then stop (in update() they act for
+        every step of the frame instead).
+        """
+        self._step()
+        for body in self._bodies:
+            body._clear_pending()
+
+    def _step(self) -> None:
         b = self._ensure()
         for body in self._bodies:
             body._apply_pending()
@@ -568,7 +579,7 @@ class World:
         self._waiting = min(self._waiting + max(seconds, 0.0) * self.speed, MAX_STEPS_PER_UPDATE * self.step_size)
         steps = 0
         while self._waiting >= self.step_size - 1e-9:
-            self.step()
+            self._step()
             self._waiting -= self.step_size
             steps += 1
         for body in self._bodies:

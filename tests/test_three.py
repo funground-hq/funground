@@ -281,3 +281,16 @@ def test_a_body_can_be_dragged_with_the_mouse():
     for _ in range(90):
         world.update(1 / 60)
     assert ball.z < 0.4                              # let go: it falls
+
+
+def test_twist_means_the_same_turning_for_every_shape():
+    # FP-22: twist is an angular acceleration, whatever the body's shape, size or mass.
+    world = World(gravity=0)
+    small = world.ball((0, 0, 1), 0.2)
+    big = world.box((3, 0, 1), (1.0, 0.6, 0.3), density=5)
+    for _ in range(30):                              # half a second at 90 degrees a second squared
+        small.twist((0, 0, 90))
+        big.twist((0, 0, 90))
+        world.step()
+    for body in (small, big):
+        assert body.spin[2] == pytest.approx(45, rel=0.05)

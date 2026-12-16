@@ -356,7 +356,16 @@ class World:
 
     # ---- time
     def step(self) -> None:
-        """One fixed step of step_size seconds, paused or not: for stepping frame by frame."""
+        """One fixed step of step_size seconds, paused or not: for stepping by hand.
+
+        Thrust and twist given since the last step act during this one, then stop (in update() they act for
+        every step of the frame instead).
+        """
+        self._step()
+        for body in self._bodies:
+            body._clear_pending()
+
+    def _step(self) -> None:
         for body in self._bodies:
             body._apply_pending()
         self._engine.step(self.step_size)
@@ -390,7 +399,7 @@ class World:
         self._waiting = min(self._waiting + max(seconds, 0.0) * self.speed, MAX_STEPS_PER_UPDATE * self.step_size)
         steps = 0
         while self._waiting >= self.step_size - 1e-9:
-            self.step()
+            self._step()
             self._waiting -= self.step_size
             steps += 1
         for body in self._bodies:
