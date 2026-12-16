@@ -87,7 +87,7 @@ def _fits_the_bed(size, printer) -> Explanation:
         h_text, h_value = _mm("part.height", h)
         bh_text, bh_value = _mm("bed.height", bh, printer.source)
         return Explanation("diagnostic", f"too tall for the printer: {h_text} mm tall, and {printer.name} prints "
-                           f"up to {bh_text} mm ({printer.source}). Lay it on its side, or cut it in two",
+                           f"up to {bh_text} mm ({printer.said}). Lay it on its side, or cut it in two",
                            [h_value, bh_value], subject="fits the bed")
     if w <= bw and d <= bd:
         return Explanation("result", f"fits the bed: {part_text} mm on a {bed_text} mm bed",
@@ -97,7 +97,7 @@ def _fits_the_bed(size, printer) -> Explanation:
                            "(the slicer can turn it, or use .turn(z=90))", part + bed + [Value("turn", 90, "°")],
                            subject="fits the bed")
     return Explanation("diagnostic", f"too big for the bed: {part_text} mm, and {printer.name}'s bed is {bed_text} mm "
-                       f"({printer.source}). Make it smaller with .scale(), or print it in parts",
+                       f"({printer.said}). Make it smaller with .scale(), or print it in parts",
                        part + bed, subject="fits the bed")
 
 
@@ -113,13 +113,13 @@ def _material(printer, material) -> list[Explanation]:
     elif printer.nozzle_max < low:
         lines.append(Explanation("diagnostic", f"{material.name} prints at {sig(low)} to {sig(high)} °C "
                                  f"({material.source}), and {printer.name}'s nozzle reaches {sig(printer.nozzle_max)} °C "
-                                 f"({printer.source})",
+                                 f"({printer.said})",
                                  [Value("material.nozzle.low", low, "°C", material.source),
                                   Value("material.nozzle.high", high, "°C", material.source),
                                   Value("printer.nozzle_max", printer.nozzle_max, "°C", printer.source)],
                                  subject="material"))
     else:
-        lines.append(Explanation("result", f"{printer.name}'s nozzle reaches {sig(printer.nozzle_max)} °C; "
+        lines.append(Explanation("result", f"{printer.name}'s nozzle reaches {sig(printer.nozzle_max)} °C ({printer.said}); "
                                  f"{material.name} prints at {sig(low)} to {sig(high)} °C ({material.source})",
                                  [Value("printer.nozzle_max", printer.nozzle_max, "°C", printer.source),
                                   Value("material.nozzle.low", low, "°C", material.source),

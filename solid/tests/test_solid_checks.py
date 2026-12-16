@@ -72,8 +72,10 @@ def test_a_part_too_big_for_the_bed_is_a_problem_with_its_limit_and_where_the_li
     (line,) = result.problems
     assert not result.ok and line.subject == "fits the bed" and line.kind == "diagnostic"
     assert "300 x 20 x 3 mm" in line.text and "180 x 180 x 180 mm" in line.text
-    assert "the maker's published figures" in line.text
-    assert any(v.name == "bed.width" and v.source == "the maker's published figures" for v in line.values)
+    assert "(typical for this printer, not yet checked: check yours)" in line.text
+    assert any(v.name == "bed.width" and v.source == "the maker's published figure, not yet checked (FS-S-011)"
+               for v in line.values)
+    assert solid.printer("Prusa MINI+").label == "typical"
 
 
 def test_a_part_that_fits_only_turned_says_so_and_passes():
