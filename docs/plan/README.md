@@ -20,7 +20,7 @@ The work is organised as **epics** (big goals) → **sprints** (one working sess
 | Sprint | Goal | Points | Status |
 |---|---|---|---|
 | [1](sprint-01.md) | Build 2D, 3D and learning; examples and docs | (not estimated) | closed |
-| [2](sprint-02.md) | Process in place; harden what exists | 11 | planned |
+| [2](sprint-02.md) | Process in place; harden what exists | 11 | closed |
 | [3](sprint-03.md) | See the 3D world in the browser | 18 | planned |
 | [4](sprint-04.md) | Richer 3D: dented solids, and a phone budget | 9 | planned |
 

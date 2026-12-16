@@ -555,9 +555,9 @@ class World:
         for body in self._bodies:
             body._clear_pending()
 
-    def _step(self) -> None:
+    def _step(self, remember: bool = False) -> None:
         b = self._ensure()
-        if self.smooth:
+        if remember and self.smooth:          # only before the frame's last step: that is all drawing needs
             self._previous = (b.data.geom_xpos.copy(), b.data.geom_xmat.copy(), b)
         for body in self._bodies:
             body._apply_pending()
@@ -587,7 +587,7 @@ class World:
         self._waiting = min(self._waiting + max(seconds, 0.0) * self.speed, MAX_STEPS_PER_UPDATE * self.step_size)
         steps = 0
         while self._waiting >= self.step_size - 1e-9:
-            self._step()
+            self._step(remember=self._waiting < 2 * self.step_size - 1e-9)
             self._waiting -= self.step_size
             steps += 1
         self._alpha = min(1.0, max(0.0, self._waiting / self.step_size))

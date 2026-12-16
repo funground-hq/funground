@@ -28,7 +28,7 @@
 - [ ] DD-002 describes the messages, versioning, the coordinate convention and how meshes are cached
 - [ ] ADR-0022 records the format choice (JSON with base64 typed arrays) and the alternatives
 
-**Design:** [DD-002](../design/DD-002-3d-in-the-browser.md) · **ADRs:** ADR-0022 · **Status:** planned
+**Design:** DD-002 (written in FP-30) · **ADRs:** ADR-0022 · **Status:** planned
 
 ### FP-31: Serialise the IR (points: 3)
 
