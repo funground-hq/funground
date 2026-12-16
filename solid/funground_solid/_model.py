@@ -110,12 +110,13 @@ class Solid:
     save("name.3mf") or save("name.stl").
     """
 
-    __slots__ = ("_node", "_mesh", "_preview")
+    __slots__ = ("_node", "_mesh", "_preview", "_resources")
 
     def __init__(self, node: Node) -> None:
         self._node = node
         self._mesh = None          # filled by _engine on first use
-        self._preview = None       # the preview's triangles, filled by solid.draw() on first use
+        self._preview = None       # the preview's middle and radius, filled by solid.draw() on first use
+        self._resources = None     # mesh resources in metres, by (tolerance, refine): _resource.mesh_resource
 
     # -- joining ---------------------------------------------------------------------------------------------
     def _join(self, other, kind: str, sign: str) -> "Solid":

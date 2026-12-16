@@ -26,10 +26,11 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _engine
+from . import _engine, _resource
+from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
-__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "Solid"]
+__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -140,7 +141,7 @@ def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
 # -- the preview --------------------------------------------------------------------------------------------------
 
 def _preview_cache(s: Solid) -> dict:
-    """The solid's middle and radius, and the preview meshes made so far, kept on the solid."""
+    """The solid's middle and radius, kept on the solid."""
     if s._preview is None:
         x0, y0, z0, x1, y1, z1 = _engine.bounds(s)
         radius = 0.5 * math.dist((x0, y0, z0), (x1, y1, z1)) or 1.0
@@ -150,15 +151,14 @@ def _preview_cache(s: Solid) -> dict:
 
 
 def _preview_mesh(s: Solid, scale: float):
-    """The preview's mesh for a drawing *scale* pixels per mm, kept on the solid. Details under half a pixel are
-    simplified away; long edges are split to a tenth of the radius for the far-to-near sort (S-454)."""
-    cache = _preview_cache(s)
+    """The preview's mesh for a drawing *scale* pixels per mm, read from the solid's mesh resource (FS-S-001) and
+    turned back into mm. Details under half a pixel are simplified away; long edges are split to a tenth of the
+    radius for the far-to-near sort (S-454)."""
+    radius = _preview_cache(s)["radius"]
     tolerance = 0.5 / scale if scale > 0 else 0.0
     bucket = 2.0 ** math.floor(math.log2(tolerance)) if tolerance > 0 else 0.0   # one mesh per doubling of size
-    if bucket not in cache:
-        cache[bucket] = _engine.preview_arrays(s, bucket, cache["radius"] / 10)
-    points, triangles = cache[bucket]
-    return points, triangles, cache["centre"], cache["radius"]
+    resource = _resource.mesh_resource(s, bucket, radius / 10)
+    return resource.vertices.astype("float64") / _resource.METRES_PER_MM, resource.triangles
 
 
 def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, tilt: float = 30) -> None:
@@ -178,7 +178,8 @@ def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, til
         raise TypeError(f"draw() needs a solid, not {type(s).__name__}")
     radius = _preview_cache(s)["radius"]
     scale = number(size, "size") / (2 * radius)
-    points, triangles, centre, radius = _preview_mesh(s, scale)
+    points, triangles = _preview_mesh(s, scale)
+    centre = _preview_cache(s)["centre"]
     from . import _raster
     runs = _raster.preview(points, triangles, centre, scale, number(x, "x"), number(y, "y"),
                            number(turn, "turn"), number(tilt, "tilt"))
@@ -198,6 +199,33 @@ def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, til
                 p.polygon([tuple(q) for q in tri])
             api.draw_path(p)
     api.pop()
+
+
+# -- the mesh for others ------------------------------------------------------------------------------------------
+
+def mesh_resource(s: Solid) -> MeshResource:
+    """The solid's triangles for a 3D scene, a physics world or a file: in metres, z up, keyed by content.
+
+    A solid is measured in millimetres, as for printing; a 3D scene and a physics world measure in metres. This
+    gives the solid's mesh in metres, with a key that is the same whenever the mesh is the same, and says where the
+    mesh is only close to the shape you asked for (round sides are flat faces, for example), and by how much.
+
+    Returns:
+        A MeshResource: key, vertices (n x 3, float32, metres), triangles (m x 3, int32), exact (True or False),
+        approximations (one sentence each) and rounding (how far float32 moved any point, in mm).
+
+    Example:
+        from funground import solid
+
+        cup = solid.cylinder(40, 20) - solid.cylinder(40, 18).move(0, 0, 2)
+        mesh = solid.mesh_resource(cup)
+        print(mesh.key, len(mesh.triangles))
+        for line in mesh.approximations:
+            print(line)
+
+    See also: render
+    """
+    return _resource.mesh_resource(s)
 
 
 # -- the picture --------------------------------------------------------------------------------------------------
@@ -268,7 +296,9 @@ def render(s, width: int = 400, height: int | None = None, turn: float = -30, ti
         else:
             c = parse_in_mode(colour)
             rgb = (c.red, c.green, c.blue)
-        points, triangles = _engine.arrays(one)
+        resource = _resource.mesh_resource(one)               # the same mesh three.js and physics get (FS-S-001)
+        points = resource.vertices.astype("float64") / _resource.METRES_PER_MM
+        triangles = resource.triangles
         if len(triangles):
             parts.append((points, triangles, rgb))
     if not parts:

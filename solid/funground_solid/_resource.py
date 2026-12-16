@@ -1,0 +1,127 @@
+"""A solid's mesh as a resource for others: the scene, a renderer, a physics world, a file (FS-S-001).
+
+The solid library measures in millimetres, because slicers and 3MF do (ADR-009). The shared 3D scene measures in
+metres, z up (physics FP-ADR-0002 and FP-ADR-0022; core's scene model, Runtime_Architecture.md §5). This is the one
+seam between them: ``mesh_resource(solid)`` gives the solid's triangles in metres, as float32 and int32 arrays,
+under a key made from their content, with a plain account of where the mesh is not the shape that was asked for.
+
+The key is the one physics uses for its meshes (``funground_physics/three/_mesh.py``): the first 16 hex digits of
+sha1 over the float32 vertices then the int32 triangles. The same solid gives the same key in both libraries, so a
+renderer receives the mesh once.
+
+Exact and approximate (the "honest model", Coordination_Review_16Dec.md §2): every number in ``approximations`` is
+worked out from the solid's own tree, not estimated. Round sides are flat faces; a twist is made in steps; the
+float32 copy rounds positions. ``is_printable`` and the saved 3MF and STL files are not touched by any of this: they
+come from the full float64 mesh.
+
+No numpy import here (tests/test_solid_boundaries.py): the arrays come from the engine and have their own methods.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+from dataclasses import dataclass
+
+from . import _engine
+from . import _model as m
+
+METRES_PER_MM = 0.001
+
+
+@dataclass(frozen=True, eq=False)
+class MeshResource:
+    """A solid's triangles for a renderer, a physics world or a file, in metres with z up.
+
+    key: 16 hex digits naming the content: equal meshes have equal keys.
+    vertices: an n x 3 float32 array of points, in metres.
+    triangles: an m x 3 int32 array of point numbers, counter-clockwise seen from outside.
+    exact: True when the mesh is the asked-for shape, apart from rounding to float32.
+    approximations: one sentence for each way it is not, each with its size in millimetres.
+    rounding: the most any point moved when rounded to float32, in millimetres.
+    """
+    key: str
+    vertices: object
+    triangles: object
+    exact: bool
+    approximations: tuple[str, ...]
+    rounding: float
+
+    units = "m"
+    up = "z"
+
+    def __iter__(self):
+        """``vertices, triangles = resource``: the pair a physics world's mesh() takes."""
+        return iter((self.vertices, self.triangles))
+
+    def __repr__(self) -> str:
+        label = "exact" if self.exact else f"{len(self.approximations)} approximation(s)"
+        return f"<MeshResource {self.key}: {len(self.vertices)} points, {len(self.triangles)} triangles, {label}>"
+
+
+def content_key(vertices, triangles) -> str:
+    """The key physics gives the same mesh: sha1 of float32 vertices, then int32 triangles, first 16 hex digits."""
+    data = vertices.astype("float32").tobytes() + triangles.astype("int32").tobytes()
+    return hashlib.sha1(data).hexdigest()[:16]
+
+
+def _gap(radius: float, sides: int) -> float:
+    """How far a circle of *radius* drawn with *sides* flat sides falls inside the true circle, at most."""
+    return radius * (1 - math.cos(math.pi / sides))
+
+
+def _approximations(node, scale: float = 1.0) -> list[str]:
+    """Each place in the tree where the mesh is not the asked-for shape, with its size in mm after scaling."""
+    if isinstance(node, m.Cylinder):
+        r = max(node.radius, node.top_radius) * scale
+        return [f"a round side of radius {r:g} mm is {node.sides} flat faces: at most {_gap(r, node.sides):.3g} mm inside the circle"]
+    if isinstance(node, m.Sphere):
+        r = node.radius * scale
+        return [f"a sphere of radius {r:g} mm is flat faces in {node.sides} steps round: at most {_gap(r, node.sides):.3g} mm inside"]
+    if isinstance(node, m.Revolve):
+        r = max((abs(x) for poly in node.polygons for x, _ in poly), default=0.0) * scale
+        return [f"a revolved shape of radius {r:g} mm turns in {node.sides} steps a full turn: "
+                f"at most {_gap(r, node.sides):.3g} mm inside the true curve"]
+    if isinstance(node, m.Extrude) and node.twist:
+        steps = math.ceil(abs(node.twist) / 3)              # as _engine._build makes it
+        r = max((math.hypot(x, y) for poly in node.polygons for x, y in poly), default=0.0) * scale
+        step = abs(node.twist) / steps
+        return [f"a {node.twist:g} degree twist is {steps} straight steps of {step:.3g} degrees: "
+                f"at most {r * (1 - math.cos(math.radians(step) / 2)):.3g} mm off the true spiral"]
+    if isinstance(node, (m.Move, m.Turn)):
+        return _approximations(node.child, scale)
+    if isinstance(node, m.Scale):
+        return _approximations(node.child, scale * max(node.x, node.y, node.z))
+    if isinstance(node, m.Join):
+        return [line for child in node.children for line in _approximations(child, scale)]
+    return []                                               # a box, or an extrude without twist: flat, exact
+
+
+def mesh_resource(solid: m.Solid, tolerance: float = 0.0, refine: float = 0.0) -> MeshResource:
+    """The solid's mesh in metres, keyed by its content and labelled with what it approximates.
+
+    *tolerance* and *refine* (both mm) are for the quick preview: details smaller than *tolerance* are merged away
+    and edges longer than *refine* are split. Both are said in ``approximations``; with neither, the mesh is the
+    engine's full one. Kept on the solid, so asking again costs nothing.
+    """
+    if not isinstance(solid, m.Solid):
+        raise TypeError(f"mesh_resource() needs a solid, not {type(solid).__name__}")
+    cache = solid._resources
+    if cache is None:
+        cache = solid._resources = {}
+    wanted = (float(tolerance), float(refine))
+    if wanted in cache:
+        return cache[wanted]
+    if tolerance > 0 or refine > 0:
+        points, triangles = _engine.preview_arrays(solid, tolerance, refine)
+    else:
+        points, triangles = _engine.arrays(solid)
+    vertices = (points * METRES_PER_MM).astype("float32")
+    triangles = triangles.astype("int32")
+    notes = _approximations(solid._node)
+    if tolerance > 0:
+        notes.append(f"simplified for the preview: details under {tolerance:.3g} mm merged away")
+    # float32 keeps 24 bits, so a point moves at most half a step at the largest number in the mesh
+    rounding = float(abs(points).max()) * 2.0 ** -24 if len(points) else 0.0
+    resource = MeshResource(content_key(vertices, triangles), vertices, triangles, not notes, tuple(notes), rounding)
+    cache[wanted] = resource
+    return resource

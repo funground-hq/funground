@@ -215,5 +215,5 @@ def test_draw_joins_neighbouring_triangles_of_one_shade(monkeypatch):
     solid.draw(box, 100, 100, 150)
     fills = [op for op in api.active_sketch().frame.ops if isinstance(op, ir.FillPath)]
     assert len({op.color for op in fills}) == 3
-    points, triangles, _centre, _radius = funground_solid._preview_mesh(box, 150 / (2 * funground_solid._preview_cache(box)["radius"]))
+    points, triangles = funground_solid._preview_mesh(box, 150 / (2 * funground_solid._preview_cache(box)["radius"]))
     assert len(fills) < len(triangles) / 2                 # at most half the triangles face the camera
