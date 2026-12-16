@@ -137,22 +137,26 @@ def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
 
 # -- the preview --------------------------------------------------------------------------------------------------
 
-def _preview_mesh(s: Solid):
+def _preview_cache(s: Solid) -> dict:
+    """The solid's middle and radius, and the preview meshes made so far, kept on the solid."""
     if s._preview is None:
         x0, y0, z0, x1, y1, z1 = _engine.bounds(s)
         radius = 0.5 * math.dist((x0, y0, z0), (x1, y1, z1)) or 1.0
-        points, triangles = _engine.mesh(s, refine=radius / 10)
-        normals = []
-        for i, j, k in triangles:
-            a, b, c = points[i], points[j], points[k]
-            ux, uy, uz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
-            vx, vy, vz = c[0] - a[0], c[1] - a[1], c[2] - a[2]
-            n = (uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx)
-            length = math.sqrt(n[0] ** 2 + n[1] ** 2 + n[2] ** 2) or 1.0
-            normals.append((n[0] / length, n[1] / length, n[2] / length))
         centre = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
-        s._preview = (points, triangles, normals, centre, radius)
+        s._preview = {"centre": centre, "radius": radius}
     return s._preview
+
+
+def _preview_mesh(s: Solid, scale: float):
+    """The preview's mesh for a drawing *scale* pixels per mm, kept on the solid. Details under half a pixel are
+    simplified away; long edges are split to a tenth of the radius for the far-to-near sort (S-454)."""
+    cache = _preview_cache(s)
+    tolerance = 0.5 / scale if scale > 0 else 0.0
+    bucket = 2.0 ** math.floor(math.log2(tolerance)) if tolerance > 0 else 0.0   # one mesh per doubling of size
+    if bucket not in cache:
+        cache[bucket] = _engine.preview_arrays(s, bucket, cache["radius"] / 10)
+    points, triangles = cache[bucket]
+    return points, triangles, cache["centre"], cache["radius"]
 
 
 def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, tilt: float = 30) -> None:
@@ -170,42 +174,27 @@ def draw(s: Solid, x: float, y: float, size: float = 200, turn: float = -30, til
     """
     if not isinstance(s, Solid):
         raise TypeError(f"draw() needs a solid, not {type(s).__name__}")
-    points, triangles, normals, (cx, cy, cz), radius = _preview_mesh(s)
+    radius = _preview_cache(s)["radius"]
     scale = number(size, "size") / (2 * radius)
-    ox, oy = number(x, "x"), number(y, "y")
-    a, t = math.radians(number(turn, "turn")), math.radians(number(tilt, "tilt"))
-    ca, sa, ct, st = math.cos(a), math.sin(a), math.cos(t), math.sin(t)
-    # The camera: right r = (1, 0, 0), up u = (0, st, ct), looking along d = (0, ct, -st), after turning the
-    # solid by `turn` about z. Orthographic: no perspective, so sizes stay comparable across the object.
-    light = (-0.45, 0.6, -0.66)                       # toward the light, in (r, u, d): up, left, in front
-
-    def view(p):
-        px, py, pz = p[0] - cx, p[1] - cy, p[2] - cz
-        rx, ry = px * ca - py * sa, px * sa + py * ca
-        return rx, ry * st + pz * ct, ry * ct - pz * st          # right, up, depth
-
-    projected = [view(p) for p in points]
-    faces = []
-    for (i, j, k), (nx, ny, nz) in zip(triangles, normals):
-        rnx, rny = nx * ca - ny * sa, nx * sa + ny * ca
-        nu, nd = rny * st + nz * ct, rny * ct - nz * st
-        if nd >= 0:                                    # turned away from the camera
-            continue
-        shade = 0.35 + 0.65 * max(0.0, rnx * light[0] + nu * light[1] + nd * light[2])
-        pa, pb, pc = projected[i], projected[j], projected[k]
-        faces.append((pa[2] + pb[2] + pc[2], shade,
-                      [(ox + p[0] * scale, oy - p[1] * scale) for p in (pa, pb, pc)]))
-    faces.sort(key=lambda face: -face[0])              # far faces first: the painter's algorithm
-
+    points, triangles, centre, radius = _preview_mesh(s, scale)
+    from . import _raster
+    runs = _raster.preview(points, triangles, centre, scale, number(x, "x"), number(y, "y"),
+                           number(turn, "turn"), number(tilt, "tilt"))
     colour = api.active_sketch()._states.current.fill
     r, g, b = (colour.red, colour.green, colour.blue) if colour is not None else (90, 160, 150)
     api.push()
     api.stroke_width(1)
-    for _depth, shade, tri in faces:
+    for shade, tris in runs:
         c = (round(r * shade), round(g * shade), round(b * shade))
         api.fill(*c)
         api.stroke(*c)                                 # the same colour hides the seams between triangles
-        api.polygon(tri)
+        if len(tris) == 1:
+            api.polygon([tuple(p) for p in tris[0]])
+        else:                                          # neighbours in painting order with one shade: one path
+            p = api.path()
+            for tri in tris:
+                p.polygon([tuple(q) for q in tri])
+            api.draw_path(p)
     api.pop()
 
 

@@ -88,6 +88,19 @@ def arrays(solid: m.Solid):
     return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
 
 
+def preview_arrays(solid: m.Solid, tolerance: float, refine: float):
+    """Points and triangles for the quick preview, as numpy arrays: details smaller than *tolerance* mm are merged
+    away (``simplify``: the drawing cannot show them), then long edges are split to at most *refine* mm, so that
+    the far-to-near sort works on small triangles."""
+    man = manifold(solid)
+    if tolerance > 0:
+        man = man.simplify(tolerance)
+    if refine > 0:
+        man = man.refine_to_length(refine)
+    out = man.to_mesh()
+    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
+
+
 def bounds(solid: m.Solid) -> tuple[float, float, float, float, float, float]:
     man = manifold(solid)
     if man.is_empty():

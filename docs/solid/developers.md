@@ -59,8 +59,14 @@ tell inside from outside. `_engine.py` is the only module that imports it (the p
 | Where it draws | Any funground target: window, browser, PDF, SVG | Pixels, drawn on any target with `f.image()` |
 | Use it for | Turning the object with the mouse | A finished picture |
 
-`draw()` splits long edges (to a tenth of the object's radius) so the far-to-near sort has small triangles to
-sort. On the five hard models of S-454 it differed from a depth-buffered picture on 0.00% of pixels.
+`draw()` first merges away details smaller than half a pixel at the size it is drawn (manifold3d's `simplify`; one
+mesh is kept per doubling of size). Then it splits long edges, to a tenth of the object's radius, so the
+far-to-near sort has small triangles to sort. On the five hard models of S-454 it differed from a depth-buffered
+picture on 0.00% of pixels. The projecting, shading and sorting run in numpy (`_raster.preview`). Shades are
+rounded to 48 steps, and neighbours in painting order with one shade are painted as one path. Most of the time is
+funground's drawing calls, about 20 µs a shape, so fewer shapes is what makes it faster. Simplifying took the vase
+from 284 to 156 ms; the pictures differ on under 1% of the object's pixels, at its edges. Joining shades helps
+little on boxy shapes, whose faces interleave in the painting order.
 
 ![The quick preview and the rendered picture of two linked rings](images/preview_vs_render.png)
 
@@ -93,14 +99,14 @@ sort. On the five hard models of S-454 it differed from a depth-buffered picture
 
 ### How long it takes
 
-The examples' models, 400 x 400 pixels, on the development container (Python 3.13, numpy 2), warm runs:
+The examples' models, 400 x 400 pixels (`draw()` at size 360), on the development container (Python 3.13, numpy 2), warm runs:
 
 | Model | Triangles | `draw()` | `render()` shaded | clay | lines |
 |---|---|---|---|---|---|
-| Twisted vase | 23,396 | 289 ms | 727 ms | 764 ms | 226 ms |
-| Noise coaster | 2,896 | 55 ms | 536 ms | 495 ms | 190 ms |
-| Massing study | 1,114 | 178 ms | 519 ms | 509 ms | 152 ms |
-| House section | 416 | 81 ms | about 800 ms | about 800 ms | 206 ms |
+| Twisted vase | 23,396 | 156 ms | 727 ms | 764 ms | 226 ms |
+| Noise coaster | 2,896 | 19 ms | 536 ms | 495 ms | 190 ms |
+| Massing study | 1,114 | 75 ms | 519 ms | 509 ms | 152 ms |
+| House section | 416 | 56 ms | about 800 ms | about 800 ms | 206 ms |
 
 The time follows the pixels covered more than the triangles: the house has few triangles but large walls, and
 the shadow map does not skip back faces. The first render of a session also pays numpy's start-up costs (1.7 s on

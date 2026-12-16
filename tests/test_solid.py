@@ -202,3 +202,17 @@ def test_missing_engine_names_the_install(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", no_manifold)
     with pytest.raises(FungroundError, match=r"funground\[solid\]"):
         solid.box(1, 1, 1).volume
+
+
+def test_draw_joins_neighbouring_triangles_of_one_shade(monkeypatch):
+    """Triangles next to each other in painting order with the same shade are painted as one path (S-455): a
+    box's preview has three shades and fewer shapes than triangles in view."""
+    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
+    f.size(200, 200)
+    f.fill("orange")
+    box = solid.box(20, 20, 20)
+    solid.draw(box, 100, 100, 150)
+    fills = [op for op in api.active_sketch().frame.ops if isinstance(op, ir.FillPath)]
+    assert len({op.color for op in fills}) == 3
+    points, triangles, _centre, _radius = solid._preview_mesh(box, 150 / (2 * solid._preview_cache(box)["radius"]))
+    assert len(fills) < len(triangles) / 2                 # at most half the triangles face the camera
