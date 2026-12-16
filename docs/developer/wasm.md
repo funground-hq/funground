@@ -115,12 +115,17 @@ The failures have two causes. There are no threads, so the default `nthread=0` (
 bug: `(size_t)1 << 60` in `mju_writeNumBytes` turned every "insufficient arena memory" error into a crash of
 the interpreter. It is worth reporting to MuJoCo upstream.
 
-Still to do (about 2–3 days):
+**Reproducible and slim (FP-24).** `wasm/versions.env` pins the source archive's SHA-256, and the build script
+refuses any other archive. `SLIM=1 wasm/build_mujoco.sh` also writes a slim copy, made by
+`wasm/slim_wheel.py`: it drops the documentation, C headers, test data and test modules, and rewrites the
+wheel's RECORD. The slim copy is 2.58 MB instead of 3.67 MB, and `mujoco_smoke.mjs` gives the same results
+from it: the same `qpos`, the same contact hash.
+
+Still to do:
 - measure in real browsers and on a phone
-- slim the wheel
 - build the plugins in statically
 - default `nthread` to 1 in the browser
-- pin the source archive's hash, and build in CI
+- build in CI
 
 ## In short
 

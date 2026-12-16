@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spike: builds the MuJoCo Python bindings (mujoco-core 4.1.0) as a Pyodide 314.0.7 wheel.
+# Builds the MuJoCo Python bindings (mujoco-core 4.1.0) as a Pyodide 314.0.7 wheel.
 # See docs/developer/mujoco_pyodide_spike.md for the why of every step.
 #
 # Same toolchain as build_box2d.sh (funground-cairo-wasm's scripts/setup_toolchain.sh):
@@ -20,13 +20,15 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$here/.."
 : "${EMSDK_DIR:?the emsdk folder}" "${VENV_DIR:?the Python 3.14 venv with pyodide-build}" "${PYODIDE_XBUILDENV_PATH:?the xbuildenv}"
-MUJOCO_VERSION=4.1.0
+source "$here/versions.env"
+MUJOCO_VERSION=$MUJOCO_CORE_VERSION
 WORK=$(mkdir -p "${WORK:-build/mujoco}" && cd "${WORK:-build/mujoco}" && pwd)
 DIST=$(mkdir -p "${DIST:-dist}" && cd "${DIST:-dist}" && pwd)
 JOBS=${JOBS:-$(nproc)}
 # The bindings' source release, fetched with the system Python (the pyodide-build venv has no pip).
 sdist="$WORK/mujoco_core-$MUJOCO_VERSION.tar.gz"
 [ -s "$sdist" ] || python3 -m pip download --no-deps --no-binary :all: "mujoco-core==$MUJOCO_VERSION" -d "$WORK"
+echo "$MUJOCO_CORE_SHA256  $sdist" | sha256sum -c - || { echo "the mujoco-core source archive does not match versions.env"; exit 1; }
 export PATH="$VENV_DIR/bin:$PATH" PYODIDE_XBUILDENV_PATH
 source "$EMSDK_DIR/emsdk_env.sh" >/dev/null 2>&1
 [ "$(pyodide config get pyodide_abi_version)" = "2026_0" ] || { echo "the xbuildenv is not Pyodide 314.0.7"; exit 1; }
@@ -68,3 +70,7 @@ export MUJOCO_CMAKE_ARGS="-DMUJOCO_LIBRARY=$inst/lib/libmujoco.so.$MUJOCO_VERSIO
   -DPYTHON_MODULE_EXTENSION=$suffix"
 (cd "$WORK/mujoco_core-$MUJOCO_VERSION" && pyodide build --outdir "$DIST")
 ls -l "$DIST"/mujoco_core-*pyemscripten_2026_0_wasm32.whl
+# 4. optionally, a slim copy for the browser: no docs, headers, test data or tests (3.67 MB -> 2.58 MB)
+if [ "${SLIM:-0}" = 1 ]; then
+  python3 "$here/slim_wheel.py" "$DIST"/mujoco_core-"$MUJOCO_VERSION"-*pyemscripten_2026_0_wasm32.whl "$DIST/slim"
+fi
