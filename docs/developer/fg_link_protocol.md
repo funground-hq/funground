@@ -47,7 +47,7 @@ otherwise it is unasked. Either way it is the pin's newest value.
 **Matching replies.** Every other reply answers the oldest unanswered command. The board handles commands one at
 a time and in order, so counting is enough; no ids are needed.
 
-## 3. The Python side never waits (DEV-26)
+## 3. The Python side never waits (DEV-26: `examples/lessons/board/uno.py`)
 
 - `send(line)` puts the line in a queue and returns at once. Lines go out in `listen()`, once the board is ready.
 - `listen()` is called every frame. It reads what has arrived without blocking, splits it into whole lines, keeps
