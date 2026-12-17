@@ -15,6 +15,27 @@ from . import _model as m
 _ENGINE = None
 
 
+class EngineFailure(FungroundError):
+    """manifold3d gave no answer for a solid (FS-S-006; ADR-P3's "engine failure" kind).
+
+    It names what could not be done and manifold3d's own status, and guesses no cause: the status is the engine's
+    word, and a guess would sometimes be wrong. ``status`` is the status's name, as manifold3d's ``Error`` has it
+    (for example ``"NonFiniteVertex"``).
+    """
+    kind = "engine failure"
+    engine = "manifold3d"
+
+    def __init__(self, status: str, detail: str) -> None:
+        self.status = status
+        super().__init__(f"manifold3d could not make this solid: it reported {status} ({detail}). Nothing was "
+                         f"made, so there is nothing to draw, measure or save.")
+
+
+def _failure(code) -> EngineFailure:
+    """An EngineFailure from a manifold3d Error value: its name, and its own message (str of the value)."""
+    return EngineFailure(code.name, str(code))
+
+
 def _manifold3d():
     global _ENGINE
     if _ENGINE is None:
@@ -66,9 +87,22 @@ def _build(node):
 
 
 def manifold(solid: m.Solid):
-    """The manifold3d object for *solid*, built once and kept on the solid."""
+    """The manifold3d object for *solid*, built once and kept on the solid.
+
+    If manifold3d cannot make it, this raises EngineFailure with manifold3d's status, whether manifold3d raised
+    while building (an infinite size) or built a result that carries an error status (a point moved to infinity).
+    Every other function here goes through this one, so none of them meets a bad result.
+    """
     if solid._mesh is None:
-        solid._mesh = _build(solid._node)
+        mf = _manifold3d()
+        try:
+            man = _build(solid._node)
+        except mf.ManifoldError as error:
+            raise _failure(error.code) from None
+        code = man.status()
+        if code != mf.Error.NoError:
+            raise _failure(code)
+        solid._mesh = man
     return solid._mesh
 
 
@@ -76,9 +110,12 @@ def mesh(solid: m.Solid, refine: float | None = None) -> tuple[list[tuple[float,
     """The solid's points (in mm) and triangles (three point indices each, counter-clockwise seen from outside).
     With *refine*, long edges are split until none is longer than that many millimetres (for the preview)."""
     man = manifold(solid)
-    if refine:
-        man = man.refine_to_length(refine)
-    out = man.to_mesh()
+    try:
+        if refine:
+            man = man.refine_to_length(refine)
+        out = man.to_mesh()
+    except _manifold3d().ManifoldError as error:
+        raise _failure(error.code) from None
     points = [tuple(float(v) for v in row[:3]) for row in out.vert_properties.tolist()]
     triangles = [tuple(int(i) for i in tri) for tri in out.tri_verts.tolist()]
     return points, triangles
@@ -96,11 +133,14 @@ def preview_arrays(solid: m.Solid, tolerance: float, refine: float):
     away (``simplify``: the drawing cannot show them), then long edges are split to at most *refine* mm, so that
     the far-to-near sort works on small triangles."""
     man = manifold(solid)
-    if tolerance > 0:
-        man = man.simplify(tolerance)
-    if refine > 0:
-        man = man.refine_to_length(refine)
-    out = man.to_mesh()
+    try:
+        if tolerance > 0:
+            man = man.simplify(tolerance)
+        if refine > 0:
+            man = man.refine_to_length(refine)
+        out = man.to_mesh()
+    except _manifold3d().ManifoldError as error:
+        raise _failure(error.code) from None
     return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
 
 
@@ -116,8 +156,9 @@ def volume(solid: m.Solid) -> float:
 
 
 def is_printable(solid: m.Solid) -> bool:
-    man = manifold(solid)
-    return man.status() == _manifold3d().Error.NoError and not man.is_empty()
+    """True for one closed, valid, non-empty mesh. A solid the engine could not make raises EngineFailure instead
+    of answering False: "not printable" would be a guess, and the engine gave no answer."""
+    return not manifold(solid).is_empty()
 
 
 # -- thin walls (FS-S-012) ---------------------------------------------------------------------------------------
