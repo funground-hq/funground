@@ -1,6 +1,6 @@
 # Forms, patterns and pictures: the solid library for designers
 
-> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. Names added since, such as `mirror`, `row` and `ring`, are still provisional.
 
 Code is a good tool for forms that follow a rule: a vase whose wall waves seven times and turns as it rises, a
 coaster whose holes swell where the noise is high, a box family with one lid rule. Change a number and the form
@@ -65,6 +65,22 @@ size it got. `solid.svg_shape("logo.svg", width=60)` sets the width in mm instea
 the page: a white shape cuts a hole, a white background is ignored, and in an outline-only file (for a laser
 cutter) an outline inside another is a hole. It was tested on files in the habits of eleven programs
 (`solid/tests/svg/`).
+
+### Repeat and mirror: `row`, `ring`, `mirror`
+
+Many forms are one part, repeated by a rule. `part.row(5, x=12)` makes five copies, each 12 mm further along; a row
+of rows is a grid. `part.ring(24)` turns 24 copies evenly round the up axis, for teeth, spokes and petals; place
+the part away from the axis first. `part.mirror("x")` reflects it, so `half + half.mirror("x")` is the same on both
+sides. Each gives one solid.
+
+```py
+tooth = solid.box(3, 5, 6).translate(-1.5, 21, 0)
+gear = solid.cylinder(6, 44) + tooth.ring(24) - solid.cylinder(8, 5).translate(0, 0, -1)
+plate = solid.box(70, 50, 3) - solid.cylinder(5, 4).translate(10, 10, -1).row(6, x=10).row(4, y=10)
+```
+
+`examples/make/solid/repeat_and_mirror.py` makes a gear blank, a peg plate and a bracket this way, each in under
+ten lines.
 
 ### On a solid: `stamp`
 
