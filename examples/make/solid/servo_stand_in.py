@@ -85,10 +85,9 @@ def centre_of_mass(part):
 
 
 def corner(part):
-    """The lowest corner of the box around a part, in mm: where it is, as size says how big. (The library has no
-    name for this yet; the 3-week outline lists it.)"""
-    points = solid.mesh_resource(part).vertices.tolist()
-    return tuple(round(min(p[axis] for p in points) * 1000, 3) for axis in range(3))
+    """The lowest corner of the box around a part, in mm: where it is, as size says how big. part.bounds() gives it
+    with the size, (x, y, z, width, depth, height); this helper once read the triangles for it (SOL-29)."""
+    return part.bounds()[:3]
 
 
 def at(part, x, y):
