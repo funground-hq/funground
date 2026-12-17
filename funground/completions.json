@@ -10735,7 +10735,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 42,
+     "rank": 41,
      "returns": "FormattedString"
     },
     {
