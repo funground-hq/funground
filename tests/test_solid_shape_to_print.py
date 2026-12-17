@@ -127,3 +127,75 @@ def test_the_pages_mark_the_names_as_provisional():
         assert "D-222" in _page(page), page
     for name in ("lay_flat", "check", "stamp", "lithophane", "svg_shape", "solid.save([...])"):
         assert f"`{name}`" in _page("README.md"), name
+
+
+# -- 3 days: a phone stand in parts that fit -------------------------------------------------------------------------
+
+STAND = ["1. the ledge is 10.16 mm wide; the back's top is 73.4 mm up",
+         "1. the phone goes 0.0 mm³ into the stand",
+         "2. with 0.2 mm clearance the tabs and slots overlap by 0.0 mm³",
+         "2. with -0.2 mm (slots smaller than tabs) they overlap by 61.44 mm³",
+         "3. cheek 1: [70.0, 73.4, 4.0] mm, ok",
+         "3. cheek 2: [70.0, 73.4, 4.0] mm, ok",
+         "3. bar 1: [68.0, 10.0, 6.0] mm, ok",
+         "3. bar 2: [68.0, 10.0, 6.0] mm, ok",
+         "3. all four: 32 g of PLA if printed solid (1.24 g/cm³, typical)",
+         "3. saved phone_stand.3mf: four parts, apart, flat on the bed"]
+FIT = ["slot 1: 6.2 x 4.2 mm, a gap of 0.1 mm each side",
+       "slot 2: 6.4 x 4.4 mm, a gap of 0.2 mm each side",
+       "slot 3: 6.6 x 4.6 mm, a gap of 0.3 mm each side",
+       "slot 4: 6.8 x 4.8 mm, a gap of 0.4 mm each side",
+       "plate: ok",
+       "key: ok"]
+
+
+def test_the_stand_prints_what_the_3_day_page_says(tmp_path, monkeypatch, capsys):
+    _sketch, out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
+    assert [line for line in out.splitlines() if line[:2] in {"1.", "2.", "3."}] == STAND
+    page = _page("3_days.md")
+    for answer in STAND:
+        assert answer in page, answer
+
+
+def test_the_fit_test_prints_what_the_3_day_page_says(tmp_path, monkeypatch, capsys):
+    _sketch, out = _load("fit_test.py", tmp_path, monkeypatch, capsys)
+    assert [line for line in out.splitlines() if line.startswith(("slot", "plate", "key"))] == FIT
+    page = _page("3_days.md")
+    for answer in FIT:
+        assert answer in page, answer
+
+
+def test_the_clash_is_what_the_rectangles_predict(tmp_path, monkeypatch, capsys):
+    sketch, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
+    tab, tight = 6 * 4, (6 - 0.4) * (4 - 0.4)
+    assert sketch["tight"] == pytest.approx(4 * (tab - tight) * 4)
+    assert "**61.44 mm³**" in _page("3_days.md")
+
+
+def test_the_phone_rests_on_the_stand_and_a_narrow_ledge_puts_it_into_the_lip(tmp_path, monkeypatch, capsys):
+    sketch, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
+    stand = sketch["near"] + sketch["far"]
+    assert (sketch["phone"] & stand).volume == pytest.approx(0, abs=1e-6)
+    assert (sketch["phone"].move(0, -0.2, 0) & stand).volume > 1        # lower, it would go in: it rests on the ledge
+    narrow, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys,
+                         replace=("ledge = PHONE * math.sin(lean) + 2", "ledge = PHONE * math.sin(lean) - 1"))
+    assert round((narrow["phone"] & narrow["near"] + narrow["far"]).volume, 1) == 10.4
+    assert "goes 10.4 mm³ into the lip" in _page("3_days.md")
+
+
+def test_each_tab_sits_in_its_slot(tmp_path, monkeypatch, capsys):
+    sketch, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
+    for one, (x, y) in zip(sketch["bars"], sketch["SLOTS"]):
+        column = solid.box(6, 4, 100).move(x - 3, y - 2, -10)      # the tab's outline, right across the stand
+        assert (one & column).volume == pytest.approx(6 * 4 * 68)
+
+
+def test_the_parts_lie_apart_on_the_bed(tmp_path, monkeypatch, capsys):
+    sketch, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
+    laid = sketch["laid"]
+    together = laid[0]
+    for part in laid[1:]:
+        together = together + part
+    assert together.volume == pytest.approx(sum(part.volume for part in laid))
+    assert [round(n) for n in together.size[:2]] == [145, 105]
+    assert "145 × 105 mm" in _page("3_days.md")

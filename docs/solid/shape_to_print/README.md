@@ -4,13 +4,14 @@
 > (decision D-222: the solid library's public names wait for that approval). The newest, and so the likeliest to
 > change, are `lay_flat`, `check`, `stamp`, `lithophane`, `relief`, `svg_shape` and `solid.save([...])`.
 
-Two paths from a flat drawing to a file a slicer opens. Each has one example, and a test runs it and checks that it
-still prints what the page says.
+Three paths from a flat drawing to a file a slicer opens. Each has its examples, and a test runs them and checks
+that they still print what the page says.
 
 | Time | Page | You make | You learn |
 |---|---|---|---|
 | 30 minutes | [Draw it, lift it, print it](30_minutes.md) | a cloud-shaped key tag | the five steps every print takes: draw, lift, check, lay flat, save |
 | 3 hours | [A leaf from another program](3_hours.md) | a coaster with a leaf pressed in, and a leaf that glows | true size from an SVG, stamps, lithophanes, reading the checks, the slicer |
+| 3 days | [A phone stand in parts that fit](3_days.md) | a phone stand in four parts, and a fit test | design from real numbers, clearance, testing fit on the computer and on the printer, weighing |
 
 ```
  draw a shape ──► lift it ──► check it ──► lay it flat ──► save a .3mf ──► slicer ──► printer

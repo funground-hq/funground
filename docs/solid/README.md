@@ -33,7 +33,7 @@ f.show()
 |---|---|---|
 | **Learning to code** | [Your first printed object](learners.md) | Blocks, holes and letters; looking at it; saving and printing it |
 | **Learning step by step** | [The ladder: one cup, three rungs](ladder/README.md) | 30 minutes: change one number; 3 hours: predict, measure, explain; 3 days: design it, drop it in physics, print it |
-| **From a drawing to a print** | [From a shape to a print](shape_to_print/README.md) | 30 minutes: draw, lift, check, lay flat, save a key tag; 3 hours: an SVG at true size, a stamp, a lithophane, the checks, the slicer |
+| **From a drawing to a print** | [From a shape to a print](shape_to_print/README.md) | 30 minutes: draw, lift, check, lay flat, save a key tag; 3 hours: an SVG at true size, a stamp, a lithophane, the checks, the slicer; 3 days: a phone stand in parts that fit |
 | **A designer** | [Forms, patterns and pictures](designers.md) | Profiles, twists, patterns from noise, the three picture styles, light, colour and product shots |
 | **An architect** | [Models at scale](architects.md) | Scale, massing from a table, plans, elevations and sections, sun studies, site models to print |
 | **A developer** | [How it works](developers.md) | The solid tree, the geometry engine, the two renderers, files, the browser build, tests, limits |
