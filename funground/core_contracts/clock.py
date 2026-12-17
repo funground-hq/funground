@@ -118,7 +118,9 @@ class Clock:
         self.alpha = 1.0
 
     def run(self, seconds: float) -> int:
-        """Headless (tests, learning loops, "run for 10 s"): ``round(seconds / h)`` steps, no frames, no cap."""
+        """Headless (tests, learning loops, "run for 10 s"): ``round(seconds / h)`` steps, no frames, no cap.
+
+        It ignores ``paused``: a headless run never stops for a pause, which only holds back frames (tick)."""
         count = round(seconds / self._h)
         for _ in range(count):
             self._step()
