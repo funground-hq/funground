@@ -114,7 +114,7 @@ class Scene:
 
         ``vertices`` are points in metres (x, y, z each), ``triangles`` three point numbers each, counter-clockwise seen
         from outside; either may be flat or in rows, as a list, an ``array.array`` or any buffer (a numpy array)."""
-        points = _flat(vertices, "vertices")
+        points = _flat(vertices, "vertices", numbers=True)
         corners = _flat(triangles, "triangles")
         if len(points) % 3 or not points:
             raise ValueError(f"vertices are x, y, z for each point (there are {len(points)} numbers)")
@@ -227,7 +227,7 @@ class Scene:
         producer owns, an id not in the scene, or a transform that is not finite with a unit quaternion is refused
         and counted, and the rest are taken. Returns how many were taken."""
         _check_owner(owner)
-        ids, values = list(ids), _flat(values, "vertices")
+        ids, values = list(ids), _flat(values, "transform values", numbers=True)
         if len(values) != 7 * len(ids):
             raise ValueError(f"move takes 7 numbers a node: {len(ids)} ids need {7 * len(ids)}, not {len(values)}")
         taken = 0
@@ -250,7 +250,7 @@ class Scene:
     def glow(self, owner: str, ids, values) -> int:
         """How brightly each node glows, 0 to 1 (an LED), from its owner. Never blended between steps."""
         _check_owner(owner)
-        ids, values = list(ids), _flat(values, "vertices")
+        ids, values = list(ids), _flat(values, "glow values", numbers=True)
         if len(values) != len(ids):
             raise ValueError(f"glow takes one number a node: {len(ids)} ids, {len(values)} numbers")
         taken = 0
@@ -539,7 +539,7 @@ def mesh_key(vertex_bytes: bytes, triangle_bytes: bytes) -> str:
     return hashlib.sha1(bytes(vertex_bytes) + bytes(triangle_bytes)).hexdigest()[:16]
 
 
-def _flat(values, what: str) -> list:
+def _flat(values, what: str, numbers: bool = False) -> list:
     """Numbers from a flat or nested sequence, an array.array, or any buffer such as a numpy array."""
     try:
         view = memoryview(values)
@@ -556,7 +556,7 @@ def _flat(values, what: str) -> list:
                 break
             if isinstance(item, (str, bytes)):
                 raise TypeError(f"{what} are numbers, not {type(item).__name__}")
-            out.append(float(item) if what == "vertices" else item)
+            out.append(float(item) if numbers else item)
         else:
             stack.pop()
     return out
