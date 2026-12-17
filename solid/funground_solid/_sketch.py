@@ -1,8 +1,9 @@
 """What a sketch has drawn becomes a shape at its true size in millimetres (FS-S-028, card SOL-25 split 2).
 
-A sketch draws with funground's own commands, as every gallery example does. funground counts in points, a point
-being 1/72 inch, so f.mm(10) is ten millimetres and a sketch drawn with f.mm() is at its true size. One unit is
-therefore 25.4 / 72 mm, whatever the window shows.
+A sketch draws with funground's own commands, as every gallery example does. In the solid library a number is a
+millimetre (Q-S1, the default until the maintainer answers): f.circle(30, 30, 50) gives a circle 50 mm across, as
+f.path().circle(30, 30, 50) does when it is extruded. unit="pt" reads the drawing as funground's print files do, a
+point (1/72 inch) to the unit, so a drawing sized with f.mm() comes out at its true size.
 
 The drawing is written as an SVG, with every letter as a shape, and read back by the same rule as solid.svg_shape():
 what is dark adds, what is white cuts, as paper would show through. background() is the paper, whatever its colour,
@@ -20,11 +21,14 @@ from funground.picture import Picture
 
 from ._svg import _printed, _sized
 
-MM_PER_UNIT = 25.4 / 72          # funground's unit is a point: f.mm(1) is one millimetre
+MM_PER = {"mm": 1.0, "pt": 25.4 / 72}     # mm for one unit of the drawing: a millimetre, or a point (f.mm's unit)
 
 
-def sketch_shape(picture: Picture | None = None, width: float | None = None) -> PathBuilder:
+def sketch_shape(picture: Picture | None = None, width: float | None = None, unit: str = "mm") -> PathBuilder:
     who = "solid.sketch_shape()"
+    if unit not in MM_PER:
+        raise ValueError(f"{who}: unit is \"mm\" (a number is a millimetre) or \"pt\" (a point, as f.mm() counts; "
+                         f"for a drawing sized with f.mm()); it is {unit!r}")
     ops, page_width, page_height = _drawing(picture, who)
     ops = [op for op in ops if not isinstance(op, ir.Clear)]    # background() is the paper
     with tempfile.TemporaryDirectory() as folder:
@@ -36,7 +40,7 @@ def sketch_shape(picture: Picture | None = None, width: float | None = None) -> 
         drawn = "the picture" if picture is not None else "this frame"
         raise ValueError(f"{who}: {drawn} has drawn no filled shape and no closed outline to make a solid from. "
                          "Draw it first, with a fill that is not white, then call solid.sketch_shape()")
-    return _sized(shape.scale(MM_PER_UNIT), width, who)
+    return _sized(shape.scale(MM_PER[unit]), width, who)
 
 
 def _drawing(picture, who: str) -> tuple[list, int, int]:

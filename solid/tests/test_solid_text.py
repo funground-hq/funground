@@ -70,7 +70,7 @@ def test_the_three_sources_give_the_same_path_object(tmp_path):
     """The card's criterion: an SVG file, a sketch's drawing and a word all give a PathBuilder, in mm."""
     word = solid.text_shape("Hi", 10)
     f.fill("black")
-    f.rect(0, 0, f.mm(20), f.mm(10))
+    f.rect(0, 0, 20, 10)                                     # a number is a mm (Q-S1 default)
     drawn = solid.sketch_shape()
     page = tmp_path / "plate.svg"
     page.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="20mm" viewBox="0 0 40 20">'
