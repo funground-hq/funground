@@ -1290,23 +1290,6 @@
    ]
   },
   {
-   "name": "mm",
-   "kind": "function",
-   "signature": "mm(n)",
-   "detail": "(n: float) -> float",
-   "summary": "Convert millimetres to funground units.",
-   "url": "reference/api/ground.md#fn-mm",
-   "star": true,
-   "section": "Ground",
-   "rank": 9,
-   "also": [
-    "millimetres",
-    "millimeters",
-    "print size",
-    "paper size"
-   ]
-  },
-  {
    "name": "vertex",
    "kind": "function",
    "signature": "vertex(x, y)",
@@ -1364,6 +1347,23 @@
     "timer",
     "milliseconds",
     "how long"
+   ]
+  },
+  {
+   "name": "mm",
+   "kind": "function",
+   "signature": "mm(n)",
+   "detail": "(n: float) -> float",
+   "summary": "Convert millimetres to funground units.",
+   "url": "reference/api/ground.md#fn-mm",
+   "star": true,
+   "section": "Ground",
+   "rank": 8,
+   "also": [
+    "millimetres",
+    "millimeters",
+    "print size",
+    "paper size"
    ]
   },
   {

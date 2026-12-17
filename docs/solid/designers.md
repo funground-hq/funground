@@ -74,16 +74,18 @@ frame has drawn so far as one shape:
 
 ```py
 f.fill("black")
-f.circle(f.mm(30), f.mm(30), f.mm(50))
+f.circle(30, 30, 50)
 f.fill("white")
-f.circle(f.mm(30), f.mm(30), f.mm(10))      # white cuts: a hole
+f.circle(30, 30, 10)                        # white cuts: a hole
 coaster = solid.extrude(solid.sketch_shape(), 4)
 ```
 
 The rule is the same as for an SVG file: what is dark adds, white cuts. `background()` is the paper, whatever its
-colour, so it is never part of the shape. funground counts in points, 72 to the inch, so a drawing made with
-`f.mm()` comes out at its true size; one in plain numbers comes out at 25.4 / 72 mm a unit, and `width=` sets the
-size instead. Give a picture, `solid.sketch_shape(picture)`, to take only what was drawn on a picture from
+colour, so it is never part of the shape. As in every solid, a number is a millimetre: the circle above is 50 mm
+across, as `f.path().circle(30, 30, 50)` would be. A drawing made for a 640-wide window comes out 640 mm wide, so
+`width=` sets the size instead. A drawing sized with `f.mm()`, as for a PDF or a laser cutter, counts in points:
+`unit="pt"` reads it at its true size. (That a number is a millimetre here is the default until the maintainer
+answers Q-S1.) Give a picture, `solid.sketch_shape(picture)`, to take only what was drawn on a picture from
 `f.create_graphics()` or a layer. A shape made with `begin_shape()` is filled only when it ends with
 `end_shape(close=True)`. `examples/make/solid/sketch_to_solid.py` makes a flower button and a spinning top this way.
 
