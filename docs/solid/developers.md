@@ -210,6 +210,17 @@ that points it straight down; the mesh's points are turned by the same matrix (c
 uses too). Least overhang wins, within 1 mm² or 1%; then most area on the bed; then the lowest; then no turn at
 all. A ball, which no side helps, stays as it is.
 
+**Stamp** (`_stamp.py`, FS-S-016). Only joins and moves, so the engine does the geometry. Another side is the top
+side with the solid turned first (`SIDES`: a turn that brings that side up, read as seen from in front of it) and
+turned back after, last turn first. On the top, the drawing is extruded into a *column* through the whole solid,
+its box's middle at the side's middle plus `at`. Raised adds `(body.move(z=d) - body) & column`; pressed takes away
+`(body - body.move(z=-d)) & column`; through takes away the column. That is why a stamp follows a curved surface,
+at a depth measured straight in, and why it marks every surface under it that faces that side. The result is a
+`Stamp` node around the built tree, holding the solid before and the column, so `_resource` lists the stamp's two
+lines (`_stamp.assumptions`) and the solid's and drawing's own once each, not the solid's three times.
+`_engine.shadow_area` (the area seen straight down) compares the column's footprint with the part that met the
+solid: below 99.5% it warns how much missed.
+
 **SVG at true size** (`_svg.py`, FS-S-014). Core's reader (`funground/svg.py`, unchanged) fits the viewBox into the
 width and height and gives CSS pixels with every transform applied; `_svg` multiplies by 25.4/96 when the root's
 width or height has a physical unit. Without one it reads the file's habit: 72 to the inch when an "Adobe
@@ -256,6 +267,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_overhangs.py` | Overhangs: a T's flat ceiling, a ball's underside and a wide cone on its point each fail; a box, a cone on its base, a narrow cone on its point, a 45° step and the T upside down pass; how much, how steep and where |
 | `solid/tests/test_solid_svg.py` | SVG files from eleven drawing programs' habits (`solid/tests/svg/README.md`: two made by the program, nine by hand): each at its true size and with its hole; pixel files warn, others do not; Illustrator's points; `width=`; a white background is paper; y reads from above |
 | `solid/tests/test_solid_lay_flat.py` | Lay it flat: a T, a wide cone on its point, an L bracket and a mushroom each need supports as they stand and none laid flat, with their volume kept and on the bed; a box lies on its biggest face; a ball stays as it is and check says supports needed; the turn matches the engine's |
+| `solid/tests/test_solid_stamp.py` | Stamp: raised, pressed and through by depth; on each of six sides the drawing reads as seen from that side (a mark shows which way round); `at=`; on a ball the stamp follows the surface; text and an SVG; a drawing past the edge warns how much; a cup's inner floor is marked, as its line says; the lines are traceable and the solid's own kept; mistakes said plainly |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_engine_status.py` | Each engine status a solid can reach, through `save()`, `is_printable()` and every other way in; the message guesses no cause; an empty solid is not a failure |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |

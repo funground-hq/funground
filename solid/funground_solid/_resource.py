@@ -134,6 +134,10 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
         return _approximations(node.child, scale)
     if isinstance(node, m.Scale):
         return _approximations(node.child, scale * max(node.x, node.y, node.z))
+    if isinstance(node, m.Stamp):
+        from . import _stamp
+        return (list(_stamp.assumptions(node.depth * scale, node.how)) + _approximations(node.solid, scale)
+                + _approximations(node.drawing, scale))
     if isinstance(node, m.Join):
         return [line for child in node.children for line in _approximations(child, scale)]
     return []                                               # a box: flat, exact

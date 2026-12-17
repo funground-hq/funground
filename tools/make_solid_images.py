@@ -60,7 +60,8 @@ def _run_a_few_frames(*args, **kwargs):
 
 def run_examples():
     """Run each example in a scratch folder and keep its picture."""
-    keep = {"twisted_vase.png", "parametric_box.png", "noise_coaster.png", "massing_study.png", "house_section.png"}
+    keep = {"twisted_vase.png", "parametric_box.png", "noise_coaster.png", "massing_study.png", "house_section.png",
+            "pebble_stamp.png"}
     with tempfile.TemporaryDirectory() as scratch:
         here = os.getcwd()
         os.chdir(scratch)
