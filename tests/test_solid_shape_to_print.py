@@ -247,3 +247,52 @@ def test_a_standoff_hole_stops_at_the_floor(tmp_path, monkeypatch, capsys):
     post = sketch["standoff"](0, 0, tall=5, across=6, pilot=2.5, floor=2)
     assert post.size == pytest.approx((6, 6, 5), abs=0.01)
     assert post.volume == pytest.approx(math.pi / 4 * (6 ** 2 - 2.5 ** 2) * 5, rel=0.01)
+
+
+# -- SOL-30: servo pockets and a one-servo stand-in, with the numbers physics needs (FS-S-026) ------------------------
+
+def test_the_stand_in_has_no_clash_until_the_window_is_too_small(tmp_path, monkeypatch, capsys):
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    assert "3. clashes with 0.3 mm clearance: none" in out
+    s = sketch["SERVOS"]["MG996R"]
+    squeezed = (s["length"] * s["width"] - (s["length"] - 0.6) * (s["width"] - 0.6)) * sketch["WALL"]
+    assert squeezed == pytest.approx(143.52)
+    assert f"[('bracket', 'servo', {squeezed:.1f})]" in out
+
+
+def test_every_size_says_where_it_comes_from(tmp_path, monkeypatch, capsys):
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    for name, s in sketch["SERVOS"].items():
+        assert s["body_source"] and s["mass_source"], name
+        assert f"1. {name}: body {s['length']} x {s['width']} x {s['height']} mm" in out
+    assert out.count("tabs and holes typical") == 2
+    assert "(typical)" in out and "100% infill" in out
+
+
+def test_centre_of_mass_is_right_for_shapes_whose_centre_is_known(tmp_path, monkeypatch, capsys):
+    sketch, _out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    com = sketch["centre_of_mass"]
+    assert com(solid.box(10, 20, 30).move(5, 0, 0)) == pytest.approx((10, 10, 15), abs=1e-4)
+    # an L: a 30 x 10 x 10 bar and a 10 x 10 x 20 post on one end; by hand, x = (3000*15 + 2000*5) / 5000 = 11
+    ell = solid.box(30, 10, 10) + solid.box(10, 10, 20).move(0, 0, 10)
+    assert com(ell) == pytest.approx((11, 5, (3000 * 5 + 2000 * 20) / 5000), abs=1e-4)
+
+
+def test_the_masses_are_the_volumes_at_the_stated_density(tmp_path, monkeypatch, capsys):
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    assert "4. foot: 47.6 g, centre of mass (0.0600, 0.0400, 0.0020) m" in out      # 120 x 80 x 4 mm at 1.24 g/cm³
+    for name in ("bracket", "body"):
+        grams = sketch[name].volume / 1000 * sketch["PLA"]
+        assert f"4. {name}: {grams:.1f} g" in out
+
+
+def test_the_printed_parts_lie_apart_and_print_without_problems(tmp_path, monkeypatch, capsys):
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    laid = sketch["laid"]
+    together = laid[0]
+    for part in laid[1:]:
+        together = together + part
+    assert together.volume == pytest.approx(sum(part.volume for part in laid))
+    assert all(sketch["corner"](part)[2] == pytest.approx(0, abs=1e-3) for part in laid)
+    for name in ("foot", "bracket", "body"):
+        assert f"5. {name}, as it prints: ok" in out
