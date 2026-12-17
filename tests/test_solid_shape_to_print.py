@@ -296,3 +296,35 @@ def test_the_printed_parts_lie_apart_and_print_without_problems(tmp_path, monkey
     assert all(sketch["corner"](part)[2] == pytest.approx(0, abs=1e-3) for part in laid)
     for name in ("foot", "bracket", "body"):
         assert f"5. {name}, as it prints: ok" in out
+
+
+# -- SOL-31: a rocker foot, 100 mm in radius, that rests on its curve (FS-S-027) --------------------------------------
+
+def test_the_rocker_foot_weighs_what_its_cross_section_says(tmp_path, monkeypatch, capsys):
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    r, half, top = 100, 60, 24
+    under_the_arc = 2 * half * r - 2 * (half / 2 * math.sqrt(r ** 2 - half ** 2) + r ** 2 / 2 * math.asin(half / r))
+    grams = (2 * half * top - under_the_arc) * 80 / 1000 * 1.24           # 765.0 mm² under the arc, 80 mm deep
+    assert sketch["rocker"].volume / 1000 * 1.24 == pytest.approx(grams, rel=0.002)
+    assert "6. the rocker foot: [120.0, 80.0, 24.0] mm, clashes: none" in out
+
+
+def test_the_figure_rests_on_its_curve(tmp_path, monkeypatch, capsys):
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    assert sketch["gz"] < sketch["ROCKER"]
+    assert "stable, it rolls back when tipped" in out
+    lowest = sketch["corner"](sketch["rocker"])
+    assert lowest[2] == pytest.approx(0, abs=1e-3)                    # it touches the bed ...
+    middle = solid.box(2, 80, 1).move(59, 0, 0)
+    assert (sketch["rocker"] & middle).volume > 0                     # ... in the middle of its length, under the top
+
+
+def test_a_figure_too_high_for_its_rocker_is_called_unstable(tmp_path, monkeypatch, capsys):
+    _sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys, replace=("ROCKER = 100 ", "ROCKER = 25 "))
+    assert "UNSTABLE, it rolls over" in out
+
+
+def test_the_rocker_foot_prints_upside_down_without_supports(tmp_path, monkeypatch, capsys):
+    _sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    assert "6. rocker foot, as it prints (upside down): ok" in out
+    assert (tmp_path / "rocker_foot.3mf").stat().st_size > 0

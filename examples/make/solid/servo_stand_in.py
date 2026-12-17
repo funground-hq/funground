@@ -7,9 +7,11 @@ numbers instead of guesses.
 
 Two helpers live here in the sketch, not in the library: pocket() (a window a servo fits through, with a clearance)
 and clashes() (every pair of parts that overlap, as in board_tray.py). centre_of_mass() reads a solid's triangles.
-It saves servo_pockets.3mf (a fit test), servo_stand_in.3mf (the three printed parts) and servo_stand_in.png.
+It saves servo_pockets.3mf (a fit test), servo_stand_in.3mf (the three printed parts), rocker_foot.3mf (a curved
+foot to swap for the flat one, SOL-31) and servo_stand_in.png.
 """
 import itertools
+import math
 
 import funground as f
 from funground import solid
@@ -155,6 +157,45 @@ for name, part in (("foot", foot), ("bracket", bracket.lay_flat()), ("body", bod
 laid = [at(foot, 0, 0), at(bracket.lay_flat(), 0, 90), at(body.lay_flat(), 80, 90)]
 solid.save(laid, "servo_stand_in.3mf", color=["gray", "orange", "steelblue"], names=["foot", "bracket", "body"])
 print("5. saved servo_stand_in.3mf: the foot, the bracket and the body")
+
+# -- A rocker foot (SOL-31): a curved underside, so the figure must be balanced, as physics asked -----------------
+# Its underside is part of a circle 100 mm in radius, across the foot's length: the axis of the circle runs along y,
+# like the ankle's. Its top is flat, 24 mm up, where the flat foot's top was 4 mm up: the bracket and everything on
+# it sit the same, 20 mm higher. At the foot's ends the circle is 100 - sqrt(100² - 60²) = 20 mm up, so 4 mm is left.
+ROCKER = 100           # mm: the radius physics found balances (funground-physics #38; 40 mm could not be balanced)
+TOP = 24               # mm: the rocker foot's flat top
+raise_by = TOP - 4
+circle = solid.cylinder(80, ROCKER, sides=256).turn(x=90).move(60, 80, ROCKER)    # its middle 100 mm above the bed
+rocker = solid.box(120, 80, TOP) & circle
+parts_on_top = {"bracket": bracket, "servo": servo, "body": body}
+lifted = {name: part.move(0, 0, raise_by) for name, part in parts_on_top.items()}
+found = clashes(dict(lifted, rocker=rocker))
+print(f"6. the rocker foot: {[round(n, 1) for n in rocker.size]} mm, clashes: {found if found else 'none'}")
+grams = rocker.volume / 1000 * PLA
+cx, cy, cz = centre_of_mass(rocker)
+print(f"6. rocker foot: {grams:.1f} g, centre of mass ({cx / 1000:.4f}, {cy / 1000:.4f}, {cz / 1000:.4f}) m "
+      "(100% infill, as above)")
+
+# Will it rest on its curve? A rocker stands when the centre of mass of all it carries is below the circle's middle:
+# tipped, it rolls back. This takes the servo as holding the body still, so all of it moves as one. The servo
+# counts at its body's middle; the printed parts at their own centres.
+masses = [(rocker.volume / 1000 * PLA, (cx, cy, cz))]
+for name in ("bracket", "body"):
+    masses.append((lifted[name].volume / 1000 * PLA, centre_of_mass(lifted[name])))
+masses.append((s["mass"], centre_of_mass(lifted["servo"])))          # the servo, taken as even all through (typical)
+total = sum(m for m, _c in masses)
+gx, gz = (sum(m * c[axis] for m, c in masses) / total for axis in (0, 2))
+print(f"6. all of it: {total:.0f} g, centre of mass {gz:.1f} mm up; the circle's middle is {ROCKER} mm up: "
+      f"{'stable, it rolls back when tipped' if gz < ROCKER else 'UNSTABLE, it rolls over'}")
+lean = math.degrees(math.atan2(gx - 60, ROCKER - gz))
+print(f"6. its centre is {gx - 60:+.1f} mm from the foot's middle along x, so it settles tipped {lean:+.1f}° "
+      "(it rolls until the centre is under the circle's middle)")
+
+flipped = rocker.lay_flat()                     # flat top down on the bed: the curve faces up, needing no support
+problems = solid.check(flipped).problems
+print(f"6. rocker foot, as it prints (upside down): {'ok' if not problems else problems[0].subject}")
+at(flipped, 0, 0).save("rocker_foot.3mf", color="gray", name="rocker foot")
+print("6. saved rocker_foot.3mf")
 
 f.size(800, 400)
 shown = [foot, bracket, servo, body]
