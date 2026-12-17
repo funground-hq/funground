@@ -177,6 +177,17 @@ area, the steepest lean and between which heights; often the fix is to turn the 
 bridge a short flat span between two walls without support, so a window's top or a floor between walls may print
 anyway: the check cannot tell a bridge from an overhang, and says so.
 
+**Lay it flat.** `part.lay_flat()` gives a copy turned onto the side that prints best: the least support, then the
+most area on the bed (it sticks better), then the lowest. It tries the six faces of the part's box and the biggest
+flat faces it could rest on. When another side would need less support, the overhang sentence says so and names
+`.lay_flat()`; when no side helps, as for a ball, it says "supports needed".
+
+```py
+tee = solid.box(10, 10, 20).move(10, 0, 0) + solid.box(30, 10, 4).move(0, 0, 20)
+print(solid.check(tee))                 # PROBLEM ... On another side it needs none: .lay_flat() turns it
+print(solid.check(tee.lay_flat()))      # ok      no face leans out more than 45° past upright ...
+```
+
 A printer's numbers are typical for it, as its maker publishes them, but not yet checked against the makers' pages:
 check yours. A material's are typical of a common spool, and your spool's
 label may differ.

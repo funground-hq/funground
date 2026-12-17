@@ -152,6 +152,15 @@ class Solid:
         sz = sx if z is None else positive(z, "z")
         return Solid(Scale(self._node, sx, sy, sz))
 
+    def lay_flat(self) -> "Solid":
+        """A copy turned onto the side that prints best, its lowest point on the bed.
+
+        The best side needs the least support (faces leaning out more than 45 degrees past upright), then has the
+        most area on the bed, then is the lowest. The sides tried are the six faces of its box and the biggest flat
+        faces it could rest on. solid.check() says whether supports are still needed."""
+        from . import _orient
+        return _orient.lay_flat(self)
+
     # -- measuring and saving (the engine does the work) -----------------------------------------------------
     @property
     def size(self) -> tuple[float, float, float]:
