@@ -137,3 +137,104 @@ def test_the_clock_is_not_on_f_and_imports_no_engine():
     source = open(module.__file__, encoding="utf-8").read()
     imports = [line for line in source.splitlines() if line.startswith(("import ", "from "))]
     assert imports == ["from __future__ import annotations"]
+
+
+# ---- reset the whole scene (ADR-P2 § 3, added 16 Dec for physics' FP-85)
+
+class Ball:
+    """A domain with state that depends on every step before it, and a reset: a falling ball, stepped by Euler."""
+
+    def __init__(self, height=10.0):
+        self.start = height
+        self.reset()
+
+    def reset(self):
+        self.height, self.speed, self.t = self.start, 0.0, 0.0
+
+    def advance_to(self, t):
+        dt = t - self.t
+        self.speed -= 9.81 * dt
+        self.height += self.speed * dt
+        self.t = t
+
+    def publish(self):
+        return {"height": self.height, "speed": self.speed}
+
+
+def test_reset_goes_back_to_zero_and_every_domain_publishes_its_start():
+    clock, ball, other = Clock(), Ball(), Ball(5.0)
+    clock.add(ball)
+    clock.add(other)
+    clock.tick(1.0)
+    clock.tick(H / 2)
+    assert clock.n > 0 and clock.dropped_seconds > 0
+    clock.reset()
+    assert (clock.n, clock.t, clock.acc, clock.dropped_seconds, clock.alpha) == (0, 0.0, 0.0, 0.0, 1.0)
+    assert clock.latest(ball) == {"height": 10.0, "speed": 0.0}
+    assert clock.latest(other) == {"height": 5.0, "speed": 0.0}
+
+
+def test_after_a_reset_mid_run_the_run_is_the_same_as_a_fresh_one_to_the_bit():
+    fresh, ball = Clock(), Ball()
+    fresh.add(ball)
+    fresh.run(2.0)
+    expected = fresh.latest(ball)
+
+    clock, again = Clock(), Ball()
+    clock.add(again)
+    rng = random.Random(7)
+    for _ in range(50):
+        clock.tick(rng.uniform(0.001, 0.05))
+    clock.reset()
+    clock.run(2.0)
+    assert clock.latest(again) == expected          # exact: same floats, not approx
+
+
+def test_reset_resets_domains_in_the_order_they_were_added():
+    order = []
+
+    class Named(Ball):
+        def __init__(self, name):
+            self.name = name
+            super().__init__()
+
+        def reset(self):
+            order.append(getattr(self, "name", None))
+            super().reset()
+
+    clock = Clock()
+    for name in ("circuit", "world", "policy"):
+        clock.add(Named(name))
+    order.clear()
+    clock.reset()
+    assert order == ["circuit", "world", "policy"]
+
+
+def test_a_domain_without_reset_refuses_and_nothing_changes():
+    clock, ball, recorder = Clock(), Ball(), Recorder()
+    clock.add(ball)
+    clock.add(recorder)
+    clock.run(1.0)
+    before = (clock.n, clock.latest(ball), ball.height)
+    with pytest.raises(TypeError, match="Recorder has no reset\\(\\), so nothing was reset"):
+        clock.reset()
+    assert (clock.n, clock.latest(ball), ball.height) == before
+
+
+def test_reset_keeps_pause_scale_and_step():
+    clock, ball = Clock(step=1 / 120, scale=0.5), Ball()
+    clock.add(ball)
+    clock.run(1.0)
+    clock.pause()
+    clock.reset()
+    assert clock.paused and clock.scale == 0.5 and clock.h == 1 / 120
+    assert clock.tick(1.0) == (0, 1.0) and clock.n == 0
+    clock.resume()
+    assert clock.tick(1 / 60)[0] == 1        # 1/60 s at half speed is one step of 1/120 s
+
+
+def test_a_clock_with_no_domains_resets():
+    clock = Clock()
+    clock.run(1.0)
+    clock.reset()
+    assert clock.n == 0 and clock.alpha == 1.0

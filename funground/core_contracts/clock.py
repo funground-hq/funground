@@ -9,11 +9,12 @@
     while acc ≥ h − 1e-9: step(); acc -= h     each step: domains advance to tₙ₊₁, then publish
     alpha = clamp(acc / h, 0, 1)               for drawing only: observations never blend
 
-A domain is any object with ``advance_to(t)`` and ``publish() -> {name: value}`` (§ 8). Time is ``t = n × h``, from
-the integer step count, never summed, so two runs agree to the bit (§ 1).
+A domain is any object with ``advance_to(t)`` and ``publish() -> {name: value}`` (§ 8), and ``reset()`` if the
+scene is to be reset. Time is ``t = n × h``, from the integer step count, never summed, so two runs agree to the bit
+(§ 1).
 
-What is here: §§ 1-3 (time, each frame, pause and single step), headless ``run``, and § 4's step order for domains
-(advance, then publish). Not yet: § 4's events and controllers, and § 6's links between domains; they follow the
+What is here: §§ 1-3 (time, each frame, pause and single step, and ``reset`` for the whole scene), headless
+``run``, and § 4's step order for domains (advance, then publish). Not yet: § 4's events and controllers, and § 6's links between domains; they follow the
 first two domains that use them (circuits and physics).
 """
 from __future__ import annotations
@@ -125,6 +126,24 @@ class Clock:
         for _ in range(count):
             self._step()
         return count
+
+    # --- reset the whole scene (ADR-P2 § 3, added 16 Dec) ---------------------------------------------------------
+    def reset(self) -> None:
+        """Back to t = 0, every domain with it: the scene's "start again".
+
+        Every domain must have ``reset()``; if one has none, nothing changes and TypeError names it, because a scene
+        reset by halves (a circuit at 0 s, a world still at 3.2 s) is worse than a refusal. Then ``n``, ``acc`` and
+        ``dropped_seconds`` go to 0, each domain resets in the order it was added and publishes its state at t = 0
+        (so ``latest`` is never a state from before the reset), and ``alpha`` is 1. ``paused``, ``scale`` and ``h``
+        stay as they were: a reset is not a resume."""
+        for domain in self._domains:
+            if not callable(getattr(domain, "reset", None)):
+                raise TypeError(f"the clock cannot reset: {type(domain).__name__} has no reset(), so nothing was reset")
+        self.n, self.acc, self.dropped_seconds = 0, 0.0, 0.0
+        for domain in self._domains:
+            domain.reset()
+        self._published = {id(domain): domain.publish() for domain in self._domains}
+        self.alpha = 1.0
 
     # --- one step (§ 4) -----------------------------------------------------------------------------------------
     def _step(self) -> None:
