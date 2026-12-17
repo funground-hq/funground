@@ -31,7 +31,7 @@ from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "Solid"]
+           "printer", "printers", "check", "svg_shape", "relief", "lithophane", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -312,6 +312,59 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
     See also: extrude, revolve
     """
     return _svg.svg_shape(file, width)
+
+
+def relief(picture, width: float, depth: float = 2, base: float = 1) -> Solid:
+    """Turn a picture into a relief: a plate whose surface stands higher where the picture is lighter.
+
+    Light parts stand up and dark parts sink, so the picture shows in the shadows when light comes from the side.
+    It lies on the bed, the picture's top at the back. The picture is shrunk to points 0.2 mm apart at most (never
+    more points than it has pixels); see-through parts count as white.
+
+    Parameters:
+        picture: a picture from f.load_image() or f.create_graphics(), or an image file name.
+        width: the plate's width in mm. Its depth follows, keeping the picture's proportions.
+        depth: how much higher white stands than black, in mm.
+        base: how thick black is, in mm: the plate under the picture.
+
+    Returns:
+        A Solid. solid.mesh_resource(part).approximations says what it assumes.
+
+    Example:
+        tile = solid.relief("moon.png", 80, depth=3)
+        tile.save("moon_tile.3mf")
+
+    See also: lithophane, svg_shape
+    """
+    from . import _relief
+    return _relief.relief(picture, width, depth, base)
+
+
+def lithophane(picture, width: float, thinnest: float = 0.8, thickest: float = 3.0) -> Solid:
+    """Turn a picture into a lithophane: a thin plate that shows the picture when you hold it up to a light.
+
+    It is thin where the picture is light, so light glows through there, and thick where it is dark. Print it in
+    white, standing up or flat. 0.8 to 3 mm is a common range for white PLA, but how much light gets through depends
+    on your filament: print a small one first. It lies on the bed, the picture's top at the back, and reads the
+    right way round from its rough side.
+
+    Parameters:
+        picture: a picture from f.load_image() or f.create_graphics(), or an image file name.
+        width: the plate's width in mm. Its depth follows, keeping the picture's proportions.
+        thinnest: how thick white is, in mm.
+        thickest: how thick black is, in mm.
+
+    Returns:
+        A Solid. solid.mesh_resource(part).approximations says what it assumes, light model included.
+
+    Example:
+        window = solid.lithophane("cat.jpg", 100)
+        window.save("cat_lithophane.3mf")
+
+    See also: relief
+    """
+    from . import _relief
+    return _relief.lithophane(picture, width, thinnest, thickest)
 
 
 def printers() -> tuple[str, ...]:

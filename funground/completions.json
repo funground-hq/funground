@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 257,
+   "rank": 258,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 239,
+   "rank": 240,
    "also": [
     "paper",
     "wipe",
@@ -336,7 +336,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-show",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 78,
+   "rank": 79,
    "plain": "Open a window to see what you drew.",
    "also": [
     "open",
@@ -345,6 +345,30 @@
     "view",
     "preview"
    ]
+  },
+  {
+   "name": "save",
+   "kind": "function",
+   "signature": "save(path, text='live', bleed=0, marks=False, dpi=None)",
+   "detail": "(path: str, *, text: CONSTANTS.SAVE_TEXT = live, bleed: float = 0, marks: bool = False, dpi: float | None = None) -> None",
+   "summary": "Save this frame to a picture or document file.",
+   "url": "reference/api/saving.md#fn-save",
+   "star": true,
+   "section": "Saving",
+   "rank": 62,
+   "also": [
+    "export",
+    "download",
+    "png",
+    "pdf",
+    "dxf",
+    "laser"
+   ],
+   "kinds": {
+    "path": {
+     "kind": "file"
+    }
+   }
   },
   {
    "name": "line",
@@ -374,30 +398,6 @@
     },
     "y2": {
      "kind": "pixels"
-    }
-   }
-  },
-  {
-   "name": "save",
-   "kind": "function",
-   "signature": "save(path, text='live', bleed=0, marks=False, dpi=None)",
-   "detail": "(path: str, *, text: CONSTANTS.SAVE_TEXT = live, bleed: float = 0, marks: bool = False, dpi: float | None = None) -> None",
-   "summary": "Save this frame to a picture or document file.",
-   "url": "reference/api/saving.md#fn-save",
-   "star": true,
-   "section": "Saving",
-   "rank": 61,
-   "also": [
-    "export",
-    "download",
-    "png",
-    "pdf",
-    "dxf",
-    "laser"
-   ],
-   "kinds": {
-    "path": {
-     "kind": "file"
     }
    }
   },
@@ -446,23 +446,6 @@
    }
   },
   {
-   "name": "frame_count",
-   "kind": "value",
-   "signature": "frame_count",
-   "detail": "int",
-   "summary": "How many frames have been completed since the sketch started.",
-   "url": "reference/api/live_values.md#live-frame_count",
-   "star": true,
-   "section": "Live values",
-   "rank": 40,
-   "also": [
-    "frames",
-    "counter",
-    "time",
-    "ticks"
-   ]
-  },
-  {
    "name": "image",
    "kind": "function",
    "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
@@ -471,7 +454,7 @@
    "url": "reference/api/images_and_svg.md#fn-image",
    "star": true,
    "section": "Images and SVG",
-   "rank": 40,
+   "rank": 41,
    "also": [
     "picture",
     "photo",
@@ -492,6 +475,23 @@
      "kind": "pixels"
     }
    }
+  },
+  {
+   "name": "frame_count",
+   "kind": "value",
+   "signature": "frame_count",
+   "detail": "int",
+   "summary": "How many frames have been completed since the sketch started.",
+   "url": "reference/api/live_values.md#live-frame_count",
+   "star": true,
+   "section": "Live values",
+   "rank": 40,
+   "also": [
+    "frames",
+    "counter",
+    "time",
+    "ticks"
+   ]
   },
   {
    "name": "key",
@@ -851,7 +851,7 @@
    "returns": "Picture",
    "star": true,
    "section": "Pictures and layers",
-   "rank": 16,
+   "rank": 17,
    "plain": "Make a second picture to draw on, away from the screen.",
    "also": [
     "new canvas",
@@ -1169,6 +1169,40 @@
    ]
   },
   {
+   "name": "lerp_color",
+   "kind": "function",
+   "signature": "lerp_color(c1, c2, amount)",
+   "detail": "(c1: Color, c2: Color, amount: float) -> Color",
+   "summary": "Return a colour part of the way between two colours.",
+   "url": "reference/api/colour.md#fn-lerp_color",
+   "returns": "Color",
+   "star": true,
+   "section": "Colour",
+   "rank": 10,
+   "plain": "Mix two colours and give back the colour in between.",
+   "also": [
+    "mix",
+    "blend",
+    "between colours",
+    "gradient",
+    "fade"
+   ],
+   "kinds": {
+    "c1": {
+     "kind": "colour"
+    },
+    "c2": {
+     "kind": "colour"
+    },
+    "amount": {
+     "kind": "range",
+     "low": 0,
+     "high": 1,
+     "step": 0.01
+    }
+   }
+  },
+  {
    "name": "map_range",
    "kind": "function",
    "signature": "map_range(value, start1, stop1, start2, stop2, clamp=False)",
@@ -1254,40 +1288,6 @@
     "pressed",
     "hold"
    ]
-  },
-  {
-   "name": "lerp_color",
-   "kind": "function",
-   "signature": "lerp_color(c1, c2, amount)",
-   "detail": "(c1: Color, c2: Color, amount: float) -> Color",
-   "summary": "Return a colour part of the way between two colours.",
-   "url": "reference/api/colour.md#fn-lerp_color",
-   "returns": "Color",
-   "star": true,
-   "section": "Colour",
-   "rank": 9,
-   "plain": "Mix two colours and give back the colour in between.",
-   "also": [
-    "mix",
-    "blend",
-    "between colours",
-    "gradient",
-    "fade"
-   ],
-   "kinds": {
-    "c1": {
-     "kind": "colour"
-    },
-    "c2": {
-     "kind": "colour"
-    },
-    "amount": {
-     "kind": "range",
-     "low": 0,
-     "high": 1,
-     "step": 0.01
-    }
-   }
   },
   {
    "name": "vertex",
@@ -1488,6 +1488,28 @@
    ]
   },
   {
+   "name": "noise",
+   "kind": "function",
+   "signature": "noise(x, y=0.0, z=0.0)",
+   "detail": "(x: float, y: float = 0.0, z: float = 0.0) -> float",
+   "summary": "Return a smooth random number from 0 to 1.",
+   "url": "reference/api/randomness_and_noise.md#fn-noise",
+   "star": true,
+   "section": "Randomness and noise",
+   "rank": 6
+  },
+  {
+   "name": "noise_seed",
+   "kind": "function",
+   "signature": "noise_seed(seed)",
+   "detail": "(seed: int) -> None",
+   "summary": "Make noise() repeatable.",
+   "url": "reference/api/randomness_and_noise.md#fn-noise_seed",
+   "star": true,
+   "section": "Randomness and noise",
+   "rank": 6
+  },
+  {
    "name": "pmouse_x",
    "kind": "value",
    "signature": "pmouse_x",
@@ -1564,28 +1586,6 @@
     "wipe",
     "nothing"
    ]
-  },
-  {
-   "name": "noise",
-   "kind": "function",
-   "signature": "noise(x, y=0.0, z=0.0)",
-   "detail": "(x: float, y: float = 0.0, z: float = 0.0) -> float",
-   "summary": "Return a smooth random number from 0 to 1.",
-   "url": "reference/api/randomness_and_noise.md#fn-noise",
-   "star": true,
-   "section": "Randomness and noise",
-   "rank": 5
-  },
-  {
-   "name": "noise_seed",
-   "kind": "function",
-   "signature": "noise_seed(seed)",
-   "detail": "(seed: int) -> None",
-   "summary": "Make noise() repeatable.",
-   "url": "reference/api/randomness_and_noise.md#fn-noise_seed",
-   "star": true,
-   "section": "Randomness and noise",
-   "rank": 5
   },
   {
    "name": "text_to_points",
@@ -9948,7 +9948,7 @@
      "summary": "Write the sound to a 16-bit WAV file.",
      "url": "reference/api/class_Sound.md#cls-Sound-save",
      "section": "Sound",
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "set_volume",
@@ -10248,7 +10248,7 @@
      "summary": "Save the latest frame as a photo.",
      "url": "reference/api/class_Camera.md#cls-Camera-save",
      "section": "Camera",
-     "rank": 19,
+     "rank": 20,
      "since": "0.2"
     },
     {
@@ -10366,7 +10366,7 @@
      "summary": "Write the frames kept so far to a file.",
      "url": "reference/api/class_Clip.md#cls-Clip-save",
      "section": "Clip",
-     "rank": 19,
+     "rank": 20,
      "since": "0.2"
     },
     {
@@ -10489,7 +10489,7 @@
      "summary": "Write the picture to a file straight away.",
      "url": "reference/api/class_Picture.md#cls-Picture-save",
      "section": "Picture",
-     "rank": 19
+     "rank": 20
     }
    ]
   },
@@ -10820,7 +10820,7 @@
      "summary": "Add a circle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-circle",
      "section": "PathBuilder",
-     "rank": 25,
+     "rank": 26,
      "returns": "PathBuilder"
     },
     {
@@ -11005,7 +11005,7 @@
      "summary": "Add a rectangle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rect",
      "section": "PathBuilder",
-     "rank": 17,
+     "rank": 18,
      "returns": "PathBuilder"
     },
     {
@@ -11769,7 +11769,7 @@
      "summary": "Make a new path that is one closed rectangle.",
      "url": "reference/api/class_Path.md#cls-Path-rect",
      "section": "Path",
-     "rank": 17,
+     "rank": 18,
      "returns": "Path"
     },
     {

@@ -95,7 +95,15 @@ class Stamp:
     how: str                       # "raised", "pressed" or "through"
 
 
-Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp
+@dataclass(frozen=True, slots=True, eq=False)
+class Heights:
+    """A height map: a plate on the bed whose thickness at each point of a grid is given (FS-S-017)."""
+    thickness: tuple[tuple[float, ...], ...]     # mm, row by row from the back (the picture's top) to the front
+    cell: float                                  # mm between grid points, across and along
+    lines: tuple = ()                            # its honest-model lines (_honest.Assumption), made by _relief
+
+
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights
 
 
 def number(value, name: str) -> float:
