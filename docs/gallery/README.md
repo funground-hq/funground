@@ -2778,7 +2778,9 @@ Source: [`examples/gallery/pixels/06_palette_and_gif.py`](../../examples/gallery
 
 ![A stick figure from your own photo](images/models-01_stick_figure.png)
 
-A photograph with a green stick figure on it, and the same stick figure alone beside it. The computer finds the body, and the sketch joins the points it found. Press the button to keep the stick figure by itself as a picture. It uses your own photo when you give it one, and a photograph of the cricketer Kumar Sangakkara until then (photo by Sampath s, CC BY-SA 3.0). It needs the models library, which is a separate install: funground-ml.
+A photograph with a green stick figure on it, and the same stick figure alone beside it. The computer finds the body, and the sketch joins the points it found. Press the button to keep the stick figure by itself as a picture. It uses your own photo when you give it one, and a photograph of the cricketer Kumar Sangakkara until then (photo by Sampath s at the English Wikipedia, from Wikimedia Commons, CC BY-SA 3.0; see data/SOURCES.md). It needs the models library, which is a separate install: funground-ml.
+
+*Photo: Sampath s at the English Wikipedia, Wikimedia Commons ([File:Kumar Sangakkara.jpg](https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg)), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This picture is CC BY-SA 3.0 too.*
 
 <details>
 <summary>How it works, and how to make it yours</summary>
@@ -2929,7 +2931,9 @@ Source: [`examples/gallery/models/05_name_that_sound.py`](../../examples/gallery
 
 ![Teach by example](images/models-06_teach_by_example.png)
 
-Teach the computer three things with your camera, then let it guess. Hold up a thumb inside the gold box and hold down the 1 key: each moment you hold the key, what is in the box is kept as one example of "thumbs up". Do the same with 2 for "thumbs down" and 0 for "nothing" (the box with no hand in it). Then put a hand in the box and watch the guess on the right. With no camera it shows two photos in turn (the cricketer's photo is by Sampath s, CC BY-SA 3.0), and the keys teach the photo on the screen. It needs the models library, which is a separate install: funground-ml.
+Teach the computer three things with your camera, then let it guess. Hold up a thumb inside the gold box and hold down the 1 key: each moment you hold the key, what is in the box is kept as one example of "thumbs up". Do the same with 2 for "thumbs down" and 0 for "nothing" (the box with no hand in it). Then put a hand in the box and watch the guess on the right. With no camera it shows two photos in turn (the cricketer's photo is by Sampath s at the English Wikipedia, from Wikimedia Commons, CC BY-SA 3.0; see data/SOURCES.md), and the keys teach the photo on the screen. It needs the models library, which is a separate install: funground-ml.
+
+*Photo: Sampath s at the English Wikipedia, Wikimedia Commons ([File:Kumar Sangakkara.jpg](https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg)), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This picture is CC BY-SA 3.0 too.*
 
 > **Since 0.2.** In Play now; on your computer with funground 0.2.
 
