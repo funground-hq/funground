@@ -328,3 +328,24 @@ def test_the_rocker_foot_prints_upside_down_without_supports(tmp_path, monkeypat
     _sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
     assert "6. rocker foot, as it prints (upside down): ok" in out
     assert (tmp_path / "rocker_foot.3mf").stat().st_size > 0
+
+
+def test_physics_sg90_stand_in_fits_its_rocker_and_weighs_what_its_volume_says(tmp_path, monkeypatch, capsys):
+    """Physics' DD-017 stand-in: an SG90 and a body block 30 x 220 x 20 mm, at 100% and at FILL (30% of the mass)."""
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    small = sketch["small"]
+    assert "7. the SG90 stand-in on the rocker foot: clashes: none" in out
+    assert small["body"].size == pytest.approx((30, 20, 220), abs=0.01)
+    hole = math.pi * ((4.8 + 0.6) / 2) ** 2 * 20                     # the shaft's hole through the block
+    assert small["body"].volume == pytest.approx(30 * 20 * 220 - hole, rel=0.002)
+    for name, part in (("rocker foot", sketch["rocker"]), ("bracket", small["bracket"]), ("body", small["body"])):
+        full = part.volume / 1000 * 1.24
+        assert f"7. 100% infill: {name}: {full:.1f} g" in out
+        assert f"7. FILL, 30%: {name}: {full * 0.3:.1f} g" in out
+
+
+def test_physics_sg90_stand_in_is_stable_at_both_fills(tmp_path, monkeypatch, capsys):
+    _sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    lines = [line for line in out.splitlines() if "all of it, with the servo's 9 g" in line]
+    assert len(lines) == 2 and all("stable on the 100 mm rocker" in line for line in lines)
+    assert "7. SG90 bracket, as it prints: ok" in out and "7. SG90 body, as it prints: ok" in out
