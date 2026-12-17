@@ -201,10 +201,14 @@ machine cannot reach:
 
 | When | Jobs |
 |---|---|
-| A push or pull request that changes code, tests, examples, tools, the guide, the reference, the gallery or a workflow | Windows, Python 3.11 |
-| A push of records or prose only | none |
+| A pull request, or a push to `main`, that changes code, tests, examples, tools, the guide, the reference, the gallery or a workflow | Windows, Python 3.11 |
+| A pull request of records or prose only | no tests, only a look at which files changed |
+| A push to another branch | none, until it has a pull request |
 | *Run workflow*, as chosen | the ticked systems, with the Python versions given |
 | *Run workflow* with *release* ticked | Windows 3.11–3.14, then Linux 3.11–3.14, then macOS 3.11 and 3.14, each stage only after the one before has passed |
+
+A pull request is tested **as merged**: its branch together with the branch it is aimed at, whichever that is. Its
+check "tested as merged" passes when the tests passed, or when no code changed.
 
 Each job (`.github/workflows/tests.yml`) installs `pip install -e ".[dev]" -c tests/constraints.txt`
 (the pinned library versions) and runs
