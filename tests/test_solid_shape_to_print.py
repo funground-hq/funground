@@ -375,3 +375,13 @@ def test_physics_sg90_stand_in_prints_without_supports_and_lies_apart(tmp_path, 
     for part in laid[1:]:
         together = together + part
     assert together.volume == pytest.approx(sum(part.volume for part in laid))
+
+
+def test_servo_stand_ins_corner_helper_reads_the_librarys_bounds(tmp_path, monkeypatch, capsys):
+    """FS-S-031 (SOL-29): corner() now uses part.bounds(); it must agree with reading the triangles, as it once did."""
+    sketch, _out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    for part in list(sketch["figure"].values()) + [sketch["rocker"], sketch["bracket"].lay_flat()]:
+        points = solid.mesh_resource(part).vertices.tolist()
+        from_triangles = tuple(min(p[axis] for p in points) * 1000 for axis in range(3))
+        assert sketch["corner"](part) == pytest.approx(from_triangles, abs=0.01)
+        assert part.bounds()[3:] == pytest.approx(part.size)
