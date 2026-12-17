@@ -62,7 +62,7 @@ def run_examples():
     """Run each example in a scratch folder and keep its picture."""
     keep = {"twisted_vase.png", "parametric_box.png", "noise_coaster.png", "massing_study.png", "house_section.png",
             "pebble_stamp.png", "moon_lithophane.png", "cloud_tag.png", "leaf_set.png",
-            "phone_stand.png", "fit_test.png"}
+            "phone_stand.png", "fit_test.png", "board_tray.png"}
     with tempfile.TemporaryDirectory() as scratch:
         here = os.getcwd()
         os.chdir(scratch)

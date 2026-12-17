@@ -75,6 +75,23 @@ None of these are built. Each is a proposal for the lane that owns it, to be agr
 | Checking **every pair of parts** for overlap at once | solid | The 3-day page tests overlaps pair by pair with `&` | Could also stay an example helper first |
 | The display's **screen picture** inside the rendered case | circuits and solid | So week 2 can show the case with the reading in its window | `run.lcd()` gives the text; drawing it on the window is a picture task |
 
+### Started: two example helpers (FS-S-025)
+
+The standoff and the check of every pair are begun as functions inside an example, not as library names:
+[`examples/make/solid/board_tray.py`](../../../examples/make/solid/board_tray.py) makes a tray for a made-up
+60 × 40 mm board.
+
+- `standoff(x, y, tall, across, pilot)`: a post with a pilot hole 2.5 mm across for an M3 self-tapping screw
+  (typical, not yet checked), stopping at the floor.
+- `clashes(parts)`: every pair of named parts that overlap, and by how much. A screw biting into its standoff is
+  meant: 9.5 mm³ for each, as π/4 × (3² − 2.5²) × 4.4 mm predicts. Any other clash is a mistake, such as a board
+  hole 1 mm off.
+
+![A green tray with four standoffs, and the same tray with a board screwed onto them](../images/board_tray.png)
+
+If the week-2 page uses them as they are, they can stay example code. Moving them into the library would need new
+names, and so the maintainer's approval (D-222).
+
 ## Open questions
 
 1. **Which lane owns the case?** FC-S-020 put `case.py` in circuits, using solid through an optional install. Does
