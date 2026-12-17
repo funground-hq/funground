@@ -229,6 +229,11 @@ def test_a_variable_font_at_two_settings(tmp_path, monkeypatch):
     assert mean < MEAN_LIMIT and worst < CELL_LIMIT
 
 
+# Which pdfium (measured 17 Dec 2026 on Linux; the PDF is the same on each, and its ActualText span gives the run in
+# reading order). Only pdfium 153 (pypdfium2 5.13.0) reads that span. Older builds read the glyphs right to left by
+# position: 126 (4.30.0), 143 (5.0.0) and 147 (5.6.0) give "םלוע םולש". Newer builds keep the words in order but
+# reverse each one: 156 (5.14.0) and 159 (5.15.2) give "םולש םלוע". So the dev extra pins pypdfium2 to 5.13 until a
+# newer pdfium reads ActualText again. Windows CI passed on 5.13.0 (16 Dec).
 def test_right_to_left_text_reads_in_order_with_pdfium(tmp_path, monkeypatch):
     script(300, 100)
     f.text(HEBREW, 10, 10)

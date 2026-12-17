@@ -629,6 +629,61 @@ def test_clip_save_writes_a_readable_gif(desk, tmp_path):
         assert gif.info["loop"] == 0
 
 
+def film(monkeypatch, gaps, fps=10, pause_after=None, paused=5.0):
+    """A clip of frames kept *gaps* seconds apart, on a pretend clock."""
+    now = [100.0]
+    monkeypatch.setattr(ci, "perf_counter", lambda: now[0])
+    clip = ci.Clip(8, 4, fps, 1000, api.active_sketch)
+    clip._keep(bytes([0, 0, 0, 255]) * 32)
+    for n, gap in enumerate(gaps, 1):
+        if n == pause_after:
+            clip.pause()
+            now[0] += paused
+            clip.resume()
+        now[0] += gap
+        clip._keep(bytes([20 * n % 256, 0, 0, 255]) * 32)
+    return clip
+
+
+def saved_times(clip, monkeypatch, kind="gif"):
+    """How long each frame is shown in the file that clip.save() writes, in seconds."""
+    from funground.export import motion
+
+    got = []
+    monkeypatch.setattr(motion, "require_encoder", lambda kind: None)
+    monkeypatch.setattr(motion, f"write_{kind}", lambda path, frames, size, durations: got.extend(zip(frames, durations)))
+    clip.save(f"me.{kind}")
+    return got
+
+
+@pytest.mark.parametrize("gaps, shown", [
+    ([0.1, 0.1, 0.1], [0.1, 0.1, 0.1]),                  # it keeps up
+    ([0.13, 0.08, 0.09, 0.12], [0.1] * 4),               # uneven, but it keeps up: nothing changes
+    ([0.001] * 4, [0.1] * 4),                            # a run with no window does not wait
+    ([0.25] * 4, [0.25] * 4),                            # always slow
+    ([0.1, 0.4, 0.1], [0.1, 0.4, 0.1]),                  # slow for a moment
+])
+def test_a_saved_clip_plays_at_the_speed_it_was_filmed(monkeypatch, gaps, shown):
+    times = [seconds for _, seconds in saved_times(film(monkeypatch, gaps), monkeypatch)]
+    assert times == pytest.approx(shown + [0.1])
+
+
+def test_a_sketch_that_is_a_little_slow_still_gets_the_right_length(monkeypatch):
+    times = [seconds for _, seconds in saved_times(film(monkeypatch, [0.12] * 50), monkeypatch)]
+    assert sum(times) == pytest.approx(50 * 0.12 + 0.1, abs=0.051)
+
+
+def test_a_pause_is_left_out_of_the_saved_clip(monkeypatch):
+    times = [seconds for _, seconds in saved_times(film(monkeypatch, [0.25] * 4, pause_after=3), monkeypatch)]
+    assert times == pytest.approx([0.25] * 4 + [0.1])
+
+
+def test_a_movie_of_a_slow_take_repeats_frames(monkeypatch):
+    movie = saved_times(film(monkeypatch, [0.25] * 4), monkeypatch, "mp4")
+    assert {seconds for _, seconds in movie} == {0.1}
+    assert len(movie) == 11 and len({frame for frame, _ in movie}) == 5        # 1.1 seconds, from five frames
+
+
 def test_clip_save_errors(desk, tmp_path):
     cam = camera.open()
     f.size(8, 4)
