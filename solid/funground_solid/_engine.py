@@ -120,8 +120,14 @@ def volume(solid: m.Solid) -> float:
 
 
 def is_printable(solid: m.Solid) -> bool:
+    """False for an empty solid; raises when the engine could not make it (D-222: a failure is not a False)."""
     man = manifold(solid)
-    return man.status() == _manifold3d().Error.NoError and not man.is_empty()
+    status = man.status()
+    if status != _manifold3d().Error.NoError:
+        reason = getattr(status, "name", str(status))
+        raise FungroundError(f"the 3D engine (manifold3d) could not make this solid: it reports {reason}. "
+                             "Check the shapes it was made from, for example a path that crosses itself")
+    return not man.is_empty()
 
 
 # -- thin walls (FS-S-012) ---------------------------------------------------------------------------------------

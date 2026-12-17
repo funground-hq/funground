@@ -26,8 +26,8 @@ TALL = 5                       # mm: how high the standoffs hold the board above
 
 def standoff(x, y, tall=TALL, across=6, pilot=PILOT, floor=FLOOR):
     """A post standing on the floor at (x, y), with a pilot hole down its middle that stops at the floor."""
-    post = solid.cylinder(tall, across / 2).move(x, y, floor)
-    hole = solid.cylinder(tall + 1, pilot / 2).move(x, y, floor)
+    post = solid.cylinder(tall, across).translate(x, y, floor)
+    hole = solid.cylinder(tall + 1, pilot).translate(x, y, floor)
     return post - hole
 
 
@@ -45,18 +45,18 @@ def clashes(parts):
 inside = (BOARD[0] + 2 * GAP, BOARD[1] + 2 * GAP)
 height = FLOOR + TALL + BOARD[2] + 6
 tray = (solid.box(inside[0] + 2 * WALL, inside[1] + 2 * WALL, height)
-        - solid.box(inside[0], inside[1], height).move(WALL, WALL, FLOOR))
+        - solid.box(inside[0], inside[1], height).translate(WALL, WALL, FLOOR))
 corner = (WALL + GAP, WALL + GAP)                       # where the board's corner sits, seen from above
 
 parts = {"tray": tray}
 for n, (hx, hy) in enumerate(HOLES):
     parts[f"standoff {n + 1}"] = standoff(corner[0] + hx, corner[1] + hy)
-board = solid.box(*BOARD).move(corner[0], corner[1], FLOOR + TALL)
+board = solid.box(*BOARD).translate(corner[0], corner[1], FLOOR + TALL)
 for hx, hy in HOLES:
-    board = board - solid.cylinder(4, BOARD_HOLE / 2).move(corner[0] + hx, corner[1] + hy, FLOOR + TALL - 1)
+    board = board - solid.cylinder(4, BOARD_HOLE).translate(corner[0] + hx, corner[1] + hy, FLOOR + TALL - 1)
 parts["board"] = board
 for n, (hx, hy) in enumerate(HOLES):                    # a screw 6 mm long, its head on the board
-    parts[f"screw {n + 1}"] = solid.cylinder(6, SCREW / 2).move(corner[0] + hx, corner[1] + hy,
+    parts[f"screw {n + 1}"] = solid.cylinder(6, SCREW).translate(corner[0] + hx, corner[1] + hy,
                                                                  FLOOR + TALL + BOARD[2] - 6)
 print(f"1. the tray is {' x '.join(f'{n:.1f}' for n in tray.size)} mm outside")
 

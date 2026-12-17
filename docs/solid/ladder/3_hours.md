@@ -1,6 +1,6 @@
 # 3 hours: predict, then measure
 
-> **Not yet released.** The names may still change (D-222). [All three rungs](README.md).
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. [All three rungs](README.md).
 
 You will work out on paper how much your cup holds, let the computer measure it, find that the two disagree, and
 explain the difference with a number, not a guess.

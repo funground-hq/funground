@@ -1,8 +1,8 @@
 # From a shape to a print
 
-> **Not yet released.** Every `solid` name on these pages is provisional until the maintainer approves the names
-> (decision D-222: the solid library's public names wait for that approval). The newest, and so the likeliest to
-> change, are `lay_flat`, `check`, `stamp`, `lithophane`, `relief`, `svg_shape` and `solid.save([...])`.
+> **Not yet released.** The `solid` names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026: round solids take a diameter,
+> `cylinder(height, diameter)`, and solids move with `translate` and `rotate`. Names added after D-222 are still
+> provisional: `printers`, `printer`, `check` and `save(printer=)`, which D-222 did not cover, and `lay_flat`, `stamp`, `lithophane`, `relief`, `svg_shape` and `solid.save([...])`.
 
 Three paths from a flat drawing to a file a slicer opens. Each has its examples, and a test runs them and checks
 that they still print what the page says.

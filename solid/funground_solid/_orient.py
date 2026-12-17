@@ -108,6 +108,6 @@ def best(solid: m.Solid):
 def lay_flat(solid: m.Solid) -> m.Solid:
     """A copy turned onto its best side, its lowest point on the bed (z = 0), where it was across."""
     turn, _, _ = best(solid)
-    turned = solid.turn(*turn) if any(turn) else solid
+    turned = solid.rotate(*turn) if any(turn) else solid
     x0, y0, z0, x1, y1, z1 = _engine.bounds(turned)
-    return turned.move(0, 0, -z0) if abs(z0) > 1e-9 else turned
+    return turned.translate(0, 0, -z0) if abs(z0) > 1e-9 else turned

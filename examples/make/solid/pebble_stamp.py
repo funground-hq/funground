@@ -15,8 +15,8 @@ LONG, WIDE, HIGH = 70, 48, 20          # mm: the pebble's length and width, and 
 FLAT = 15                              # mm: where the top is ground flat
 
 # a squashed ball, cut flat underneath (so it sits on the bed) and on top (so the initials sit on a flat)
-ball = solid.sphere(1, sides=96).scale(LONG / 2, WIDE / 2, HIGH)
-pebble = ball & solid.box(LONG, WIDE, FLAT, center=True).move(0, 0, FLAT / 2)
+ball = solid.sphere(2, sides=96).scale(LONG / 2, WIDE / 2, HIGH)
+pebble = ball & solid.box(LONG, WIDE, FLAT, center=True).translate(0, 0, FLAT / 2)
 
 f.text_size(16)
 f.text_style("bold")

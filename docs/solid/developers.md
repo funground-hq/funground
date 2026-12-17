@@ -1,7 +1,6 @@
 # How the solid library works
 
-> **A spike** on branch `s447-printable-solids` (E-60, ADR-009). Names are provisional until D-222; the structure
-> below is what the library would merge with.
+> **Not yet released** (E-60, ADR-009). The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
 
 The library is a separate package, **funground-solid**, in the `solid/` folder of the funground repository, as
 funground-ml is in `ml/` (D-224). The core holds only a stub, `funground/solid/__init__.py`, so that
@@ -92,7 +91,7 @@ check this, and that the mesh crosses physics' wire format v1 bit for bit.
 mesh: exact. The mesh itself approximates round things with flat faces; `approximations` says by how much.
 A physics world keeps each line's values, label and `about` when it carries the mesh (funground-physics' honest
 model). The line types (`_honest.py`) stand in for core's ADR-P3 module, with the same names and fields as
-physics' stand-in; they are not public names yet (D-222). The .glb file stores the sentences only.
+physics' stand-in; they are not public names. The .glb file stores the sentences only.
 `draw()` also drops details under half a pixel, and `render()` shades faces meeting at under 35 degrees as one
 smooth curve; neither changes the mesh.
 
@@ -199,17 +198,17 @@ closer than 0.2 mm (a common layer height); something smaller than the spacing i
 slices, and the sentence says the widest spacing used when nothing is found.
 
 **Lay it flat** (`_orient.py`, FS-S-015). The sides tried are the box's six directions and the 20 biggest flat
-faces of the convex hull (`_engine.hull_arrays`), without repeats. For each, `down(n)` finds the `turn(x, y, 0)`
+faces of the convex hull (`_engine.hull_arrays`), without repeats. For each, `down(n)` finds the `rotate(x, y, 0)`
 that points it straight down; the mesh's points are turned by the same matrix (checked against the engine's
-`turn`) and measured as the overhang check measures them (`_orient.measure`, which `_checks._overhangs` now
+`rotate`) and measured as the overhang check measures them (`_orient.measure`, which `_checks._overhangs` now
 uses too). Least overhang wins, within 1 mm² or 1%; then most area on the bed; then the lowest; then no turn at
 all. A ball, which no side helps, stays as it is.
 
 **Stamp** (`_stamp.py`, FS-S-016). Only joins and moves, so the engine does the geometry. Another side is the top
 side with the solid turned first (`SIDES`: a turn that brings that side up, read as seen from in front of it) and
 turned back after, last turn first. On the top, the drawing is extruded into a *column* through the whole solid,
-its box's middle at the side's middle plus `at`. Raised adds `(body.move(z=d) - body) & column`; pressed takes away
-`(body - body.move(z=-d)) & column`; through takes away the column. That is why a stamp follows a curved surface,
+its box's middle at the side's middle plus `at`. Raised adds `(body.translate(z=d) - body) & column`; pressed takes away
+`(body - body.translate(z=-d)) & column`; through takes away the column. That is why a stamp follows a curved surface,
 at a depth measured straight in, and why it marks every surface under it that faces that side. The result is a
 `Stamp` node around the built tree, holding the solid before and the column, so `_resource` lists the stamp's two
 lines (`_stamp.assumptions`) and the solid's and drawing's own once each, not the solid's three times.

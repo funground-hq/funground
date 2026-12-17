@@ -15,18 +15,18 @@ plate = solid.extrude([(6, 0), (64, 0), (64, 18), (0, 18), (0, 6)], 4)
 for n, gap in enumerate(GAPS):
     w, h = TAB[0] + 2 * gap, TAB[1] + 2 * gap
     x = 11 + 14 * n
-    plate = plate - solid.box(w, h, 6).move(x - w / 2, 9 - h / 2, -1)
+    plate = plate - solid.box(w, h, 6).translate(x - w / 2, 9 - h / 2, -1)
     print(f"slot {n + 1}: {w:.1f} x {h:.1f} mm, a gap of {gap} mm each side")
 
-key = solid.box(20, 10, 6) + solid.box(16, TAB[0], TAB[1]).move(20, 2, 0)     # a handle, and the tab, flush below
+key = solid.box(20, 10, 6) + solid.box(16, TAB[0], TAB[1]).translate(20, 2, 0)     # a handle, and the tab, flush below
 for name, part in (("plate", plate), ("key", key)):
     problems = solid.check(part).problems
     print(f"{name}: {'ok' if not problems else problems[0].subject}")
 
-solid.save([plate, key.move(0, 30, 0)], "fit_test.3mf", color=["coral", "slateblue"], names=["plate", "key"])
+solid.save([plate, key.translate(0, 30, 0)], "fit_test.3mf", color=["coral", "slateblue"], names=["plate", "key"])
 print("saved fit_test.3mf")
 
 f.size(400, 300)
-f.image(solid.render([plate, key.move(0, 30, 0)], 400, 300, tilt=50, color=["coral", "slateblue"]), 0, 0)
+f.image(solid.render([plate, key.translate(0, 30, 0)], 400, 300, tilt=50, color=["coral", "slateblue"]), 0, 0)
 f.save("fit_test.png")
 f.show()

@@ -10674,7 +10674,7 @@
      "summary": "Turn the vector by an angle, in place.",
      "url": "reference/api/class_Vector.md#cls-Vector-rotate",
      "section": "Vector",
-     "rank": 4,
+     "rank": 9,
      "returns": "Vector"
     },
     {
@@ -11027,7 +11027,7 @@
      "summary": "Make a new path that is this path turned about a point.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rotate",
      "section": "PathBuilder",
-     "rank": 4,
+     "rank": 9,
      "returns": "PathBuilder"
     },
     {
@@ -11061,7 +11061,7 @@
      "summary": "Make a new path that is this path moved.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-translate",
      "section": "PathBuilder",
-     "rank": 6,
+     "rank": 19,
      "returns": "PathBuilder"
     },
     {
