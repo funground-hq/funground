@@ -26,7 +26,9 @@ def text_shape(message, height, font=None, style: str = "normal", spacing: float
     text = str(message)
     if not text.strip():
         raise ValueError(f"{who}: there is no text to make a shape from (it is {message!r})")
-    with api.saved_state():
+    states = api.active_sketch()._states     # the text settings, kept and put back without drawing anything, so
+    states.save()                             # it needs no window: f.saved_state() would record a push on the canvas
+    try:
         if font is not None:
             api.text_font(font)
         api.text_style(style)
@@ -35,6 +37,8 @@ def text_shape(message, height, font=None, style: str = "normal", spacing: float
         api.text_align("left", "baseline")
         capital = api.text_path("H", 0, 0).bounds()
         shape = api.text_path(text, 0, 0)
+    finally:
+        states.restore()
     if capital is None or capital[3] <= 0:
         raise ValueError(f"{who}: this font has no capital H to measure, so its letters' height is not known")
     return shape.scale(height / capital[3])

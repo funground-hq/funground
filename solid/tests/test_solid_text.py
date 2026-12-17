@@ -92,3 +92,10 @@ def test_height_must_be_a_number_above_0(height):
 def test_empty_text_says_so():
     with pytest.raises(ValueError, match="no text"):
         solid.text_shape("  ", 10)
+
+
+def test_it_needs_no_window_and_draws_nothing():
+    """A script that only makes solids never calls f.size(); text_shape() must still work there."""
+    api.use_sketch(Sketch())
+    assert solid.text_shape("Hi", 10).bounds()[3] > 9
+    assert len(api.canvas_sketch().frame.ops) == 0

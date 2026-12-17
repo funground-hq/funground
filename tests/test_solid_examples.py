@@ -78,4 +78,5 @@ def test_what_the_pages_say_about_letter_heights_is_true():
     assert "capitals about 8.7 mm tall" in (FOLDER / "name_tag.py").read_text(encoding="utf-8")
     learners = (ROOT / "docs" / "solid" / "learners.md").read_text(encoding="utf-8")
     assert "letters 12 mm tall" not in learners and 'solid.text_shape("Asha", 12' in learners
-    assert solid.text_shape("Asha", 12, style="bold").bounds()[1] == pytest.approx(-12, abs=0.01)   # the A's top
+    assert solid.text_shape("HI", 12, style="bold").bounds()[1] == pytest.approx(-12, abs=0.01)   # capitals: 12 mm
+    assert solid.text_shape("Asha", 12).bounds()[1] < -12      # an h reaches above a capital
