@@ -16,6 +16,14 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "noise_coaster.py": ["noise_coaster.3mf", "noise_coaster.png"],
             "massing_study.py": ["massing_study.3mf", "massing_study.png"],
             "house_section.py": ["house_section.3mf", "house_section.png"],
+            "pebble_stamp.py": ["pebble_stamp.3mf", "pebble_stamp.png"],
+            "moon_lithophane.py": ["moon_lithophane.3mf", "moon_lithophane.png"],
+            "cloud_tag.py": ["cloud_tag.3mf", "cloud_tag.png"],      # shape to print (FS-S-022): test_solid_shape_to_print.py
+            "leaf_set.py": ["leaf_set.3mf", "leaf_set.png"],
+            "phone_stand.py": ["phone_stand.3mf", "phone_stand.png"],
+            "fit_test.py": ["fit_test.3mf", "fit_test.png"],
+            "board_tray.py": ["board_tray.3mf", "board_tray.png"],     # example helpers (FS-S-025)
+            "servo_stand_in.py": ["servo_pockets.3mf", "servo_stand_in.3mf", "servo_stand_in.png"],   # SOL-30
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}
@@ -31,6 +39,8 @@ def test_sketches_run_and_save_their_files(name, tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     sketch = tmp_path / name
     sketch.write_text((FOLDER / name).read_text(encoding="utf-8"), encoding="utf-8")
+    for drawing in FOLDER.glob("*.svg"):         # a drawing a sketch reads, such as leaf.svg, sits beside it
+        (tmp_path / drawing.name).write_bytes(drawing.read_bytes())
     run_sketch(sketch, frames=2)
     for saved in SKETCHES[name]:
         assert (tmp_path / saved).stat().st_size > 0, saved
@@ -42,11 +52,12 @@ def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path,
     """The thin-wall check (FS-S-012) on what each example saves. It found the twisted vase's wall 0.45 mm thin on
     one side of each bump, where the example promised 2 mm; the example now keeps its wall."""
     from funground import solid
-    from funground_solid import _model
+    from funground_solid import _files
     monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
     monkeypatch.chdir(tmp_path)
     made = []
-    monkeypatch.setattr(_model.Solid, "save", lambda self, path, *a, **k: made.append(self))
+    # part.save() and solid.save([...]) both end here: one entry per solid saved
+    monkeypatch.setattr(_files, "save_parts", lambda parts, path: made.extend(one for one, _n, _c in parts))
     run_sketch(FOLDER / name, frames=1)
     assert made, name
     for part in made:

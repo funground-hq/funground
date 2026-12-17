@@ -49,16 +49,40 @@ def stl_bytes(points, triangles) -> bytes:
     return b"".join(parts)
 
 
-def model_xml(points, triangles) -> str:
-    """The 3MF model part: one object, its points and triangles, in millimetres."""
-    vertices = "".join(f'<vertex x="{x:.5g}" y="{y:.5g}" z="{z:.5g}"/>' for x, y, z in points)
-    tris = "".join(f'<triangle v1="{i}" v2="{j}" v3="{k}"/>' for i, j, k in triangles)
+def _escaped(text: str) -> str:
+    return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def objects_xml(objects, title: str | None = None) -> str:
+    """The 3MF model part (FS-S-018): each object's name, colour, points and triangles, in millimetres.
+
+    *objects* is a list of (name or None, points, triangles, (r, g, b) or None). Colours are a ``basematerials``
+    group of the 3MF core spec, one ``base`` per object that has one, each with its ``displaycolor``; an object
+    points at its own with ``pid`` and ``pindex``. Every object is its own build item, where it was built, so a
+    slicer can give each its own filament, and nothing is moved."""
+    coloured = [obj for obj in objects if obj[3] is not None]
+    parts, items, index = [], [], 0
+    if coloured:
+        bases = "".join(f'<base name="{_escaped(name or f"part {k + 1}")}" displaycolor="#{r:02X}{g:02X}{b:02X}FF"/>'
+                        for k, (name, _p, _t, (r, g, b)) in enumerate(coloured))
+        parts.append(f'<basematerials id="1">{bases}</basematerials>')
+    for k, (name, points, triangles, color) in enumerate(objects):
+        oid = k + 2
+        vertices = "".join(f'<vertex x="{x:.5g}" y="{y:.5g}" z="{z:.5g}"/>' for x, y, z in points)
+        tris = "".join(f'<triangle v1="{i}" v2="{j}" v3="{c}"/>' for i, j, c in triangles)
+        attributes = f' name="{_escaped(name)}"' if name else ""
+        if color is not None:
+            attributes += f' pid="1" pindex="{index}"'
+            index += 1
+        parts.append(f'<object id="{oid}" type="model"{attributes}><mesh><vertices>{vertices}</vertices>'
+                     f'<triangles>{tris}</triangles></mesh></object>')
+        items.append(f'<item objectid="{oid}"/>')
+    meta = '<metadata name="Application">funground</metadata>'
+    if title:
+        meta += f'<metadata name="Title">{_escaped(title)}</metadata>'
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'
-            '<metadata name="Application">funground</metadata>'
-            f'<resources><object id="1" type="model"><mesh><vertices>{vertices}</vertices>'
-            f'<triangles>{tris}</triangles></mesh></object></resources>'
-            '<build><item objectid="1"/></build></model>')
+            f'{meta}<resources>{"".join(parts)}</resources><build>{"".join(items)}</build></model>')
 
 
 _Z_UP_TO_Y_UP = [-math.sqrt(0.5), 0.0, 0.0, math.sqrt(0.5)]     # a quarter turn about x: (x, y, z) -> (x, z, -y)
@@ -104,7 +128,12 @@ def glb_bytes(resource, name: str = "solid") -> bytes:
                      struct.pack("<I4s", len(binary), b"BIN\0"), binary])
 
 
-def save(solid, path: str) -> None:
+def save(solid, path: str, name: str | None = None, color=None) -> None:
+    save_parts([(solid, name, color)], path)
+
+
+def save_parts(parts, path: str) -> None:
+    """Save (solid, name or None, (r, g, b) or None) parts: several go only in a 3MF, each its own object."""
     if not isinstance(path, (str, Path)):
         raise TypeError(f"the file name must be text, such as \"tag.3mf\", not {type(path).__name__}")
     target = Path(path)
@@ -112,17 +141,25 @@ def save(solid, path: str) -> None:
     if kind not in (".3mf", ".stl", ".glb"):
         raise ValueError(f"a solid is saved as .3mf or .stl (to print) or .glb (to look at), "
                          f"not {kind or 'a name with no ending'}: try \"{target.stem}.3mf\"")
-    if not _engine.is_printable(solid):        # an engine failure is raised here, with manifold3d's status
-        raise ValueError("this solid is empty, so there is nothing to save. Check that a cut (-) did not remove everything")
+    for k, (solid, _name, _color) in enumerate(parts):
+        if not _engine.is_printable(solid):    # an engine failure is raised here, with manifold3d's status
+            which = "this solid is" if len(parts) == 1 else f"solid {k + 1} of {len(parts)} is"
+            raise ValueError(f"{which} empty, so there is nothing to save. Check that a cut (-) did not remove "
+                             "everything")
+    if len(parts) > 1 and kind != ".3mf":
+        raise ValueError(f"several solids are saved together only as .3mf, which keeps each one apart with its own "
+                         f"name and colour: try \"{target.stem}.3mf\"")
+    solid = parts[0][0]
     if kind == ".glb":
         from ._resource import mesh_resource
         target.write_bytes(glb_bytes(mesh_resource(solid), target.stem))
         return
-    points, triangles = _engine.mesh(solid)
     if kind == ".stl":
+        points, triangles = _engine.mesh(solid)
         target.write_bytes(stl_bytes(points, triangles))
         return
+    objects = [(name, *_engine.mesh(one), color) for one, name, color in parts]
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("[Content_Types].xml", _CONTENT_TYPES)
         z.writestr("_rels/.rels", _RELS)
-        z.writestr("3D/3dmodel.model", model_xml(points, triangles))
+        z.writestr("3D/3dmodel.model", objects_xml(objects, target.stem))

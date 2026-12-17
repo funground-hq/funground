@@ -1,0 +1,164 @@
+"""Printed parts for a figure moved by servos, and the numbers a physics world needs from them (SOL-30).
+
+The first step of lane B's 3-week project: a one-servo stand-in. A stiff body stands on an ankle servo, which is
+held in a bracket on a foot plate. Before anything is printed, the sketch checks that no two parts clash, and it
+works out each printed part's mass and centre of mass, so a physics simulation can use the printed figure's
+numbers instead of guesses.
+
+Two helpers live here in the sketch, not in the library: pocket() (a window a servo fits through, with a clearance)
+and clashes() (every pair of parts that overlap, as in board_tray.py). centre_of_mass() reads a solid's triangles.
+It saves servo_pockets.3mf (a fit test), servo_stand_in.3mf (the three printed parts) and servo_stand_in.png.
+"""
+import itertools
+
+import funground as f
+from funground import solid
+
+CLEARANCE = 0.3        # mm each side of a servo in its window (typical, not yet checked: print servo_pockets.3mf)
+PLA = 1.24             # g/cm³ (typical for PLA, not checked against your spool)
+
+# Each servo's sizes, in mm, with where each one comes from. "typical" means no drawing could be cited: measure yours.
+# The frame: x along the servo's length, y across it, z up its height with the shaft on top, 0 under the tabs.
+SERVOS = {
+    "SG90": dict(
+        length=23.0, width=12.2, height=29.0,
+        body_source="Rapid Online's SG90 sheet, 37-1330t; a mirrored TowerPro sheet says 22.2 x 11.8, so the pocket "
+                    "fits the larger",
+        below=16.0, tab_span=32.2, tab_thick=2.5, hole_gap=27.5, hole=2.0,         # typical: no drawing cited
+        shaft_from_end=6.0, shaft=4.8, shaft_tall=4.0, mass=9.0,                  # mass: TowerPro's "9 g" servo
+        mass_source="TowerPro sells it as a 9 g micro servo"),
+    "MG996R": dict(
+        length=40.7, width=19.7, height=42.9,
+        body_source="TowerPro's figures, as datasheet mirrors and sellers (Core Electronics, HobbyKing) give them",
+        below=27.0, tab_span=54.0, tab_thick=2.5, hole_gap=49.5, hole=4.2,         # typical: no drawing cited
+        shaft_from_end=10.0, shaft=6.0, shaft_tall=4.0, mass=55.0,
+        mass_source="as Core Electronics and HobbyKing list it"),
+}
+
+
+def servo_shape(s):
+    """The servo itself, as a stand-in solid: the body, the tabs, the shaft. Not printed: used to check the fit."""
+    body = solid.box(s["length"], s["width"], s["height"]).move(0, 0, -s["below"])
+    tabs = solid.box(s["tab_span"], s["width"], s["tab_thick"]).move((s["length"] - s["tab_span"]) / 2, 0, 0)
+    shaft = solid.cylinder(s["shaft_tall"], s["shaft"] / 2).move(s["shaft_from_end"], s["width"] / 2,
+                                                                  s["height"] - s["below"])
+    return body + tabs + shaft
+
+
+def pocket(s, clearance, thick):
+    """A window, thick mm deep, that the servo's body goes through below its tabs, and two holes for the tab screws.
+    In the servo's frame, so it cuts the right place in a part placed the same way."""
+    c = clearance
+    window = solid.box(s["length"] + 2 * c, s["width"] + 2 * c, thick + 2).move(-c, -c, -thick - 1)
+    for x in ((s["length"] - s["hole_gap"]) / 2, (s["length"] + s["hole_gap"]) / 2):
+        pilot = s["hole"] * 0.8                    # smaller than the tab's hole, for a self-tapping screw (typical)
+        window = window + solid.cylinder(thick + 2, pilot / 2).move(x, s["width"] / 2, -thick - 1)
+    return window
+
+
+def clashes(parts):
+    """Every pair of named parts that overlap, as (name, name, mm³). Parts that only touch do not count."""
+    found = []
+    for (a, one), (b, other) in itertools.combinations(parts.items(), 2):
+        overlap = (one & other).volume
+        if overlap > 0.001:
+            found.append((a, b, round(overlap, 1)))
+    return found
+
+
+def centre_of_mass(part):
+    """Where a solid of even density balances, in mm: each triangle with the origin makes a tetrahedron, and the
+    tetrahedra's centres, weighed by their signed volumes, average to the solid's centre."""
+    mesh = solid.mesh_resource(part)                     # metres, as a physics world measures
+    points = [[c * 1000 for c in p] for p in mesh.vertices.tolist()]
+    total, mx, my, mz = 0.0, 0.0, 0.0, 0.0
+    for i, j, k in mesh.triangles.tolist():
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = points[i], points[j], points[k]
+        v = (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6
+        total += v
+        mx += v * (ax + bx + cx) / 4
+        my += v * (ay + by + cy) / 4
+        mz += v * (az + bz + cz) / 4
+    return (mx / total, my / total, mz / total)
+
+
+def corner(part):
+    """The lowest corner of the box around a part, in mm: where it is, as size says how big. (The library has no
+    name for this yet; the 3-week outline lists it.)"""
+    points = solid.mesh_resource(part).vertices.tolist()
+    return tuple(round(min(p[axis] for p in points) * 1000, 3) for axis in range(3))
+
+
+def at(part, x, y):
+    """The part moved so its lowest corner is at (x, y) on the bed."""
+    cx, cy, cz = corner(part)
+    return part.move(x - cx, y - cy, -cz)
+
+
+for name, s in SERVOS.items():
+    print(f"1. {name}: body {s['length']} x {s['width']} x {s['height']} mm ({s['body_source']}); "
+          f"tabs and holes typical")
+
+# -- A fit test: both pockets in one plate, 3 mm thick, as the bracket's wall is -----------------------------------
+coupon = solid.box(110, 40, 3)
+for (name, s), x in zip(SERVOS.items(), (12, 52)):
+    coupon = coupon - pocket(s, CLEARANCE, 3).move(x, 20 - s["width"] / 2, 3)
+coupon.save("servo_pockets.3mf", color="orange", name="servo pockets")
+print(f"2. servo_pockets.3mf: an SG90 and an MG996R window, {CLEARANCE} mm clearance each side")
+
+# -- The stand-in: a foot plate, a bracket that holds the MG996R with its shaft level, and a stiff body -------------
+s = SERVOS["MG996R"]
+WALL = 4               # mm: the bracket's wall, which the servo's tabs screw to
+lift = 10              # mm: the servo's lowest side above the foot plate's top
+foot = solid.box(120, 80, 4)
+# The servo lies on its side: turned so its shaft points along -y, its length along x, its width up.
+place = dict(x=60 - s["length"] / 2, y=40, z=4 + lift)
+
+
+def placed(part):
+    return part.turn(x=90).move(place["x"], place["y"], place["z"])
+
+
+servo = placed(servo_shape(s))
+wall = solid.box(s["tab_span"] + 16, WALL, s["width"] + lift + 12).move(60 - (s["tab_span"] + 16) / 2, 40, 4)
+flange = solid.box(s["tab_span"] + 16, 30, 4).move(60 - (s["tab_span"] + 16) / 2, 40, 4)
+bracket = (wall + flange) - placed(pocket(s, CLEARANCE, WALL))
+# The body: a stiff plate 90 mm tall, beside the shaft, with a hole the shaft and the horn's hub pass through.
+HORN = 3               # mm: the gap the servo's horn fills between the servo and the body (typical)
+shaft_x = place["x"] + s["shaft_from_end"]
+shaft_z = place["z"] + s["width"] / 2
+front = place["y"] - (s["height"] - s["below"])                  # the servo's top face, where the shaft comes out
+body = (solid.box(50, 6, 90).move(shaft_x - 25, front - HORN - 6, shaft_z - 15)
+        - solid.cylinder(10, (s["shaft"] + 2 * CLEARANCE) / 2, center=True).turn(x=90).move(shaft_x, front - HORN - 3,
+                                                                                            shaft_z))
+
+parts = {"foot": foot, "bracket": bracket, "servo": servo, "body": body}
+found = clashes(parts)
+print(f"3. clashes with {CLEARANCE} mm clearance: {found if found else 'none'}")
+tight = dict(parts, bracket=(wall + flange) - placed(pocket(s, -0.3, WALL)))
+print(f"3. with -0.3 mm (a window smaller than the servo): {clashes(tight)}")
+
+# -- What the physics world needs: each part's mass and where it balances ------------------------------------------
+print(f"4. printed at 100% infill, PLA at {PLA} g/cm³ (typical); at less infill the mass is lower and the centre moves "
+      "towards the walls: use the slicer's weight")
+for name, part in (("foot", foot), ("bracket", bracket), ("body", body)):
+    grams = part.volume / 1000 * PLA
+    cx, cy, cz = centre_of_mass(part)
+    print(f"4. {name}: {grams:.1f} g, centre of mass ({cx / 1000:.4f}, {cy / 1000:.4f}, {cz / 1000:.4f}) m")
+print(f"4. servo: {s['mass']:.0f} g ({s['mass_source']}); its centre taken as its body's middle (typical)")
+print(f"4. the ankle turns about the shaft: through ({shaft_x / 1000:.4f}, {front / 1000:.4f}, {shaft_z / 1000:.4f}) m, "
+      "along y")
+
+for name, part in (("foot", foot), ("bracket", bracket.lay_flat()), ("body", body.lay_flat())):
+    problems = solid.check(part).problems
+    print(f"5. {name}, as it prints: {'ok' if not problems else problems[0].subject}")
+laid = [at(foot, 0, 0), at(bracket.lay_flat(), 0, 90), at(body.lay_flat(), 80, 90)]
+solid.save(laid, "servo_stand_in.3mf", color=["gray", "orange", "steelblue"], names=["foot", "bracket", "body"])
+print("5. saved servo_stand_in.3mf: the foot, the bracket and the body")
+
+f.size(800, 400)
+shown = [foot, bracket, servo, body]
+f.image(solid.render(shown, 400, 400, tilt=25, turn=-30, color=["gray", "orange", "black", "steelblue"]), 0, 0)
+f.image(solid.render(coupon, 400, 400, tilt=50, color="orange"), 400, 0)
+f.save("servo_stand_in.png")
+f.show()

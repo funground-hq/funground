@@ -2,7 +2,8 @@
 
 A function makes the parts from the sizes you give it, so one program makes every box you need. The lid's lip is
 smaller than the box's opening by CLEARANCE, the gap a printer needs for two parts to slide together.
-It saves the box and lid as one file, parametric_box.3mf, laid side by side for printing, and a picture.
+It saves the box and lid in one file, parametric_box.3mf, side by side for printing, each a separate part with its
+name and colour, so a slicer can print each in its own filament; and a picture.
 Guide: docs/solid/developers.md.
 """
 import funground as f
@@ -38,7 +39,7 @@ def box_and_lid(width, depth, height, wall=2.0, radius=4.0, lip=5.0):
 box, lid = box_and_lid(70, 50, 30)
 for name, part in (("box", box), ("lid", lid)):
     print(f"{name}: {[round(n, 1) for n in part.size]} mm, {part.volume / 1000:.1f} cm3, printable: {part.is_printable()}")
-(box + lid).save("parametric_box.3mf")
+solid.save([box, lid], "parametric_box.3mf", color=["cornflowerblue", "gold"], names=["box", "lid"])
 
 f.size(640, 400)
 picture = solid.render([box, lid], 640, 400, color=["cornflowerblue", "gold"], background="white")

@@ -51,9 +51,27 @@ def _paper(fill) -> bool:
     return a > 0 and min(r, g, b) >= WHITE
 
 
+def sketch_folder() -> str | None:
+    """The folder of the sketch that called into the solid library: the first caller outside funground's own code.
+
+    api._sketch_folder() looks a fixed two frames up, which from here is funground_solid's own folder, so a sketch
+    run from another folder did not find a file kept beside it."""
+    import inspect
+    import os
+    own = (os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.abspath(api.__file__)))
+    frame = inspect.currentframe()
+    while frame is not None:
+        name = frame.f_globals.get("__file__")
+        folder = os.path.dirname(os.path.abspath(name)) if name else None
+        if folder and not any(folder == o or folder.startswith(o + os.sep) for o in own):
+            return folder
+        frame = frame.f_back
+    return None
+
+
 def svg_shape(file: str, width: float | None = None) -> PathBuilder:
     who = "solid.svg_shape()"
-    resolved = _resolve_path(file, api._sketch_folder(), who, "SVG")
+    resolved = _resolve_path(file, sketch_folder(), who, "SVG")
     with open(resolved, "rb") as handle:
         data = handle.read()
     document = svg.read(resolved, who)

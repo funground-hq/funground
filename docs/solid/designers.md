@@ -66,6 +66,70 @@ the page: a white shape cuts a hole, a white background is ignored, and in an ou
 cutter) an outline inside another is a hole. It was tested on files in the habits of eleven programs
 (`solid/tests/svg/`).
 
+### On a solid: `stamp`
+
+A drawing can also go *on* a solid, as a rubber stamp goes on paper: standing up from it, pressed into it, or cut
+right through it. The drawing is a path (`f.text_path()`, `f.path()`, `solid.svg_shape()`) or a list of points, in
+mm.
+
+```py
+f.text_size(8)
+tag = solid.box(50, 20, 3)
+tag = tag.stamp(f.text_path("Asha", 0, 0), 0.6)                   # raised 0.6 mm (the default is raised)
+tag = tag.stamp(solid.svg_shape("leaf.svg", width=8), 1, "pressed", side="bottom")
+tag = tag.stamp([(0, 0), (4, 0), (2, 3)], 1, "through", at=(20, 0))    # a triangular hole, 20 mm right of the middle
+```
+
+`side` is `"top"` (the default), `"bottom"`, `"front"`, `"back"`, `"left"` or `"right"`: one of the six faces of
+the solid's box. The drawing reads as you would see it standing in front of that side, with its middle at the
+side's middle; `at=(x, y)` moves it. If part of the drawing is past the solid's edge, a warning says how much.
+
+The stamp follows the surface it lands on, so letters pressed into a dome stay 1 mm deep all over it. Two things
+to know, which the mesh's lines also say (`solid.mesh_resource(part).approximations`):
+
+- **The depth is measured straight in from the side.** On a slope the stamp is thinner than that, measured square
+  to the surface. A raised stamp on a slope also comes to a knife edge along its downhill side, and the thin-wall
+  check finds it. Raise on flats; press into slopes.
+- **It marks every surface facing that side under the drawing**, not only the first: a drawing over a cup's mouth
+  is pressed into its inner floor too. Keep a stamp over solid material.
+
+[`pebble_stamp.py`](../../examples/make/solid/pebble_stamp.py) does all three: initials raised on the pebble's
+flat top, a star cut through, and a wave pressed into its sloping side.
+
+![A grey pebble from above and from the front: raised initials on its flat top, a star-shaped hole, and a wave pressed into its side](images/pebble_stamp.png)
+
+### From a picture: `relief` and `lithophane`
+
+A picture, a photo or a drawing made in code, can become a plate whose thickness follows how light each part is.
+
+```py
+tile = solid.relief("moon.png", 80, depth=3)          # 80 mm wide; light parts stand 3 mm higher than dark
+window = solid.lithophane("cat.jpg", 100)             # thin where light, thick where dark
+```
+
+A **relief** stands up where the picture is light: under light from the side, the picture shows in its shadows.
+`base` is how thick black is (1 mm unless you say). A **lithophane** works the other way round: it is thin where the
+picture is light, so when you hold it up to a window or a lamp the thin parts glow and the picture appears. It is
+0.8 mm where white and 3 mm where black unless you give `thinnest=` and `thickest=`. Print it in white. Both lie on
+the bed with the picture's top at the back, and read the right way round seen from above. The picture can be a
+file name or a picture from `f.load_image()` or `f.create_graphics()`; see-through parts count as white.
+
+What it assumes, in the mesh's lines (`solid.mesh_resource(part).approximations`):
+
+- **The picture becomes points** at most 0.2 mm apart (never more than it has pixels), with straight slopes between.
+  0.2 mm is about half the width of a 0.4 mm nozzle's line, already finer than it prints.
+- **Lightness is CIE L\*,** how light a colour looks to the eye, from black (0) to white (100), not the plain mean of
+  red, green and blue: a pure green counts lighter than a pure blue.
+- **The light model is a straight line.** A lithophane takes light to fade evenly with thickness. Real plastic dims
+  it faster in the first millimetre, and by how much depends on the filament and its colour. 0.8 to 3 mm is a
+  common range for white PLA, **but funground has not printed one to check**: print a small one with your filament
+  and your light first, and change `thinnest` and `thickest` to suit.
+
+[`moon_lithophane.py`](../../examples/make/solid/moon_lithophane.py) draws a moon over hills in code and makes a
+lithophane of it, with a frame that keeps it flat.
+
+![A drawing of a crescent moon over two rows of hills, and the white framed lithophane made from it](images/moon_lithophane.png)
+
 ### From a rule: loops and noise
 
 A loop places many small solids; `sum()` joins them, and one cut takes them all away at once:
