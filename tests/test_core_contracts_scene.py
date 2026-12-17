@@ -1,5 +1,5 @@
-"""ADR-012 (scene model v2) in core: nodes with one parent, ids from the scene, removal that cascades (PLT-7, stories 1 and 2:
-meshes held once by key, released when no node names them).
+"""ADR-012 (scene model v2) in core: nodes with one parent, ids from the scene, removal that cascades (PLT-7, stories 1 to 3:
+meshes held once by key, released when no node names them; owners' moves, glow, labels and a frame of what changed).
 
 The design note is docs/developer/scene_v2_design.md. Later stories add meshes by key, owners' transforms and the
 frame, and the two encodings.
@@ -144,8 +144,8 @@ def test_the_scene_is_not_on_f_and_imports_only_the_standard_library():
     assert not hasattr(f, "Scene")
     source = open(scene_module.__file__, encoding="utf-8").read()
     imports = [line for line in source.splitlines() if line.startswith(("import ", "from "))]
-    assert imports == ["from __future__ import annotations", "import hashlib", "import math", "import struct",
-                       "import sys"]
+    assert imports == ["from __future__ import annotations", "import array", "import hashlib", "import math",
+                       "import struct", "import sys", "from .honest import Explanation, Value, untraced"]
 
 
 # ---- meshes (story 2): the key, and release by node count
@@ -272,3 +272,136 @@ def test_only_a_mesh_node_names_a_mesh_and_an_unknown_key_changes_nothing():
         scene.add(id, ROOT, "mesh", "solids", mesh="ffffffffffffffff")
     assert id not in scene and scene.mesh(TETRA_KEY).users == 0
     assert mesh_key(b"", b"") == "da39a3ee5e6b4b0d"                  # sha1 of nothing, as a check of the function
+
+
+# ---- owners, moves, glow, labels and the frame (story 3)
+
+from funground.core_contracts.honest import Value, untraced  # noqa: E402
+
+
+def ops(frame):
+    return [m["op"] for m in frame["control"]]
+
+
+def known_scene():
+    """A scene whose first frame has gone: a physics body with a mesh, and a circuits LED on it."""
+    scene = Scene()
+    scene.define(TETRA_V, TETRA_T)
+    body, led = scene.new_id(), scene.new_id()
+    scene.add(body, ROOT, "mesh", "physics", mesh=TETRA_KEY, name="arm")
+    scene.add(led, body, "mesh", "circuits", mesh=TETRA_KEY, name="LED1")
+    first = scene.frame(0, 0.0)
+    assert ops(first) == ["mesh.define", "node.add", "node.add"]
+    return scene, body, led
+
+
+def test_the_first_frame_defines_meshes_then_adds_nodes_parents_first():
+    scene, body, led = known_scene()
+    again = scene.frame(1, 1 / 60)
+    assert again["control"] == [] and len(again["transforms"]["ids"]) == 0 and again["labels"] == []
+    assert (again["v"], again["type"], again["step"]) == (2, "frame", 1)
+
+
+def test_node_add_carries_the_transform_as_it_is_at_the_frame():
+    scene = Scene()
+    id = scene.new_id()
+    scene.add(id, ROOT, "group", "physics")
+    scene.move("physics", [id], turn_z(90, x=1.0))
+    frame = scene.frame(0, 0.0)
+    (add,) = frame["control"]
+    assert add["transform"] == list(turn_z(90, x=1.0)) and len(frame["transforms"]["ids"]) == 0
+
+
+def test_only_moved_nodes_travel_in_the_transform_channel():
+    scene, body, led = known_scene()
+    assert scene.move("physics", [body], turn_z(30, z=0.2)) == 1
+    frame = scene.frame(1, 1 / 60)
+    assert list(frame["transforms"]["ids"]) == [body]
+    assert list(frame["transforms"]["values"]) == pytest.approx(turn_z(30, z=0.2), abs=1e-7)   # float32
+    assert frame["control"] == []
+
+
+def test_a_node_another_producer_owns_is_refused_counted_and_said_once():
+    scene, body, led = known_scene()
+    assert scene.move("circuits", [body, led], list(IDENTITY) * 2) == 1      # the LED is circuits'; the arm is not
+    scene.move("circuits", [body], IDENTITY)
+    assert scene.refused == {("circuits", "not the owner"): 2}
+    (problem,) = scene.problems
+    assert problem.kind == "diagnostic" and untraced(problem) == []
+    assert problem.text == f"circuits tried to move node {body}, which belongs to physics; only a node's owner changes it."
+    with pytest.raises(ValueError, match="owner is one of"):
+        scene.move("audio", [body], IDENTITY)
+
+
+def test_unknown_nodes_and_bad_transforms_are_refused_and_the_rest_taken():
+    scene, body, led = known_scene()
+    taken = scene.move("physics", [body, 999, body], list(turn_z(10)) + list(IDENTITY) + [0, 0, 0, 0, 0, 0, 2])
+    assert taken == 1 and scene.node(body).transform == turn_z(10)
+    assert scene.refused == {("physics", "unknown node"): 1, ("physics", "bad transform"): 1}
+    assert all(untraced(p) == [] for p in scene.problems)
+    with pytest.raises(ValueError, match="7 numbers a node"):
+        scene.move("physics", [body], [0, 0, 0])
+
+
+def test_glow_is_zero_to_one_from_its_owner_and_travels_as_set():
+    scene, body, led = known_scene()
+    assert scene.glow("circuits", [led], [0.75]) == 1
+    assert scene.glow("circuits", [led], [1.5]) == 0
+    problem = scene.problems[-1]
+    assert problem.text == f"circuits gave node {led} a glow of 1.5; a glow is from 0 to 1." and untraced(problem) == []
+    frame = scene.frame(1, 1 / 60)
+    assert list(frame["emissive"]["ids"]) == [led] and list(frame["emissive"]["values"]) == [0.75]
+    assert scene.frame(2, 2 / 60)["emissive"]["ids"].tolist() == []      # sent once, not every frame
+
+
+def test_labels_are_for_one_frame_and_their_numbers_must_have_values():
+    scene, body, led = known_scene()
+    scene.label(led, (0, 0, 0.005), "12.2 mA", [Value("LED1.amps", 12.2, "mA")])
+    with pytest.raises(ValueError, match="no value behind it"):
+        scene.label(led, (0, 0, 0), "20 mA", [])
+    with pytest.raises(KeyError):
+        scene.label(999, (0, 0, 0), "here")
+    (label,) = scene.frame(1, 1 / 60)["labels"]
+    assert label == {"anchor": {"node": led, "at": [0.0, 0.0, 0.005]}, "text": "12.2 mA",
+                     "values": [{"name": "LED1.amps", "value": 12.2, "unit": "mA"}], "size_px": 12}
+    assert scene.frame(2, 2 / 60)["labels"] == []
+
+
+def test_changed_fields_go_as_node_set_and_a_removal_as_one_node_remove():
+    scene, body, led = known_scene()
+    scene.set(led, color="#f00")
+    scene.set(led, visible=False)
+    assert scene.frame(1, 1 / 60)["control"] == [{"op": "node.set", "id": led, "color": "#f00", "visible": False}]
+    scene.move("physics", [body], IDENTITY)
+    scene.remove(body)
+    frame = scene.frame(2, 2 / 60)
+    assert ops(frame) == ["node.remove", "mesh.release"] and frame["control"][0]["id"] == body
+    assert len(frame["transforms"]["ids"]) == 0                         # a removed node's move is dropped
+
+
+def test_a_node_added_and_removed_between_frames_sends_nothing():
+    scene, body, led = known_scene()
+    extra = scene.new_id()
+    scene.add(extra, body, "group", "physics")
+    scene.remove(extra)
+    assert scene.frame(1, 1 / 60)["control"] == []
+
+
+def test_a_mesh_defined_and_released_between_frames_sends_nothing():
+    scene = Scene()
+    scene.define(TETRA_V, TETRA_T)
+    id = mesh_node(scene)
+    scene.remove(id)
+    assert scene.frame(0, 0.0)["control"] == []
+
+
+def test_a_known_mesh_released_and_defined_again_before_the_frame_sends_nothing():
+    scene, body, led = known_scene()
+    scene.remove(body)
+    scene.define(TETRA_V, TETRA_T)
+    assert ops(scene.frame(1, 1 / 60)) == ["node.remove"]
+
+
+def test_the_frame_has_no_alpha_labels_and_glow_are_the_published_values():
+    import inspect
+    assert list(inspect.signature(Scene.frame).parameters) == ["self", "step", "time"]

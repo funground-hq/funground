@@ -19,10 +19,13 @@ Internal (C1): not on ``f``; it imports nothing outside Python's standard librar
 """
 from __future__ import annotations
 
+import array
 import hashlib
 import math
 import struct
 import sys
+
+from .honest import Explanation, Value, untraced
 
 ROOT = 0                                                       # the root's id: every chain of parents ends here
 OWNERS = ("physics", "circuits", "solids", "sketch")           # ADR-012 § 2: who may move a node, a closed list
@@ -57,13 +60,14 @@ class Mesh:
 class Node:
     """One node: its id, parent, kind, owner, static fields and local transform (7 floats)."""
 
-    __slots__ = ("id", "parent", "kind", "owner", "fields", "transform", "children")
+    __slots__ = ("id", "parent", "kind", "owner", "fields", "transform", "children", "glow")
 
     def __init__(self, id: int, parent: int, kind: str, owner: str, fields: dict, transform: tuple):
         self.id, self.parent, self.kind, self.owner = id, parent, kind, owner
         self.fields = fields
         self.transform = transform
         self.children: list[int] = []
+        self.glow = 0.0                                 # emissive, 0..1 (circuits: an LED's glow); never blended
 
     def __repr__(self) -> str:
         return f"Node({self.id}, parent={self.parent}, kind={self.kind!r}, owner={self.owner!r})"
@@ -78,7 +82,19 @@ class Scene:
         self._nodes: dict[int, Node] = {}
         self._children_of_root: list[int] = []
         self._meshes: dict[str, Mesh] = {}
-        self.released: list[str] = []                   # keys released since the frame last took them (story 3)
+        self.released: list[str] = []                   # keys released since the last frame
+        # what changed since the last frame (ADR-012 § 2, § 5: a frame carries only that)
+        self._defined: list[str] = []                   # keys new to the scene
+        self._known_meshes: set[str] = set()            # keys a frame has sent and not yet released
+        self._added: dict[int, None] = {}               # ids added (their node.add is built at the frame, as they are then)
+        self._changed: dict[int, dict] = {}             # static fields changed on nodes the receivers already have
+        self._removed: list[int] = []                   # the top of each removed subtree the receivers have
+        self._moved: dict[int, None] = {}
+        self._glowed: dict[int, None] = {}
+        self._labels: list[dict] = []
+        # refusals: counted by (owner, reason); the first of each becomes one diagnostic (ADR-014 § 2)
+        self.refused: dict[tuple[str, str], int] = {}
+        self.problems: list[Explanation] = []
 
     # --- ids ----------------------------------------------------------------------------------------------------
     def new_id(self) -> int:
@@ -113,8 +129,10 @@ class Scene:
         key = mesh_key(vertex_bytes, triangle_bytes)
         if key not in self._meshes:
             self._meshes[key] = Mesh(key, vertex_bytes, triangle_bytes)
-            if key in self.released:                     # defined again before the frame told anyone it went
+            if key in self.released:                     # defined again before a frame said it went: nothing to send
                 self.released.remove(key)
+            elif key not in self._known_meshes:
+                self._defined.append(key)
         return key
 
     def mesh(self, key: str) -> Mesh:
@@ -163,6 +181,7 @@ class Scene:
         self._issued.discard(id)
         self._nodes[id] = node
         self._children(parent).append(id)
+        self._added[id] = None
         return node
 
     def set(self, id: int, **fields) -> None:
@@ -178,6 +197,8 @@ class Scene:
             self._use(fields["mesh"])
             self._unuse(node.fields.get("mesh"))
         node.fields.update(fields)
+        if id not in self._added:
+            self._changed.setdefault(id, {}).update(fields)
 
     def remove(self, id: int) -> list[int]:
         """Remove a node and everything under it. Returns the removed ids, children before their parents."""
@@ -186,8 +207,133 @@ class Scene:
         self._collect(node, removed)
         for gone in removed:
             self._unuse(self._nodes.pop(gone).fields.get("mesh"))
+            for pending in (self._changed, self._moved, self._glowed):
+                pending.pop(gone, None)
         self._children(node.parent).remove(id)
+        if id in self._added:                           # the receivers never had it: no node.remove
+            for gone in removed:
+                self._added.pop(gone, None)
+        else:
+            for gone in removed:
+                self._added.pop(gone, None)
+            self._removed.append(id)
         return removed
+
+    # --- what owners send each step (ADR-012 § 2: one writer per transform) ---------------------------------------
+    def move(self, owner: str, ids, values) -> int:
+        """New local transforms for ``ids`` (7 floats each: xyz, quaternion xyzw), from their owner. A node another
+        producer owns, an id not in the scene, or a transform that is not finite with a unit quaternion is refused
+        and counted, and the rest are taken. Returns how many were taken."""
+        _check_owner(owner)
+        ids, values = list(ids), _flat(values, "vertices")
+        if len(values) != 7 * len(ids):
+            raise ValueError(f"move takes 7 numbers a node: {len(ids)} ids need {7 * len(ids)}, not {len(values)}")
+        taken = 0
+        for i, id in enumerate(ids):
+            node = self._owned(owner, id, "move")
+            if node is None:
+                continue
+            transform = tuple(values[7 * i:7 * i + 7])
+            if not _is_transform(transform):
+                self._refuse(owner, "bad transform", id,
+                             f"{owner} gave node {id} a transform that is not finite or whose quaternion is not of "
+                             "length one, so the scene kept the one it had")
+                continue
+            node.transform = transform
+            if id not in self._added:
+                self._moved[id] = None
+            taken += 1
+        return taken
+
+    def glow(self, owner: str, ids, values) -> int:
+        """How brightly each node glows, 0 to 1 (an LED), from its owner. Never blended between steps."""
+        _check_owner(owner)
+        ids, values = list(ids), _flat(values, "vertices")
+        if len(values) != len(ids):
+            raise ValueError(f"glow takes one number a node: {len(ids)} ids, {len(values)} numbers")
+        taken = 0
+        for id, value in zip(ids, values):
+            node = self._owned(owner, id, "glow")
+            if node is None:
+                continue
+            if not 0 <= value <= 1:
+                self._refuse(owner, "glow outside 0 to 1", id,
+                             f"{owner} gave node {id} a glow of {value:g}; a glow is from 0 to 1",
+                             [Value("glow", value), Value("lowest", 0), Value("highest", 1)])
+                continue
+            node.glow = float(value)
+            self._glowed[id] = None
+            taken += 1
+        return taken
+
+    def label(self, node: int, at, text: str, values=(), size_px: int = 12) -> None:
+        """Text at a point of a node (its local metres; node 0 is a world point), for the next frame only.
+
+        Every number in the text must be one of ``values`` (ADR-014's rule), so a page can show more digits on hover."""
+        if node != ROOT and node not in self._nodes:
+            raise KeyError(f"no node {node} in the scene to put a label on")
+        point = [float(v) for v in at]
+        if len(point) != 3 or not all(math.isfinite(v) for v in point):
+            raise ValueError(f"a label's point is x, y, z in metres (it is {at!r})")
+        values = tuple(values)
+        missing = untraced(Explanation(kind="result", text=text, values=values))
+        if missing:
+            raise ValueError(f"the label {text!r} shows {', '.join(missing)} with no value behind it (ADR-014 § 4)")
+        self._labels.append({"anchor": {"node": node, "at": point}, "text": text,
+                             "values": [_value(v) for v in values], "size_px": int(size_px)})
+
+    # --- the frame (ADR-012 § 2, § 5) ------------------------------------------------------------------------------
+    def frame(self, step: int, time: float) -> dict:
+        """Everything that changed since the last frame, then start afresh. Control plane first (meshes defined,
+        nodes added, changed and removed, meshes released, labels); then the two data channels, ids and values for
+        the nodes whose transform or glow changed. The scene publishes; the presentation side blends transforms only
+        (ADR-013 § 4)."""
+        control: list[dict] = []
+        for key in self._defined:
+            if key in self._meshes:
+                mesh = self._meshes[key]
+                control.append({"op": "mesh.define", "key": key, "vertices": mesh.vertices,
+                                "triangles": mesh.triangles})
+                self._known_meshes.add(key)
+        for id in self._added:
+            node = self._nodes[id]
+            control.append({"op": "node.add", "id": id, "parent": node.parent, "kind": node.kind,
+                            "owner": node.owner, "transform": list(node.transform), **node.fields})
+        for id, fields in self._changed.items():
+            control.append({"op": "node.set", "id": id, **fields})
+        for id in self._removed:
+            control.append({"op": "node.remove", "id": id})
+        for key in self.released:
+            if key in self._known_meshes:
+                control.append({"op": "mesh.release", "key": key})
+                self._known_meshes.discard(key)
+        transforms = _channel(self._moved, lambda id: self._nodes[id].transform)
+        emissive = _channel(self._glowed, lambda id: (self._nodes[id].glow,))
+        frame = {"v": 2, "type": "frame", "step": int(step), "time": float(time), "control": control,
+                 "transforms": transforms, "emissive": emissive, "labels": self._labels}
+        self._defined, self.released, self._labels, self._removed = [], [], [], []
+        self._added, self._changed, self._moved, self._glowed = {}, {}, {}, {}
+        return frame
+
+    # --- refusals ---------------------------------------------------------------------------------------------------
+    def _owned(self, owner: str, id: int, what: str):
+        node = self._nodes.get(id)
+        if node is None:
+            self._refuse(owner, "unknown node", id, f"{owner} tried to {what} node {id}, which is not in the scene")
+            return None
+        if node.owner != owner:
+            self._refuse(owner, "not the owner", id,
+                         f"{owner} tried to {what} node {id}, which belongs to {node.owner}; only a node's owner "
+                         f"changes it")
+            return None
+        return node
+
+    def _refuse(self, owner: str, reason: str, id: int, text: str, values=()) -> None:
+        pair = (owner, reason)
+        self.refused[pair] = self.refused.get(pair, 0) + 1
+        if self.refused[pair] == 1:                     # the first of each (owner, reason) is said once
+            self.problems.append(Explanation(kind="diagnostic", text=text + ".",
+                                             values=(Value("node", id),) + tuple(values), subject="scene"))
 
     def node(self, id: int) -> Node:
         try:
@@ -257,6 +403,32 @@ def _rotate(q: tuple, v: tuple) -> tuple[float, float, float]:
     vx, vy, vz = v
     tx, ty, tz = 2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)   # t = 2 q.xyz × v
     return (vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx))
+
+
+def _channel(changed: dict, values_of) -> dict:
+    """One data channel: uint32 ids and float32 values, for the nodes that changed (ADR-012 § 2)."""
+    ids = array.array("I", changed)
+    values = array.array("f")
+    for id in changed:
+        values.extend(values_of(id))
+    return {"ids": ids, "values": values}
+
+
+def _value(value: Value) -> dict:
+    out = {"name": value.name, "value": value.value, "unit": value.unit}
+    if value.source is not None:
+        out["source"] = value.source
+    return out
+
+
+def _check_owner(owner: str) -> None:
+    if owner not in OWNERS:
+        raise ValueError(f"an owner is one of {OWNERS} (it is {owner!r})")
+
+
+def _is_transform(values: tuple) -> bool:
+    return (len(values) == 7 and all(math.isfinite(v) for v in values)
+            and abs(math.sqrt(sum(v * v for v in values[3:])) - 1) <= 1e-4)
 
 
 def mesh_key(vertex_bytes: bytes, triangle_bytes: bytes) -> str:
