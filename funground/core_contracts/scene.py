@@ -20,7 +20,9 @@ Internal (C1): not on ``f``; it imports nothing outside Python's standard librar
 from __future__ import annotations
 
 import array
+import base64
 import hashlib
+import json
 import math
 import struct
 import sys
@@ -315,6 +317,21 @@ class Scene:
         self._added, self._changed, self._moved, self._glowed = {}, {}, {}, {}
         return frame
 
+    def snapshot(self, step: int, time: float) -> dict:
+        """Everything a receiver that joins late needs (ADR-012 § 5), as one message: every held mesh a node names,
+        every node (parents first, as it is now) and every glow above 0. It changes nothing: the next frame still
+        carries what changed since the last frame."""
+        control = [{"op": "mesh.define", "key": key, "vertices": mesh.vertices, "triangles": mesh.triangles}
+                   for key, mesh in self._meshes.items() if mesh.users]
+        for id in self.ids:
+            node = self._nodes[id]
+            control.append({"op": "node.add", "id": id, "parent": node.parent, "kind": node.kind,
+                            "owner": node.owner, "transform": list(node.transform), **node.fields})
+        glowing = {id: None for id in self.ids if self._nodes[id].glow > 0}
+        return {"v": 2, "type": "snapshot", "step": int(step), "time": float(time), "control": control,
+                "transforms": _channel({}, None), "emissive": _channel(glowing, lambda id: (self._nodes[id].glow,)),
+                "labels": []}
+
     # --- refusals ---------------------------------------------------------------------------------------------------
     def _owned(self, owner: str, id: int, what: str):
         node = self._nodes.get(id)
@@ -403,6 +420,90 @@ def _rotate(q: tuple, v: tuple) -> tuple[float, float, float]:
     vx, vy, vz = v
     tx, ty, tz = 2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)   # t = 2 q.xyz × v
     return (vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx))
+
+
+# --- the two encodings (ADR-012 § 5): one model, live (JSON header + transferred buffers) and file (base64) -------------
+VERSION = 2
+_DTYPES = {"I": "u4", "f": "f4"}                 # array typecode -> wire dtype
+_TYPECODES = {"u4": "I", "f4": "f"}
+
+
+def encode_live(message: dict) -> tuple[str, list[bytes]]:
+    """A frame or snapshot as a JSON header and the buffers to transfer with it (a worker's postMessage). Each array
+    or byte string becomes {"$buf": n, ...}, the n-th buffer, little-endian."""
+    buffers: list[bytes] = []
+
+    def put(data: bytes) -> int:
+        buffers.append(data)
+        return len(buffers) - 1
+
+    header = _encode(message, lambda data, kind: {"$buf": put(data), **kind})
+    return json.dumps(header, separators=(",", ":"), allow_nan=False), buffers
+
+
+def encode_file(message: dict) -> str:
+    """A frame or snapshot as one line of JSON, buffers as base64 (a recording file holds one per line)."""
+    body = _encode(message, lambda data, kind: {"$b64": base64.b64encode(data).decode("ascii"), **kind})
+    return json.dumps(body, separators=(",", ":"), allow_nan=False)
+
+
+def decode_live(header: str, buffers) -> dict:
+    """The message encode_live gave, from its header and buffers. Unknown fields pass through; another ``v`` is
+    refused."""
+    buffers = [bytes(b) for b in buffers]
+    return _decode(json.loads(header), lambda ref: buffers[ref["$buf"]])
+
+
+def decode_file(line: str) -> dict:
+    """The message encode_file gave."""
+    return _decode(json.loads(line), lambda ref: base64.b64decode(ref["$b64"]))
+
+
+def encoded_size(message: dict) -> dict:
+    """How many bytes a message takes in each encoding (PLT-20 measures frames with it): live is the header's UTF-8
+    bytes plus every buffer; file is the line's UTF-8 bytes."""
+    header, buffers = encode_live(message)
+    return {"live": len(header.encode("utf-8")) + sum(len(b) for b in buffers),
+            "file": len(encode_file(message).encode("utf-8"))}
+
+
+def _encode(value, buffer):
+    if isinstance(value, dict):
+        return {key: _encode(item, buffer) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_encode(item, buffer) for item in value]
+    if isinstance(value, array.array):
+        dtype = _DTYPES.get(value.typecode)
+        if dtype is None or value.itemsize != 4:
+            raise TypeError(f"the scene sends uint32 and float32 arrays, not {value.typecode!r}")
+        return buffer(_little(value.tobytes(), 4), {"type": "array", "dtype": dtype})
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        return buffer(bytes(value), {"type": "bytes"})
+    if isinstance(value, tuple):
+        return [_encode(item, buffer) for item in value]
+    return value
+
+
+def _decode(message, read) -> dict:
+    if not isinstance(message, dict) or message.get("v") != VERSION:
+        raise ValueError(f"this scene reads version {VERSION} messages (this one says v = "
+                         f"{message.get('v') if isinstance(message, dict) else None!r})")
+    return _decode_value(message, read)
+
+
+def _decode_value(value, read):
+    if isinstance(value, dict):
+        if "$buf" in value or "$b64" in value:
+            data = read(value)
+            if value.get("type") == "array":
+                out = array.array(_TYPECODES[value["dtype"]])
+                out.frombytes(_little(data, 4))
+                return out
+            return data
+        return {key: _decode_value(item, read) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_decode_value(item, read) for item in value]
+    return value
 
 
 def _channel(changed: dict, values_of) -> dict:

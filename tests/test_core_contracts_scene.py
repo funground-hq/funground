@@ -144,8 +144,9 @@ def test_the_scene_is_not_on_f_and_imports_only_the_standard_library():
     assert not hasattr(f, "Scene")
     source = open(scene_module.__file__, encoding="utf-8").read()
     imports = [line for line in source.splitlines() if line.startswith(("import ", "from "))]
-    assert imports == ["from __future__ import annotations", "import array", "import hashlib", "import math",
-                       "import struct", "import sys", "from .honest import Explanation, Value, untraced"]
+    assert imports == ["from __future__ import annotations", "import array", "import base64", "import hashlib",
+                       "import json", "import math", "import struct", "import sys",
+                       "from .honest import Explanation, Value, untraced"]
 
 
 # ---- meshes (story 2): the key, and release by node count
@@ -405,3 +406,84 @@ def test_a_known_mesh_released_and_defined_again_before_the_frame_sends_nothing(
 def test_the_frame_has_no_alpha_labels_and_glow_are_the_published_values():
     import inspect
     assert list(inspect.signature(Scene.frame).parameters) == ["self", "step", "time"]
+
+
+# ---- the two encodings, the snapshot and encoded_size (story 4)
+
+from funground.core_contracts.scene import (decode_file, decode_live, encode_file, encode_live,  # noqa: E402
+                                            encoded_size)
+
+
+def busy_frame():
+    scene, body, led = known_scene()
+    scene.move("physics", [body], turn_z(45, x=0.1, z=0.3))
+    scene.glow("circuits", [led], [0.5])
+    scene.label(led, (0, 0, 0.005), "12.2 mA", [Value("LED1.amps", 12.2, "mA", source="Ohm's law")])
+    small = scene.define([[0, 0, 0], [0.01, 0, 0], [0, 0.01, 0]], [[0, 1, 2]])
+    knob = scene.new_id()
+    scene.add(knob, led, "mesh", "circuits", mesh=small, ext={"circuit": {"part": "R1", "fidelity": "typical"}})
+    return scene, scene.frame(7, 7 / 60)
+
+
+def test_both_encodings_give_back_the_same_frame():
+    _, frame = busy_frame()
+    header, buffers = encode_live(frame)
+    assert decode_live(header, buffers) == frame
+    assert decode_file(encode_file(frame)) == frame
+    assert all(isinstance(b, bytes) for b in buffers) and len(buffers) == 6     # mesh 2, transforms 2, emissive 2
+
+
+def test_the_live_header_is_json_with_buffer_references_and_v_2():
+    import json
+    _, frame = busy_frame()
+    header, buffers = encode_live(frame)
+    parsed = json.loads(header)
+    assert parsed["v"] == 2 and parsed["transforms"]["ids"] == {"$buf": 2, "type": "array", "dtype": "u4"}
+    assert parsed["control"][0]["vertices"] == {"$buf": 0, "type": "bytes"}
+    assert buffers[0] == busy_frame()[1]["control"][0]["vertices"]               # float32 little-endian, as defined
+
+
+def test_another_version_is_refused_and_unknown_fields_pass_through():
+    import json
+    _, frame = busy_frame()
+    line = json.loads(encode_file(frame))
+    line["v"] = 3
+    with pytest.raises(ValueError, match="version 2"):
+        decode_file(json.dumps(line))
+    line["v"], line["future"] = 2, {"anything": [1, 2]}
+    assert decode_file(json.dumps(line))["future"] == {"anything": [1, 2]}
+    with pytest.raises(ValueError, match="version 2"):
+        decode_live("[]", [])
+
+
+def test_encoded_size_is_the_bytes_actually_encoded():
+    _, frame = busy_frame()
+    header, buffers = encode_live(frame)
+    size = encoded_size(frame)
+    assert size["live"] == len(header.encode()) + sum(map(len, buffers))
+    assert size["file"] == len(encode_file(frame).encode())
+    assert size["file"] > size["live"]                                          # base64 costs a third more
+
+
+def test_a_snapshot_lets_a_late_receiver_rebuild_the_scene_and_changes_nothing():
+    scene, _ = busy_frame()
+    snap = scene.snapshot(8, 8 / 60)
+    assert snap["type"] == "snapshot" and decode_file(encode_file(snap)) == snap
+    adds = [m for m in snap["control"] if m["op"] == "node.add"]
+    assert [m["id"] for m in adds] == list(scene.ids)                            # parents first
+    defined = {m["key"] for m in snap["control"] if m["op"] == "mesh.define"}
+    assert defined == {m["mesh"] for m in adds if m.get("mesh")}
+    assert list(snap["emissive"]["values"]) == [0.5]
+    assert scene.frame(8, 8 / 60)["control"] == []                               # the snapshot took nothing
+
+
+def test_only_uint32_and_float32_arrays_go_on_the_wire():
+    import array
+    with pytest.raises(TypeError, match="uint32 and float32"):
+        encode_file({"v": 2, "bad": array.array("d", [1.0])})
+
+
+def test_a_frame_with_nothing_changed_is_small():
+    scene, _ = busy_frame()
+    quiet = scene.frame(9, 9 / 60)
+    assert encoded_size(quiet)["live"] < 300
