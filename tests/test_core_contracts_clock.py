@@ -137,3 +137,113 @@ def test_the_clock_is_not_on_f_and_imports_no_engine():
     source = open(module.__file__, encoding="utf-8").read()
     imports = [line for line in source.splitlines() if line.startswith(("import ", "from "))]
     assert imports == ["from __future__ import annotations"]
+
+
+# --- reset (§ 3) ---------------------------------------------------------------------------------------------------
+
+class Resettable:
+    """A domain with a state that depends on every step it took: a sum of the times it reached."""
+
+    def __init__(self, start=0.0):
+        self.start = start
+        self.reset()
+
+    def reset(self):
+        self.times, self.total = [], self.start
+
+    def advance_to(self, t):
+        self.times.append(t)
+        self.total += t * t / 3                    # floating-point arithmetic that a stray step would show in
+
+    def publish(self):
+        return {"total": self.total, "steps": len(self.times)}
+
+
+def test_after_reset_time_is_zero_and_every_latest_is_the_t0_publish():
+    clock = Clock()
+    first, second = Resettable(), Resettable(start=5.0)
+    clock.add(first)
+    clock.add(second)
+    clock.run(1.5)
+    clock.tick(1 / 120)
+    clock.reset()
+    assert clock.t == 0 and clock.n == 0 and clock.acc == 0.0 and clock.alpha == 1.0
+    assert clock.latest(first) == {"total": 0.0, "steps": 0}
+    assert clock.latest(second) == {"total": 5.0, "steps": 0}
+
+
+def test_reset_mid_run_then_run_2_is_a_fresh_clock_s_run_2_bit_for_bit():
+    used, fresh = Clock(), Clock()
+    a, b = Resettable(), Resettable()
+    used.add(a)
+    fresh.add(b)
+    for _ in range(37):
+        used.tick(1 / 50)                          # frames that leave something owed
+    used.reset()
+    used.run(2)
+    fresh.run(2)
+    assert used.n == fresh.n and used.t == fresh.t
+    assert a.times == b.times                      # the same times, to the bit
+    assert used.latest(a) == fresh.latest(b)
+    assert used.latest(a)["total"].hex() == fresh.latest(b)["total"].hex()
+
+
+def test_reset_order_is_every_reset_then_every_publish_in_the_order_added():
+    calls = []
+
+    class Logged(Resettable):
+        def __init__(self, name):
+            self.name = name
+            super().__init__()
+
+        def reset(self):
+            calls.append(("reset", getattr(self, "name", "?")))
+            super().reset()
+
+        def publish(self):
+            calls.append(("publish", self.name))
+            return super().publish()
+
+    clock = Clock()
+    for name in "xyz":
+        clock.add(Logged(name))
+    calls.clear()
+    clock.reset()
+    assert calls == [("reset", "x"), ("reset", "y"), ("reset", "z"),
+                     ("publish", "x"), ("publish", "y"), ("publish", "z")]
+
+
+def test_a_domain_without_reset_is_refused_and_nothing_changes():
+    clock = Clock()
+    able, unable = Resettable(), Recorder()
+    clock.add(able)
+    clock.add(unable)
+    clock.run(1)
+    clock.tick(1 / 120)
+    clock.tick(10)                                 # dropped_seconds > 0
+    before = (clock.n, clock.acc, clock.alpha, clock.dropped_seconds, clock.latest(able), clock.latest(unable),
+              list(able.times), able.total)
+    with pytest.raises(TypeError, match="Recorder has no reset"):
+        clock.reset()
+    after = (clock.n, clock.acc, clock.alpha, clock.dropped_seconds, clock.latest(able), clock.latest(unable),
+             list(able.times), able.total)
+    assert after == before
+
+
+def test_a_paused_clock_stays_paused_and_scale_h_stay_as_they_were():
+    clock = Clock(step=1 / 30, scale=0.5)
+    clock.add(Resettable())
+    clock.run(1)
+    clock.tick(10)
+    clock.pause()
+    clock.reset()
+    assert clock.paused and clock.scale == 0.5 and clock.h == 1 / 30
+    assert clock.dropped_seconds == 0.0
+    assert clock.tick(1) == (0, 1.0) and clock.n == 0   # still paused: a frame takes no step
+
+
+def test_reset_with_no_domains_just_restarts_time():
+    clock = Clock()
+    clock.run(3)
+    clock.reset()
+    assert clock.t == 0 and clock.domains == ()
