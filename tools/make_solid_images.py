@@ -4,6 +4,10 @@
 
 Every picture is made by code here or by an example in examples/make/solid/, so the pages can be rebuilt after any
 change to the renderer. Nothing is drawn by hand.
+
+Run twice on one machine, it makes the same bytes. On another machine a picture may differ by a pixel or two, by a
+shade or so, because floating-point rounding is not the same everywhere; any bigger change is a change in what the
+code draws, and is worth finding out.
 """
 from __future__ import annotations
 
@@ -42,6 +46,18 @@ def save(name):
     print("made", name)
 
 
+FRAMES = 2              # a sketch with a draw() loop (f.run()) stops after this many frames: it saves its files first
+
+
+def _run_a_few_frames(*args, **kwargs):
+    """Stands in for f.run(): the sketch's setup() and draw() run headless for FRAMES frames, then it returns.
+
+    The learner ladder's sketches (cup_*.py) end with f.run(), which would otherwise draw until the window is closed,
+    and there is no window here. tests/conftest.py's run_sketch does the same."""
+    caller = sys._getframe(1)
+    api.active_sketch().run_namespace(caller.f_globals, fps=1000, max_frames=FRAMES)
+
+
 def run_examples():
     """Run each example in a scratch folder and keep its picture."""
     keep = {"twisted_vase.png", "parametric_box.png", "noise_coaster.png", "massing_study.png", "house_section.png",
@@ -49,8 +65,9 @@ def run_examples():
     with tempfile.TemporaryDirectory() as scratch:
         here = os.getcwd()
         os.chdir(scratch)
-        show = f.show
+        show, run = f.show, f.run
         f.show = lambda *a, **k: None
+        f.run = _run_a_few_frames
         try:
             for script in sorted(EXAMPLES.glob("*.py")):
                 if script.name == "name_tag.py":
@@ -61,7 +78,7 @@ def run_examples():
                 shutil.copy(Path(scratch) / name, OUT / name)
                 print("made", name)
         finally:
-            f.show = show
+            f.show, f.run = show, run
             os.chdir(here)
 
 
