@@ -76,6 +76,22 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
         data = handle.read()
     document = svg.read(resolved, who)
     per_inch, habit = _pixels_per_inch(data)
+    shape = _printed(document)
+    if shape is None:
+        raise ValueError(f"{who}: {file!r} has no filled shape and no closed outline to make a solid from")
+    shape = shape.scale(_scale(per_inch))
+    x, y, w, h = shape.bounds()
+    if width is not None:
+        shape = _sized(shape, width, who)
+    elif per_inch is not None:
+        warnings.warn(f"{file} gives its size in pixels, so it is read at {per_inch:g} pixels to the inch, {habit}: "
+                      f"the shape is {w:.3g} x {h:.3g} mm. If it should be another size, give its width in mm: "
+                      f"solid.svg_shape({file!r}, width=...)", FungroundWarning, stacklevel=3)
+    return shape
+
+
+def _printed(document) -> PathBuilder | None:
+    """What would print, in the reader's CSS pixels: the shapes painted in order, dark adds and white cuts."""
     shape = PathBuilder()
     outlines = PathBuilder()
     for drawn in document.shapes:
@@ -83,25 +99,41 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
         if outline.is_empty:
             continue
         if drawn.fill is not None and drawn.fill[3] > 0:
-            part = PathBuilder(outline)
+            part = PathBuilder(_closed(outline))     # a fill closes every outline, as SVG does
             shape = shape.difference(part) if _paper(drawn.fill) else shape.union(part)
         elif drawn.stroke is not None and drawn.geometry.is_closed:
             outlines = outlines.xor(PathBuilder(drawn.geometry))    # a cutting outline: one inside another is a hole
     if not outlines.is_empty:
         shape = shape.union(outlines)
     if shape.is_empty or shape.bounds() is None:
-        raise ValueError(f"{who}: {file!r} has no filled shape and no closed outline to make a solid from")
-    shape = shape.scale(_scale(per_inch))
-    x, y, w, h = shape.bounds()
-    if width is not None:
-        if not (isinstance(width, (int, float)) and not isinstance(width, bool) and width > 0):
-            raise ValueError(f"{who}: width is the shape's width in mm, a number above 0 (it is {width!r})")
-        shape = shape.scale(width / w)
-    elif per_inch is not None:
-        warnings.warn(f"{file} gives its size in pixels, so it is read at {per_inch:g} pixels to the inch, {habit}: "
-                      f"the shape is {w:.3g} x {h:.3g} mm. If it should be another size, give its width in mm: "
-                      f"solid.svg_shape({file!r}, width=...)", FungroundWarning, stacklevel=3)
+        return None
     return shape
+
+
+def _closed(outline):
+    """*outline* with every part closed. A fill closes an open part with a straight line back to its start, as SVG
+    says and every program draws it; cairo, which writes funground's SVG files, leaves circles open."""
+    segments, open_part = [], False
+    for segment in outline.segments:
+        if segment[0] == "move":
+            if open_part:
+                segments.append(("close",))
+            open_part = True
+        elif segment[0] == "close":
+            open_part = False
+        segments.append(segment)
+    if open_part:
+        segments.append(("close",))
+    return type(outline)(tuple(segments))
+
+
+def _sized(shape: PathBuilder, width, who: str) -> PathBuilder:
+    """*shape* scaled to *width* mm across, keeping its proportions; unchanged when width is None."""
+    if width is None:
+        return shape
+    if not (isinstance(width, (int, float)) and not isinstance(width, bool) and width > 0):
+        raise ValueError(f"{who}: width is the shape's width in mm, a number above 0 (it is {width!r})")
+    return shape.scale(width / shape.bounds()[2])
 
 
 def _scale(per_inch: float | None) -> float:

@@ -1,6 +1,6 @@
 # Forms, patterns and pictures: the solid library for designers
 
-> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. Names added since, such as `svg_shape`, `sketch_shape`, `stamp` and `lay_flat`, are still provisional.
 
 Code is a good tool for forms that follow a rule: a vase whose wall waves seven times and turns as it rises, a
 coaster whose holes swell where the noise is high, a box family with one lid rule. Change a number and the form
@@ -47,7 +47,8 @@ outline:
 | A list of points | `[(0, 0), (40, 0), (20, 30)]`: y counts upward, as on a graph |
 | Text | `f.text_path("Hello", 0, 0)`: holes in letters stay holes |
 | A drawn path | `p = f.path()`, then `p.circle(...)`, `p.rect(...)`, curves, booleans |
-| An SVG file | `f.svg_paths("logo.svg")`: a logo from your drawing program |
+| An SVG file | `solid.svg_shape("logo.svg")`: a logo from your drawing program, at its true size in mm |
+| What a sketch drew | `solid.sketch_shape()`: circles, rectangles, shapes and letters drawn with `f.` commands |
 
 ### From a drawing: `svg_shape`
 
@@ -65,6 +66,26 @@ size it got. `solid.svg_shape("logo.svg", width=60)` sets the width in mm instea
 the page: a white shape cuts a hole, a white background is ignored, and in an outline-only file (for a laser
 cutter) an outline inside another is a hole. It was tested on files in the habits of eleven programs
 (`solid/tests/svg/`).
+
+### From a sketch: `sketch_shape`
+
+Draw with funground's own commands, as every gallery sketch does, and `solid.sketch_shape()` takes what this
+frame has drawn so far as one shape:
+
+```py
+f.fill("black")
+f.circle(f.mm(30), f.mm(30), f.mm(50))
+f.fill("white")
+f.circle(f.mm(30), f.mm(30), f.mm(10))      # white cuts: a hole
+coaster = solid.extrude(solid.sketch_shape(), 4)
+```
+
+The rule is the same as for an SVG file: what is dark adds, white cuts. `background()` is the paper, whatever its
+colour, so it is never part of the shape. funground counts in points, 72 to the inch, so a drawing made with
+`f.mm()` comes out at its true size; one in plain numbers comes out at 25.4 / 72 mm a unit, and `width=` sets the
+size instead. Give a picture, `solid.sketch_shape(picture)`, to take only what was drawn on a picture from
+`f.create_graphics()` or a layer. A shape made with `begin_shape()` is filled only when it ends with
+`end_shape(close=True)`. `examples/make/solid/sketch_to_solid.py` makes a flower button and a spinning top this way.
 
 ### On a solid: `stamp`
 
