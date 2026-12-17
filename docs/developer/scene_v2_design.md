@@ -1,0 +1,68 @@
+# Scene v2 in core: how ADR-P1 becomes code
+
+**Design note, 17 Dec 2026, sprint 38.** Backlog PLT-7 (its S- number is to be issued by the organisation
+session). For Architecture to see before any code (Definition of Ready: the scene model). ADR-P1 decides *what*
+the scene is; this note says *where and how* core builds it, and splits the work into stories of a day or less.
+The code itself is sprint 39 work.
+
+```
+ producers (one writer per transform)          funground/core_contracts/scene.py             receivers
+ ──────────────────────────────────            ─────────────────────────────────             ─────────
+ physics  ─ add/set/move (owner="physics") ─►  Scene                                    ─►   Play's 3D view (PLT-14/15)
+ circuits ─ add/set/glow (owner="circuits")─►    ids: uint32, 0 = root, never reused          a .fgscene recording
+ solids   ─ define mesh, add node ────────────►  nodes: parent, owner, static fields          a desktop viewer
+ a sketch ─ (later, owner="sketch") ──────────►  meshes: key → arrays, count of users
+                                                 changed since last frame ──► frame(step, time, alpha)
+```
+
+## 1. Where
+
+`funground/core_contracts/scene.py`, beside `clock.py` and `honest.py` (C1: one internal package, not on `f`,
+imports nothing outside the standard library). Arrays are anything with the buffer protocol (`array.array`,
+`memoryview`, a numpy array); core never imports numpy.
+
+## 2. The shape of the module
+
+| Part | What it does | ADR-P1 |
+|---|---|---|
+| `Scene()` | one scene; holds nodes, meshes and what changed since the last frame | § 1 |
+| `scene.new_id()` | the next uint32 id; never reused in the session; 0 is the root | § 1, ids |
+| `scene.define(vertices, triangles) -> key` | stores a mesh under its key (sha1 of float32 xyz + int32 triangles, little-endian, first 16 hex); defining the same mesh again is free | § 1, key |
+| `scene.add(id, parent, kind, owner, **static, transform=…)` | a node; the parent must exist; `kind` is mesh, camera, light or group; `owner` is physics, circuits, solids or sketch | § 2 |
+| `scene.set(id, **static)` | changes static fields (colour, visible, name …); not the parent (no reparenting in v1) | § 2, § 6 |
+| `scene.move(owner, ids, values)` | transforms: 7 floats a node (xyz, quaternion xyzw), local to the parent; a node whose owner differs is refused and counted | § 2 |
+| `scene.glow(owner, ids, values)` | emissive, 0..1; refused for a non-owner like `move`; never blended | § 2 |
+| `scene.label(anchor, text, values, size_px)` | a label for this frame; `values` are ADR-P3 `Value`s, so the label is traceable | § 3 |
+| `scene.remove(id)` | the node and all its descendants; a mesh no node names any more is released | § 1, release |
+| `scene.frame(step, time)` | the messages since the last frame: control plane (define, add, set, remove, release, labels) and data plane (changed transforms, changed emissive) | § 2, § 5 |
+| `scene.snapshot()` | everything a late receiver needs, as one message list | § 5 |
+| `world_pose(id)` | the node's pose in the world: parent's pose times its local | tests |
+| `encode_live(messages)` / `encode_file(messages)` | JSON headers with typed arrays to transfer / the same with arrays as base64; `v: 2` on each | § 5 |
+| `decode(...)` | the reverse; unknown fields ignored, an unknown `v` refused | § 5 |
+
+**Blending is not in the scene.** The scene keeps the newest published state. The presentation side keeps the last
+two and blends transforms only, with the clock's `alpha` (ADR-P2 § 4).
+
+**The honest model:** a node's `ext.<owner>.fidelity` is one of ADR-P3's labels, checked against `LABELS`. Its
+sentences stay with the owner (`assumptions()`), never copied into the scene.
+
+## 3. Stories, each a day or less (sprint 39)
+
+| # | Story | Points | Needs | Tests (ADR-P1's list) |
+|---|---|---|---|---|
+| 1 | ids, nodes with one parent, remove with cascade, `world_pose` | 3 | PLT-6 (accepted), #40 | a child's world pose follows its parent; remove cascades; ids never reused |
+| 2 | meshes by key, counted, released at zero | 2 | 1 | the int32 key matches physics' and solids' code on one shared mesh (known answer); release after the last node goes |
+| 3 | owners, `move`, `glow`, labels, `frame` with only what changed | 3 | 1, 2, PLT-9 | a non-owner's transform is refused and counted; labels and emissive are the same at any alpha; only changed nodes are sent |
+| 4 | the two encodings, `snapshot`, `v: 2` | 3 | 3 | live and file round-trip to the same messages; unknown `v` refused; unknown fields ignored |
+
+Then physics' v2 producer (PHY-8) and Play's worker message (PLT-14) can start, in their own sessions.
+
+## 4. For Architecture
+
+1. **`scene.move(owner, …)` names its owner on every call.** The alternative is a handle per producer
+   (`scene.producer("physics").move(...)`). Explicit is simpler to test and reads plainly; a handle saves typing.
+   Proposed: explicit now; a handle can wrap it later without a format change.
+2. **Counting refusals:** the counts live on the scene (`scene.refused`, by reason). The page can show them in
+   developer mode. Is that enough, or should a refusal also be an ADR-P3 `Explanation(kind="diagnostic")`?
+   Proposed: both. The count is for tools, and the first refusal per owner and reason becomes one diagnostic.
+3. **Frame size:** no limit in v1. PLT-20 (long work off the page) measures it before any limit is set.
