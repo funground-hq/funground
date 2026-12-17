@@ -217,25 +217,51 @@ class Solid:
         from . import _engine
         return _engine.is_printable(self)
 
-    def save(self, path: str, printer=None, material: str = "PLA") -> None:
+    def save(self, path: str, printer=None, material: str = "PLA", color=None, name: str | None = None) -> None:
         """Save the solid for a slicer: a .3mf file (recommended: it says the units are millimetres) or a .stl file.
 
         Or save it as a .glb file to look at in a 3D viewer, a web page or a game engine (not for printing).
 
         Give printer (a name from solid.printers()) to check the part first, as solid.check() does: each problem
-        found is shown as a warning, and the file is still saved."""
+        found is shown as a warning, and the file is still saved. A .3mf also keeps a color (any funground colour)
+        and a name, which the slicer shows; to save several solids in one file, use solid.save()."""
         from . import _files
-        if printer is not None:
-            import warnings
-            from funground.capabilities import FungroundWarning
-            from . import _checks
-            for line in _checks.check(self, printer, material).problems:
-                warnings.warn(f"before printing {Path(path).name}: {line.subject}: {line.text}", FungroundWarning,
-                              stacklevel=2)
-        _files.save(self, path)
+        warn_before_printing([self], path, printer, material)
+        _files.save_parts([(self, _name(name), rgb_or_none(color))], path)
 
     def __repr__(self) -> str:
         return f"<Solid {type(self._node).__name__.lower()}>"
+
+
+def warn_before_printing(solids, path, printer, material) -> None:
+    """save(printer=...): each problem solid.check() finds, as a warning; the file is saved all the same."""
+    if printer is None:
+        return
+    import warnings
+    from funground.capabilities import FungroundWarning
+    from . import _checks
+    for k, one in enumerate(solids):
+        which = "" if len(solids) == 1 else f"solid {k + 1}: "
+        for line in _checks.check(one, printer, material).problems:
+            warnings.warn(f"before printing {Path(path).name}: {which}{line.subject}: {line.text}", FungroundWarning,
+                          stacklevel=3)
+
+
+def rgb_or_none(color):
+    """A colour for a file, as (r, g, b), or None for none: unlike a picture, a file has no current fill colour."""
+    if color is None:
+        return None
+    from funground.color import parse_in_mode
+    c = parse_in_mode(color)
+    return (c.red, c.green, c.blue)
+
+
+def _name(name):
+    if name is None:
+        return None
+    if not isinstance(name, str):
+        raise TypeError(f"a name must be text, not {type(name).__name__}")
+    return name
 
 
 def _area(poly) -> float:

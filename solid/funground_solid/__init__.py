@@ -31,7 +31,7 @@ from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "relief", "lithophane", "Solid"]
+           "printer", "printers", "check", "svg_shape", "relief", "lithophane", "save", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -312,6 +312,45 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
     See also: extrude, revolve
     """
     return _svg.svg_shape(file, width)
+
+
+def save(s, path: str, color=None, names=None, printer=None, material: str = "PLA") -> None:
+    """Save one solid, or several together, in one .3mf file for a slicer, each with its own name and colour.
+
+    Each solid stays a separate object where it was built, so the slicer can print each in its own filament (on a
+    printer with several) or move them apart. The file says its unit, millimetres, so each arrives at its true
+    size. One solid can also be saved as .stl or .glb, as part.save() does.
+
+    Arguments:
+        s: a solid, or a list of solids.
+        path: the file name, ending in .3mf.
+        color: one colour, or a list with one for each solid (any funground colour: "gold", "#336699", (r, g, b)).
+            The slicer shows it; which filament prints it is still set in the slicer.
+        names: a list of names, one for each solid, that the slicer lists them by.
+        printer, material: check each solid first, as solid.check() does, and warn about each problem.
+
+    Example:
+        box = solid.box(40, 40, 20)
+        lid = solid.box(40, 40, 3).move(50, 0, 0)
+        solid.save([box, lid], "box_and_lid.3mf", color=["cornflowerblue", "gold"], names=["box", "lid"])
+
+    See also: render, check
+    """
+    from . import _files
+    from ._model import _name, rgb_or_none, warn_before_printing
+    solids = _solids(s, "save")
+    colours = _colours(color, len(solids))
+    if names is None:
+        labels = [None] * len(solids)
+    elif isinstance(names, str):
+        labels = [names] if len(solids) == 1 else [f"{names} {k + 1}" for k in range(len(solids))]
+    else:
+        labels = list(names)
+        if len(labels) != len(solids):
+            raise ValueError(f"give one name for each solid: {len(solids)} solids, {len(labels)} names")
+    warn_before_printing(solids, path, printer, material)
+    _files.save_parts([(one, _name(label), rgb_or_none(colour))
+                       for one, label, colour in zip(solids, labels, colours)], path)
 
 
 def relief(picture, width: float, depth: float = 2, base: float = 1) -> Solid:
