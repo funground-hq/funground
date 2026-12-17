@@ -329,6 +329,9 @@ def save(s, path: str, color=None, names=None, printer=None, material: str = "PL
         names: a list of names, one for each solid, that the slicer lists them by.
         printer, material: check each solid first, as solid.check() does, and warn about each problem.
 
+    It then prints what was not checked, once: without a printer, the bed, wall and overhang checks; and always,
+    what only the slicer shows (how it fills the part, bridges, whether the first layer sticks).
+
     Example:
         box = solid.box(40, 40, 20)
         lid = solid.box(40, 40, 3).move(50, 0, 0)

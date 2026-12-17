@@ -224,7 +224,10 @@ class Solid:
 
         Give printer (a name from solid.printers()) to check the part first, as solid.check() does: each problem
         found is shown as a warning, and the file is still saved. A .3mf also keeps a color (any funground colour)
-        and a name, which the slicer shows; to save several solids in one file, use solid.save()."""
+        and a name, which the slicer shows; to save several solids in one file, use solid.save().
+
+        A .3mf or .stl then prints what was not checked, so the file never looks checked when it was not: without a
+        printer, the bed, wall and overhang checks; and always, what only the slicer shows."""
         from . import _files
         warn_before_printing([self], path, printer, material)
         _files.save_parts([(self, _name(name), rgb_or_none(color))], path)
@@ -234,17 +237,29 @@ class Solid:
 
 
 def warn_before_printing(solids, path, printer, material) -> None:
-    """save(printer=...): each problem solid.check() finds, as a warning; the file is saved all the same."""
-    if printer is None:
+    """Before a file for a printer is saved: each problem solid.check() finds, as a warning (the file is saved all
+    the same), then what was not checked, printed, so a saved file never looks checked when it was not (SOL-13).
+
+    A .glb is for looking at, not printing, so it says nothing."""
+    if Path(str(path)).suffix.lower() not in (".3mf", ".stl"):
         return
     import warnings
     from funground.capabilities import FungroundWarning
     from . import _checks
-    for k, one in enumerate(solids):
-        which = "" if len(solids) == 1 else f"solid {k + 1}: "
-        for line in _checks.check(one, printer, material).problems:
-            warnings.warn(f"before printing {Path(path).name}: {which}{line.subject}: {line.text}", FungroundWarning,
-                          stacklevel=3)
+    name = Path(str(path)).name
+    if printer is None:
+        unknowns = _checks.not_checked_without_printer()
+    else:
+        unknowns = []
+        for k, one in enumerate(solids):
+            which = "" if len(solids) == 1 else f"solid {k + 1}: "
+            report = _checks.check(one, printer, material)
+            for line in report.problems:
+                warnings.warn(f"before printing {name}: {which}{line.subject}: {line.text}", FungroundWarning,
+                              stacklevel=3)
+            unknowns += [line for line in report.unknowns if line not in unknowns]
+    for line in unknowns:
+        print(f"{name}, not checked: {line.text}")
 
 
 def rgb_or_none(color):
