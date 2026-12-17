@@ -130,6 +130,18 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
                                Value("twist", twist, "°"), Value("steps", steps), Value("step", step, "°"),
                                _mm("gap", gap)))
         return lines
+    if isinstance(node, m.Sweep):
+        from . import _sweep
+        lines = _flat_segments(node, scale)
+        bend = _sweep.sharpest_bend(node.path, node.closed)
+        if bend > 0:
+            r = max((math.hypot(x, y) for poly in node.polygons for x, y in poly), default=0.0) * scale
+            bend_text, angle = _shown(bend, ".3g")
+            gap_text, gap = _shown(r * (1 - math.cos(math.radians(angle) / 2)), ".3g")
+            lines.append(_line(f"the swept path is straight between its points; at its sharpest bend, {bend_text} "
+                               "degrees, the shape is set square to neither straight: the solid there is at most "
+                               f"{gap_text} mm thinner than the shape", Value("bend", angle, "°"), _mm("gap", gap)))
+        return lines
     if isinstance(node, (m.Move, m.Turn)):
         return _approximations(node.child, scale)
     if isinstance(node, m.Scale):

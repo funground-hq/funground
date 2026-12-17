@@ -26,11 +26,11 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource, _svg
+from . import _checks, _engine, _printers, _resource, _svg, _sweep
 from ._resource import MeshResource
-from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
+from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, Sweep, number, orient, positive
 
-__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
+__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "sweep", "draw", "render", "mesh_resource", "MeshResource",
            "printer", "printers", "check", "svg_shape", "relief", "lithophane", "save", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
@@ -175,6 +175,27 @@ def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
     # revolve spins about the 2D y axis, which becomes z: the drawing's up stays up.
     polys, flattened = _polygons(shape)
     return Solid(Revolve(polys, d, _sides(sides), flattened))
+
+
+def sweep(shape, path, closed: bool = False) -> Solid:
+    """Carry a flat shape along a path in space, as icing is piped: a handle, a spring, a ring, a rail.
+
+    The shape is a path or a list of (x, y) points, in mm, as for extrude(); its (0, 0) rides on the path. The
+    path is a list of points (x, y, z), or (x, y) on the bed, in mm. At each point the shape is set square to the
+    path and does not spin about it. closed=True joins the path's end to its start, for a ring with no ends.
+    More points round the bends: a bend tighter than the shape is wide makes the solid cross itself, which is an
+    error that names the sharpest bend.
+
+    Example:
+        hoop = [(30 * math.cos(math.radians(a)), 30 * math.sin(math.radians(a))) for a in range(0, 360, 10)]
+        bangle = solid.sweep([(-3, -4), (3, -4), (3, 4), (-3, 4)], hoop, closed=True)
+    """
+    if not isinstance(closed, bool):
+        raise TypeError("sweep(): closed is True or False")
+    polys, flattened = _polygons(shape)
+    points = _sweep.check_path(path, closed)
+    _sweep.check_crossing(polys, points, closed)
+    return Solid(Sweep(polys, points, closed, flattened))
 
 
 # -- the preview --------------------------------------------------------------------------------------------------
