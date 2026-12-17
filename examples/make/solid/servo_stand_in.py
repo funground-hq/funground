@@ -116,22 +116,25 @@ foot = solid.box(120, 80, 4)
 HORN = 3               # mm: the gap the servo's horn fills between the servo and the body (typical)
 
 
-def stand_in(s, body_size, base):
+def stand_in(s, body_size, base, shaft_x=None):
     """The bracket, the servo and the body for servo s, on a foot whose flat top is base mm up.
 
     The servo lies on its side, turned so its shaft points along -y (the ankle's axis), its length along x and its
     width up, lift mm above the foot. The bracket is a wall its tabs screw to, with a flange on the foot. The body,
     body_size = (wide, thick, tall) mm, stands beside the shaft, with a hole the shaft and the horn's hub pass through.
+    shaft_x puts the shaft at that x; otherwise the servo is centred on the foot, at x = 60.
     Returns the parts, the ankle's axis (a point it goes through, in mm) and what tests the fit."""
     wide, thick, tall = body_size
-    corner_at = (60 - s["length"] / 2, 40, base + lift)
+    left = 60 - s["length"] / 2 if shaft_x is None else shaft_x - s["shaft_from_end"]
+    corner_at = (left, 40, base + lift)
+    middle = left + s["length"] / 2                           # the bracket is centred on the servo
 
     def placed(part):
         return part.turn(x=90).move(*corner_at)
 
     span = s["tab_span"] + 16
-    frame = (solid.box(span, WALL, s["width"] + lift + 12).move(60 - span / 2, 40, base)
-             + solid.box(span, 30, 4).move(60 - span / 2, 40, base))
+    frame = (solid.box(span, WALL, s["width"] + lift + 12).move(middle - span / 2, 40, base)
+             + solid.box(span, 30, 4).move(middle - span / 2, 40, base))
     shaft_x = corner_at[0] + s["shaft_from_end"]
     shaft_z = corner_at[2] + s["width"] / 2
     front = corner_at[1] - (s["height"] - s["below"])          # the servo's top face, where the shaft comes out
@@ -199,6 +202,7 @@ total = sum(m for m, _c in masses)
 gx, gz = (sum(m * c[axis] for m, c in masses) / total for axis in (0, 2))
 print(f"6. all of it: {total:.0f} g, centre of mass {gz:.1f} mm up; the circle's middle is {ROCKER} mm up: "
       f"{'stable, it rolls back when tipped' if gz < ROCKER else 'UNSTABLE, it rolls over'}")
+print("6. so this one is a self-righting toy: held still, it never falls, and a controller has nothing to learn")
 lean = math.degrees(math.atan2(gx - 60, ROCKER - gz))
 print(f"6. its centre is {gx - 60:+.1f} mm from the foot's middle along x, so it settles tipped {lean:+.1f}° "
       "(it rolls until the centre is under the circle's middle)")
@@ -209,18 +213,32 @@ print(f"6. rocker foot, as it prints (upside down): {'ok' if not problems else p
 at(flipped, 0, 0).save("rocker_foot.3mf", color="gray", name="rocker foot")
 print("6. saved rocker_foot.3mf")
 
-# -- Physics' stand-in (funground-physics DD-017): an SG90 and a body block 30 x 220 x 20 mm, on the rocker foot -----
+# -- Physics' stand-in (funground-physics DD-017): an SG90 and a body block, its ankle at the rocker's middle -------
+# For a controller to have something to learn, the figure must fall when the servo is held still: its centre of mass
+# above the circle's middle. So the ankle is raised to the circle's middle, 100 mm above the rocker's lowest point,
+# and the foot is made light: two thin rocker runners and a deck, with a hollow tower up to the bracket.
 # The body block is read as 30 mm wide, 220 mm tall and 20 mm thick. FILL is physics' model of a usual print: walls
 # and about 15% infill, taken as 30% of the solid's mass, spread evenly, so each centre of mass stays where it is.
 # A real print's walls weigh more than its inside, so its centre sits a little nearer the outside than this.
 FILL = 0.30
+RUNNER, DECK, TUBE = 5, 3, 3          # mm: each runner's thickness, the deck's, and the tower's walls
 sg90 = SERVOS["SG90"]
-small = stand_in(sg90, (30, 20, 220), TOP)
-figure = {"rocker foot": rocker, "bracket": small["bracket"], "body": small["body"]}
+base = ROCKER - lift - sg90["width"] / 2                       # the bracket's flange, so the shaft is 100 mm up
+small = stand_in(sg90, (30, 20, 220), base, shaft_x=60)
+runners = [solid.box(120, RUNNER, TOP).move(0, y, 0) & circle for y in (5, 75 - RUNNER)]
+deck = solid.box(60, 70, DECK).move(30, 5, TOP)
+span = sg90["tab_span"] + 16
+outside = solid.box(span, 30, base - TOP - DECK).move(60 - span / 2, 40, TOP + DECK)
+tower = outside - solid.box(span - 2 * TUBE, 30 - 2 * TUBE, base).move(60 - span / 2 + TUBE, 40 + TUBE, 0)
+figure = {"runner 1": runners[0], "runner 2": runners[1], "deck": deck, "tower": tower,
+          "bracket": small["bracket"], "body": small["body"]}
 found = clashes(dict(figure, servo=small["servo"]))
-print(f"7. the SG90 stand-in on the rocker foot: clashes: {found if found else 'none'}")
+ax, ay, az = small["axis"]
+print(f"7. the ankle is at ({ax:.1f}, {ay:.1f}, {az:.1f}) mm: over the rocker's lowest point, at its circle's middle; "
+      f"clashes: {found if found else 'none'}")
 centres = {name: centre_of_mass(part) for name, part in figure.items()}
 centres["servo"] = centre_of_mass(small["servo"])
+heights = {}
 for fill, label in ((1.0, "100% infill"), (FILL, "FILL, 30%")):
     weights = {name: part.volume / 1000 * PLA * fill for name, part in figure.items()}
     weights["servo"] = sg90["mass"]                         # bought, not printed: the same at any infill
@@ -230,17 +248,25 @@ for fill, label in ((1.0, "100% infill"), (FILL, "FILL, 30%")):
               f"({cx / 1000:.4f}, {cy / 1000:.4f}, {cz / 1000:.4f}) m")
     total = sum(weights.values())
     gx, gy, gz7 = (sum(weights[n] * centres[n][axis] for n in weights) / total for axis in range(3))
-    verdict = "stable" if gz7 < ROCKER else "UNSTABLE"
+    heights[label] = gz7
+    verdict = ("UNSTABLE: held still, it falls, so the servo must roll the foot under it" if gz7 > ROCKER
+               else "stable: it rights itself, with nothing to learn")
     print(f"7. {label}: all of it, with the servo's {sg90['mass']:.0f} g: {total:.1f} g, centre of mass "
-          f"({gx / 1000:.4f}, {gy / 1000:.4f}, {gz7 / 1000:.4f}) m, {gz7:.1f} mm up: {verdict} on the {ROCKER} mm rocker")
-ax, ay, az = small["axis"]
-print(f"7. the SG90's ankle turns about: ({ax / 1000:.4f}, {ay / 1000:.4f}, {az / 1000:.4f}) m, along y")
-for name in ("bracket", "body"):
-    problems = solid.check(figure[name].lay_flat()).problems
-    print(f"7. SG90 {name}, as it prints: {'ok' if not problems else problems[0].subject}")
-solid.save([at(small["bracket"].lay_flat(), 0, 0), at(small["body"].lay_flat(), 0, 50)], "sg90_stand_in.3mf",
-           color=["orange", "steelblue"], names=["SG90 bracket", "body block"])
-print("7. saved sg90_stand_in.3mf: the SG90 bracket and the body block (the rocker foot is rocker_foot.3mf)")
+          f"({gx / 1000:.4f}, {gy / 1000:.4f}, {gz7 / 1000:.4f}) m, {gz7:.1f} mm up against the circle's middle "
+          f"at {ROCKER} mm: {verdict}")
+print(f"7. the ankle turns about ({ax / 1000:.4f}, {ay / 1000:.4f}, {az / 1000:.4f}) m, along y")
+
+# Each part as it prints: the runners on their sides, the deck flat, the tower standing, the bracket and body flat.
+as_printed = {"runner 1": runners[0].turn(x=90), "runner 2": runners[1].turn(x=90), "deck": deck, "tower": tower,
+              "bracket": small["bracket"].lay_flat(), "body": small["body"].lay_flat()}
+for name, part in as_printed.items():
+    problems = solid.check(part).problems
+    print(f"7. {name}, as it prints: {'ok' if not problems else problems[0].subject}")
+spots = {"body": (0, 0), "runner 1": (40, 0), "runner 2": (40, 35), "deck": (40, 70), "tower": (110, 70),
+         "bracket": (40, 150)}
+solid.save([at(as_printed[name], *spots[name]) for name in spots], "sg90_stand_in.3mf",
+           color=["steelblue", "gray", "gray", "gray", "darkgray", "orange"], names=list(spots))
+print("7. saved sg90_stand_in.3mf: the six printed parts, apart (glue or screw the runners, deck and tower)")
 
 f.size(800, 400)
 shown = [foot, bracket, servo, body]
