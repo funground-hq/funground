@@ -6,7 +6,8 @@
     physics, circuits, solids, sketch  ──►  ids: uint32, 0 = the root, never reused ──►  Play's 3D view, a recording
                                             nodes: one parent, a local transform
 
-A node is one thing shown: a mesh, a camera, a light or a group. Each has exactly one parent, named when it is added
+A node is one thing shown: a mesh, a camera, a light or a group. A mesh is held once under its key (``define``) and
+released when no node names it any more. Each has exactly one parent, named when it is added
 (the root, id 0, or a node already in the scene), and a transform local to that parent. Removing a node removes
 everything under it. Design note: docs/developer/scene_v2_design.md.
 
@@ -18,7 +19,10 @@ Internal (C1): not on ``f``; it imports nothing outside Python's standard librar
 """
 from __future__ import annotations
 
+import hashlib
 import math
+import struct
+import sys
 
 ROOT = 0                                                       # the root's id: every chain of parents ends here
 OWNERS = ("physics", "circuits", "solids", "sketch")           # ADR-012 § 2: who may move a node, a closed list
@@ -26,6 +30,28 @@ NODE_KINDS = ("mesh", "camera", "light", "group")
 STATIC_FIELDS = ("mesh", "color", "visible", "pickable", "layer", "outline", "scale", "name", "ext")
 IDENTITY = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)                 # position xyz, then quaternion xyzw
 MAX_ID = 2 ** 32 - 1                                           # ids are uint32 on the wire
+
+
+class Mesh:
+    """A mesh the scene holds: its key, its float32 vertex bytes and int32 triangle bytes (little-endian), and how
+    many nodes name it."""
+
+    __slots__ = ("key", "vertices", "triangles", "users")
+
+    def __init__(self, key: str, vertices: bytes, triangles: bytes):
+        self.key, self.vertices, self.triangles = key, vertices, triangles
+        self.users = 0
+
+    @property
+    def vertex_count(self) -> int:
+        return len(self.vertices) // 12
+
+    @property
+    def triangle_count(self) -> int:
+        return len(self.triangles) // 12
+
+    def __repr__(self) -> str:
+        return f"Mesh({self.key}, {self.vertex_count} points, {self.triangle_count} triangles, {self.users} users)"
 
 
 class Node:
@@ -51,6 +77,8 @@ class Scene:
         self._issued: set[int] = set()                  # handed out by new_id() and not yet added
         self._nodes: dict[int, Node] = {}
         self._children_of_root: list[int] = []
+        self._meshes: dict[str, Mesh] = {}
+        self.released: list[str] = []                   # keys released since the frame last took them (story 3)
 
     # --- ids ----------------------------------------------------------------------------------------------------
     def new_id(self) -> int:
@@ -61,6 +89,56 @@ class Scene:
         self._next += 1
         self._issued.add(id)
         return id
+
+    # --- meshes (ADR-012 § 1: the key, release by node count) -----------------------------------------------------
+    def define(self, vertices, triangles) -> str:
+        """Hold a mesh under its key and return the key. Defining a mesh the scene holds already costs nothing.
+
+        ``vertices`` are points in metres (x, y, z each), ``triangles`` three point numbers each, counter-clockwise seen
+        from outside; either may be flat or in rows, as a list, an ``array.array`` or any buffer (a numpy array)."""
+        points = _flat(vertices, "vertices")
+        corners = _flat(triangles, "triangles")
+        if len(points) % 3 or not points:
+            raise ValueError(f"vertices are x, y, z for each point (there are {len(points)} numbers)")
+        if len(corners) % 3 or not corners:
+            raise ValueError(f"triangles are three point numbers each (there are {len(corners)} numbers)")
+        if not all(math.isfinite(v) for v in points):
+            raise ValueError("a mesh's vertices must be finite numbers")
+        count = len(points) // 3
+        for corner in corners:
+            if corner != int(corner) or not 0 <= corner < count:
+                raise ValueError(f"a triangle names point {corner}, but the mesh has points 0 to {count - 1}")
+        vertex_bytes = _little(struct.pack(f"={len(points)}f", *points), 4)
+        triangle_bytes = _little(struct.pack(f"={len(corners)}i", *(int(c) for c in corners)), 4)
+        key = mesh_key(vertex_bytes, triangle_bytes)
+        if key not in self._meshes:
+            self._meshes[key] = Mesh(key, vertex_bytes, triangle_bytes)
+            if key in self.released:                     # defined again before the frame told anyone it went
+                self.released.remove(key)
+        return key
+
+    def mesh(self, key: str) -> Mesh:
+        try:
+            return self._meshes[key]
+        except KeyError:
+            raise KeyError(f"no mesh {key} in the scene; define() it first") from None
+
+    @property
+    def meshes(self) -> tuple[str, ...]:
+        return tuple(self._meshes)
+
+    def _use(self, key) -> None:
+        if key is not None:
+            self.mesh(key).users += 1
+
+    def _unuse(self, key) -> None:
+        if key is None:
+            return
+        mesh = self._meshes[key]
+        mesh.users -= 1
+        if mesh.users == 0:                             # no node names it: released (ADR-012 § 1)
+            del self._meshes[key]
+            self.released.append(key)
 
     # --- nodes --------------------------------------------------------------------------------------------------
     def add(self, id: int, parent: int, kind: str, owner: str, *, transform=IDENTITY, **fields) -> Node:
@@ -76,7 +154,12 @@ class Scene:
         if owner not in OWNERS:
             raise ValueError(f"a node's owner is one of {OWNERS} (it is {owner!r})")
         _check_fields(fields)
-        node = Node(id, parent, kind, owner, dict(fields), _transform(transform))
+        _check_mesh_field(kind, fields)
+        transform = _transform(transform)
+        if fields.get("mesh") is not None:
+            self.mesh(fields["mesh"])                   # refuse an unknown key before anything changes
+        node = Node(id, parent, kind, owner, dict(fields), transform)
+        self._use(fields.get("mesh"))
         self._issued.discard(id)
         self._nodes[id] = node
         self._children(parent).append(id)
@@ -87,7 +170,14 @@ class Scene:
         if "parent" in fields:
             raise ValueError("a node's parent is fixed when it is added (no reparenting in scene v2)")
         _check_fields(fields)
-        self.node(id).fields.update(fields)
+        node = self.node(id)
+        _check_mesh_field(node.kind, fields)
+        if "mesh" in fields and fields["mesh"] != node.fields.get("mesh"):
+            if fields["mesh"] is not None:
+                self.mesh(fields["mesh"])
+            self._use(fields["mesh"])
+            self._unuse(node.fields.get("mesh"))
+        node.fields.update(fields)
 
     def remove(self, id: int) -> list[int]:
         """Remove a node and everything under it. Returns the removed ids, children before their parents."""
@@ -95,7 +185,7 @@ class Scene:
         removed: list[int] = []
         self._collect(node, removed)
         for gone in removed:
-            del self._nodes[gone]
+            self._unuse(self._nodes.pop(gone).fields.get("mesh"))
         self._children(node.parent).remove(id)
         return removed
 
@@ -167,6 +257,48 @@ def _rotate(q: tuple, v: tuple) -> tuple[float, float, float]:
     vx, vy, vz = v
     tx, ty, tz = 2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)   # t = 2 q.xyz × v
     return (vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx))
+
+
+def mesh_key(vertex_bytes: bytes, triangle_bytes: bytes) -> str:
+    """The key of a mesh (ADR-012 § 1): the first 16 hex digits of the sha1 of its float32 vertex bytes followed by its
+    int32 triangle-index bytes, little-endian. Physics (``three/_mesh.py``) and solids (``content_key``) make the
+    same key from the same mesh."""
+    return hashlib.sha1(bytes(vertex_bytes) + bytes(triangle_bytes)).hexdigest()[:16]
+
+
+def _flat(values, what: str) -> list:
+    """Numbers from a flat or nested sequence, an array.array, or any buffer such as a numpy array."""
+    try:
+        view = memoryview(values)
+    except TypeError:
+        view = None
+    if view is not None:
+        values = view.tolist()
+    out: list = []
+    stack = [iter(values)]
+    while stack:
+        for item in stack[-1]:
+            if isinstance(item, (list, tuple)) or (hasattr(item, "__iter__") and not isinstance(item, (str, bytes))):
+                stack.append(iter(item))
+                break
+            if isinstance(item, (str, bytes)):
+                raise TypeError(f"{what} are numbers, not {type(item).__name__}")
+            out.append(float(item) if what == "vertices" else item)
+        else:
+            stack.pop()
+    return out
+
+
+def _little(data: bytes, size: int) -> bytes:
+    """Native bytes as little-endian ones (they already are on every machine funground runs on)."""
+    if sys.byteorder == "little":
+        return data
+    return b"".join(data[i:i + size][::-1] for i in range(0, len(data), size))
+
+
+def _check_mesh_field(kind: str, fields: dict) -> None:
+    if fields.get("mesh") is not None and kind != "mesh":
+        raise ValueError(f"only a node of kind 'mesh' names a mesh (this one is a {kind})")
 
 
 def _transform(transform) -> tuple[float, ...]:
