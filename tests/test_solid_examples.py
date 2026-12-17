@@ -65,3 +65,17 @@ def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path,
     for part in made:
         (walls,) = [line for line in solid.check(part) if line.subject == "thin walls"]
         assert walls.kind == "result", (name, walls.text)
+
+
+def test_what_the_pages_say_about_letter_heights_is_true():
+    """FS-S-030: name_tag.py and the learner page said f.text_size(12) made letters 12 mm tall; capitals are 8.75.
+    They now say about 8.7 mm, and point to solid.text_shape(), whose capitals are the height asked for."""
+    import funground as f
+    from funground import solid
+    f.size(200, 200)
+    f.text_size(12)
+    assert f.text_path("H", 0, 0).bounds()[3] == pytest.approx(8.7, abs=0.1)
+    assert "capitals about 8.7 mm tall" in (FOLDER / "name_tag.py").read_text(encoding="utf-8")
+    learners = (ROOT / "docs" / "solid" / "learners.md").read_text(encoding="utf-8")
+    assert "letters 12 mm tall" not in learners and 'solid.text_shape("Asha", 12' in learners
+    assert solid.text_shape("Asha", 12, style="bold").bounds()[1] == pytest.approx(-12, abs=0.01)   # the A's top
