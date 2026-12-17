@@ -26,11 +26,11 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource, _svg
+from . import _blend, _checks, _engine, _printers, _resource, _svg
 from ._resource import MeshResource
-from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
+from ._model import Blend, Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
-__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
+__all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "blend", "draw", "render", "mesh_resource", "MeshResource",
            "printer", "printers", "check", "svg_shape", "relief", "lithophane", "save", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
@@ -175,6 +175,41 @@ def revolve(shape, degrees: float = 360, sides: int | None = None) -> Solid:
     # revolve spins about the 2D y axis, which becomes z: the drawing's up stays up.
     polys, flattened = _polygons(shape)
     return Solid(Revolve(polys, d, _sides(sides), flattened))
+
+
+def blend(shapes, heights) -> Solid:
+    """Blend one outline into another as it rises: a square foot that becomes a round rim, a star that becomes a
+    flower.
+
+    shapes is a list of two or more outlines, each a path or a list of (x, y) points in mm, as for extrude(), with
+    no holes. heights says how high each one is laid, in mm, going up. Between two outlines the sides are
+    straight. Points are matched going round each outline the same way from its right-hand side, so outlines that
+    are alike blend smoothly; two that would cross each other on the way are an error that says so.
+
+    Example:
+        foot = [(-20, -20), (20, -20), (20, 20), (-20, 20)]
+        rim = [(15 * math.cos(math.radians(a)), 15 * math.sin(math.radians(a))) for a in range(0, 360, 5)]
+        pot = solid.blend([foot, rim], [0, 60])
+    """
+    if not isinstance(shapes, (list, tuple)) or isinstance(shapes, (str, bytes)) or len(shapes) < 2:
+        raise TypeError("blend(): shapes is a list of two or more outlines")
+    if not isinstance(heights, (list, tuple)) or len(heights) != len(shapes):
+        raise TypeError(f"blend(): heights is a list of one height (mm) for each outline: {len(shapes)} of them")
+    zs = tuple(number(z, "height") for z in heights)
+    for k in range(len(zs) - 1):
+        if zs[k + 1] <= zs[k]:
+            raise ValueError(f"blend(): each outline must be higher than the one before (outline {k + 1} is at "
+                             f"{zs[k + 1]:g} mm, outline {k} at {zs[k]:g} mm)")
+    outlines, flattened = [], 0.0
+    for k, shape in enumerate(shapes):
+        polys, gap = _polygons(shape)
+        if len(polys) != 1:
+            raise ValueError(f"blend(): outline {k} has {len(polys)} outlines in it; blend takes one each, with no "
+                             "holes. For a hollow form, blend the outside and the inside and take one from the other")
+        outlines.append(polys[0])
+        flattened = max(flattened, gap)
+    _blend.check(outlines, zs)
+    return Solid(Blend(tuple(outlines), zs, flattened))
 
 
 # -- the preview --------------------------------------------------------------------------------------------------

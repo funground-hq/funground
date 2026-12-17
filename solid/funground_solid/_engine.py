@@ -83,11 +83,40 @@ def _build(node):
         return M(mf.Mesh(vert_properties=points, tri_verts=triangles))
     if isinstance(node, m.Stamp):
         return _build(node.child)
+    if isinstance(node, m.Blend):
+        return _blended(node)
     if isinstance(node, m.Join):
         parts = [_build(c) for c in node.children]
         op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
         return M.batch_boolean(parts, op)
     raise TypeError(f"not a solid: {node!r}")
+
+
+def _blended(node):
+    """A blend as a manifold: _blend's sides, with the bottom and top triangulated here, turned the right way out."""
+    from . import _blend, _raster
+    mf = _manifold3d()
+    points, triangles, laid = _blend.sides(node)
+    k, last = len(laid[0]), (len(laid) - 1) * len(laid[0])
+    bottom = mf.triangulate([laid[0]]).tolist()
+    top = mf.triangulate([laid[-1]]).tolist()
+    triangles = triangles + [(c, b, a) for a, b, c in bottom] + [(a + last, b + last, c + last) for a, b, c in top]
+
+    def made(tris):
+        verts, faces = _raster.mesh_arrays(points, tris)
+        return mf.Manifold(mf.Mesh(vert_properties=verts, tri_verts=faces))
+
+    man = made(triangles)
+    if man.status() == mf.Error.NoError and man.volume() < 0:
+        man = made([(c, b, a) for a, b, c in triangles])
+    if man.status() != mf.Error.NoError or man.is_empty() or man.volume() <= 0:
+        raise ValueError(f"blend(): the 3D engine could not make one solid of these outlines (it reports "
+                         f"{_status(man)}, with {k} points round each). Try outlines more alike, or one in between")
+    return man
+
+
+def _status(man) -> str:
+    return str(man.status()).rsplit(".", 1)[-1]
 
 
 def manifold(solid: m.Solid):

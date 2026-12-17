@@ -18,6 +18,7 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "house_section.py": ["house_section.3mf", "house_section.png"],
             "pebble_stamp.py": ["pebble_stamp.3mf", "pebble_stamp.png"],
             "moon_lithophane.py": ["moon_lithophane.3mf", "moon_lithophane.png"],
+            "square_to_round_planter.py": ["square_to_round_planter.3mf", "square_to_round_planter.png"],
             "cloud_tag.py": ["cloud_tag.3mf", "cloud_tag.png"],      # shape to print (FS-S-022): test_solid_shape_to_print.py
             "leaf_set.py": ["leaf_set.3mf", "leaf_set.png"],
             "phone_stand.py": ["phone_stand.3mf", "phone_stand.png"],
@@ -61,3 +62,12 @@ def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path,
     for part in made:
         (walls,) = [line for line in solid.check(part) if line.subject == "thin walls"]
         assert walls.kind == "result", (name, walls.text)
+
+
+def test_the_planter_blends_from_its_square_foot_to_its_round_rim(tmp_path, monkeypatch, capsys):
+    """blend() (FS-S-036): the foot is the square's 70 mm, the top is the rim's 88 mm across, 90 mm up."""
+    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
+    monkeypatch.chdir(tmp_path)
+    run_sketch(FOLDER / "square_to_round_planter.py", frames=1)
+    out = capsys.readouterr().out
+    assert "[88.0, 88.0, 90.0] mm" in out and "printable: True" in out

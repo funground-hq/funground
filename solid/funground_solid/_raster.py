@@ -425,6 +425,12 @@ def render(parts, width, height, turn=-30.0, tilt=30.0, style="shaded", sun=None
 
 # -- a height map's mesh (FS-S-017) -------------------------------------------------------------------------------
 
+def mesh_arrays(points, triangles):
+    """Points and triangles made in plain Python (a sweep's) as the float32 and uint32 arrays manifold3d's Mesh
+    takes: numpy is used here, not in _engine or _sweep (D-224)."""
+    return np.asarray(points, dtype=np.float32), np.asarray(triangles, dtype=np.uint32)
+
+
 def height_map_mesh(thickness, cell: float):
     """A closed mesh for a plate whose thickness (mm) is given on a grid of points *cell* mm apart: a top surface
     through the points, a flat bottom on the bed and four upright sides. Row 0 is at the back (largest y), so a
