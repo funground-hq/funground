@@ -8242,7 +8242,10 @@ See also: `save`.
 Clip.fps  # property
 ```
 
-How many frames a second the clip plays: the sketch's frame rate when it was recorded.
+The clip's frame rate: the sketch's frame rate when it was recorded.
+
+A slow computer or phone may have drawn fewer frames than that. save() still writes the clip at the speed it
+was filmed.
 
 ```py
 from funground import camera
@@ -8365,7 +8368,8 @@ Write the frames kept so far to a file.
 
 The file type comes from the name. A .gif is an endless animation and works everywhere. An .mp4 is a movie:
 it works on a computer with the video extra (pip install funground[video]), not in the browser. It writes a
-new file.
+new file. The clip plays at the speed it was filmed, also when the computer or phone was slow and kept fewer
+frames.
 
 | Argument | Meaning |
 |---|---|

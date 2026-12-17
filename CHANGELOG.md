@@ -7,6 +7,9 @@ maintainer's decision log.
 ## Unreleased
 
 ### Fixed
+- **A camera clip from a slow computer or phone played too fast.** `clip.save()` gave every frame the sketch's frame
+  time, so a phone that drew 7 of 15 frames a second made a GIF about twice as fast as life. The file now plays at the
+  speed it was filmed. Nothing changes where the sketch keeps up. (S-480, D-231)
 - **The twisted vase example kept its 2 mm wall only on paper** (funground-solid, not yet released). Its inside began
   on the floor without the outside's twist and taper at that height, so the bumps slid past each other and the wall
   was 0.45 to 0.57 mm on one side of each bump. The new thin-wall check found it; the wall is now 1.2 to 1.5 mm, and

@@ -2463,7 +2463,8 @@ The camera, live on the canvas, with buttons along the top. Record starts a take
 
 - camera.open() makes a camera object, and cam.start() opens it. f.image(cam, ...) draws its latest frame, here only its middle part when zoomed in.
 - cam.record(MAX_TAKE) starts a clip that keeps one frame for each frame the sketch draws. clip.pause() and clip.resume() hold and continue it, and clip.stop() ends it. clip.save("take.gif") writes the animated GIF.
-- mic.capture(seconds) gives the sound of the last few seconds as a sound. The sketch takes one piece of sound each time a recording stretch ends (Pause or Stop), joins them with sound.sequence() and saves take.wav, so the sound fits the frames even when you paused.
+- mic.capture(seconds) gives the sound of the last few seconds as a sound. The sketch takes one piece of sound each time a recording stretch ends (Pause or Stop), joins them with sound.sequence() and saves take.wav, so the pauses are left out.
+- f.millis() measures how long each stretch really took. Counting frames would not do: a slow phone draws fewer than 15 a second, and the sound would be cut short.
 - The buttons are rectangles the sketch draws. mouse_pressed() checks which one the mouse is inside.
 - cam.save("photo.png") writes a still photo. camera.names() lists the cameras, and the sketch prints them. With no camera or no microphone the sketch still runs.
 

@@ -12,7 +12,9 @@ How it works:
   clip.resume() hold and continue it, and clip.stop() ends it. clip.save("take.gif") writes the animated GIF.
 - mic.capture(seconds) gives the sound of the last few seconds as a sound. The sketch takes one piece of sound
   each time a recording stretch ends (Pause or Stop), joins them with sound.sequence() and saves take.wav, so the
-  sound fits the frames even when you paused.
+  pauses are left out.
+- f.millis() measures how long each stretch really took. Counting frames would not do: a slow phone draws fewer
+  than 15 a second, and the sound would be cut short.
 - The buttons are rectangles the sketch draws. mouse_pressed() checks which one the mouse is inside.
 - cam.save("photo.png") writes a still photo. camera.names() lists the cameras, and the sketch prints them. With
   no camera or no microphone the sketch still runs.
@@ -38,7 +40,8 @@ photo = f.load_image("data/photo.jpg")       # shown when there is no camera
 cam = None
 mic = None
 take = None                                  # the clip being recorded, or None
-stretch_start = 0                            # the clip's length when the current recording stretch began
+stretch_start = 0                            # f.millis() when the current recording stretch began
+recorded = 0.0                               # seconds in the stretches that have ended
 sounds = []                                  # the sound of each recording stretch
 zoom = 1.0
 message = ""
@@ -73,18 +76,27 @@ def setup():
     mic = open_microphone()
 
 
+def take_seconds():
+    """How long the take is so far, without the pauses."""
+    if take.is_paused():
+        return recorded
+    return min(MAX_TAKE, recorded + (f.millis() - stretch_start) / 1000)
+
+
 def keep_sound():
-    """The sound of the stretch that has just ended, so take.wav lines up with the frames."""
-    seconds = (len(take) - stretch_start) / FPS
+    """Keep the sound of the stretch that is ending now, from its first moment to its last."""
+    global recorded
+    seconds = take_seconds() - recorded
     if mic is not None and seconds > 0:
         sounds.append(mic.capture(seconds))
+    recorded += seconds
 
 
 def record_or_stop():
-    global take, stretch_start, sounds, message
+    global take, stretch_start, recorded, sounds, message
     if take is None:
         take = cam.record(MAX_TAKE)
-        stretch_start, sounds, message = 0, [], ""
+        stretch_start, recorded, sounds, message = f.millis(), 0.0, [], ""
         return
     global saving
     if not take.is_paused():
@@ -108,7 +120,7 @@ def finish_take():
 def pause_or_resume():
     global stretch_start
     if take.is_paused():
-        stretch_start = len(take)
+        stretch_start = f.millis()
         take.resume()
     else:
         keep_sound()
@@ -186,13 +198,13 @@ def draw():
         saving -= 1
         if saving == 0:
             finish_take()
-    elif take is not None and take.done:         # the take is full: stop it as if Stop was pressed
+    elif take is not None and (take.done or take_seconds() >= MAX_TAKE):      # the take is full: stop it as if Stop was pressed
         record_or_stop()
     if saving:
         draw_frame((90, 150, 240))
         say("Saving take.gif and take.wav...")
     elif take is not None:
-        seconds = len(take) / FPS
+        seconds = take_seconds()
         if take.is_paused():
             draw_frame((240, 170, 30))
             say(f"Paused at {seconds:.1f} s. Resume or Stop.")

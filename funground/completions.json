@@ -1290,6 +1290,24 @@
    ]
   },
   {
+   "name": "millis",
+   "kind": "function",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
+   "star": true,
+   "section": "Time",
+   "rank": 9,
+   "also": [
+    "time",
+    "clock",
+    "timer",
+    "milliseconds",
+    "how long"
+   ]
+  },
+  {
    "name": "vertex",
    "kind": "function",
    "signature": "vertex(x, y)",
@@ -1329,24 +1347,6 @@
     "click",
     "button",
     "held down"
-   ]
-  },
-  {
-   "name": "millis",
-   "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
-   "star": true,
-   "section": "Time",
-   "rank": 8,
-   "also": [
-    "time",
-    "clock",
-    "timer",
-    "milliseconds",
-    "how long"
    ]
   },
   {
@@ -10307,7 +10307,7 @@
      "kind": "property",
      "signature": "fps",
      "detail": "int",
-     "summary": "How many frames a second the clip plays: the sketch's frame rate when it was recorded.",
+     "summary": "The clip's frame rate: the sketch's frame rate when it was recorded.",
      "url": "reference/api/class_Clip.md#cls-Clip-fps",
      "section": "Clip",
      "rank": 2,
