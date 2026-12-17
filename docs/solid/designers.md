@@ -66,6 +66,14 @@ the page: a white shape cuts a hole, a white background is ignored, and in an ou
 cutter) an outline inside another is a hole. It was tested on files in the habits of eleven programs
 (`solid/tests/svg/`).
 
+### Hollow: `hollow`
+
+A pot, a lamp shade or a box need only their skin. `part.hollow(1.6, open="top")` takes the inside away and leaves
+walls at least 1.6 mm thick (at most about 2% more), with the top open and a floor of the same thickness. Leave
+`open` out for a closed shell. A solid pot 90 mm tall weighs about 300 g of PLA; hollow with 1.6 mm walls, about
+40 g. `examples/make/solid/pencil_pot.py` prints both. A wall of 1.2 mm or more (three lines of a 0.4 mm nozzle)
+prints well; `solid.check()` says when a wall is thinner than the nozzle can make.
+
 ### On a solid: `stamp`
 
 A drawing can also go *on* a solid, as a rubber stamp goes on paper: standing up from it, pressed into it, or cut

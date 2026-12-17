@@ -140,6 +140,12 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
         from . import _stamp
         return (list(_stamp.assumptions(node.depth * scale, node.how)) + _approximations(node.solid, scale)
                 + _approximations(node.drawing, scale))
+    if isinstance(node, m.Hollow):
+        wall_text, wall = _shown(node.wall * scale, "g")
+        most_text, most = _shown(node.wall * scale / math.cos(math.pi / node.sides), ".3g")
+        return _approximations(node.child, scale) + [_line(
+            f"hollow: the inside is the solid shrunk by a ball of {node.sides} sides, so each wall is {wall_text} to "
+            f"{most_text} mm thick", Value("sides", node.sides), _mm("wall", wall), _mm("thickest", most))]
     if isinstance(node, m.Join):
         return [line for child in node.children for line in _approximations(child, scale)]
     return []                                               # a box: flat, exact

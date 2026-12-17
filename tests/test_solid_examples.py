@@ -11,6 +11,7 @@ from conftest import ROOT, run_sketch
 
 FOLDER = ROOT / "examples" / "make" / "solid"
 SKETCHES = {"name_tag.py": ["name_tag.3mf"],
+            "pencil_pot.py": ["pencil_pot.3mf", "pencil_pot.png"],     # hollow (FS-S-034, SOL-7)
             "twisted_vase.py": ["twisted_vase.3mf", "twisted_vase.png"],
             "parametric_box.py": ["parametric_box.3mf", "parametric_box.png"],
             "noise_coaster.py": ["noise_coaster.3mf", "noise_coaster.png"],
