@@ -26,12 +26,12 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource, _sketch, _svg
+from . import _checks, _engine, _printers, _resource, _sketch, _svg, _text
 from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "sketch_shape", "relief", "lithophane", "save", "Solid"]
+           "printer", "printers", "check", "svg_shape", "sketch_shape", "text_shape", "relief", "lithophane", "save", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -314,6 +314,35 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
     See also: extrude, revolve
     """
     return _svg.svg_shape(file, width)
+
+
+def text_shape(message, height: float, font=None, style: str = "normal", spacing: float = 1.0) -> PathBuilder:
+    """Turn a word into one shape whose capital letters are height mm tall, ready for extrude() or stamp().
+
+    f.text_size() sets the font's em, which is taller than its letters: f.text_size(12) gives capitals about 8.7 mm
+    tall. text_shape() measures the font's capital H and sizes the word so a capital is exactly height mm. Letters
+    with tails, such as g and y, go below; the dots on i and j and some round letters reach a little above. It
+    leaves the canvas's own text settings as they were.
+
+    Parameters:
+        message: what to write. A new line ("\\n") starts a line below.
+        height: how tall a capital letter is, in mm.
+        font: a font from f.load_font() or f.system_font(), or a font file's name. Leave it out for funground's own.
+        style: "normal", "bold", "italic" or "bold_italic". Bold letters print better: their strokes are thicker.
+        spacing: how far apart lines are, 1 for usual.
+
+    Returns:
+        A path, as from f.path(), solid.svg_shape() or solid.sketch_shape(), in millimetres. The writing starts at
+        x = 0 and sits on y = 0, its baseline.
+
+    Example:
+        name = solid.text_shape("Asha", 10, style="bold")     # capitals 10 mm tall
+        letters = solid.extrude(name, 2)
+        letters.save("name.3mf")
+
+    See also: svg_shape, sketch_shape, extrude
+    """
+    return _text.text_shape(message, height, font, style, spacing)
 
 
 def sketch_shape(picture=None, width: float | None = None) -> PathBuilder:
