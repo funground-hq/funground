@@ -10735,7 +10735,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 42,
+     "rank": 43,
      "returns": "FormattedString"
     },
     {
@@ -11951,7 +11951,7 @@
      "summary": "Read the slider's number, or set it.",
      "url": "reference/api/class_Slider.md#cls-Slider-value",
      "section": "Slider",
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "visible",
