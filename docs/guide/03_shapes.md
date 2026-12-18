@@ -183,4 +183,7 @@ For any other outline, build it from points: see [9. Paths, clipping and picture
 2. Draw a row of five squares with a `for` loop. Hint: add a number to `x` each time round.
 3. Draw the same `f.rect()` four times, once with each `f.rect_mode()`. Where does each one land?
 
+
+**Look again — shape is a choice, not just a primitive.** Draw the same simple subject using a circle, a rectangle and a triangle. Keep the subject recognisable, but change its character. Then remove one shape. What is the smallest set of forms that still communicates the idea?
+
 **Next:** [4. Colour](04_colour.md)
