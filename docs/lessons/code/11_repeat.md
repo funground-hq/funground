@@ -26,9 +26,32 @@ then 135, then 210, and so on. Each circle is 75 pixels to the right of the one 
 
 Without a loop you would need eight `f.circle` lines. With a loop, changing one number gives you 4 circles or 400.
 
+## Look again: repetition makes a rhythm
+
+A loop repeats a rule. Your eye sees that rule too: regular spacing can feel steady; closer spacing can feel busy.
+The gaps are part of the pattern.
+
+1. Run the row with `75` as the spacing. Notice the beat it makes.
+2. Change `75` to `55`. Do the circles feel more crowded?
+3. Change it to `90`. Does the row feel more open?
+
+Now try making a pause in the middle. Use two loops, one for the first four circles and one for the last four:
+
+```python
+for i in range(4):
+    f.circle(60 + i * 75, 200, 50)
+
+for i in range(4, 8):
+    f.circle(85 + i * 75, 200, 50)
+```
+
+The second group starts further along, leaving a wider gap between the groups. The rule is still repeated, but the
+pause changes the rhythm.
+
 ## Your turn
 
-Add a second loop under the first one that draws a second row of circles at y 300, in another colour.
+Add a second row of circles at y 300, in another colour. Give it a different spacing. Compare the two rows:
+which feels calmer, and which feels busier? Try leaving a wider gap in one row.
 
 ## Next
 
