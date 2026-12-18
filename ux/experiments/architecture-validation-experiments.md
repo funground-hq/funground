@@ -247,8 +247,8 @@ This document is a proposal for validation work, based on the architecture and b
 The first two experiments are the recommended immediate priorities. The third is the target integration demonstration once the shared mesh and clock contracts are sufficiently stable.
 
 
-## Companion: learner experience validation
+## Product UX and learning companion
 
-The engineering experiments above should be reviewed alongside the [learner-experience validation plan](learner-experience-validation.md). The companion plan defines task-based UX tests for each experiment and keeps learner evidence separate from engineering pass/fail evidence.
+Learner journeys, curriculum design and UX validation are owned in the [FunGround Product Management repository](https://github.com/funground-hq/funground-product/tree/main/ux). See its [learner-experience validation plan](https://github.com/funground-hq/funground-product/blob/main/ux/experiments/learner-experience-validation.md), [Solid Foundations prerequisite](https://github.com/funground-hq/funground-product/blob/main/ux/learning/solid-foundations/README.md), and [From Shape to Motion pathway](https://github.com/funground-hq/funground-product/tree/main/ux/learning/from-shape-to-motion).
 
-The proposed five-module learning sequence is documented in [From Shape to Motion](../learning/from-shape-to-motion/README.md). Its first detailed lesson, [Make a thing](../learning/from-shape-to-motion/01-make-a-thing.md), is a curriculum design proposal. It must not be treated as an implemented tutorial until the Solid, mesh and Physics contracts and the learner-facing environment have been verified.
+This document remains the engineering-owned source for architecture experiment procedures and technical pass/fail evidence. Product UX documents define learner outcomes and usability evidence; they do not replace or duplicate engineering validation.
