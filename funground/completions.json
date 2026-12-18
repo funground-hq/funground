@@ -10810,7 +10810,7 @@
      "summary": "The box that exactly holds the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-bounds",
      "section": "PathBuilder",
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "circle",
@@ -11112,7 +11112,7 @@
      "summary": "Return the area the mark covers, in its own coordinates.",
      "url": "reference/api/class_Mark.md#cls-Mark-bounds",
      "section": "Mark",
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "height",
@@ -11653,7 +11653,7 @@
      "summary": "The box that holds every point of the path, including curve control points.",
      "url": "reference/api/class_Path.md#cls-Path-bounds",
      "section": "Path",
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "close",
