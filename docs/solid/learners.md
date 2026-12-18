@@ -56,12 +56,14 @@ would sit on top of each other and the printer could get a paper-thin skin where
 ```py
 import funground as f
 
-f.text_size(12)                            # letters 12 mm tall
+f.text_size(12)                            # capitals about 8.7 mm tall (see below)
 f.text_style("bold")                       # thick letters print better
 f.text_align("center", "center")
 letters = solid.extrude(f.text_path("Asha", 0, 0), 2)    # 2 mm tall
 tag = plate + letters.translate(28, 11, 3)                  # stand them on the plate
 ```
+
+`f.text_size(12)` sets the font's *em*, the height the font is designed in, which is taller than its letters: a capital comes out about 8.7 mm tall. When the letters' height matters, `solid.text_shape("Asha", 12, style="bold")` gives capitals exactly 12 mm tall, starting at x = 0 on the line y = 0, whatever the canvas's text settings are.
 
 `+` joins solids into one. The letters stand on top of the plate (z = 3), so they touch it and print as one piece.
 

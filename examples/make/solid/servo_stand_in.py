@@ -8,7 +8,8 @@ numbers instead of guesses.
 Two helpers live here in the sketch, not in the library: pocket() (a window a servo fits through, with a clearance)
 and clashes() (every pair of parts that overlap, as in board_tray.py). centre_of_mass() reads a solid's triangles.
 It saves servo_pockets.3mf (a fit test), servo_stand_in.3mf (the three printed parts), rocker_foot.3mf (a curved
-foot to swap for the flat one, SOL-31), sg90_stand_in.3mf (physics' SG90 stand-in) and servo_stand_in.png.
+foot to swap for the flat one, SOL-31), sg90_stand_in.3mf (physics' SG90 stand-in),
+imu_mount.3mf (a mount for its MPU-6050 balance sensor) and servo_stand_in.png.
 """
 import itertools
 import math
@@ -266,6 +267,57 @@ spots = {"body": (0, 0), "runner 1": (40, 0), "runner 2": (40, 35), "deck": (40,
 solid.save([at(as_printed[name], *spots[name]) for name in spots], "sg90_stand_in.3mf",
            color=["steelblue", "gray", "gray", "gray", "darkgray", "orange"], names=list(spots))
 print("7. saved sg90_stand_in.3mf: the six printed parts, apart (glue or screw the runners, deck and tower)")
+
+# -- A mount for the balance sensor: an MPU-6050 on a GY-521 breakout, at the body block's centre ------------------
+# Lane B's controller reads tilt from an MPU-6050. Its board screws to two posts on a plate glued to the body's outer
+# face (the side away from the servo), level with the body block's centre of mass. The board's long edge runs along
+# the body's x and its short edge up the body, its face parallel to the body's, so the chip's axes are the body's.
+# Below the plate a trough takes the four wires (VCC, GND, SCL, SDA) down to the ankle, ending above the shaft's hole
+# so the horn's screw stays reachable. It prints lying on its back: posts and rails stand up, nothing overhangs.
+BOARD = (21.2, 16.4)   # mm: the GY-521's size. Typical, not yet checked: sellers list 20.5 x 15.5 to 21 x 16; no drawing
+HOLE_SPAN = 16.0       # mm between its two holes' centres, along the long edge (typical, not yet checked: measure yours)
+HOLE_IN = 2.6          # mm from the long edge to each hole's centre (typical, not yet checked)
+PILOT = 2.5            # mm across: a hole an M3 screw cuts its own thread into, in PLA (typical)
+POST, PLATE = 5, 2     # mm: how far the board stands off the plate, and the plate's thickness
+WIRES = 11             # mm: the trough's inside width, for four jumper wires side by side (2.54 mm each)
+RAIL = 1.6             # mm: each rail's thickness; they stand 3 mm up
+IMU_MASS = 2.0         # g: a GY-521 with its header (typical, not yet checked: weigh yours)
+body7 = small["body"]
+bx, by, bz = centre_of_mass(body7)
+face_y = corner(body7)[1]                                      # the body's outer face, away from the servo
+wide, tall = BOARD[0] + 6, BOARD[1] + 4                        # the plate: 3 mm round the board's sides, 2 mm above and below
+reach = (bz - tall / 2) - (az + 8)                             # the trough: from the plate down to 8 mm above the ankle
+plate = solid.box(wide, tall, PLATE).translate(-wide / 2, 0, 0)
+top_row = tall / 2 + BOARD[1] / 2 - HOLE_IN                    # the holes, along the board's top long edge
+posts = [solid.cylinder(PLATE + POST, 6).translate(side * HOLE_SPAN / 2, top_row, 0) for side in (-1, 1)]
+trough = solid.box(WIRES + 2 * RAIL, reach, PLATE).translate(-(WIRES + 2 * RAIL) / 2, -reach, 0)
+for side in (-1, 1):
+    trough = trough + solid.box(RAIL, reach + tall / 2 - BOARD[1] / 2 - 1, PLATE + 3).translate(
+        side * (WIRES + RAIL) / 2 - RAIL / 2, -reach, 0)
+holes = [solid.cylinder(3 * (PLATE + POST), PILOT, center=True).translate(side * HOLE_SPAN / 2, top_row, 0)
+         for side in (-1, 1)]
+mount_flat = plate + posts[0] + posts[1] + trough - holes[0] - holes[1]    # as it prints: its back, which meets the body, down
+# On the figure: its back against the body's outer face, its up the body's up, the board's middle at the body's centre.
+mount = mount_flat.rotate(x=90).translate(bx, face_y, bz - tall / 2)   # x stays, the back goes to -y, up to z
+found = clashes(dict(figure, servo=small["servo"], mount=mount))
+mx, my, mz = centre_of_mass(mount)
+print(f"8. the sensor mount: the board's middle at ({bx:.1f}, {face_y - PLATE - POST:.1f}, {bz:.1f}) mm, "
+      f"{bz - az:.1f} mm above the ankle; trough {reach:.1f} mm long; clashes: {found if found else 'none'}")
+for fill, label in ((1.0, "100% infill"), (FILL, "FILL, 30%")):
+    grams = mount.volume / 1000 * PLA * fill
+    print(f"8. {label}: sensor mount: {grams:.2f} g, centre of mass ({mx / 1000:.4f}, {my / 1000:.4f}, "
+          f"{mz / 1000:.4f}) m; with the board's {IMU_MASS:.0f} g (typical) the figure's centre rises "
+          f"from {heights[label]:.1f} mm", end="")
+    weights = {name: part.volume / 1000 * PLA * fill for name, part in figure.items()}
+    weights["servo"], weights["mount"] = sg90["mass"], grams
+    centres["mount"] = (mx, my, mz)
+    total = sum(weights.values()) + IMU_MASS
+    gz8 = (sum(weights[n] * centres[n][2] for n in weights) + IMU_MASS * bz) / total
+    print(f" to {gz8:.1f} mm ({total:.1f} g in all)")
+problems = solid.check(mount_flat).problems
+print(f"8. sensor mount, as it prints (on its back): {'ok' if not problems else problems[0].subject}")
+at(mount_flat, 0, 0).save("imu_mount.3mf", color="darkorange", name="MPU-6050 mount")
+print("8. saved imu_mount.3mf: check the X and Y arrows printed on your board point along the body's x and up")
 
 f.size(800, 400)
 shown = [foot, bracket, servo, body]
