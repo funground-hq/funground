@@ -26,12 +26,12 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource, _svg, _sweep
+from . import _checks, _engine, _fit, _printers, _resource, _sketch, _svg, _sweep, _text
 from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, Sweep, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "sweep", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "relief", "lithophane", "save", "Solid"]
+           "printer", "printers", "check", "svg_shape", "sketch_shape", "text_shape", "relief", "lithophane", "save", "standoff", "clashes", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -71,6 +71,38 @@ def cylinder(height: float, diameter: float, top_diameter: float | None = None, 
     if top < 0:
         raise ValueError("top_diameter must be 0 or more")
     return Solid(Cylinder(positive(height, "height"), d / 2, top / 2, _sides(sides), bool(center)))
+
+
+def standoff(height: float, diameter: float = 6, pilot: float = 2.5) -> Solid:
+    """Make a standoff: a post to screw a circuit board to, height millimetres tall, standing on the bed.
+
+    Its middle is at (0, 0); translate() it under the board's hole. A pilot hole pilot mm across goes down its
+    middle, smaller than the screw on purpose, so a self-tapping screw cuts its own thread as it goes in. The
+    defaults suit an M3 screw: a post 6 mm across, a pilot 2.5 mm across (typical, not checked: measure your
+    screws). Stood on a floor, the floor closes the hole's bottom.
+
+    Example:
+        post = solid.standoff(5).translate(10, 10, 2)        # under a hole 10 mm in, on a 2 mm floor
+    """
+    h, d, p = positive(height, "height"), positive(diameter, "diameter"), positive(pilot, "pilot")
+    if p >= d:
+        raise ValueError(f"standoff(): the pilot hole ({p:g} mm) must be narrower than the post ({d:g} mm)")
+    return cylinder(h, d) - cylinder(h + 2, p).translate(0, 0, -1)
+
+
+def clashes(parts) -> list:
+    """Every pair of parts that overlap, and by how much, largest first: [(name, name, mm³), ...].
+
+    parts is a dict, {name: solid}, or a list of solids (named "part 1", "part 2", ...). Parts that only touch do
+    not count. Check a whole assembly before printing: a screw biting into its own standoff is meant, any other
+    overlap is a mistake, such as a hole a millimetre off. Round parts are many-sided, so an overlap is a little
+    under what the formula for true circles gives.
+
+    Example:
+        for a, b, overlap in solid.clashes({"board": board, "screw 1": screw, "standoff 1": post}):
+            print(a, "and", b, "overlap by", round(overlap, 1), "mm³")
+    """
+    return _fit.clashes(parts)
 
 
 def sphere(diameter: float, sides: int | None = None) -> Solid:
@@ -337,6 +369,69 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
     return _svg.svg_shape(file, width)
 
 
+def text_shape(message, height: float, font=None, style: str = "normal", spacing: float = 1.0) -> PathBuilder:
+    """Turn a word into one shape whose capital letters are height mm tall, ready for extrude() or stamp().
+
+    f.text_size() sets the font's em, which is taller than its letters: f.text_size(12) gives capitals about 8.7 mm
+    tall. text_shape() measures the font's capital H and sizes the word so a capital is exactly height mm. Letters
+    with tails, such as g and y, go below; the dots on i and j and some round letters reach a little above. It
+    leaves the canvas's own text settings as they were.
+
+    Parameters:
+        message: what to write. A new line ("\\n") starts a line below.
+        height: how tall a capital letter is, in mm.
+        font: a font from f.load_font() or f.system_font(), or a font file's name. Leave it out for funground's own.
+        style: "normal", "bold", "italic" or "bold_italic". Bold letters print better: their strokes are thicker.
+        spacing: how far apart lines are, 1 for usual.
+
+    Returns:
+        A path, as from f.path(), solid.svg_shape() or solid.sketch_shape(), in millimetres. The writing starts at
+        x = 0 and sits on y = 0, its baseline.
+
+    Example:
+        name = solid.text_shape("Asha", 10, style="bold")     # capitals 10 mm tall
+        letters = solid.extrude(name, 2)
+        letters.save("name.3mf")
+
+    See also: svg_shape, sketch_shape, extrude
+    """
+    return _text.text_shape(message, height, font, style, spacing)
+
+
+def sketch_shape(picture=None, width: float | None = None, unit: str = "mm") -> PathBuilder:
+    """Turn what your sketch has drawn into one shape in millimetres, ready for extrude() or revolve().
+
+    Draw with funground's own commands, as the gallery's examples do, then make the drawing solid. As everywhere in
+    the solid library, a number is a millimetre: f.circle(30, 30, 50) becomes a circle 50 mm across. A drawing made
+    for a 640-wide window comes out 640 mm wide, so give width to choose its size. A drawing sized with f.mm(), as
+    for a PDF or a laser cutter, counts in points: give unit="pt" and it comes out at its true size.
+
+    What would print is what is dark on the page: shapes are taken in the order drawn, a coloured or black one adds,
+    a white one takes away. background() is the paper, whatever its colour. Letters from f.text() count by their
+    shapes. Lines with no fill count only when they close: an outline inside another is a hole.
+
+    Parameters:
+        picture: a picture from f.create_graphics() or f.layer(). Leave it out for what this frame has drawn on
+            the canvas so far.
+        width: the shape's width in mm. The height follows, keeping its proportions.
+        unit: "mm" (the default): one unit is a millimetre. "pt": one unit is a point, 1/72 inch, as f.mm() counts.
+
+    Returns:
+        A path, as from f.path(), f.text_path() or solid.svg_shape(), in millimetres, where it was drawn.
+
+    Example:
+        f.fill("black")
+        f.circle(30, 30, 50)
+        f.fill("white")
+        f.circle(30, 30, 10)                  # white: a hole
+        coaster = solid.extrude(solid.sketch_shape(), 4)    # 50 mm across, 4 mm tall
+        coaster.save("coaster.3mf")
+
+    See also: svg_shape, extrude, revolve
+    """
+    return _sketch.sketch_shape(picture, width, unit)
+
+
 def save(s, path: str, color=None, names=None, printer=None, material: str = "PLA") -> None:
     """Save one solid, or several together, in one .3mf file for a slicer, each with its own name and colour.
 
@@ -351,6 +446,9 @@ def save(s, path: str, color=None, names=None, printer=None, material: str = "PL
             The slicer shows it; which filament prints it is still set in the slicer.
         names: a list of names, one for each solid, that the slicer lists them by.
         printer, material: check each solid first, as solid.check() does, and warn about each problem.
+
+    It then prints what was not checked, once: without a printer, the bed, wall and overhang checks; and always,
+    what only the slicer shows (how it fills the part, bridges, whether the first layer sticks).
 
     Example:
         box = solid.box(40, 40, 20)

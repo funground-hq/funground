@@ -202,6 +202,14 @@ ALWAYS_UNKNOWN = ("how the slicer fills it, bridges, and whether the first layer
                   "shows these")
 
 
+def not_checked_without_printer() -> list[Explanation]:
+    """What save() says when no printer was given: the checks that need one did not run (SOL-13)."""
+    return [Explanation("unknown", "whether it fits the bed, whether its walls are thick enough for the nozzle, and "
+                        "whether it overhangs: give save() a printer=, or call solid.check() first",
+                        subject="the print checks"),
+            Explanation("unknown", ALWAYS_UNKNOWN, subject="the slicer")]
+
+
 def check(solid: m.Solid, printer=None, material: str = "PLA") -> PrintCheck:
     """Each print check's sentence for *solid* on *printer* in *material*."""
     from . import _engine

@@ -145,13 +145,19 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
     if isinstance(node, (m.Move, m.Turn)):
         return _approximations(node.child, scale)
     if isinstance(node, m.Scale):
-        return _approximations(node.child, scale * max(node.x, node.y, node.z))
+        return _approximations(node.child, scale * max(abs(node.x), abs(node.y), abs(node.z)))   # a mirror is -1
     if isinstance(node, m.Heights):
         return list(node.lines)
     if isinstance(node, m.Stamp):
         from . import _stamp
         return (list(_stamp.assumptions(node.depth * scale, node.how)) + _approximations(node.solid, scale)
                 + _approximations(node.drawing, scale))
+    if isinstance(node, m.Hollow):
+        wall_text, wall = _shown(node.wall * scale, "g")
+        most_text, most = _shown(node.wall * scale / math.cos(math.pi / node.sides), ".3g")
+        return _approximations(node.child, scale) + [_line(
+            f"hollow: the inside is the solid shrunk by a ball of {node.sides} sides, so each wall is {wall_text} to "
+            f"{most_text} mm thick", Value("sides", node.sides), _mm("wall", wall), _mm("thickest", most))]
     if isinstance(node, m.Join):
         return [line for child in node.children for line in _approximations(child, scale)]
     return []                                               # a box: flat, exact
@@ -179,7 +185,7 @@ def mesh_resource(solid: m.Solid, tolerance: float = 0.0, refine: float = 0.0) -
         points, triangles = _engine.arrays(solid)
     vertices = (points * METRES_PER_MM).astype("float32")
     triangles = triangles.astype("int32")
-    notes = _approximations(solid._node)
+    notes = list(dict.fromkeys(_approximations(solid._node)))     # copies in a row or ring: each line once
     if tolerance > 0:
         tol_text, tol = _shown(tolerance, ".3g")
         notes.append(_line(f"simplified for the preview: details under {tol_text} mm merged away",

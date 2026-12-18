@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 265,
+   "rank": 268,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 242,
+   "rank": 243,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 241,
+   "rank": 242,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 188,
+   "rank": 189,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -150,7 +150,7 @@
    "url": "reference/api/shapes.md#fn-circle",
    "star": true,
    "section": "Shapes",
-   "rank": 162,
+   "rank": 163,
    "also": [
     "round",
     "ball",
@@ -336,7 +336,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-show",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 86,
+   "rank": 89,
    "plain": "Open a window to see what you drew.",
    "also": [
     "open",
@@ -355,7 +355,7 @@
    "url": "reference/api/saving.md#fn-save",
    "star": true,
    "section": "Saving",
-   "rank": 68,
+   "rank": 71,
    "also": [
     "export",
     "download",
@@ -428,7 +428,7 @@
    "url": "reference/api/images_and_svg.md#fn-image",
    "star": true,
    "section": "Images and SVG",
-   "rank": 48,
+   "rank": 51,
    "also": [
     "picture",
     "photo",
@@ -459,7 +459,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-translate",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 44,
+   "rank": 45,
    "also": [
     "move",
     "shift",
@@ -565,6 +565,31 @@
    ]
   },
   {
+   "name": "rotate",
+   "kind": "function",
+   "signature": "rotate(degrees)",
+   "detail": "(degrees: float) -> None",
+   "summary": "Turn later drawing about the current origin.",
+   "url": "reference/api/transforms_and_the_state_stack.md#fn-rotate",
+   "star": true,
+   "section": "Transforms and the state stack",
+   "rank": 33,
+   "plain": "Turn everything you draw next, by a number of degrees.",
+   "also": [
+    "turn",
+    "spin",
+    "twist",
+    "tilt",
+    "angle",
+    "rotation"
+   ],
+   "kinds": {
+    "degrees": {
+     "kind": "angle"
+    }
+   }
+  },
+  {
    "name": "saved_state",
    "kind": "function",
    "signature": "saved_state()",
@@ -598,31 +623,6 @@
     "pointer",
     "up and down"
    ]
-  },
-  {
-   "name": "rotate",
-   "kind": "function",
-   "signature": "rotate(degrees)",
-   "detail": "(degrees: float) -> None",
-   "summary": "Turn later drawing about the current origin.",
-   "url": "reference/api/transforms_and_the_state_stack.md#fn-rotate",
-   "star": true,
-   "section": "Transforms and the state stack",
-   "rank": 32,
-   "plain": "Turn everything you draw next, by a number of degrees.",
-   "also": [
-    "turn",
-    "spin",
-    "twist",
-    "tilt",
-    "angle",
-    "rotation"
-   ],
-   "kinds": {
-    "degrees": {
-     "kind": "angle"
-    }
-   }
   },
   {
    "name": "load_image",
@@ -692,7 +692,7 @@
    "url": "reference/api/shapes.md#fn-ellipse",
    "star": true,
    "section": "Shapes",
-   "rank": 25,
+   "rank": 26,
    "also": [
     "oval",
     "egg",
@@ -723,7 +723,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-pop",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 24,
+   "rank": 25,
    "plain": "Go back to the style and position you saved with push().",
    "also": [
     "restore",
@@ -741,7 +741,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-push",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 24,
+   "rank": 25,
    "plain": "Remember the style and position, so you can come back to them.",
    "also": [
     "remember",
@@ -786,6 +786,33 @@
     "route",
     "trace"
    ]
+  },
+  {
+   "name": "create_graphics",
+   "kind": "function",
+   "signature": "create_graphics(width, height)",
+   "detail": "(width: int, height: int) -> Picture",
+   "summary": "Make a picture: an off-screen canvas.",
+   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
+   "returns": "Picture",
+   "star": true,
+   "section": "Pictures and layers",
+   "rank": 19,
+   "plain": "Make a second picture to draw on, away from the screen.",
+   "also": [
+    "new canvas",
+    "layer",
+    "off screen",
+    "buffer"
+   ],
+   "kinds": {
+    "width": {
+     "kind": "pixels"
+    },
+    "height": {
+     "kind": "pixels"
+    }
+   }
   },
   {
    "name": "random_seed",
@@ -840,33 +867,6 @@
     "control",
     "switch"
    ]
-  },
-  {
-   "name": "create_graphics",
-   "kind": "function",
-   "signature": "create_graphics(width, height)",
-   "detail": "(width: int, height: int) -> Picture",
-   "summary": "Make a picture: an off-screen canvas.",
-   "url": "reference/api/pictures_and_layers.md#fn-create_graphics",
-   "returns": "Picture",
-   "star": true,
-   "section": "Pictures and layers",
-   "rank": 18,
-   "plain": "Make a second picture to draw on, away from the screen.",
-   "also": [
-    "new canvas",
-    "layer",
-    "off screen",
-    "buffer"
-   ],
-   "kinds": {
-    "width": {
-     "kind": "pixels"
-    },
-    "height": {
-     "kind": "pixels"
-    }
-   }
   },
   {
    "name": "draw_path",
@@ -9948,7 +9948,7 @@
      "summary": "Write the sound to a 16-bit WAV file.",
      "url": "reference/api/class_Sound.md#cls-Sound-save",
      "section": "Sound",
-     "rank": 27
+     "rank": 30
     },
     {
      "name": "set_volume",
@@ -10248,7 +10248,7 @@
      "summary": "Save the latest frame as a photo.",
      "url": "reference/api/class_Camera.md#cls-Camera-save",
      "section": "Camera",
-     "rank": 27,
+     "rank": 30,
      "since": "0.2"
     },
     {
@@ -10366,7 +10366,7 @@
      "summary": "Write the frames kept so far to a file.",
      "url": "reference/api/class_Clip.md#cls-Clip-save",
      "section": "Clip",
-     "rank": 27,
+     "rank": 30,
      "since": "0.2"
     },
     {
@@ -10489,7 +10489,7 @@
      "summary": "Write the picture to a file straight away.",
      "url": "reference/api/class_Picture.md#cls-Picture-save",
      "section": "Picture",
-     "rank": 27
+     "rank": 30
     }
    ]
   },
@@ -10674,7 +10674,7 @@
      "summary": "Turn the vector by an angle, in place.",
      "url": "reference/api/class_Vector.md#cls-Vector-rotate",
      "section": "Vector",
-     "rank": 9,
+     "rank": 10,
      "returns": "Vector"
     },
     {
@@ -10735,7 +10735,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 44,
+     "rank": 43,
      "returns": "FormattedString"
     },
     {
@@ -10810,7 +10810,7 @@
      "summary": "The box that exactly holds the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-bounds",
      "section": "PathBuilder",
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "circle",
@@ -11027,7 +11027,7 @@
      "summary": "Make a new path that is this path turned about a point.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rotate",
      "section": "PathBuilder",
-     "rank": 9,
+     "rank": 10,
      "returns": "PathBuilder"
     },
     {
@@ -11061,7 +11061,7 @@
      "summary": "Make a new path that is this path moved.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-translate",
      "section": "PathBuilder",
-     "rank": 20,
+     "rank": 21,
      "returns": "PathBuilder"
     },
     {
@@ -11112,7 +11112,7 @@
      "summary": "Return the area the mark covers, in its own coordinates.",
      "url": "reference/api/class_Mark.md#cls-Mark-bounds",
      "section": "Mark",
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "height",
@@ -11507,7 +11507,7 @@
      "summary": "The cell's row, counted from 0 at the top.",
      "url": "reference/api/class_Cell.md#cls-Cell-row",
      "section": "Cell",
-     "rank": 1
+     "rank": 2
     },
     {
      "name": "top",
@@ -11653,7 +11653,7 @@
      "summary": "The box that holds every point of the path, including curve control points.",
      "url": "reference/api/class_Path.md#cls-Path-bounds",
      "section": "Path",
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "close",
