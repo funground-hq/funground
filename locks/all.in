@@ -2,7 +2,7 @@
 # their own locks hold. funground, funground-solid, funground-circuits and funground-physics are installed from their
 # checkouts (pip install --no-deps -e), so they are left out; their third-party requirements are listed here.
 # funground-circuits-repath is not on PyPI: its wheel comes from circuits' wheels workflow on main (D-235), kept in
-# %APPDATA%\funground\wheels; compile and install with --find-links pointing there.
+# %APPDATA%\funground\tools\wheels; compile and install with --find-links pointing there.
 -c ../tests/constraints.txt
 -e ..[dev]
 -e ../solid

@@ -27,7 +27,7 @@ The lock holds every third-party package with its hashes: pip refuses a file who
 wheels (nothing is built or run at install), and adds nothing the lock does not name. The libraries themselves come
 from their checkouts, editable, with `--no-deps`.
 
-The integrated one also needs `--find-links %APPDATA%\funground\wheels` on the first install (funground-circuits-repath
+The integrated one also needs `--find-links %APPDATA%\funground\tools\wheels` on the first install (funground-circuits-repath
 is not on PyPI; its wheel comes from funground-circuits' wheels workflow run on `main`, D-235), and its second install
 names every checkout: `-e . -e solid -e ..\funground-circuits -e ..\funground-physics`.
 
@@ -40,7 +40,7 @@ uv pip compile solid.in --generate-hashes --no-build --python-version 3.14 --pyt
 ```
 
 `--no-build` resolves from wheels only and installs nothing, so the new lock can be read before anything is installed
-(the pre-install check: origin, age, yanked, what it runs). `all.in` also needs `--find-links %APPDATA%\funground\wheels`.
+(the pre-install check: origin, age, yanked, what it runs). `all.in` also needs `--find-links %APPDATA%\funground\tools\wheels`.
 Add `--system-certs` if uv cannot verify PyPI's certificate on this connection.
 
 The core lock is what a fresh core environment gets. The existing `.venv` was not remade from it (it is the machine's
