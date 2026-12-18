@@ -103,7 +103,16 @@ class Heights:
     lines: tuple = ()                            # its honest-model lines (_honest.Assumption), made by _relief
 
 
-Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights
+@dataclass(frozen=True, slots=True)
+class Hollow:
+    """A shell: the solid with its inside taken away, leaving walls at least *wall* mm thick (FS-S-034, SOL-7)."""
+    child: "Node"
+    wall: float                    # mm: the thinnest the walls may be
+    open: str | None               # None, "top" or "bottom": the face left open
+    sides: int                     # of the ball the inside is shrunk by
+
+
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Hollow
 
 
 def number(value, name: str) -> float:
@@ -117,6 +126,9 @@ def positive(value, name: str) -> float:
     if not v > 0:
         raise ValueError(f"{name} must be more than 0 (it is {v:g})")
     return v
+
+
+HOLLOW_SIDES = 16       # of the ball a solid's inside is shrunk by in hollow(): its walls are at most 2% thick over
 
 
 class Solid:
@@ -167,6 +179,27 @@ class Solid:
         return self._join(other, "intersection", "common()")
 
     # -- moving ----------------------------------------------------------------------------------------------
+    def hollow(self, wall: float, open: str | None = None) -> "Solid":
+        """A shell: this solid with its inside taken away, leaving walls wall mm thick, so a print uses less plastic.
+
+        Every wall, the top and the bottom are at least wall mm thick, and at most about 2% thicker. Give open="top"
+        to leave the top open, as a cup or a box is; the walls keep their thickness up to the rim. open="bottom"
+        leaves the bottom open. A closed shell traps its inside: the slicer prints it hollow, with no way for the
+        material inside to get out, which matters for resin printers, not for plastic ones.
+
+        Parameters:
+            wall: how thick the walls are, in mm. 1.2 mm or more prints well on a 0.4 mm nozzle.
+            open: None (closed all round), "top" or "bottom".
+
+        Example:
+            cup = solid.cylinder(80, 60).hollow(2, open="top")       # a cup with 2 mm walls and a 2 mm floor
+            print(cup.volume)
+        """
+        w = positive(wall, "wall")
+        if open not in (None, "top", "bottom"):
+            raise ValueError(f'hollow(): open is None, "top" or "bottom": the face left open (it is {open!r})')
+        return Solid(Hollow(self._node, w, open, HOLLOW_SIDES))
+
     def translate(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
         """A copy moved by x, y and z millimetres. z is up.
 

@@ -83,11 +83,40 @@ def _build(node):
         return M(mf.Mesh(vert_properties=points, tri_verts=triangles))
     if isinstance(node, m.Stamp):
         return _build(node.child)
+    if isinstance(node, m.Hollow):
+        return _hollow(_build(node.child), node)
     if isinstance(node, m.Join):
         parts = [_build(c) for c in node.children]
         op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
         return M.batch_boolean(parts, op)
     raise TypeError(f"not a solid: {node!r}")
+
+
+def _hollow(outside, node):
+    """The shell of *outside*: it, less itself shrunk by a ball of the wall's radius (a Minkowski difference).
+
+    The ball is a polygon with ``node.sides`` sides round, made a little larger than the wall so it holds a true
+    ball of that radius: so no wall is thinner than asked, and none more than 1 / cos(180° / sides) of it thicker.
+    To leave a face open, the solid's outline at that face is first carried on past it, so the inside breaks out
+    through the face and the walls keep their thickness up to the rim."""
+    mf = _manifold3d()
+    M = mf.Manifold
+    if outside.is_empty():
+        return outside
+    ball = M.sphere(node.wall / math.cos(math.pi / node.sides), node.sides)
+    shape = outside.mirror((0, 0, 1)) if node.open == "bottom" else outside
+    grown = shape
+    if node.open is not None:
+        x0, y0, z0, x1, y1, z1 = shape.bounding_box()
+        rim = shape.slice(z1 - min(node.wall, (z1 - z0)) * 1e-3)
+        if not rim.is_empty():
+            grown = shape + rim.extrude(3 * node.wall).translate((0, 0, z1 - node.wall * 1e-3))
+    inside = grown.minkowski_difference(ball)
+    if inside.is_empty():
+        raise ValueError(f"hollow(): this solid is nowhere more than twice {node.wall:g} mm thick, so walls "
+                         f"{node.wall:g} mm thick leave nothing inside. Give a thinner wall")
+    shell = shape - inside
+    return shell.mirror((0, 0, 1)) if node.open == "bottom" else shell
 
 
 def manifold(solid: m.Solid):
