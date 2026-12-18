@@ -25,10 +25,10 @@ def test_no_wall_is_thinner_than_asked():
     """Probe just inside the asked wall from each face: all plastic, never air."""
     shell = solid.box(40, 30, 20).hollow(WALL)
     just_inside = WALL * 0.98
-    for probe in (solid.box(1, 1, 1).move(20, 15, just_inside - 1),      # the floor
-                  solid.box(1, 1, 1).move(20, 15, 20 - just_inside),      # the lid
-                  solid.box(1, 1, 1).move(just_inside - 1, 15, 10),       # a side
-                  solid.box(1, 1, 1).move(40 - just_inside, 15, 10)):
+    for probe in (solid.box(1, 1, 1).translate(20, 15, just_inside - 1),      # the floor
+                  solid.box(1, 1, 1).translate(20, 15, 20 - just_inside),      # the lid
+                  solid.box(1, 1, 1).translate(just_inside - 1, 15, 10),       # a side
+                  solid.box(1, 1, 1).translate(40 - just_inside, 15, 10)):
         assert (shell & probe).volume == pytest.approx(probe.volume, rel=1e-6)
 
 
@@ -36,7 +36,7 @@ def test_open_at_the_top_keeps_the_height_and_the_rim():
     box = solid.box(40, 30, 20)
     cup = box.hollow(WALL, open="top")
     assert _engine.bounds(cup) == pytest.approx(_engine.bounds(box))
-    rim = solid.box(40, 30, 0.5).move(0, 0, 19.5)                           # the top 0.5 mm: only the walls
+    rim = solid.box(40, 30, 0.5).translate(0, 0, 19.5)                           # the top 0.5 mm: only the walls
     ring = (40 * 30 - (40 - 2 * WALL) * (30 - 2 * WALL)) * 0.5
     assert (cup & rim).volume == pytest.approx(ring, rel=0.03)
     floor = solid.box(40, 30, WALL * 0.98)
@@ -47,7 +47,7 @@ def test_open_at_the_bottom_leaves_the_lid():
     shell = solid.box(40, 30, 20).hollow(WALL, open="bottom")
     ring = (40 * 30 - (40 - 2 * WALL) * (30 - 2 * WALL)) * 0.5
     assert (shell & solid.box(40, 30, 0.5)).volume == pytest.approx(ring, rel=0.03)    # the bottom is only walls
-    lid = solid.box(40, 30, WALL * 0.98).move(0, 0, 20 - WALL * 0.98)
+    lid = solid.box(40, 30, WALL * 0.98).translate(0, 0, 20 - WALL * 0.98)
     assert (shell & lid).volume == pytest.approx(lid.volume, rel=1e-6)
 
 

@@ -16,9 +16,9 @@ INF, NAN = float("inf"), float("nan")
 
 REACHABLE = [
     ("an infinite width", lambda: solid.box(INF, 10, 10), "InvalidConstruction"),
-    ("moved by infinity", lambda: solid.box(10, 10, 10).move(INF, 0, 0), "NonFiniteVertex"),
-    ("moved by nan", lambda: solid.box(10, 10, 10).move(0, NAN, 0), "NonFiniteVertex"),
-    ("turned by nan", lambda: solid.box(10, 10, 10).turn(NAN, 0, 0), "NonFiniteVertex"),
+    ("moved by infinity", lambda: solid.box(10, 10, 10).translate(INF, 0, 0), "NonFiniteVertex"),
+    ("moved by nan", lambda: solid.box(10, 10, 10).translate(0, NAN, 0), "NonFiniteVertex"),
+    ("turned by nan", lambda: solid.box(10, 10, 10).rotate(NAN, 0, 0), "NonFiniteVertex"),
     ("scaled by infinity", lambda: solid.box(10, 10, 10).scale(INF), "NonFiniteVertex"),
     ("a twist of a billion degrees", lambda: solid.extrude([(0, 0), (10, 0), (10, 10)], 5, twist=1e9), "ResultTooLarge"),
 ]
@@ -42,7 +42,7 @@ def test_is_printable_does_not_guess_false(what, make, status):
 
 def test_the_message_guesses_no_cause():
     with pytest.raises(EngineFailure) as caught:
-        solid.box(10, 10, 10).move(INF, 0, 0).is_printable()
+        solid.box(10, 10, 10).translate(INF, 0, 0).is_printable()
     text = str(caught.value)
     assert text == ("manifold3d could not make this solid: it reported NonFiniteVertex (Non-finite vertex). "
                     "Nothing was made, so there is nothing to draw, measure or save.")
@@ -51,7 +51,7 @@ def test_the_message_guesses_no_cause():
 
 def test_every_way_in_meets_the_same_failure(tmp_path):
     import funground as f
-    bad = solid.box(10, 10, 10).move(INF, 0, 0)
+    bad = solid.box(10, 10, 10).translate(INF, 0, 0)
     f.size(100, 100)
     for call in (lambda: bad.size, lambda: bad.volume, lambda: solid.mesh_resource(bad),
                  lambda: solid.draw(bad, 50, 50), lambda: solid.render(bad, 32), lambda: bad.save(tmp_path / "x.glb")):
@@ -64,11 +64,11 @@ def test_it_is_a_funground_error_so_the_learner_sees_one_sentence():
 
 
 def test_an_empty_solid_is_said_to_be_empty_not_an_engine_failure(tmp_path):
-    empty = solid.box(10, 10, 10) - solid.box(50, 50, 50).move(-20, -20, -20)
+    empty = solid.box(10, 10, 10) - solid.box(50, 50, 50).translate(-20, -20, -20)
     assert empty.is_printable() is False
     with pytest.raises(ValueError, match="this solid is empty"):
         empty.save(tmp_path / "x.3mf")
 
 
 def test_a_good_solid_is_unchanged():
-    assert solid.cylinder(10, 5).is_printable()
+    assert solid.cylinder(10, 10).is_printable()

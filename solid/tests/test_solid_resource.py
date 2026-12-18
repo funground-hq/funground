@@ -13,7 +13,7 @@ from funground_solid import _engine, _honest, _resource
 
 
 def _cup():
-    return solid.cylinder(40, 20) - solid.cylinder(40, 18).move(0, 0, 2)
+    return solid.cylinder(40, 40) - solid.cylinder(40, 36).translate(0, 0, 2)
 
 
 def test_the_mesh_is_in_metres_as_float32_and_int32():
@@ -35,7 +35,7 @@ def test_the_key_is_physics_key_sha1_of_float32_then_int32():
 
 def test_equal_solids_have_equal_keys_and_different_ones_do_not():
     assert solid.mesh_resource(_cup()).key == solid.mesh_resource(_cup()).key
-    assert solid.mesh_resource(_cup()).key != solid.mesh_resource(_cup().move(1, 0, 0)).key
+    assert solid.mesh_resource(_cup()).key != solid.mesh_resource(_cup().translate(1, 0, 0)).key
 
 
 def test_it_is_made_once_and_kept_on_the_solid():
@@ -58,19 +58,19 @@ def test_it_is_the_engine_mesh_scaled_with_rounding_no_larger_than_it_says():
 
 
 def test_a_box_is_exact():
-    r = solid.mesh_resource(solid.box(10, 10, 10) - solid.box(5, 5, 20).move(1, 1, -1))
+    r = solid.mesh_resource(solid.box(10, 10, 10) - solid.box(5, 5, 20).translate(1, 1, -1))
     assert r.exact and r.approximations == ()
 
 
 def test_round_sides_say_how_far_the_flat_faces_fall_inside():
-    r = solid.mesh_resource(solid.cylinder(10, 20))
+    r = solid.mesh_resource(solid.cylinder(10, 40))
     assert not r.exact
     (line,) = r.approximations
     assert "64 flat faces" in str(line) and "0.0241 mm" in str(line)          # 20 * (1 - cos(pi / 64))
 
 
 def test_scale_carries_into_the_size_of_the_gap():
-    (line,) = solid.mesh_resource(solid.sphere(10, sides=32).scale(2)).approximations
+    (line,) = solid.mesh_resource(solid.sphere(20, sides=32).scale(2)).approximations
     assert "radius up to 20 mm" in str(line) and "0.0963 mm" in str(line)            # 20 * (1 - cos(pi / 32))
 
 
@@ -151,7 +151,7 @@ def _fills():
 def test_draw_takes_a_list_of_solids_each_in_its_own_colour():
     import funground as f
     f.size(200, 200)
-    left, right = solid.box(20, 20, 20).move(-30, 0, 0), solid.sphere(10).move(30, 0, 10)
+    left, right = solid.box(20, 20, 20).translate(-30, 0, 0), solid.sphere(20).translate(30, 0, 10)
     solid.draw([left, right], 100, 100, 180, color=["red", "blue"])
     reds = [op for op in _fills() if op.color.red > op.color.blue]
     blues = [op for op in _fills() if op.color.blue > op.color.red]
@@ -198,9 +198,9 @@ def test_drawing_never_changes_what_is_saved_or_checked(tmp_path):
 
 def test_each_kind_of_approximation_has_its_size_in_mm():
     square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
-    model = (solid.cylinder(5, 10) + solid.sphere(4).move(0, 0, 8)
-             + solid.extrude(square, 20, twist=45).move(30, 0, 0)
-             + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).move(-30, 0, 0))
+    model = (solid.cylinder(5, 20) + solid.sphere(8).translate(0, 0, 8)
+             + solid.extrude(square, 20, twist=45).translate(30, 0, 0)
+             + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).translate(-30, 0, 0))
     lines = solid.mesh_resource(model).approximations
     assert len(lines) == 4 and all(" mm" in str(line) and "at most" in str(line) for line in lines)
 
@@ -246,7 +246,7 @@ def test_the_flat_segment_gap_scales_with_the_solid():
 
 
 def test_an_empty_solid_has_no_mesh_and_says_so():
-    empty = solid.box(10, 10, 10) - solid.box(50, 50, 50).move(-20, -20, -20)
+    empty = solid.box(10, 10, 10) - solid.box(50, 50, 50).translate(-20, -20, -20)
     with pytest.raises(ValueError, match="this solid is empty, so it has no mesh"):
         solid.mesh_resource(empty)
 
@@ -258,10 +258,10 @@ _NUMBER = re.compile(r"(?<![\w.#])-?\d+(?:\.\d+)?(?:e-?\d+)?")
 
 def _every_kind():
     square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
-    return (solid.cylinder(5, 10) + solid.sphere(4).move(0, 0, 8)
-            + solid.extrude(square, 20, twist=45).move(30, 0, 0)
-            + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).move(-30, 0, 0)
-            + solid.extrude(_drawn_circle(20), 3).move(0, 30, 0))
+    return (solid.cylinder(5, 20) + solid.sphere(8).translate(0, 0, 8)
+            + solid.extrude(square, 20, twist=45).translate(30, 0, 0)
+            + solid.revolve([(5, 0), (8, 0), (8, 5), (5, 5)]).translate(-30, 0, 0)
+            + solid.extrude(_drawn_circle(20), 3).translate(0, 30, 0))
 
 
 def test_each_line_is_an_assumption_whose_values_are_the_numbers_its_sentence_shows():
@@ -283,7 +283,7 @@ def test_model_lines_are_about_the_model_and_the_preview_line_about_the_view():
 
 
 def test_a_line_prints_as_its_sentence_and_names_its_numbers():
-    (line,) = solid.mesh_resource(solid.cylinder(10, 20)).approximations
+    (line,) = solid.mesh_resource(solid.cylinder(10, 40)).approximations
     assert str(line) == line.text == "a round side of radius up to 20 mm is 64 flat faces: at most 0.0241 mm inside the circle"
     assert f"{line}" == line.text
     assert {v.name: (v.value, v.unit) for v in line.values} == {"radius": (20, "mm"), "sides": (64, ""), "gap": (0.0241, "mm")}

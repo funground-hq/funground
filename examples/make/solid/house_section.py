@@ -20,21 +20,21 @@ def m(metres):
 
 def house():
     outside = solid.box(m(LENGTH), m(WIDTH), m(2 * STOREY))
-    rooms = solid.box(m(LENGTH - 2 * WALL), m(WIDTH - 2 * WALL), m(2 * STOREY)).move(m(WALL), m(WALL), m(SLAB))
+    rooms = solid.box(m(LENGTH - 2 * WALL), m(WIDTH - 2 * WALL), m(2 * STOREY)).translate(m(WALL), m(WALL), m(SLAB))
     shell = outside - rooms
-    floor = solid.box(m(LENGTH), m(WIDTH), m(SLAB)).move(0, 0, m(STOREY))
-    partition = solid.box(m(WALL / 2), m(WIDTH), m(2 * STOREY)).move(m(LENGTH * 0.45), 0, 0)
-    door = solid.box(m(1.0), m(WIDTH), m(2.1)).move(m(LENGTH * 0.45) - m(0.5), m(1.0), m(SLAB))
-    windows = [solid.box(m(1.4), m(WIDTH) + 2, m(1.3)).move(m(x), -1, m(z))
+    floor = solid.box(m(LENGTH), m(WIDTH), m(SLAB)).translate(0, 0, m(STOREY))
+    partition = solid.box(m(WALL / 2), m(WIDTH), m(2 * STOREY)).translate(m(LENGTH * 0.45), 0, 0)
+    door = solid.box(m(1.0), m(WIDTH), m(2.1)).translate(m(LENGTH * 0.45) - m(0.5), m(1.0), m(SLAB))
+    windows = [solid.box(m(1.4), m(WIDTH) + 2, m(1.3)).translate(m(x), -1, m(z))
                for x in (1.2, 3.8, 6.4) for z in (0.9, STOREY + 0.9)]
     gable = [(0, 0), (m(WIDTH) + 2 * m(0.4), 0), (m(WIDTH) / 2 + m(0.4), m(ROOF_RISE))]
     # the gable is drawn upright (x across the house, y up), lifted into a prism, then stood along the house:
     # turning 90 degrees about x makes its y point up, and 90 about z lays its length along x
-    roof_solid = solid.extrude(gable, m(LENGTH) + 2 * m(0.3)).turn(90, 0, 0).turn(0, 0, 90)
+    roof_solid = solid.extrude(gable, m(LENGTH) + 2 * m(0.3)).rotate(90, 0, 0).rotate(0, 0, 90)
     inner = [(m(0.4) + m(WALL), 0), (m(WIDTH) + m(0.4) - m(WALL), 0), (m(WIDTH) / 2 + m(0.4), m(ROOF_RISE - 0.45))]
-    roof_hollow = solid.extrude(inner, m(LENGTH) - 2 * m(WALL)).turn(90, 0, 0).turn(0, 0, 90)
-    roof = (roof_solid.move(-m(0.3), -m(0.4), m(2 * STOREY))
-            - roof_hollow.move(m(WALL), -m(0.4), m(2 * STOREY)))
+    roof_hollow = solid.extrude(inner, m(LENGTH) - 2 * m(WALL)).rotate(90, 0, 0).rotate(0, 0, 90)
+    roof = (roof_solid.translate(-m(0.3), -m(0.4), m(2 * STOREY))
+            - roof_hollow.translate(m(WALL), -m(0.4), m(2 * STOREY)))
     building = shell + floor + partition + roof - door
     for w in windows:
         building = building - w
@@ -43,9 +43,9 @@ def house():
 
 building = house()
 big = 1000
-front_half = building & solid.box(big, m(WIDTH) / 2, big).move(-big / 2, -1e-3, -big / 2)
-back_half = building - solid.box(big, m(WIDTH) / 2, big).move(-big / 2, -1e-3, -big / 2)
-(front_half + back_half.move(0, 20, 0)).save("house_section.3mf")
+front_half = building & solid.box(big, m(WIDTH) / 2, big).translate(-big / 2, -1e-3, -big / 2)
+back_half = building - solid.box(big, m(WIDTH) / 2, big).translate(-big / 2, -1e-3, -big / 2)
+(front_half + back_half.translate(0, 20, 0)).save("house_section.3mf")
 print("Saved house_section.3mf:", [round(n) for n in building.size], "mm, printable:", building.is_printable())
 
 f.size(900, 380)

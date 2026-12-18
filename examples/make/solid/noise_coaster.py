@@ -15,7 +15,7 @@ GAP = 9               # mm between hole centres
 RIM = 7               # mm of solid edge
 
 f.noise_seed(SEED)
-disc = solid.cylinder(THICK, SIZE / 2, sides=128)
+disc = solid.cylinder(THICK, SIZE, sides=128)
 holes = []
 rows = int(SIZE / GAP)
 for row in range(-rows, rows + 1):
@@ -25,7 +25,7 @@ for row in range(-rows, rows + 1):
         if math.hypot(x, y) > SIZE / 2 - RIM:
             continue
         r = 1 + 3 * f.noise(x * 0.03, y * 0.03)        # 1 to 4 mm, changing smoothly across the coaster
-        holes.append(solid.cylinder(THICK + 2, r, sides=6).move(x, y, -1))
+        holes.append(solid.cylinder(THICK + 2, 2 * r, sides=6).translate(x, y, -1))
 coaster = disc - sum(holes[1:], holes[0])               # one cut with every hole: faster than one at a time
 
 coaster.save("noise_coaster.3mf")

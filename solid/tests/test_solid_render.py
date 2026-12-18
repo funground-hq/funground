@@ -45,11 +45,11 @@ def test_rasterise_skips_triangles_seen_from_behind():
 def test_render_gives_a_picture_of_the_size_asked():
     picture = solid.render(solid.box(10, 10, 10), 60, 40)
     assert isinstance(picture, Picture) and (picture.width, picture.height) == (60, 40)
-    assert solid.render(solid.sphere(5), 30).height == 30
+    assert solid.render(solid.sphere(10), 30).height == 30
 
 
 def test_the_solid_is_opaque_in_its_colour_and_the_corners_see_through():
-    rgba = _rgba(solid.render(solid.sphere(10), 80, 80, color="red", shadow=False))
+    rgba = _rgba(solid.render(solid.sphere(20), 80, 80, color="red", shadow=False))
     assert rgba[0, 0, 3] == 0
     r, g, b, a = rgba[40, 40]
     assert a == 255 and r > 3 * g and r > 3 * b
@@ -61,8 +61,8 @@ def test_a_background_fills_every_pixel():
 
 
 def test_the_nearer_solid_hides_the_farther():
-    near = solid.box(10, 4, 10, center=True).move(0, -20, 0)          # toward the camera, which looks along +y
-    far = solid.box(30, 4, 30, center=True).move(0, 20, 0)
+    near = solid.box(10, 4, 10, center=True).translate(0, -20, 0)          # toward the camera, which looks along +y
+    far = solid.box(30, 4, 30, center=True).translate(0, 20, 0)
     rgba = _rgba(solid.render([near, far], 80, 80, turn=0, tilt=0, color=["red", "blue"], shadow=False))
     r, g, b, _a = rgba[40, 40].astype(int)
     assert r > b                                               # the middle shows the red box, in front
@@ -88,7 +88,7 @@ def test_lines_are_black_on_white():
 
 
 def test_render_is_the_same_every_time():
-    shape = solid.cylinder(20, 8) - solid.box(4, 30, 30, center=True)
+    shape = solid.cylinder(20, 16) - solid.box(4, 30, 30, center=True)
     one = bytes(_rgba(solid.render(shape, 64, 48, perspective=40)))
     two = bytes(_rgba(solid.render(shape, 64, 48, perspective=40)))
     assert one == two
@@ -100,7 +100,7 @@ def test_render_is_the_same_every_time():
     (lambda: solid.render(solid.box(1, 1, 1), style="paint"), ValueError),
     (lambda: solid.render([solid.box(1, 1, 1)] * 2, color=["red"]), ValueError),
     (lambda: solid.render(solid.box(1, 1, 1), width=0), ValueError),
-    (lambda: solid.render(solid.box(1, 1, 1) - solid.box(2, 2, 2).move(-0.5, -0.5, -0.5)), ValueError),
+    (lambda: solid.render(solid.box(1, 1, 1) - solid.box(2, 2, 2).translate(-0.5, -0.5, -0.5)), ValueError),
 ])
 def test_render_says_what_is_wrong(call, error):
     with pytest.raises(error):

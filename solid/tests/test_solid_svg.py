@@ -106,3 +106,27 @@ def test_a_drawing_with_nothing_to_print_says_so(tmp_path):
 def test_a_missing_file_is_named():
     with pytest.raises(FileNotFoundError):
         solid.svg_shape("no_such_drawing.svg")
+
+
+def test_a_file_beside_the_sketch_is_found_from_any_folder(tmp_path, monkeypatch):
+    """A relative name is looked for next to the sketch first (contract T11/P4). The lookup used to stop inside the
+    solid library's own folder, so a sketch run from another folder did not find a drawing kept beside it; nor did
+    relief() and lithophane() find a picture."""
+    import runpy
+    sketch_folder, elsewhere = tmp_path / "sketch", tmp_path / "elsewhere"
+    sketch_folder.mkdir()
+    elsewhere.mkdir()
+    (sketch_folder / "square.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="10mm" height="10mm" '
+                                              'viewBox="0 0 10 10"><rect width="10" height="10"/></svg>')
+    import funground as f
+    f.size(100, 100)
+    picture = f.create_graphics(4, 4)
+    picture.background("white")
+    picture.save(str(sketch_folder / "light.png"))
+    (sketch_folder / "beside.py").write_text("from funground import solid\n"
+                                             "shape = solid.svg_shape('square.svg')\n"
+                                             "window = solid.lithophane('light.png', 4)\n")
+    monkeypatch.chdir(elsewhere)
+    found = runpy.run_path(str(sketch_folder / "beside.py"))
+    assert found["shape"].bounds()[2:] == pytest.approx((10, 10))
+    assert found["window"].size[0] == pytest.approx(4)
