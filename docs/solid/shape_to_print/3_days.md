@@ -1,7 +1,6 @@
 # 3 days: a phone stand in parts that fit
 
-> **Not yet released.** The `solid` names may still change (D-222: the solid library's names wait for the
-> maintainer's approval). [All three paths](README.md). Do the [30-minute](30_minutes.md) and [3-hour](3_hours.md)
+> **Not yet released.** The `solid` names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. [All three paths](README.md). Do the [30-minute](30_minutes.md) and [3-hour](3_hours.md)
 > pages first: this one uses their steps.
 
 You will design a phone stand from your phone's numbers, make it in four parts that slot together, test what gap
@@ -122,14 +121,15 @@ print on a kitchen scale. The 1.24 g/cm³ is a **typical** figure for PLA, not c
 | your clearance | 0.2 mm (typical) | | ___ mm, from the fit test |
 | does the phone stand? | yes, 0.0 mm³ into the stand | | ___ |
 
-## What may be renamed (D-222)
+## The names used here (D-222)
 
-These pages use names that wait for the maintainer's approval. If they change, the examples and these pages change
-with them; the tests will say where.
+D-222 settled these on 17 Dec 2026: `translate` and `rotate` (they were `move` and `turn`), and round solids take a
+diameter. `check` and `save([...])` came after D-222 and are still provisional; if they change, the examples and
+these pages change with them, and the tests will say where.
 
 | Used here | What it does |
 |---|---|
-| `solid.extrude`, `solid.box`, `.move`, `.turn` | make and place the parts |
+| `solid.extrude`, `solid.box`, `.translate`, `.rotate` | make and place the parts |
 | `&` and `.volume` | measure an overlap: how much of one part is inside another |
 | `solid.check(part).problems` | the check's problem lines only |
 | `solid.save([...], names=..., color=...)` | several parts in one file, each named and coloured |

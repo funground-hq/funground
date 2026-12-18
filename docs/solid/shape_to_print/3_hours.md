@@ -1,6 +1,6 @@
 # 3 hours: a leaf from another program
 
-> **Not yet released.** The `solid` names may still change (D-222). [Both paths](README.md). Do the
+> **Not yet released.** The `solid` names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. [Both paths](README.md). Do the
 > [30-minute page](30_minutes.md) first: this one uses its five steps.
 
 You will bring in a drawing made in another program, at its true size, and make two things from it: a coaster with

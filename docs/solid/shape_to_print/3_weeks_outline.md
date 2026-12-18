@@ -2,8 +2,8 @@
 
 > **A design note, not a page yet (FS-S-024).** No code goes with it. It proposes the 3-week rung after the
 > [30-minute](30_minutes.md), [3-hour](3_hours.md) and [3-day](3_days.md) pages, and lists what would have to exist
-> first. Every `solid` and `circuits` name here is provisional (D-222: the solid library's names wait for the
-> maintainer's approval). Every size marked *typical* or *datasheet* is not yet checked against a part in hand.
+> first. The `solid` names follow D-222 (17 Dec 2026); any new name proposed here would need
+> the maintainer's approval in the same way. Every size marked *typical* or *datasheet* is not yet checked against a part in hand.
 
 ## The project
 
@@ -90,7 +90,7 @@ The standoff and the check of every pair are begun as functions inside an exampl
 ![A green tray with four standoffs, and the same tray with a board screwed onto them](../images/board_tray.png)
 
 If the week-2 page uses them as they are, they can stay example code. Moving them into the library would need new
-names, and so the maintainer's approval (D-222).
+names, and so the maintainer's approval, as D-222 gave for the others.
 
 ## Open questions
 
@@ -114,4 +114,4 @@ names, and so the maintainer's approval (D-222).
   week 2 the case on screen, week 3 printing, measuring and a second version.
 - It builds on circuits' FC-S-038 (the display) and FC-S-020 (the Nano case), both on branches.
 - Before it can be written: Uno and display bodies with holes, an Uno case plan, a way to read a solid's position
-  (a new name, waiting on D-222), and answers to the six questions above.
+  (a new name, for the maintainer to approve; D-222's `on_bed()` and `centered()` place a solid, but do not say where it is), and answers to the six questions above.

@@ -19,7 +19,7 @@ cloud = (f.path().circle(20, 30, 28)
 
 # 2. Lift it into a solid, THICK mm tall. Then stand it up, as a sign would stand.
 tag = solid.extrude(cloud, THICK)
-standing = tag.turn(x=90)
+standing = tag.rotate(x=90)
 print("size:", [round(n, 1) for n in standing.size], "mm, printable:", standing.is_printable())
 
 # 3. Check it, as a printer would see it.

@@ -31,11 +31,11 @@ def mm(metres):
 
 def block(x, y, width, depth, floors):
     height = floors * FLOOR
-    mass = solid.box(mm(width), mm(depth), mm(height)).move(mm(x), mm(y), mm(1))
+    mass = solid.box(mm(width), mm(depth), mm(height)).translate(mm(x), mm(y), mm(1))
     for level in range(1, floors):                        # a shallow groove at each floor: the model reads by storey
         cut = mm(level * FLOOR)
-        band = (solid.box(mm(width) + 2, mm(depth) + 2, 0.3).move(mm(x) - 1, mm(y) - 1, mm(1) + cut - 0.15)
-                - solid.box(mm(width) - 0.6, mm(depth) - 0.6, 1).move(mm(x) + 0.3, mm(y) + 0.3, mm(1) + cut - 0.5))
+        band = (solid.box(mm(width) + 2, mm(depth) + 2, 0.3).translate(mm(x) - 1, mm(y) - 1, mm(1) + cut - 0.15)
+                - solid.box(mm(width) - 0.6, mm(depth) - 0.6, 1).translate(mm(x) + 0.3, mm(y) + 0.3, mm(1) + cut - 0.5))
         mass = mass - band
     return mass
 

@@ -1,6 +1,6 @@
 # 30 minutes: draw it, lift it, print it
 
-> **Not yet released.** The `solid` names may still change (D-222). [Both paths](README.md).
+> **Not yet released.** The `solid` names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. [Both paths](README.md).
 
 You will run one sketch that turns a drawing into a key tag, read what its checks say, and change two numbers.
 Every print you make takes the same five steps.
@@ -27,7 +27,7 @@ cloud = (f.path().circle(20, 30, 28)
 ```
 
 **Lift it.** `solid.extrude(cloud, THICK)` lifts the drawing 4 mm up. The sketch then stands it up with
-`.turn(x=90)`, as you might stand a sign, so that you can see what the check makes of a bad way to print it.
+`.rotate(x=90)`, as you might stand a sign, so that you can see what the check makes of a bad way to print it.
 
 **Check it.** `solid.check(standing)` reads the tag the way a printer would. It prints:
 

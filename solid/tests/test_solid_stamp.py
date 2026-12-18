@@ -56,7 +56,7 @@ def test_on_each_side_the_drawing_reads_as_you_see_that_side(side, mark):
     for sx in (-1, 1):
         for sy in (-1, 1):
             for sz in (-1, 1):
-                corner = solid.box(40, 40, 40).move(-40 if sx < 0 else 0, -40 if sy < 0 else 0, -40 if sz < 0 else 0)
+                corner = solid.box(40, 40, 40).translate(-40 if sx < 0 else 0, -40 if sy < 0 else 0, -40 if sz < 0 else 0)
                 octants[(sx, sy, sz)] = (added & corner).volume
     assert octants[mark] == pytest.approx(32)           # the 4 x 4 mark, 2 mm proud, and none of the bar
     assert sorted(round(v) for v in octants.values()) == [0, 0, 0, 0, 0, 32, 80, 80]   # the bar: two halves below
@@ -70,7 +70,7 @@ def test_at_moves_the_drawing_from_the_middle_of_the_side():
 
 
 def test_on_a_curved_top_the_stamp_follows_the_surface():
-    ball = solid.sphere(20)
+    ball = solid.sphere(40)
     raised = _added(ball, ball.stamp(SQUARE, 1))
     pressed = ball - ball.stamp(SQUARE, 1, "pressed")
     # the stamp starts where the ball's surface is at its corners (5, 5), well below the ball's top, 20 mm
@@ -98,7 +98,7 @@ def test_a_drawing_past_the_edge_says_how_much_is_not_stamped():
 
 
 def test_the_stamp_marks_every_surface_facing_its_side_as_its_line_says():
-    cup = solid.cylinder(20, 15) - solid.cylinder(20, 13).move(0, 0, 2)
+    cup = solid.cylinder(20, 30) - solid.cylinder(20, 26).translate(0, 0, 2)
     pressed = cup.stamp(SQUARE, 1, "pressed")
     assert cup.volume - pressed.volume == pytest.approx(100, rel=1e-6)            # all in the cup's inner floor
     lines = [str(a) for a in solid.mesh_resource(pressed).approximations]
@@ -106,7 +106,7 @@ def test_the_stamp_marks_every_surface_facing_its_side_as_its_line_says():
 
 
 def test_the_stamps_lines_are_honest_and_traceable():
-    pressed = solid.cylinder(5, 10).stamp([(0, 0), (4, 0), (4, 4)], 0.45, "pressed")
+    pressed = solid.cylinder(5, 20).stamp([(0, 0), (4, 0), (4, 4)], 0.45, "pressed")
     lines = solid.mesh_resource(pressed).approximations
     assert [traceable(a) for a in lines] == [[]] * len(lines)
     depth = [a for a in lines if "depth" in a.text]

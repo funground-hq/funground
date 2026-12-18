@@ -28,8 +28,8 @@ def _box_of(obj):
 
 
 def _parts():
-    box = solid.box(40, 40, 20) - solid.box(36, 36, 20).move(2, 2, 2)
-    lid = solid.box(40, 40, 3).move(50, 0, 0)
+    box = solid.box(40, 40, 20) - solid.box(36, 36, 20).translate(2, 2, 2)
+    lid = solid.box(40, 40, 3).translate(50, 0, 0)
     return box, lid
 
 
@@ -57,7 +57,7 @@ def test_each_part_stays_where_it_was_built_at_true_size(tmp_path):
 
 
 def test_one_solid_keeps_a_colour_and_a_name_and_the_file_its_title(tmp_path):
-    solid.cylinder(10, 5).save(tmp_path / "peg.3mf", color="#336699", name="peg")
+    solid.cylinder(10, 10).save(tmp_path / "peg.3mf", color="#336699", name="peg")
     root = _model(tmp_path / "peg.3mf")
     (obj,) = _objects(root)
     assert obj.get("name") == "peg" and obj.get("pindex") == "0"
@@ -76,7 +76,7 @@ def test_without_a_colour_no_material_is_written(tmp_path):
 
 def test_only_some_parts_coloured_point_at_their_own(tmp_path):
     a, b = _parts()
-    c = solid.sphere(5).move(0, 60, 5)
+    c = solid.sphere(10).translate(0, 60, 5)
     solid.save([a, b, c], tmp_path / "mixed.3mf", color=[None, "red", "blue"])
     objects = _objects(_model(tmp_path / "mixed.3mf"))
     assert [o.get("pindex") for o in objects] == [None, "0", "1"]
@@ -104,7 +104,7 @@ def test_save_with_a_printer_warns_about_each_part_and_still_saves(tmp_path):
     (lambda p: solid.save(list(_parts()), p / "set.stl"), ValueError, "only as .3mf"),
     (lambda p: solid.save(list(_parts()), p / "set.3mf", names=["one"]), ValueError, "one name for each"),
     (lambda p: solid.save(list(_parts()), p / "set.3mf", color=["red"]), ValueError, "one colour for each"),
-    (lambda p: solid.save([solid.box(5, 5, 5), solid.box(5, 5, 5) - solid.box(9, 9, 9).move(-1, -1, -1)],
+    (lambda p: solid.save([solid.box(5, 5, 5), solid.box(5, 5, 5) - solid.box(9, 9, 9).translate(-1, -1, -1)],
                           p / "set.3mf"), ValueError, "solid 2 of 2 is empty"),
     (lambda p: solid.save([], p / "set.3mf"), ValueError, "at least one"),
     (lambda p: solid.save(["box"], p / "set.3mf"), TypeError, "needs a solid"),

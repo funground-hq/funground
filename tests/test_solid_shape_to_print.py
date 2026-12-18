@@ -177,7 +177,7 @@ def test_the_phone_rests_on_the_stand_and_a_narrow_ledge_puts_it_into_the_lip(tm
     sketch, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
     stand = sketch["near"] + sketch["far"]
     assert (sketch["phone"] & stand).volume == pytest.approx(0, abs=1e-6)
-    assert (sketch["phone"].move(0, -0.2, 0) & stand).volume > 1        # lower, it would go in: it rests on the ledge
+    assert (sketch["phone"].translate(0, -0.2, 0) & stand).volume > 1        # lower, it would go in: it rests on the ledge
     narrow, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys,
                          replace=("ledge = PHONE * math.sin(lean) + 2", "ledge = PHONE * math.sin(lean) - 1"))
     assert round((narrow["phone"] & narrow["near"] + narrow["far"]).volume, 1) == 10.4
@@ -187,7 +187,7 @@ def test_the_phone_rests_on_the_stand_and_a_narrow_ledge_puts_it_into_the_lip(tm
 def test_each_tab_sits_in_its_slot(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("phone_stand.py", tmp_path, monkeypatch, capsys)
     for one, (x, y) in zip(sketch["bars"], sketch["SLOTS"]):
-        column = solid.box(6, 4, 100).move(x - 3, y - 2, -10)      # the tab's outline, right across the stand
+        column = solid.box(6, 4, 100).translate(x - 3, y - 2, -10)      # the tab's outline, right across the stand
         assert (one & column).volume == pytest.approx(6 * 4 * 68)
 
 
@@ -230,7 +230,7 @@ def test_each_bite_is_what_the_formula_says(tmp_path, monkeypatch, capsys):
 def test_a_board_hole_1_mm_off_is_found(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("board_tray.py", tmp_path, monkeypatch, capsys)
     parts = dict(sketch["parts"])
-    parts["screw 2"] = parts["screw 2"].move(1, 0, 0)          # where a hole 1 mm off would put it
+    parts["screw 2"] = parts["screw 2"].translate(1, 0, 0)          # where a hole 1 mm off would put it
     found = {(a, b) for a, b, _v in sketch["clashes"](parts)}
     assert ("board", "screw 2") in found
     assert ("standoff 2", "screw 2") in found
@@ -272,9 +272,9 @@ def test_every_size_says_where_it_comes_from(tmp_path, monkeypatch, capsys):
 def test_centre_of_mass_is_right_for_shapes_whose_centre_is_known(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
     com = sketch["centre_of_mass"]
-    assert com(solid.box(10, 20, 30).move(5, 0, 0)) == pytest.approx((10, 10, 15), abs=1e-4)
+    assert com(solid.box(10, 20, 30).translate(5, 0, 0)) == pytest.approx((10, 10, 15), abs=1e-4)
     # an L: a 30 x 10 x 10 bar and a 10 x 10 x 20 post on one end; by hand, x = (3000*15 + 2000*5) / 5000 = 11
-    ell = solid.box(30, 10, 10) + solid.box(10, 10, 20).move(0, 0, 10)
+    ell = solid.box(30, 10, 10) + solid.box(10, 10, 20).translate(0, 0, 10)
     assert com(ell) == pytest.approx((11, 5, (3000 * 5 + 2000 * 20) / 5000), abs=1e-4)
 
 
@@ -315,7 +315,7 @@ def test_the_figure_rests_on_its_curve(tmp_path, monkeypatch, capsys):
     assert "stable, it rolls back when tipped" in out
     lowest = sketch["corner"](sketch["rocker"])
     assert lowest[2] == pytest.approx(0, abs=1e-3)                    # it touches the bed ...
-    middle = solid.box(2, 80, 1).move(59, 0, 0)
+    middle = solid.box(2, 80, 1).translate(59, 0, 0)
     assert (sketch["rocker"] & middle).volume > 0                     # ... in the middle of its length, under the top
 
 
@@ -341,7 +341,7 @@ def test_physics_sg90_stand_in_has_its_ankle_at_the_rockers_middle(tmp_path, mon
     for name in ("runner 1", "runner 2"):
         runner = sketch["figure"][name]
         assert sketch["corner"](runner)[2] == pytest.approx(0, abs=1e-3)
-        assert (runner & solid.box(2, 80, 1).move(59, 0, 0)).volume > 0       # it touches the bed under the ankle
+        assert (runner & solid.box(2, 80, 1).translate(59, 0, 0)).volume > 0       # it touches the bed under the ankle
     assert "clashes: none" in out.split("7. the ankle is at")[1].splitlines()[0]
 
 

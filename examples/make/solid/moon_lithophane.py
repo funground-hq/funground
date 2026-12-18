@@ -37,8 +37,8 @@ for layer, shade in enumerate(("dimgray", "black")):  # two rows of hills, the n
 
 plate = solid.lithophane(scene, WIDTH)                # 0.8 mm where white, 3 mm where black
 w, d, h = plate.size
-frame = (solid.box(w + 2 * FRAME, d + 2 * FRAME, 5).move(-FRAME, -FRAME, 0)
-         - solid.box(w - 1, d - 1, 7).move(0.5, 0.5, -1))       # overlaps the plate's edge by 0.5 mm, so they join
+frame = (solid.box(w + 2 * FRAME, d + 2 * FRAME, 5).translate(-FRAME, -FRAME, 0)
+         - solid.box(w - 1, d - 1, 7).translate(0.5, 0.5, -1))       # overlaps the plate's edge by 0.5 mm, so they join
 lithophane = plate + frame
 
 lithophane.save("moon_lithophane.3mf")

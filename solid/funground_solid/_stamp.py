@@ -38,7 +38,7 @@ COVERED = 0.995                    # less of the drawing than this on the solid:
 
 def _turned(solid: m.Solid, turn) -> m.Solid:
     x, y, z = turn
-    return solid if turn == (0, 0, 0) else solid.turn(x, y, z)
+    return solid if turn == (0, 0, 0) else solid.rotate(x, y, z)
 
 
 def _back(solid: m.Solid, turn) -> m.Solid:
@@ -46,7 +46,7 @@ def _back(solid: m.Solid, turn) -> m.Solid:
     x, y, z = turn
     if turn == (0, 0, 0):
         return solid
-    return solid.turn(z=-z).turn(y=-y).turn(x=-x)
+    return solid.rotate(z=-z).rotate(y=-y).rotate(x=-x)
 
 
 def assumptions(depth: float, how: str) -> tuple[Assumption, ...]:
@@ -83,7 +83,7 @@ def stamp(solid: m.Solid, shape, depth: float = 1, how: str = "raised", side: st
     reach = (z1 - z0) + 2 * d + 2                            # through the whole solid, and past it both ways
     column = extrude(shape, reach)
     cx0, cy0, _, cx1, cy1, _ = _engine.bounds(column)
-    column = column.move((x0 + x1) / 2 + ax - (cx0 + cx1) / 2, (y0 + y1) / 2 + ay - (cy0 + cy1) / 2, z0 - d - 1)
+    column = column.translate((x0 + x1) / 2 + ax - (cx0 + cx1) / 2, (y0 + y1) / 2 + ay - (cy0 + cy1) / 2, z0 - d - 1)
 
     drawing = _engine.shadow_area(column)
     landed = _engine.shadow_area(column & body)
@@ -97,7 +97,7 @@ def stamp(solid: m.Solid, shape, depth: float = 1, how: str = "raised", side: st
     if how == "through":
         made = body - column
     elif how == "raised":
-        made = body + ((body.move(z=d) - body) & column)
+        made = body + ((body.translate(z=d) - body) & column)
     else:
-        made = body - ((body - body.move(z=-d)) & column)
+        made = body - ((body - body.translate(z=-d)) & column)
     return m.Solid(m.Stamp(_back(made, turn)._node, solid._node, column._node, d, how))

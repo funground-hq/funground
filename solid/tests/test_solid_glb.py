@@ -26,7 +26,7 @@ def _read(path):
 
 
 def _cup():
-    return solid.cylinder(40, 20) - solid.cylinder(40, 18).move(0, 0, 2)
+    return solid.cylinder(40, 40) - solid.cylinder(40, 36).translate(0, 0, 2)
 
 
 def test_the_file_has_the_glb_layout(tmp_path):

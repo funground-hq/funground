@@ -3,7 +3,7 @@
 The solid library for [funground](https://github.com/funground-hq/funground): make objects to 3D print in code,
 see them on the canvas with light and shadow, and save 3MF or STL files for a slicer. Sizes are millimetres; z is up.
 
-> **Not yet released.** The names are provisional until the maintainer approves them (D-222).
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
 
 ```sh
 python -m pip install funground-solid
@@ -18,9 +18,9 @@ from funground import solid
 
 f.text_size(12)
 f.text_align("center", "center")
-tag = (solid.box(50, 22, 3).move(-25, -11, 0)
-       - solid.cylinder(5, 3).move(-20, 0, -1)
-       + solid.extrude(f.text_path("Asha", 0, 0), 2).move(0, 0, 3))
+tag = (solid.box(50, 22, 3).translate(-25, -11, 0)
+       - solid.cylinder(5, 6).translate(-20, 0, -1)
+       + solid.extrude(f.text_path("Asha", 0, 0), 2).translate(0, 0, 3))
 tag.save("tag.3mf")                                       # open it in your slicer
 
 f.size(500, 400)
@@ -32,7 +32,7 @@ f.show()
 |---|---|---|
 | `box`, `cylinder`, `sphere`, `extrude`, `revolve` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")` or `.stl`; `.glb` for a 3D viewer |
 | `+` join, `-` cut, `&` keep the overlap | `solid.render()`: a picture with a sun and shadows; styles shaded, clay, lines | `picture.save("name.png")` |
-| `.move`, `.turn`, `.scale`, `.size`, `.volume`, `.is_printable()` | any view: `turn`, `tilt`, `perspective`, `sun` | |
+| `.translate`, `.rotate`, `.scale`, `.centered()`, `.on_bed()`, `.size`, `.volume`, `.is_printable()` | any view: `turn`, `tilt`, `perspective`, `sun` | |
 
 The pages for learners, designers, architects and developers are in
 [docs/solid/](https://github.com/funground-hq/funground/tree/main/docs/solid), and six examples in

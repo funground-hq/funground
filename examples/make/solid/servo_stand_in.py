@@ -40,9 +40,9 @@ SERVOS = {
 
 def servo_shape(s):
     """The servo itself, as a stand-in solid: the body, the tabs, the shaft. Not printed: used to check the fit."""
-    body = solid.box(s["length"], s["width"], s["height"]).move(0, 0, -s["below"])
-    tabs = solid.box(s["tab_span"], s["width"], s["tab_thick"]).move((s["length"] - s["tab_span"]) / 2, 0, 0)
-    shaft = solid.cylinder(s["shaft_tall"], s["shaft"] / 2).move(s["shaft_from_end"], s["width"] / 2,
+    body = solid.box(s["length"], s["width"], s["height"]).translate(0, 0, -s["below"])
+    tabs = solid.box(s["tab_span"], s["width"], s["tab_thick"]).translate((s["length"] - s["tab_span"]) / 2, 0, 0)
+    shaft = solid.cylinder(s["shaft_tall"], s["shaft"]).translate(s["shaft_from_end"], s["width"] / 2,
                                                                   s["height"] - s["below"])
     return body + tabs + shaft
 
@@ -51,10 +51,10 @@ def pocket(s, clearance, thick):
     """A window, thick mm deep, that the servo's body goes through below its tabs, and two holes for the tab screws.
     In the servo's frame, so it cuts the right place in a part placed the same way."""
     c = clearance
-    window = solid.box(s["length"] + 2 * c, s["width"] + 2 * c, thick + 2).move(-c, -c, -thick - 1)
+    window = solid.box(s["length"] + 2 * c, s["width"] + 2 * c, thick + 2).translate(-c, -c, -thick - 1)
     for x in ((s["length"] - s["hole_gap"]) / 2, (s["length"] + s["hole_gap"]) / 2):
         pilot = s["hole"] * 0.8                    # smaller than the tab's hole, for a self-tapping screw (typical)
-        window = window + solid.cylinder(thick + 2, pilot / 2).move(x, s["width"] / 2, -thick - 1)
+        window = window + solid.cylinder(thick + 2, pilot).translate(x, s["width"] / 2, -thick - 1)
     return window
 
 
@@ -94,7 +94,7 @@ def corner(part):
 def at(part, x, y):
     """The part moved so its lowest corner is at (x, y) on the bed."""
     cx, cy, cz = corner(part)
-    return part.move(x - cx, y - cy, -cz)
+    return part.translate(x - cx, y - cy, -cz)
 
 
 for name, s in SERVOS.items():
@@ -104,7 +104,7 @@ for name, s in SERVOS.items():
 # -- A fit test: both pockets in one plate, 3 mm thick, as the bracket's wall is -----------------------------------
 coupon = solid.box(110, 40, 3)
 for (name, s), x in zip(SERVOS.items(), (12, 52)):
-    coupon = coupon - pocket(s, CLEARANCE, 3).move(x, 20 - s["width"] / 2, 3)
+    coupon = coupon - pocket(s, CLEARANCE, 3).translate(x, 20 - s["width"] / 2, 3)
 coupon.save("servo_pockets.3mf", color="orange", name="servo pockets")
 print(f"2. servo_pockets.3mf: an SG90 and an MG996R window, {CLEARANCE} mm clearance each side")
 
@@ -130,17 +130,17 @@ def stand_in(s, body_size, base, shaft_x=None):
     middle = left + s["length"] / 2                           # the bracket is centred on the servo
 
     def placed(part):
-        return part.turn(x=90).move(*corner_at)
+        return part.rotate(x=90).translate(*corner_at)
 
     span = s["tab_span"] + 16
-    frame = (solid.box(span, WALL, s["width"] + lift + 12).move(middle - span / 2, 40, base)
-             + solid.box(span, 30, 4).move(middle - span / 2, 40, base))
+    frame = (solid.box(span, WALL, s["width"] + lift + 12).translate(middle - span / 2, 40, base)
+             + solid.box(span, 30, 4).translate(middle - span / 2, 40, base))
     shaft_x = corner_at[0] + s["shaft_from_end"]
     shaft_z = corner_at[2] + s["width"] / 2
     front = corner_at[1] - (s["height"] - s["below"])          # the servo's top face, where the shaft comes out
-    hole = solid.cylinder(thick + 4, (s["shaft"] + 2 * CLEARANCE) / 2, center=True).turn(x=90)
-    body = (solid.box(wide, thick, tall).move(shaft_x - wide / 2, front - HORN - thick, shaft_z - 15)
-            - hole.move(shaft_x, front - HORN - thick / 2, shaft_z))
+    hole = solid.cylinder(thick + 4, s["shaft"] + 2 * CLEARANCE, center=True).rotate(x=90)
+    body = (solid.box(wide, thick, tall).translate(shaft_x - wide / 2, front - HORN - thick, shaft_z - 15)
+            - hole.translate(shaft_x, front - HORN - thick / 2, shaft_z))
     return dict(servo=placed(servo_shape(s)), bracket=frame - placed(pocket(s, CLEARANCE, WALL)), body=body,
                 axis=(shaft_x, front, shaft_z), frame=frame, placed=placed)
 
@@ -180,10 +180,10 @@ print("5. saved servo_stand_in.3mf: the foot, the bracket and the body")
 ROCKER = 100           # mm: the radius physics found balances (funground-physics #38; 40 mm could not be balanced)
 TOP = 24               # mm: the rocker foot's flat top
 raise_by = TOP - 4
-circle = solid.cylinder(80, ROCKER, sides=256).turn(x=90).move(60, 80, ROCKER)    # its middle 100 mm above the bed
+circle = solid.cylinder(80, 2 * ROCKER, sides=256).rotate(x=90).translate(60, 80, ROCKER)    # its middle 100 mm above the bed
 rocker = solid.box(120, 80, TOP) & circle
 parts_on_top = {"bracket": bracket, "servo": servo, "body": body}
-lifted = {name: part.move(0, 0, raise_by) for name, part in parts_on_top.items()}
+lifted = {name: part.translate(0, 0, raise_by) for name, part in parts_on_top.items()}
 found = clashes(dict(lifted, rocker=rocker))
 print(f"6. the rocker foot: {[round(n, 1) for n in rocker.size]} mm, clashes: {found if found else 'none'}")
 grams = rocker.volume / 1000 * PLA
@@ -225,11 +225,11 @@ RUNNER, DECK, TUBE = 5, 3, 3          # mm: each runner's thickness, the deck's,
 sg90 = SERVOS["SG90"]
 base = ROCKER - lift - sg90["width"] / 2                       # the bracket's flange, so the shaft is 100 mm up
 small = stand_in(sg90, (30, 20, 220), base, shaft_x=60)
-runners = [solid.box(120, RUNNER, TOP).move(0, y, 0) & circle for y in (5, 75 - RUNNER)]
-deck = solid.box(60, 70, DECK).move(30, 5, TOP)
+runners = [solid.box(120, RUNNER, TOP).translate(0, y, 0) & circle for y in (5, 75 - RUNNER)]
+deck = solid.box(60, 70, DECK).translate(30, 5, TOP)
 span = sg90["tab_span"] + 16
-outside = solid.box(span, 30, base - TOP - DECK).move(60 - span / 2, 40, TOP + DECK)
-tower = outside - solid.box(span - 2 * TUBE, 30 - 2 * TUBE, base).move(60 - span / 2 + TUBE, 40 + TUBE, 0)
+outside = solid.box(span, 30, base - TOP - DECK).translate(60 - span / 2, 40, TOP + DECK)
+tower = outside - solid.box(span - 2 * TUBE, 30 - 2 * TUBE, base).translate(60 - span / 2 + TUBE, 40 + TUBE, 0)
 figure = {"runner 1": runners[0], "runner 2": runners[1], "deck": deck, "tower": tower,
           "bracket": small["bracket"], "body": small["body"]}
 found = clashes(dict(figure, servo=small["servo"]))
@@ -257,7 +257,7 @@ for fill, label in ((1.0, "100% infill"), (FILL, "FILL, 30%")):
 print(f"7. the ankle turns about ({ax / 1000:.4f}, {ay / 1000:.4f}, {az / 1000:.4f}) m, along y")
 
 # Each part as it prints: the runners on their sides, the deck flat, the tower standing, the bracket and body flat.
-as_printed = {"runner 1": runners[0].turn(x=90), "runner 2": runners[1].turn(x=90), "deck": deck, "tower": tower,
+as_printed = {"runner 1": runners[0].rotate(x=90), "runner 2": runners[1].rotate(x=90), "deck": deck, "tower": tower,
               "bracket": small["bracket"].lay_flat(), "body": small["body"].lay_flat()}
 for name, part in as_printed.items():
     problems = solid.check(part).problems

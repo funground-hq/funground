@@ -1,6 +1,6 @@
 # 3 days: design it, drop it, print it
 
-> **Not yet released.** The names may still change (D-222). The physics day needs funground-physics as well.
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. The physics day needs funground-physics as well.
 > [All three rungs](README.md).
 
 You will design a cup of your own, predict how it behaves, test the prediction in a physics world, then print it
