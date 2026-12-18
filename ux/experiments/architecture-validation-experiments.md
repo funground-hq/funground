@@ -245,3 +245,10 @@ Possible tutorial themes include designing a small mechanical part, investigatin
 This document is a proposal for validation work, based on the architecture and branch review discussions. It does not assert that all three experiments have been implemented or passed. In particular, the circuit-to-Physics coupling is a proposed integration test, not a verified existing feature.
 
 The first two experiments are the recommended immediate priorities. The third is the target integration demonstration once the shared mesh and clock contracts are sufficiently stable.
+
+
+## Companion: learner experience validation
+
+The engineering experiments above should be reviewed alongside the [learner-experience validation plan](learner-experience-validation.md). The companion plan defines task-based UX tests for each experiment and keeps learner evidence separate from engineering pass/fail evidence.
+
+The proposed five-module learning sequence is documented in [From Shape to Motion](../learning/from-shape-to-motion/README.md). Its first detailed lesson, [Make a thing](../learning/from-shape-to-motion/01-make-a-thing.md), is a curriculum design proposal. It must not be treated as an implemented tutorial until the Solid, mesh and Physics contracts and the learner-facing environment have been verified.
