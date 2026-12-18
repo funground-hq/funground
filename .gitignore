@@ -1,4 +1,5 @@
 .venv/
+.venv-all/
 __pycache__/
 *.pyc
 *.egg-info/
