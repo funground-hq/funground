@@ -2463,7 +2463,8 @@ The camera, live on the canvas, with buttons along the top. Record starts a take
 
 - camera.open() makes a camera object, and cam.start() opens it. f.image(cam, ...) draws its latest frame, here only its middle part when zoomed in.
 - cam.record(MAX_TAKE) starts a clip that keeps one frame for each frame the sketch draws. clip.pause() and clip.resume() hold and continue it, and clip.stop() ends it. clip.save("take.gif") writes the animated GIF.
-- mic.capture(seconds) gives the sound of the last few seconds as a sound. The sketch takes one piece of sound each time a recording stretch ends (Pause or Stop), joins them with sound.sequence() and saves take.wav, so the sound fits the frames even when you paused.
+- mic.capture(seconds) gives the sound of the last few seconds as a sound. The sketch takes one piece of sound each time a recording stretch ends (Pause or Stop), joins them with sound.sequence() and saves take.wav, so the pauses are left out.
+- f.millis() measures how long each stretch really took. Counting frames would not do: a slow phone draws fewer than 15 a second, and the sound would be cut short.
 - The buttons are rectangles the sketch draws. mouse_pressed() checks which one the mouse is inside.
 - cam.save("photo.png") writes a still photo. camera.names() lists the cameras, and the sketch prints them. With no camera or no microphone the sketch still runs.
 
@@ -2777,7 +2778,9 @@ Source: [`examples/gallery/pixels/06_palette_and_gif.py`](../../examples/gallery
 
 ![A stick figure from your own photo](images/models-01_stick_figure.png)
 
-A photograph with a green stick figure on it, and the same stick figure alone beside it. The computer finds the body, and the sketch joins the points it found. Press the button to keep the stick figure by itself as a picture. It uses your own photo when you give it one, and a photograph of the cricketer Kumar Sangakkara until then (photo by Sampath s, CC BY-SA 3.0). It needs the models library, which is a separate install: funground-ml.
+A photograph with a green stick figure on it, and the same stick figure alone beside it. The computer finds the body, and the sketch joins the points it found. Press the button to keep the stick figure by itself as a picture. It uses your own photo when you give it one, and a photograph of the cricketer Kumar Sangakkara until then (photo by Sampath s at the English Wikipedia, from Wikimedia Commons, CC BY-SA 3.0; see data/SOURCES.md). It needs the models library, which is a separate install: funground-ml.
+
+*Photo: Sampath s at the English Wikipedia, Wikimedia Commons ([File:Kumar Sangakkara.jpg](https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg)), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This picture is CC BY-SA 3.0 too.*
 
 <details>
 <summary>How it works, and how to make it yours</summary>
@@ -2928,7 +2931,9 @@ Source: [`examples/gallery/models/05_name_that_sound.py`](../../examples/gallery
 
 ![Teach by example](images/models-06_teach_by_example.png)
 
-Teach the computer three things with your camera, then let it guess. Hold up a thumb inside the gold box and hold down the 1 key: each moment you hold the key, what is in the box is kept as one example of "thumbs up". Do the same with 2 for "thumbs down" and 0 for "nothing" (the box with no hand in it). Then put a hand in the box and watch the guess on the right. With no camera it shows two photos in turn (the cricketer's photo is by Sampath s, CC BY-SA 3.0), and the keys teach the photo on the screen. It needs the models library, which is a separate install: funground-ml.
+Teach the computer three things with your camera, then let it guess. Hold up a thumb inside the gold box and hold down the 1 key: each moment you hold the key, what is in the box is kept as one example of "thumbs up". Do the same with 2 for "thumbs down" and 0 for "nothing" (the box with no hand in it). Then put a hand in the box and watch the guess on the right. With no camera it shows two photos in turn (the cricketer's photo is by Sampath s at the English Wikipedia, from Wikimedia Commons, CC BY-SA 3.0; see data/SOURCES.md), and the keys teach the photo on the screen. It needs the models library, which is a separate install: funground-ml.
+
+*Photo: Sampath s at the English Wikipedia, Wikimedia Commons ([File:Kumar Sangakkara.jpg](https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg)), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This picture is CC BY-SA 3.0 too.*
 
 > **Since 0.2.** In Play now; on your computer with funground 0.2.
 
