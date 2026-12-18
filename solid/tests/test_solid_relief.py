@@ -33,7 +33,7 @@ def _halves(width=40, height=20):
 
 def _height_at(part, x, y):
     """How tall the part stands at (x, y): the top of a thin column cut out of it there."""
-    return _engine.bounds(part & solid.box(0.2, 0.2, 50).move(x - 0.1, y - 0.1, -1))[5]
+    return _engine.bounds(part & solid.box(0.2, 0.2, 50).translate(x - 0.1, y - 0.1, -1))[5]
 
 
 def test_lightness_runs_from_black_to_white_as_the_eye_sees_it():
@@ -107,7 +107,7 @@ def test_its_lines_say_what_it_assumes_and_every_number_is_in_their_values():
 
 def test_it_joins_and_passes_the_print_checks_like_any_solid():
     window = solid.lithophane(_halves(), 40)
-    framed = window + (solid.box(44, 24, 4).move(-2, -2, 0) - solid.box(40, 20, 6).move(0, 0, -1))
+    framed = window + (solid.box(44, 24, 4).translate(-2, -2, 0) - solid.box(40, 20, 6).translate(0, 0, -1))
     assert framed.is_printable()
     assert solid.check(window).problems == ()
 

@@ -29,6 +29,14 @@ OUT = ROOT / "docs" / "gallery"
 IMAGES = OUT / "images"
 INDEX = OUT / "README.md"
 FRAMES = 30
+# Pictures that show someone else's photo carry its credit under them (S-433): the data file an example names, and
+# the line. The licence's own wording is in CREDITS.md and the folder's SOURCES.md.
+PHOTO_CREDITS = {
+    "kumar_sangakkara_640.jpg": (
+        "Photo: Sampath s at the English Wikipedia, Wikimedia Commons "
+        "([File:Kumar Sangakkara.jpg](https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg)), "
+        "[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). This picture is CC BY-SA 3.0 too."),
+}
 
 def examples() -> list[Path]:
     return list_examples(GALLERY)
@@ -72,7 +80,9 @@ def build_index() -> str:
             description + (" *(Uses real time, so the picture varies from run to run.)*" if is_time_dependent(path) else ""),
             "",
         ]
-        arrives = since.later_use(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        parts += [f"*{credit}*" + "\n" for photo, credit in PHOTO_CREDITS.items() if photo in text]
+        arrives = since.later_use(text)
         if arrives:                    # an example that needs a name from a later release (S-229)
             parts += [since.marker(arrives), ""]
         parts += explanation_block(path)

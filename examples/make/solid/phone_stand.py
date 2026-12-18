@@ -34,7 +34,7 @@ SLOTS = [(28, 4), (55, 15)]                               # the middle of each t
 
 def hole(x, y, w, h, depth):
     """A box w by h, centred on (x, y), going right through a part depth thick."""
-    return solid.box(w, h, depth + 2).move(x - w / 2, y - h / 2, -1)
+    return solid.box(w, h, depth + 2).translate(x - w / 2, y - h / 2, -1)
 
 
 def cheek(clearance):
@@ -48,14 +48,14 @@ def cheek(clearance):
 def bar():
     """A bar lying flat as it prints, along x: a tab at each end and a wider middle between them. The tabs' top is
     flush with the middle's, so the bar prints on that face, upside down, with nothing in the air."""
-    middle = solid.box(WIDTH, BAR[0], BAR[1]).move(THICK, 0, 0)
-    tabs = solid.box(WIDTH + 2 * THICK, TAB[0], TAB[1]).move(0, (BAR[0] - TAB[0]) / 2, 0)
+    middle = solid.box(WIDTH, BAR[0], BAR[1]).translate(THICK, 0, 0)
+    tabs = solid.box(WIDTH + 2 * THICK, TAB[0], TAB[1]).translate(0, (BAR[0] - TAB[0]) / 2, 0)
     return middle + tabs
 
 
 def across_the_stand(part, x, y):
     """The bar turned to go across the stand, from cheek to cheek, its tabs' middle at (x, y) in the drawing."""
-    return part.turn(y=-90).turn(z=90).move(x + BAR[0] / 2, y + TAB[1] / 2, 0)
+    return part.rotate(y=-90).rotate(z=90).translate(x + BAR[0] / 2, y + TAB[1] / 2, 0)
 
 
 # Does the phone fit? Its side, seen from the end: PHONE thick and 150 mm tall, its back on the leaning back and its
@@ -63,8 +63,8 @@ def across_the_stand(part, x, y):
 across, up = (-math.sin(lean), math.cos(lean)), (math.cos(lean), math.sin(lean))
 corners = [start, (start[0] + PHONE * across[0], start[1] + PHONE * across[1])]
 corners += [(cx + 150 * up[0], cy + 150 * up[1]) for cx, cy in reversed(corners)]
-phone = solid.extrude(corners, 75).move(0, 0, THICK + WIDTH / 2 - 37.5)
-near, far = cheek(CLEARANCE), cheek(CLEARANCE).move(0, 0, THICK + WIDTH)
+phone = solid.extrude(corners, 75).translate(0, 0, THICK + WIDTH / 2 - 37.5)
+near, far = cheek(CLEARANCE), cheek(CLEARANCE).translate(0, 0, THICK + WIDTH)
 print(f"1. the phone goes {(phone & (near + far)).volume:.1f} mm³ into the stand")
 
 # -- Day 2: the parts fit together --------------------------------------------------------------------------------
@@ -74,7 +74,7 @@ for one in bars:
     stand = stand + one
 clash = sum((one & (near + far)).volume for one in bars)
 print(f"2. with {CLEARANCE} mm clearance the tabs and slots overlap by {clash:.1f} mm³")
-tight = sum((one & (cheek(-0.2) + cheek(-0.2).move(0, 0, THICK + WIDTH))).volume for one in bars)
+tight = sum((one & (cheek(-0.2) + cheek(-0.2).translate(0, 0, THICK + WIDTH))).volume for one in bars)
 print(f"2. with -0.2 mm (slots smaller than tabs) they overlap by {tight:.2f} mm³")
 
 # -- Day 3: every part flat, checked, and saved together -------------------------------------------------------------
@@ -85,12 +85,12 @@ for name, part in parts.items():
 grams = sum(p.volume for p in parts.values()) / 1000 * 1.24
 print(f"3. all four: {grams:.0f} g of PLA if printed solid (1.24 g/cm³, typical)")
 
-laid = [near, parts["cheek 2"].move(75, 0, 0), parts["bar 1"].move(0, 80, 0), parts["bar 2"].move(0, 95, 0)]
+laid = [near, parts["cheek 2"].translate(75, 0, 0), parts["bar 1"].translate(0, 80, 0), parts["bar 2"].translate(0, 95, 0)]
 solid.save(laid, "phone_stand.3mf", color=["coral", "coral", "slateblue", "slateblue"], names=list(parts))
 print("3. saved phone_stand.3mf: four parts, apart, flat on the bed")
 
 f.size(800, 400)
-standing = [part.turn(x=90) for part in (near, far, *bars, phone)]          # stood up, with the phone in it
+standing = [part.rotate(x=90) for part in (near, far, *bars, phone)]          # stood up, with the phone in it
 f.image(solid.render(standing, 400, 400, tilt=20, turn=-35,
                      color=["coral", "coral", "slateblue", "slateblue", "lightgray"]), 0, 0)
 f.image(solid.render(laid, 400, 400, tilt=55, color=["coral", "coral", "slateblue", "slateblue"]), 400, 0)

@@ -10,7 +10,7 @@ from test_solid_checks import traceable
 
 
 def _tee():
-    return solid.box(10, 10, 20).move(10, 0, 0) + solid.box(30, 10, 4).move(0, 0, 20)
+    return solid.box(10, 10, 20).translate(10, 0, 0) + solid.box(30, 10, 4).translate(0, 0, 20)
 
 
 def _overhang(part) -> float:
@@ -25,9 +25,9 @@ def _line(part):
 
 @pytest.mark.parametrize("name, part", [
     ("a T standing up", _tee()),
-    ("a wide cone on its point", solid.cylinder(10, 20, top_radius=0).turn(180, 0, 0).move(0, 0, 10)),
-    ("an L bracket on its end", (solid.box(40, 20, 4) + solid.box(4, 20, 30)).turn(0, 90, 0)),
-    ("a mushroom", solid.cylinder(20, 3) + solid.cylinder(4, 10).move(0, 0, 20)),
+    ("a wide cone on its point", solid.cylinder(10, 40, top_diameter=0).rotate(180, 0, 0).translate(0, 0, 10)),
+    ("an L bracket on its end", (solid.box(40, 20, 4) + solid.box(4, 20, 30)).rotate(0, 90, 0)),
+    ("a mushroom", solid.cylinder(20, 6) + solid.cylinder(4, 20).translate(0, 0, 20)),
 ])
 def test_a_part_that_needs_supports_as_it_stands_is_laid_where_it_needs_none(name, part):
     assert _overhang(part) > 100, name
@@ -43,7 +43,7 @@ def test_a_box_lies_on_its_biggest_face():
 
 
 def test_a_part_no_side_can_help_stays_as_it_is_and_check_says_supports_needed():
-    ball = solid.sphere(10).move(0, 0, 10)
+    ball = solid.sphere(20).translate(0, 0, 10)
     assert _orient.best(ball)[0] == (0.0, 0.0, 0.0)
     assert ball.lay_flat().size == pytest.approx(ball.size)
     assert _line(ball).text.endswith("no other side needs less, so supports needed")
@@ -56,7 +56,7 @@ def test_check_points_to_lay_flat_when_another_side_is_better_and_passes_once_it
 
 def test_when_every_side_needs_some_check_gives_the_best_sides_area():
     # a T on a post with a ball on top: every side leaves the ball's underside, or more, hanging
-    part = _tee() + solid.sphere(6).move(15, 5, 30)
+    part = _tee() + solid.sphere(12).translate(15, 5, 30)
     text = _line(part).text
     assert "On its best side it needs" in text or "so supports needed" in text
 
@@ -75,5 +75,5 @@ def test_the_rotation_matches_the_engines_turn():
         r = _orient._rotation(*turn)
         points, _ = _engine.arrays(part)
         mine = points.dot([[r[i][j] for i in range(3)] for j in range(3)])
-        engine, _ = _engine.arrays(part.turn(*turn))
+        engine, _ = _engine.arrays(part.rotate(*turn))
         assert [float(v) for v in mine.min(0)] == pytest.approx([float(v) for v in engine.min(0)], abs=1e-5)

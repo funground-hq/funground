@@ -19,7 +19,7 @@ HEIGHT = 90           # mm
 WAIST_AT = 35         # mm up from the bed
 WALL = 2.4            # mm, six lines of a 0.4 mm nozzle
 PLINTH = 4            # mm of straight square foot, and the floor: a foot leaning in from the bed ends in a knife edge
-HOLE = 4              # mm, the radius of the drain hole
+HOLE = 8              # mm across, the drain hole
 
 
 def square(side):
@@ -45,7 +45,7 @@ def circle(radius, points=144):
 outside = solid.blend([square(FOOT), square(FOOT), flower(WAIST), circle(RIM)], [0, PLINTH, WAIST_AT, HEIGHT])
 inside = solid.blend([square(FOOT - 2 * WALL), flower(WAIST - WALL), circle(RIM - WALL)],
                      [PLINTH, WAIST_AT, HEIGHT + 1])    # 1 mm above the rim, so the cut goes through
-drain = solid.cylinder(PLINTH + 2, HOLE).move(0, 0, -1)
+drain = solid.cylinder(PLINTH + 2, HOLE).translate(0, 0, -1)
 planter = outside - inside - drain
 
 planter.save("square_to_round_planter.3mf")

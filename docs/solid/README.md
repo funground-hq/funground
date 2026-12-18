@@ -1,9 +1,7 @@
 # Solids: make 3D objects in code, see them, print them
 
-> **A spike, not yet released.** The `solid` library, the package funground-solid, is on branch
-> `s447-printable-solids` (epic E-60, ADR-009, D-224). Its
-> names are provisional until the maintainer approves them (decision D-222). The pages here show what it can do
-> today, so the names can be judged on real use.
+> **Not yet released.** The `solid` library is the package funground-solid (epic E-60, ADR-009, D-224). Its names
+> follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. Still provisional: `printers`, `printer`, `check` and `save(printer=)`, which D-222 did not cover, and the names added since.
 
 With `from funground import solid` (install it with `python -m pip install funground-solid`, a separate package as
 funground-ml is) you build objects for a 3D printer: blocks, cylinders, spheres, shapes lifted
@@ -18,9 +16,9 @@ from funground import solid
 
 f.text_size(12)
 f.text_align("center", "center")
-tag = (solid.box(50, 22, 3).move(-25, -11, 0)
-       - solid.cylinder(5, 3).move(-20, 0, -1)
-       + solid.extrude(f.text_path("Asha", 0, 0), 2).move(0, 0, 3))
+tag = (solid.box(50, 22, 3).translate(-25, -11, 0)
+       - solid.cylinder(5, 6).translate(-20, 0, -1)
+       + solid.extrude(f.text_path("Asha", 0, 0), 2).translate(0, 0, 3))
 tag.save("tag.3mf")                                           # open this in your slicer
 f.size(500, 400)
 f.image(solid.render(tag, 500, 400, color="darkorange"), 0, 0)
@@ -45,8 +43,8 @@ f.show()
 | `box`, `cylinder` (and cones), `sphere` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")`: millimetres, opens in every slicer; `color=` and `name=` go with it |
 | `extrude`: a drawing or points lifted up, with twist and taper | `solid.render()`: a finished picture with a sun, shadows and smooth curves | `.save("name.stl")`: the older format; `.save("name.glb")`: to look at in a 3D viewer |
 | `revolve`: a profile spun round an axis | three styles: `"shaded"`, `"clay"`, `"lines"` | `picture.save("name.png")`: the picture |
-| `+` join, `-` cut, `&` keep the overlap | any view: `turn`, `tilt`, `perspective`, `sun` | `solid.save([a, b], "set.3mf", color=[...])`: several parts, each apart |
-| `.move`, `.turn`, `.scale`, `.size`, `.volume`, `.is_printable()` | several solids, each in its colour | |
+| `+` or `.join()`, `-` or `.cut()`, `&` or `.common()` | any view: `turn`, `tilt`, `perspective`, `sun` | `solid.save([a, b], "set.3mf", color=[...])`: several parts, each apart |
+| `.translate`, `.rotate`, `.scale`, `.centered()`, `.on_bed()`, `.size`, `.volume`, `.is_printable()` | several solids, each in its colour | |
 
 ## The words
 

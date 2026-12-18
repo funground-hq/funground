@@ -62,7 +62,7 @@ def run_examples():
     """Run each example in a scratch folder and keep its picture."""
     keep = {"twisted_vase.png", "parametric_box.png", "noise_coaster.png", "massing_study.png", "house_section.png",
             "pebble_stamp.png", "moon_lithophane.png", "cloud_tag.png", "leaf_set.png",
-            "phone_stand.png", "fit_test.png"}
+            "phone_stand.png", "fit_test.png", "board_tray.png"}
     with tempfile.TemporaryDirectory() as scratch:
         here = os.getcwd()
         os.chdir(scratch)
@@ -87,21 +87,21 @@ def name_tag():
     f.text_size(12)
     f.text_style("bold")
     f.text_align("center", "center")
-    letters = solid.extrude(f.text_path("Asha", 0, 0), 2).move(0, 0, 3)
-    plate = (solid.box(50, 22, 3).move(-25, -11, 0) + solid.cylinder(3, 11).move(-25, 0, 0)
-             + solid.cylinder(3, 11).move(25, 0, 0))
-    return plate - solid.cylinder(5, 3).move(-28, 0, -1) + letters
+    letters = solid.extrude(f.text_path("Asha", 0, 0), 2).translate(0, 0, 3)
+    plate = (solid.box(50, 22, 3).translate(-25, -11, 0) + solid.cylinder(3, 22).translate(-25, 0, 0)
+             + solid.cylinder(3, 22).translate(25, 0, 0))
+    return plate - solid.cylinder(5, 6).translate(-28, 0, -1) + letters
 
 
 def learner_steps():
     """Four steps of the learners' page, side by side: a plate, a hole, letters, the finished picture."""
     fresh(1000, 270)
     step1 = solid.box(50, 22, 3)
-    step2 = step1 - solid.cylinder(5, 3).move(5, 11, -1)
+    step2 = step1 - solid.cylinder(5, 6).translate(5, 11, -1)
     f.text_size(12)
     f.text_style("bold")
     f.text_align("center", "center")
-    step3 = step2 + solid.extrude(f.text_path("Asha", 0, 0), 2).move(28, 11, 3)
+    step3 = step2 + solid.extrude(f.text_path("Asha", 0, 0), 2).translate(28, 11, 3)
     for i, (s, words) in enumerate(((step1, "1  a plate: solid.box"), (step2, "2  minus a hole: -"),
                                     (step3, "3  plus letters: +"))):
         f.image(solid.render(s, 250, 240, color="darkorange", tilt=40), i * 250, 20)
@@ -126,8 +126,8 @@ def draw_and_render():
 
 def turn_and_tilt():
     """What turn and tilt do: six views of one object."""
-    shape = (solid.box(40, 24, 16) + solid.box(16, 24, 30).move(24, 0, 0)
-             - solid.cylinder(40, 5).turn(90, 0, 0).move(10, 30, 8))
+    shape = (solid.box(40, 24, 16) + solid.box(16, 24, 30).translate(24, 0, 0)
+             - solid.cylinder(40, 10).rotate(90, 0, 0).translate(10, 30, 8))
     views = [(-30, 30, "turn=-30, tilt=30 (the usual)"), (30, 30, "turn=30"), (-30, 70, "tilt=70"),
              (0, 90, "turn=0, tilt=90: a plan"), (0, 0, "turn=0, tilt=0: from the front"),
              (90, 0, "turn=90, tilt=0: from the side")]
@@ -141,8 +141,8 @@ def turn_and_tilt():
 
 def styles():
     """One object in the three styles."""
-    ring = solid.cylinder(8, 20) - solid.cylinder(10, 13).move(0, 0, -1)
-    knot = ring + ring.turn(90, 0, 0).move(16, 0, 10) + ring.move(32, 0, 0)
+    ring = solid.cylinder(8, 40) - solid.cylinder(10, 26).translate(0, 0, -1)
+    knot = ring + ring.rotate(90, 0, 0).translate(16, 0, 10) + ring.translate(32, 0, 0)
     fresh(960, 300)
     for i, (style, words) in enumerate((("shaded", 'style="shaded" (the usual)'), ("clay", 'style="clay"'),
                                         ("lines", 'style="lines"'))):
@@ -153,8 +153,8 @@ def styles():
 
 def lighting():
     """The sun, the shadow and the camera's perspective."""
-    arch = (solid.box(60, 16, 40) - solid.cylinder(20, 14, sides=96).turn(90, 0, 0).move(30, 18, 0)
-            - solid.box(28, 20, 1).move(16, -2, -0.5))
+    arch = (solid.box(60, 16, 40) - solid.cylinder(20, 28, sides=96).rotate(90, 0, 0).translate(30, 18, 0)
+            - solid.box(28, 20, 1).translate(16, -2, -0.5))
     fresh(960, 300)
     cases = [(dict(), "the usual sun: over your left shoulder"), (dict(sun=(250, 18)), "sun=(250, 18): low, from the west"),
              (dict(perspective=50, turn=-20, tilt=15), "perspective=50: a wide lens")]
@@ -182,8 +182,8 @@ def revolve_profile():
 
 def preview_vs_render():
     """The two ways of seeing a solid, side by side (for developers)."""
-    ring = solid.cylinder(4, 20) - solid.cylinder(6, 14).move(0, 0, -1)
-    links = ring + ring.turn(90, 0, 0).move(17, 0, 2)
+    ring = solid.cylinder(4, 40) - solid.cylinder(6, 28).translate(0, 0, -1)
+    links = ring + ring.rotate(90, 0, 0).translate(17, 0, 2)
     fresh(800, 330)
     f.fill("tomato")
     solid.draw(links, 200, 175, 330, turn=-25, tilt=30)

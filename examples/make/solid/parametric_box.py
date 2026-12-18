@@ -15,25 +15,25 @@ CLEARANCE = 0.3       # mm on each side; try 0.2 to 0.4 on your printer
 def rounded_box(width, depth, height, radius):
     """A box with rounded upright edges, its corner at (0, 0, 0)."""
     r = radius
-    middle = solid.box(width - 2 * r, depth, height).move(r, 0, 0) + solid.box(width, depth - 2 * r, height).move(0, r, 0)
+    middle = solid.box(width - 2 * r, depth, height).translate(r, 0, 0) + solid.box(width, depth - 2 * r, height).translate(0, r, 0)
     for x in (r, width - r):
         for y in (r, depth - r):
-            middle = middle + solid.cylinder(height, r).move(x, y, 0)
+            middle = middle + solid.cylinder(height, 2 * r).translate(x, y, 0)
     return middle
 
 
 def box_and_lid(width, depth, height, wall=2.0, radius=4.0, lip=5.0):
     """The box and its lid, as two solids side by side."""
     body = rounded_box(width, depth, height, radius)
-    hollow = rounded_box(width - 2 * wall, depth - 2 * wall, height, radius - wall).move(wall, wall, wall)
+    hollow = rounded_box(width - 2 * wall, depth - 2 * wall, height, radius - wall).translate(wall, wall, wall)
     box = body - hollow
     top = rounded_box(width, depth, wall, radius)
     fit = wall + CLEARANCE                                   # the lip sits inside the wall, with the gap
-    lip_outer = rounded_box(width - 2 * fit, depth - 2 * fit, lip, radius - fit).move(fit, fit, wall)
+    lip_outer = rounded_box(width - 2 * fit, depth - 2 * fit, lip, radius - fit).translate(fit, fit, wall)
     lip_inner = rounded_box(width - 2 * (fit + wall), depth - 2 * (fit + wall), lip + 1,
-                            max(radius - fit - wall, 0.5)).move(fit + wall, fit + wall, wall)
+                            max(radius - fit - wall, 0.5)).translate(fit + wall, fit + wall, wall)
     lid = top + lip_outer - lip_inner
-    return box, lid.move(width + 10, 0, 0)
+    return box, lid.translate(width + 10, 0, 0)
 
 
 box, lid = box_and_lid(70, 50, 30)

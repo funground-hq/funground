@@ -1,6 +1,6 @@
 # Forms, patterns and pictures: the solid library for designers
 
-> **A spike.** The names on this page may still change (D-222).
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
 
 Code is a good tool for forms that follow a rule: a vase whose wall waves seven times and turns as it rises, a
 coaster whose holes swell where the noise is high, a box family with one lid rule. Change a number and the form
@@ -35,7 +35,7 @@ smaller. Hollow it by taking away a smaller copy lifted off the floor:
 ```py
 outside = solid.extrude(outline(32, 4), 120, twist=90, top_scale=0.8)
 inside = solid.extrude(outline(30, 4), 120, twist=90, top_scale=0.8)
-vase = outside - inside.move(0, 0, 3)             # a 3 mm floor
+vase = outside - inside.translate(0, 0, 3)             # a 3 mm floor
 ```
 
 The whole program, with `outline()` making a circle with seven bumps, is
@@ -159,8 +159,8 @@ for row in range(-5, 6):
     for col in range(-5, 6):
         x, y = (col + 0.5 * (row % 2)) * 9, row * 7.8        # a honeycomb grid
         r = 1 + 3 * f.noise(x * 0.03, y * 0.03)              # big where the noise is high
-        holes.append(solid.cylinder(6, r, sides=6).move(x, y, -1))
-coaster = solid.cylinder(4, 50) - sum(holes[1:], holes[0])
+        holes.append(solid.cylinder(6, 2 * r, sides=6).translate(x, y, -1))
+coaster = solid.cylinder(4, 100) - sum(holes[1:], holes[0])
 ```
 
 ![A coaster with hexagonal holes, in clay on the left and as a line drawing from above on the right](images/noise_coaster.png)
@@ -266,7 +266,7 @@ flat faces it could rest on. When another side would need less support, the over
 `.lay_flat()`; when no side helps, as for a ball, it says "supports needed".
 
 ```py
-tee = solid.box(10, 10, 20).move(10, 0, 0) + solid.box(30, 10, 4).move(0, 0, 20)
+tee = solid.box(10, 10, 20).translate(10, 0, 0) + solid.box(30, 10, 4).translate(0, 0, 20)
 print(solid.check(tee))                 # PROBLEM ... On another side it needs none: .lay_flat() turns it
 print(solid.check(tee.lay_flat()))      # ok      no face leans out more than 45° past upright ...
 ```
