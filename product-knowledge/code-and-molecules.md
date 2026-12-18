@@ -11,9 +11,11 @@ Code & Molecules is a proposed domain-based learning pathway within Funground. I
 
 The idea emerged from a practical teaching experience: Funground's broader direction took shape while teaching Python remotely to an individual student studying biochemistry. Rather than teaching programming through disconnected toy problems, the opportunity is to let learners use code to investigate subjects they already care about.
 
+The emerging learning narrative is **Sequence → Information → Structure → Change → Consequence**. It connects molecular representations to biological interpretation while giving learners a reason to use programming concepts, data structures and visualization.
+
 **Recommendation:** Develop Code & Molecules as a pathway within Funground, not as a separate bioinformatics product. Funground provides the general-purpose creative-computing environment; domain-specific reference data and helpers live in optional modules or lesson assets; guided lessons turn those capabilities into meaningful investigations.
 
-Start with a small, scientifically reviewed, pure-Python experience. Validate it with the original student and a few other learners before investing in browser-based protein models, hardware projects or institutional partnerships.
+Start with a small, scientifically reviewed, pure-Python experience. Build Mutation Explorer as the first compelling vertical slice, validate it with the original student and a few other learners, and only then expand the pathway or invest in larger model integrations and hardware projects.
 
 ## 2. Product context and strategic fit
 
@@ -46,9 +48,9 @@ The first validation cohort should remain small. The original biochemistry stude
 
 1. **Question before technology.** Start with a biological question, not a library, model or hardware board.
 2. **Code remains visible and editable.** Learners inspect and change Python, not merely operate prebuilt widgets.
-3. **Visualization serves understanding.** Visual or sonic representations should help investigate a concept or be clearly labelled as artistic interpretations.
+3. **Visualization is a first-class learning capability.** Visual representations should expose underlying data and relationships, not merely decorate results. Learners should be able to inspect, select and change what they see. Sonic representations should be labelled as artistic interpretations.
 4. **Rules before models.** Teach relevant biological and computational rules before introducing pretrained AI.
-5. **Prediction, experiment and explanation.** Invite learners to predict outcomes, run experiments, compare results and explain differences.
+5. **Change one thing and observe what changes.** Make controlled experimentation explicit: form a prediction, vary a named input, compare the outcome and explain what changed.
 6. **Scientific honesty.** Distinguish established facts, measured observations, computational predictions, simplified models and creative mappings.
 7. **Reusable platform, optional domains.** Keep general capabilities in Funground core and domain-specific knowledge outside it until wider reuse is demonstrated.
 8. **Progressive depth.** Basic lessons should not require Pandas, NumPy, ML or laboratory equipment.
@@ -64,6 +66,8 @@ The teaching loop:
 A lesson should typically include:
 
 - A motivating biological question and a short observation task.
+- A distinction between the biological question, its computational representation and the visualization.
+- Linked visual representations where useful: nucleotide sequence, codons grouped in triplets, amino acids coloured by properties, highlighted mutations and property profiles along a sequence.
 - A plain-language explanation, with vocabulary introduced in context.
 - A complete runnable Python example.
 - A visualization or other observable output.
@@ -78,6 +82,8 @@ Use the instructional strengths already established in Funground's Creative Thin
 ## 5. Proposed learning pathway
 
 The initial pathway is deliberately small. Lesson titles and order are provisional and should be adjusted after learner testing and domain review.
+
+The intended conceptual progression is **Sequence → Information → Structure → Change → Consequence**. The lessons build toward Mutation Explorer as an integrative investigation and a destination for the learner.
 
 ### Lesson 1 — Paint a Genome
 
@@ -121,6 +127,8 @@ Be explicit about whether an example is genomic DNA, coding-strand DNA or mRNA. 
 
 ### Lesson 4 — Mutation Explorer
 
+**Role in the pathway:** Integrative destination and flagship investigation, not merely one more lesson.
+
 **Question:** How can a small sequence change have consequences at other levels of biology?
 
 The proposed flagship example is the sickle-cell HBB variant. In the familiar coding-strand representation, the codon changes from GAG to GTG, replacing glutamic acid with valine (often described as beta-globin E6V in mature-chain nomenclature).
@@ -136,6 +144,8 @@ A guided exploration can connect:
 
 The sketch should make the causal chain visible without claiming to simulate molecular folding, polymerization or disease physiology in full. Scientific wording and sequence conventions should be reviewed by a knowledgeable biology collaborator.
 
+The visual experience should link the same change across levels: highlight the nucleotide, its codon, the translated amino acid and the relevant property comparison. The learner should be able to inspect each representation and see how it relates to the same underlying sequence data.
+
 **Learning concepts:** functions, conditionals, comparison, data representation and causal reasoning.
 
 ### Optional creative extension — Protein Raga
@@ -146,7 +156,86 @@ The mapping is an artistic encoding, not a direct measurement of molecular sound
 
 ## 6. Technical and product architecture
 
-Keep the separation between platform, domain knowledge and learning content explicit.
+Keep the separation between platform, domain knowledge, learning content and remote model execution explicit.
+
+### Relationship to the existing Biology Data Lab
+
+The existing Biology Data Lab teaching exercise is a complementary strand, not a replacement for the molecular-sequence pathway. It uses biological measurements stored in files and teaches learners to parse records, represent samples as tuples, group observations with dictionaries, calculate averages and compare control and treated conditions.
+
+The two strands teach different but related forms of computational investigation:
+
+- **Molecular sequence strand:** represent and inspect DNA/RNA/protein sequences, translate information and reason about sequence changes.
+- **Experimental data strand:** read measured observations, organise samples, calculate summaries and compare experimental conditions.
+
+A longer-running Biology Investigation Project could eventually bring them together: learners might examine a molecular change and separately explore experimental measurements relevant to that biological context. However, sequence properties and gene-expression measurements do not automatically explain one another. Any connection must be supported by biological context, experimental design and evidence; avoid implying causation from a coincidental comparison.
+
+The current Biology Data Lab should remain an independent companion exercise. Do not merge it into the first Mutation Explorer prototype.
+
+### Visualization as a platform capability
+
+Funground's creative-computing heritage can make visualization more than an output chart. The learner should be able to inspect the same underlying data through coordinated views, for example:
+
+- a nucleotide strip with position labels;
+- codons grouped and visually separated in triplets;
+- amino acids coloured by selected properties;
+- a mutation highlighted consistently at nucleotide, codon and amino-acid levels;
+- a property profile aligned to positions along a sequence.
+
+The general mechanisms—linked selection, annotations, hover/click inspection, highlighting, coordinated views and plotting—may be reusable Funground capabilities. Biological vocabularies, codon tables and amino-acid properties remain in the biology module. Promote a capability into Funground core when it is useful beyond biology, not simply because one pathway needs it.
+
+### Remote capabilities: larger models and external compute
+
+Some useful models will be too large or operationally awkward to run in a browser or on a learner's device. Funground should be able to invoke these capabilities without making the learner manage cloud infrastructure. This is a proposed platform direction, not an existing Funground feature.
+
+The learner-facing experience remains a Funground project or sketch. A provider adapter translates a well-defined request, submits it to a remote runtime or model service, manages the job/session and converts the response into a provider-independent result. The learner can see that remote computation is taking place, but should not need to understand GPUs, API protocols, model loading, queues or provider-specific response formats.
+
+A possible conceptual Python interface is:
+
+    experiment = fg.bio.cell_response(
+        cell="K562",
+        perturbation="TP53 knockdown",
+        dataset="supported_dataset"
+    )
+    result = experiment.run()
+    fg.bio.visualise_response(result)
+
+This is illustrative, not a commitment to this exact API.
+
+Potential execution patterns:
+
+1. **Hosted model endpoint or Space.** A service exposes a narrow inference API. Funground submits structured inputs and receives structured results. Hugging Face Spaces with Gradio is a candidate for an early prototype.
+2. **Managed remote Python runtime.** A hosted notebook runtime provides a more general Python environment, potentially with GPU access and a stateful kernel. Funground may execute code or interact with a larger model without packaging it as a conventional inference endpoint.
+3. **Native research workspace handoff.** Funground opens a prepared notebook in Colab or Kaggle, carrying project inputs and experiment setup. The learner can inspect and modify the full research workflow there.
+
+Google Colab deserves specific investigation, not just a generic notebook-export option. Google's Colab API documents programmatic runtime management. A managed runtime is essentially a Jupyter server; clients receive connection information and can use standard Jupyter REST APIs or client libraries. This suggests a possible architecture in which Funground provisions or connects to a Colab runtime and sends code to its kernel, while keeping the main learner interface in Funground. The API is documented under a beta version, so availability, account eligibility, authentication, runtime specifications, GPU access, quotas, billing or subscription requirements, idle shutdown and maximum runtime lifetime must be tested. Do not assume every consumer Colab account or free GPU entitlement is programmatically available through the API.
+
+Colab also has a second, simpler role: open the same experiment in its native browser notebook interface. This is valuable when a learner wants to inspect cells, install packages, use notebook-specific visualisations, interact with model code or take control of a research workflow. The handoff should be optional; it should not be required for an ordinary Funground lesson.
+
+Kaggle Notebooks are another possible research workspace or batch-execution environment. Their API and notebook workflows should be evaluated separately; do not assume they provide the same interactive runtime-management contract as Colab.
+
+Hugging Face Spaces are a natural first candidate for a narrow remote capability proof of concept. They are more endpoint-oriented than Colab notebooks. A Space can hide model setup and expose a well-defined request/response interface. This may be simpler for a model that should behave like a service rather than a general Python workspace.
+
+### Provider-independent experiment records
+
+A project should remain useful if a provider, model or hosted runtime becomes unavailable. Save a portable experiment record containing, as appropriate:
+
+- input data or a durable reference to it, subject to size, licensing and privacy constraints;
+- capability, model and model-version identifiers;
+- dataset and decoder identifiers and versions;
+- parameters, perturbation and relevant preprocessing choices;
+- structured outputs and useful metadata;
+- execution time, provider and status;
+- a link to the external notebook or run, where available.
+
+The saved result should remain viewable and explorable without rerunning the remote computation.
+
+### Hide infrastructure, not the science
+
+Funground should hide GPU provisioning, dependency installation, API protocols, authentication mechanics, queue polling and provider-specific response formats. It should not hide what the model does, what inputs it receives, whether an output is measured or predicted, what uncertainty applies, or what conclusions are and are not justified.
+
+Remote execution must be explicit to the learner, even when the infrastructure is abstracted away. The interface should show that a remote job is queued or running, communicate delays and failures, and make relevant data-sharing and usage constraints clear.
+
+Never put long-lived provider credentials in browser-side code. Private services require a trusted server-side component or a suitable user-authorised authentication flow. Public demonstration services should have deliberate limits and must not be mistaken for a secure or scalable production architecture.
 
 | Layer | Responsibility | Illustrative contents |
 |---|---|---|
@@ -175,6 +264,23 @@ Avoid introducing new JavaScript dependencies in the first milestone unless an a
 AI should be an advanced extension, not the foundation of the first learning pathway.
 
 A small ESM-2 checkpoint such as ESM2-8M is a candidate for experimentation with masked amino-acid prediction and learned sequence representations. Feasibility, model licensing, browser compatibility, model size, memory use, latency, caching and device support all need verification before committing to an integration.
+
+### Larger models and CellGemma
+
+CellGemma is a separate, later research exploration from the initial ESM-2 experiment. It should not be treated as the next automatic step after ESM2-8M, nor as a generic chatbot for arbitrary biological questions.
+
+Its documented workflow involves specialised inputs and a dataset-specific interpretation/decoding stage. A credible integration would need to identify supported datasets and cell contexts, prepare the required baseline and perturbation inputs, run the model, apply the matching decoder where required, and return structured gene-level predictions with provenance and limitations. The complete workflow—not merely loading the model—must be validated.
+
+A model of this scale is unlikely to be practical for most learners' local devices or browser runtimes. A remote capability is therefore a plausible direction. Colab is particularly interesting because the goal may be more than calling a fixed prediction endpoint: a learner or advanced user may want to interact with the model, inspect intermediate results, change parameters or run a larger research workflow in a browser-hosted GPU environment.
+
+There are two distinct Colab integration hypotheses to test:
+
+- **Funground-controlled remote kernel:** Funground uses the Colab runtime API and Jupyter protocol to submit code to a remote stateful Python kernel, then returns selected outputs to the Funground sketch. This could preserve the familiar Funground interface while using a larger remote runtime. It depends on API access, authentication, runtime lifecycle and the ability to safely expose only the intended execution operations.
+- **Colab browser handoff:** Funground creates or opens a prepared notebook with the experiment's code, data references and parameters. The learner continues in Colab's native interface. This is less seamless, but gives direct access to notebook interaction and is a useful fallback or advanced mode.
+
+A Hugging Face Space or dedicated inference endpoint may be preferable when the goal is a narrow, repeatable model call rather than an open-ended Python session. The choice should follow the interaction being taught, not platform fashion.
+
+CellGemma must remain a research prototype with carefully selected datasets and explicit scientific caveats. Predicted responses are not measured experimental results and must not be presented as causal proof, clinical advice or a substitute for validation. The model, decoder, dataset, preprocessing and output interpretation all need domain review.
 
 Potential learner-facing experiments:
 
@@ -216,20 +322,27 @@ The phases are milestone-driven, not calendar commitments. Week estimates in the
 
 | Phase | Focus | Evidence required to proceed |
 |---|---|---|
-| 1. Foundation | Four pure-Python lessons and one polished vertical slice | Learners can modify examples; content reviewed; existing capabilities are sufficient |
-| 2. AI exploration | One carefully selected protein-language-model experiment | Browser feasibility demonstrated; model output is explainable; educational value exceeds complexity |
-| 3. Physical computing | One reliable sensor-to-browser experiment, then a colorimeter demonstrator | Stable data capture, repeatable measurements and clear learning value |
-| 4. Community | Small external learner tests, expert review and a pilot workshop | Evidence of independent use, useful feedback and a repeatable workshop experience |
+| 1. Foundation | Mutation Explorer vertical slice, then the four-lesson pathway; retain Biology Data Lab as a companion | Learners can modify examples; linked visual views are understandable; content reviewed |
+| 2. Remote-compute spike | One small remote capability, testing a hosted endpoint and Colab runtime/handoff options | Funground can submit work, report status, retrieve structured output and preserve an experiment record |
+| 3. Model exploration | ESM2-8M or another carefully selected sequence-model experiment; CellGemma remains a separate later investigation | Scientific workflow and model output are explainable; dataset and licensing validated; compute and usage constraints understood |
+| 4. Physical computing | One reliable sensor-to-browser experiment, then a colorimeter demonstrator | Stable data capture, repeatable measurements and clear learning value |
+| 5. Community | Small external learner tests, expert review and a pilot workshop | Evidence of independent use, useful feedback and a repeatable workshop experience |
 
 ### Phase 1 — Foundation
 
 Build the four initial lessons with ordinary Python and existing Funground capabilities. The first vertical slice should be Mutation Explorer, using the sickle-cell example. Validate the concept with the original student before completing the whole pathway.
 
-### Phase 2 — AI meets molecules
+### Phase 2 — Remote-compute proof of concept
 
-Prototype one model-backed experience, preferably masked amino-acid prediction. Keep it optional and compare it with a rule-based or learner-generated prediction. Evaluate actual browser constraints before expanding the API.
+Before integrating a large biological model, test the platform pattern with a small, inexpensive computation. Compare a Gradio Space endpoint with a Colab-managed runtime if the Colab API is available to the project. Demonstrate submission, progress/status, result retrieval, error handling and a portable experiment record. Also test the prepared-notebook handoff to Colab.
 
-### Phase 3 — Bio-instrumentation
+The point is to determine whether Funground can keep its own learner experience while using remote compute, and when a native notebook workspace is more appropriate.
+
+### Phase 3 — AI meets molecules
+
+Prototype one model-backed experience, preferably masked amino-acid prediction. Keep it optional and compare it with a rule-based or learner-generated prediction. Evaluate actual browser and remote-runtime constraints before expanding the integration. Treat CellGemma as a separate, later research workflow.
+
+### Phase 4 — Bio-instrumentation
 
 Start with a temperature logger. Only proceed to the colorimeter after the simpler sensor workflow is reliable. Treat laboratory measurement as a separate validation and safety concern.
 
@@ -246,12 +359,14 @@ This is the recommended first build because it connects a meaningful biological 
 ### Intended experience
 
 1. Show a short, correctly annotated beta-globin coding sequence.
-2. Let the learner inspect and change a nucleotide or codon.
-3. Translate the original and changed sequences.
-4. Highlight the amino-acid substitution.
-5. Compare selected properties of glutamic acid and valine.
-6. Present a carefully worded explanation of the known biological consequence.
-7. Invite the learner to modify the code and investigate another substitution.
+2. Display the same sequence through linked views: nucleotides, codons and translated amino acids.
+3. Let the learner inspect and change one nucleotide or codon.
+4. Ask the learner to predict the result before running the code.
+5. Translate the original and changed sequences.
+6. Highlight the amino-acid substitution consistently across all views.
+7. Compare selected properties of glutamic acid and valine, including a simple property profile along the sequence.
+8. Present a carefully worded explanation of the known biological consequence.
+9. Invite the learner to change one thing at a time, predict, run, compare and explain another substitution.
 
 ### Programming concepts
 
@@ -277,7 +392,7 @@ This is the recommended first build because it connects a meaningful biological 
 
 The first question is whether this is a useful learning experience, not whether it attracts a large audience.
 
-Test with the original student and then a small number of independent learners.
+Test with the original student and then a small number of independent learners. The Biology Data Lab can serve as a companion investigation, but any later joining of sequence and measurement data must be scientifically justified rather than implying a causal relationship by default.
 
 Observe whether learners can:
 
@@ -304,7 +419,11 @@ A successful pilot should produce evidence of learner independence and conceptua
 | Scientific oversimplification | Domain review; label simplifications and artistic encodings clearly |
 | Scope expands into bioinformatics | Keep the pathway focused on computational exploration and learning |
 | AI integration dominates effort | Make AI optional; validate pure-Python lessons first |
-| Model predictions are misunderstood | Teach uncertainty, training context and limits |
+| Remote compute is unreliable or inaccessible | Prototype provider options; surface queues, quotas, cold starts and failures; retain local and saved-result alternatives |
+| Colab API or runtime access is restricted | Verify beta API access, authentication, eligible runtime specs, account entitlements and lifecycle early; retain notebook handoff or hosted endpoint alternatives |
+| Provider credentials or learner data are exposed | Keep secrets server-side; minimise transmitted data; explain data handling and obtain appropriate consent |
+| Experiments cannot be reproduced | Record model, dataset, decoder, parameters, provider and result metadata |
+| Model predictions are misunderstood | Teach uncertainty, training context and limits; distinguish predictions from measured data |
 | Browser model performance is poor | Benchmark representative devices; offer non-model alternatives |
 | Hardware measurements are unreliable | Start with simple sensors and known test conditions; teach calibration |
 | Wet-lab safety and validity | Defer biological assays; require qualified review and supervision |
@@ -322,21 +441,30 @@ These are intentionally unresolved:
 5. What should the packaging of domain-specific helpers and reference data look like?
 6. Which browser devices and minimum performance levels should be supported?
 7. Is ESM2-8M genuinely useful in the learning experience after a pure-Python pilot?
-8. What licensing and redistribution conditions apply to model weights, datasets and external scientific resources?
-9. What is the right relationship between the pathway, Funground Gallery, Studios and Projects?
-10. What evidence would justify a public workshop or institutional collaboration?
+8. Can the Colab API be used by Funground for the intended accounts and runtime types, and what authentication, quota, billing, GPU, timeout and lifecycle constraints apply?
+9. Can Funground safely communicate with a Colab Jupyter kernel while preserving the browser editor experience, or is a native Colab handoff the better initial experience?
+10. When should a capability use a hosted inference endpoint/Space rather than a general remote Python runtime?
+11. What licensing and redistribution conditions apply to model weights, datasets and external scientific resources?
+12. What is the right relationship between the pathway, Funground Gallery, Studios and Projects?
+13. What evidence would justify a public workshop or institutional collaboration?
 
 ## 14. Immediate recommended next steps
 
 1. Agree that Code & Molecules is an exploratory domain pathway within Funground.
 2. Write a short scientific content brief for the sickle-cell Mutation Explorer and have it reviewed.
-3. Build a pure-Python prototype using existing Funground functionality.
+3. Build a pure-Python prototype using existing Funground functionality, with linked nucleotide, codon, amino-acid and property views.
 4. Test it with the original student and record observations.
-5. Use those observations to decide the scope and depth of the other three lessons.
-6. Revisit AI and hardware only after the initial learning experience has been validated.
+5. Use those observations to decide the scope and depth of the other lessons; keep Biology Data Lab as a complementary exercise.
+6. In parallel, run a small technical spike for remote capabilities: a simple Hugging Face Space endpoint and a Colab runtime/API feasibility test, including a prepared-notebook handoff.
+7. Decide whether Funground needs a small trusted backend for credentials, job management and provider adapters.
+8. Revisit ESM2, CellGemma and hardware only after the learning and remote-compute patterns have been validated.
 
 ## 15. What this proposal is — and is not
 
 This document captures a promising product direction and a tentative roadmap. It is not a delivery commitment, approved technical architecture, validated curriculum, scientific reference, market assessment or institutional partnership proposal.
 
 The immediate objective is modest: make one biological question genuinely interesting to investigate with Python, learn from the experience, and use that evidence to decide what Funground should build next.
+
+The remote-capability direction is also exploratory. The Colab API makes a Funground-managed remote Python runtime technically plausible, but its beta status and operational constraints remain to be tested. A hosted model endpoint and a native Colab notebook handoff are complementary alternatives, not decisions already made. The intended product principle is to keep Funground as the learner's home while allowing advanced learners to move into a full research workspace when they want greater control.
+
+Future pathways in other domains—such as matter, motion or earth systems—are possibilities suggested by the same learning approach, not roadmap commitments.
