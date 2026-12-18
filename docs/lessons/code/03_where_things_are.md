@@ -32,9 +32,21 @@ lessons y often grows upwards; on a screen it grows down.
 
 This sketch runs from top to bottom, once. `f.show()` at the end shows the picture.
 
+## Look again: the same dot, a different place
+
+The dot stays the same size and colour, but its place changes how it feels in the picture.
+
+1. Draw a dot at `(320, 200)`, in the middle.
+2. Draw the same dot at `(80, 80)`, near a corner.
+3. Draw it at `(560, 320)`, near the opposite edge.
+
+Use the same size for all three. Compare the space around each dot. Which one feels quiet? Which one feels as if
+it is about to move off the page? There is no single right answer: notice what the position does.
+
 ## Your turn
 
-Put a dot in each of the four corners, and one halfway along the top edge.
+Put a dot in each of the four corners, and one halfway along the top edge. Then choose one dot and move it.
+Keep its size the same. What changed because of its new position?
 
 ## Next
 
