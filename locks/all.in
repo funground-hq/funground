@@ -1,0 +1,12 @@
+# The integrated environment: funground with solid, circuits and physics (3D and learning included), at the versions
+# their own locks hold. funground, funground-solid, funground-circuits and funground-physics are installed from their
+# checkouts (pip install --no-deps -e), so they are left out; their third-party requirements are listed here.
+# funground-circuits-repath is not on PyPI: its wheel comes from circuits' wheels workflow on main (D-235), kept in
+# %APPDATA%\funground\wheels; compile and install with --find-links pointing there.
+-c ../tests/constraints.txt
+-e ..[dev]
+-e ../solid
+funground-circuits-repath==0.1.0
+box2d-python==3.2.0rc1
+mujoco-core==4.1.0
+gymnasium
