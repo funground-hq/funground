@@ -1,17 +1,21 @@
 # CI, spent wisely (D-095). The full suite runs on the maintainer's
 # machine before every push; GitHub adds only what that machine cannot.
 #
-#   a pull request that changes code           Windows, Python 3.11: one job, whichever branch it is aimed at
+#   a pull request that changes code           nothing but the look below, until it has the `sprint-run` label;
+#     with the label (once a sprint, D-236)    Windows, Python 3.11: one job, whichever branch it is aimed at
 #   a pull request of records or prose         no tests: one look at the names of the changed files
-#   a push to main that changes code           Windows, Python 3.11: one job
-#   a push to another branch                   nothing, until it has a pull request
+#   a push to main that changes code           Windows, Python 3.11: one job (a newer push cancels an older run)
+#   a push to another branch                   nothing
 #   Run workflow, as chosen                    the ticked systems, with the Python versions given
 #   Run workflow, release ticked               the release run: Windows 3.11-3.14, then Linux 3.11-3.14,
 #                                              then macOS 3.11 and 3.14, each after the one before passed
 #
 # GitHub tests a pull request as merged: its branch with the branch it is aimed at. The last job, "tested as merged", is the
-# one check that main's protection asks for (S-478, D-232). It ends on every pull request, with or without tests, because
-# a check that never reports would block the merge for good.
+# one check that main's protection asks for (S-478, D-232). It ends on every pull request of records or prose, and on every
+# pull request with the `sprint-run` label. A pull request that changes code and has no label gets "not tested yet" in its
+# place, so it cannot be merged untested; adding the label (at the sprint review, before the merge ask; or when an
+# expedited story is done) runs the tests once, as merged, and again only if the branch changes (D-236, S-490). Stories
+# are tested on the maintainer's machine in the meantime (S-488's environments).
 #
 # Release tags are not tested again here: the tagged commit was tested first, and release.yml
 # smoke-tests the built package on the three systems.
@@ -34,6 +38,9 @@ on:
       - "pyproject.toml"
       - ".github/workflows/**"
   pull_request:
+    # "labeled": adding the `sprint-run` label starts the tests (D-236). Adding another label to a pull request that has
+    # it runs them again; that is rare, and cheaper than a second workflow.
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
     inputs:
       windows:
@@ -87,7 +94,8 @@ jobs:
     needs: changes
     if: >-
       !cancelled() && !failure()
-      && (github.event_name == 'push' || needs.changes.outputs.code == 'true'
+      && (github.event_name == 'push'
+          || needs.changes.outputs.code == 'true' && contains(github.event.pull_request.labels.*.name, 'sprint-run')
           || github.event_name == 'workflow_dispatch' && (inputs.release || inputs.windows))
     uses: ./.github/workflows/tests.yml
     with:
@@ -120,18 +128,29 @@ jobs:
   merged:
     # The other events get another name, and the job is never skipped: GitHub counts a skipped check as passed, so a run
     # started by hand could otherwise stand in for a pull request's failed tests.
-    name: ${{ github.event_name == 'pull_request' && 'tested as merged' || 'tests ended' }}
+    # A pull request that changes code and has no `sprint-run` label gets "not tested yet" instead, which main's protection
+    # does not accept: it waits for the label (D-236). Only code == 'true' leads there; a failed look keeps the name and fails.
+    name: >-
+      ${{ github.event_name != 'pull_request' && 'tests ended'
+          || needs.changes.outputs.code == 'true' && !contains(github.event.pull_request.labels.*.name, 'sprint-run')
+             && 'not tested yet (the sprint run: add the sprint-run label)'
+          || 'tested as merged' }}
     needs: [changes, windows]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: The tests passed, or the pull request changes no code
+      - name: The tests passed, or the pull request changes no code, or it waits for the sprint run
         if: github.event_name == 'pull_request'
         env:
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}
           TESTS: ${{ needs.windows.result }}
+          LABELLED: ${{ contains(github.event.pull_request.labels.*.name, 'sprint-run') }}
         run: |
-          echo "looked at the files: $CHANGES, code changed: $CODE, tests: $TESTS"
+          echo "looked at the files: $CHANGES, code changed: $CODE, sprint-run label: $LABELLED, tests: $TESTS"
+          if [ "$CHANGES" = success ] && [ "$CODE" = true ] && [ "$LABELLED" != true ]; then
+            echo "Not tested yet: the tests run once a sprint, when the pull request gets the sprint-run label (D-236)."
+            exit 0
+          fi
           [ "$TESTS" = success ] || { [ "$CHANGES" = success ] && [ "$CODE" = false ] && [ "$TESTS" = skipped ]; }
