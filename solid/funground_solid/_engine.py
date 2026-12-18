@@ -83,6 +83,8 @@ def _build(node):
         return M(mf.Mesh(vert_properties=points, tri_verts=triangles))
     if isinstance(node, m.Stamp):
         return _build(node.child)
+    if isinstance(node, m.Sweep):
+        return _swept(node)
     if isinstance(node, m.Hollow):
         return _hollow(_build(node.child), node)
     if isinstance(node, m.Join):
@@ -90,6 +92,37 @@ def _build(node):
         op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
         return M.batch_boolean(parts, op)
     raise TypeError(f"not a solid: {node!r}")
+
+
+def _swept(node):
+    """A sweep as a manifold: _sweep's sides, the two caps for an open path (triangulated here), turned the right
+    way out; a plain error if the engine cannot make one closed solid of it."""
+    from . import _raster, _sweep
+    mf = _manifold3d()
+    points, triangles, k = _sweep.sides(node)
+    if not node.closed:
+        cap = mf.triangulate([[(u, v) for u, v in poly] for poly in node.polygons]).tolist()
+        last = (len(node.path) - 1) * k
+        triangles = triangles + [(c, b, a) for a, b, c in cap] + [(a + last, b + last, c + last) for a, b, c in cap]
+
+    def made(tris):
+        verts, faces = _raster.mesh_arrays(points, tris)
+        return mf.Manifold(mf.Mesh(vert_properties=verts, tri_verts=faces))
+
+    man = made(triangles)
+    if man.status() == mf.Error.NoError and man.volume() < 0:
+        man = made([(c, b, a) for a, b, c in triangles])
+    if man.status() != mf.Error.NoError or man.is_empty() or man.volume() <= 0:
+        bend = _sweep.sharpest_bend(node.path, node.closed)
+        raise ValueError(f"sweep(): the shape carried along this path crosses itself, so it is not one solid (the "
+                         f"3D engine reports {_status(man)}). Its sharpest bend turns {bend:.0f} degrees: a bend "
+                         "tighter than the shape is wide folds the tube into itself. Add points to round the bend, "
+                         "or make the shape smaller")
+    return man
+
+
+def _status(man) -> str:
+    return str(man.status()).rsplit(".", 1)[-1]
 
 
 def _hollow(outside, node):

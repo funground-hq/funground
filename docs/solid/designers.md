@@ -51,6 +51,30 @@ outline:
 | A word at a true height | `solid.text_shape("Asha", 10)`: capitals exactly 10 mm tall, in any font and style |
 | What a sketch drew | `solid.sketch_shape()`: circles, rectangles, shapes and letters drawn with `f.` commands |
 
+### Along a path: `sweep`
+
+`sweep` carries a flat shape along a path in space, the way icing is piped from a bag: a handle, a hook, a spring,
+a rail, a bangle. The shape is its cross-section, any outline `extrude` takes, and its (0, 0) rides on the path. The
+path is a list of points in mm, `(x, y, z)`, or `(x, y)` for a path on the bed. At each point the shape is set
+square to the path, and it does not spin about the path as it goes, so a path drawn on the bed keeps the shape's
+up as up and the part prints lying down.
+
+```py
+bar = [(-3, -2), (3, -2), (3, 2), (-3, 2)]           # 6 mm wide, 4 mm thick
+hoop = [(30 * math.cos(math.radians(a)), 30 * math.sin(math.radians(a))) for a in range(0, 360, 5)]
+bangle = solid.sweep(bar, hoop, closed=True)          # closed: the end joins the start, no seam
+wire = [(1.5 * math.cos(math.radians(a)), 1.5 * math.sin(math.radians(a))) for a in range(0, 360, 20)]
+spring = solid.sweep(wire, [(10 * math.cos(math.radians(a)), 10 * math.sin(math.radians(a)), a / 45)
+                            for a in range(0, 1081, 10)])  # three turns, 8 mm apart
+```
+
+The path is straight between its points, so give a curve plenty of them: every 5 or 6 degrees is smooth. A bend
+tighter than the shape is wide would make the solid cross itself, and so would a path that comes back within the
+shape's width of itself (a spring whose turns touch). `sweep` says which, and at which point, instead of making a
+broken solid. `solid.mesh_resource(part).approximations` says how much thinner than the shape the solid is at its
+sharpest bend. [`bag_hook.py`](../../examples/make/solid/bag_hook.py) makes a hook with a hanging loop, both
+swept from one rounded bar.
+
 ### From a drawing: `svg_shape`
 
 Draw the outline in the program you know (Inkscape, Illustrator, Figma, Affinity, CorelDRAW), save it as SVG, and

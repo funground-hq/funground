@@ -19,6 +19,7 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "house_section.py": ["house_section.3mf", "house_section.png"],
             "pebble_stamp.py": ["pebble_stamp.3mf", "pebble_stamp.png"],
             "moon_lithophane.py": ["moon_lithophane.3mf", "moon_lithophane.png"],
+            "bag_hook.py": ["bag_hook.3mf", "bag_hook.png"],
             "cloud_tag.py": ["cloud_tag.3mf", "cloud_tag.png"],      # shape to print (FS-S-022): test_solid_shape_to_print.py
             "leaf_set.py": ["leaf_set.3mf", "leaf_set.png"],
             "phone_stand.py": ["phone_stand.3mf", "phone_stand.png"],
@@ -67,6 +68,17 @@ def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path,
     for part in made:
         (walls,) = [line for line in solid.check(part) if line.subject == "thin walls"]
         assert walls.kind == "result", (name, walls.text)
+
+
+def test_the_bag_hook_lies_flat_and_is_as_thick_as_its_bar(tmp_path, monkeypatch, capsys):
+    """sweep() (FS-S-035): a path drawn on the bed keeps the bar's up as up, so the hook prints lying down,
+    THICK mm tall."""
+    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
+    monkeypatch.chdir(tmp_path)
+    run_sketch(FOLDER / "bag_hook.py", frames=1)
+    out = capsys.readouterr().out
+    assert "printable: True" in out
+    assert ", 5.0] mm" in out
 
 
 def test_what_the_pages_say_about_letter_heights_is_true():

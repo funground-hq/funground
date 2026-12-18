@@ -104,6 +104,15 @@ class Heights:
 
 
 @dataclass(frozen=True, slots=True)
+class Sweep:
+    """A flat shape carried along a path in space (FS-S-035, SOL-7 split 2)."""
+    polygons: tuple[Polygon, ...]
+    path: tuple[tuple[float, float, float], ...]
+    closed: bool
+    flattened: float = 0.0
+
+
+@dataclass(frozen=True, slots=True)
 class Hollow:
     """A shell: the solid with its inside taken away, leaving walls at least *wall* mm thick (FS-S-034, SOL-7)."""
     child: "Node"
@@ -112,7 +121,7 @@ class Hollow:
     sides: int                     # of the ball the inside is shrunk by
 
 
-Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Hollow
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Sweep | Hollow
 
 
 def number(value, name: str) -> float:
