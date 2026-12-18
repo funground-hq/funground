@@ -247,4 +247,7 @@ stays smooth at any zoom.
 2. Draw 12 circles in a row, each one a different hue. Hint: `f.hsb(i * 30, 80, 90)`.
 3. Make a sky: a background `f.linear_gradient()` from dark blue at the top to orange at the bottom.
 
+
+**Look again — give colour a role.** Choose three colours for a small composition: one for the background, one for the main form and one accent. Make a second version by changing only the palette. Describe what became easier or harder to notice. Do not assume a colour has one fixed emotional meaning; judge it in relation to the other colours and the subject.
+
 **Next:** [5. Fill, stroke and lines](05_fill_stroke_lines.md)
