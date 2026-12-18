@@ -296,7 +296,8 @@ class Solid:
         """True when the solid is one closed, valid object that a slicer can read; False when it is empty.
 
         This is exact: it checks the full mesh that save() writes, never the simplified one the preview draws.
-        If the 3D engine cannot make the solid at all, it raises an error that names the engine's reason."""
+        If the 3D engine could not make the solid at all, this raises an error that gives the engine's own reason
+        (its status) rather than answering False."""
         from . import _engine
         return _engine.is_printable(self)
 

@@ -142,7 +142,7 @@ def save_parts(parts, path: str) -> None:
         raise ValueError(f"a solid is saved as .3mf or .stl (to print) or .glb (to look at), "
                          f"not {kind or 'a name with no ending'}: try \"{target.stem}.3mf\"")
     for k, (solid, _name, _color) in enumerate(parts):
-        if not _engine.is_printable(solid):
+        if not _engine.is_printable(solid):    # an engine failure is raised here, with manifold3d's status
             which = "this solid is" if len(parts) == 1 else f"solid {k + 1} of {len(parts)} is"
             raise ValueError(f"{which} empty, so there is nothing to save. Check that a cut (-) did not remove "
                              "everything")

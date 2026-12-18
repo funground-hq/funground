@@ -2,8 +2,9 @@
 
 A photograph with a green stick figure on it, and the same stick figure alone beside it. The computer finds the body,
 and the sketch joins the points it found. Press the button to keep the stick figure by itself as a picture. It uses
-your own photo when you give it one, and a photograph of the cricketer Kumar Sangakkara until then (photo by Sampath s,
-CC BY-SA 3.0). It needs the models library, which is a separate install: funground-ml.
+your own photo when you give it one, and a photograph of the cricketer Kumar Sangakkara until then (photo by
+Sampath s at the English Wikipedia, from Wikimedia Commons, CC BY-SA 3.0; see data/SOURCES.md). It needs the models
+library, which is a separate install: funground-ml.
 
 How it works:
 - The sketch tries my_photo.jpg, my_photo.png, my_photo.jpeg and my_photo.svg in turn. A photo opens with f.load_image(); a drawing made in a vector app (.svg) opens with f.load_svg(), and the model looks at it as it is drawn. When there is no file of those names, it opens PHOTO instead: the cricket photograph.
