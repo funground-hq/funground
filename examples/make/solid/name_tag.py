@@ -9,7 +9,7 @@ from funground import solid
 
 NAME = "Asha"
 
-f.text_size(12)                                     # letters 12 mm tall
+f.text_size(12)                                     # the font's em: capitals about 8.7 mm tall
 f.text_style("bold")
 f.text_align("center", "center")
 letters = solid.extrude(f.text_path(NAME, 0, 0), 2).translate(0, 0, 3)     # 2 mm tall, standing on the plate

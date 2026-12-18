@@ -85,6 +85,10 @@ def _build(node):
         return _build(node.child)
     if isinstance(node, m.Blend):
         return _blended(node)
+    if isinstance(node, m.Sweep):
+        return _swept(node)
+    if isinstance(node, m.Hollow):
+        return _hollow(_build(node.child), node)
     if isinstance(node, m.Join):
         parts = [_build(c) for c in node.children]
         op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
@@ -115,8 +119,62 @@ def _blended(node):
     return man
 
 
+def _swept(node):
+    """A sweep as a manifold: _sweep's sides, the two caps for an open path (triangulated here), turned the right
+    way out; a plain error if the engine cannot make one closed solid of it."""
+    from . import _raster, _sweep
+    mf = _manifold3d()
+    points, triangles, k = _sweep.sides(node)
+    if not node.closed:
+        cap = mf.triangulate([[(u, v) for u, v in poly] for poly in node.polygons]).tolist()
+        last = (len(node.path) - 1) * k
+        triangles = triangles + [(c, b, a) for a, b, c in cap] + [(a + last, b + last, c + last) for a, b, c in cap]
+
+    def made(tris):
+        verts, faces = _raster.mesh_arrays(points, tris)
+        return mf.Manifold(mf.Mesh(vert_properties=verts, tri_verts=faces))
+
+    man = made(triangles)
+    if man.status() == mf.Error.NoError and man.volume() < 0:
+        man = made([(c, b, a) for a, b, c in triangles])
+    if man.status() != mf.Error.NoError or man.is_empty() or man.volume() <= 0:
+        bend = _sweep.sharpest_bend(node.path, node.closed)
+        raise ValueError(f"sweep(): the shape carried along this path crosses itself, so it is not one solid (the "
+                         f"3D engine reports {_status(man)}). Its sharpest bend turns {bend:.0f} degrees: a bend "
+                         "tighter than the shape is wide folds the tube into itself. Add points to round the bend, "
+                         "or make the shape smaller")
+    return man
+
+
 def _status(man) -> str:
     return str(man.status()).rsplit(".", 1)[-1]
+
+
+def _hollow(outside, node):
+    """The shell of *outside*: it, less itself shrunk by a ball of the wall's radius (a Minkowski difference).
+
+    The ball is a polygon with ``node.sides`` sides round, made a little larger than the wall so it holds a true
+    ball of that radius: so no wall is thinner than asked, and none more than 1 / cos(180° / sides) of it thicker.
+    To leave a face open, the solid's outline at that face is first carried on past it, so the inside breaks out
+    through the face and the walls keep their thickness up to the rim."""
+    mf = _manifold3d()
+    M = mf.Manifold
+    if outside.is_empty():
+        return outside
+    ball = M.sphere(node.wall / math.cos(math.pi / node.sides), node.sides)
+    shape = outside.mirror((0, 0, 1)) if node.open == "bottom" else outside
+    grown = shape
+    if node.open is not None:
+        x0, y0, z0, x1, y1, z1 = shape.bounding_box()
+        rim = shape.slice(z1 - min(node.wall, (z1 - z0)) * 1e-3)
+        if not rim.is_empty():
+            grown = shape + rim.extrude(3 * node.wall).translate((0, 0, z1 - node.wall * 1e-3))
+    inside = grown.minkowski_difference(ball)
+    if inside.is_empty():
+        raise ValueError(f"hollow(): this solid is nowhere more than twice {node.wall:g} mm thick, so walls "
+                         f"{node.wall:g} mm thick leave nothing inside. Give a thinner wall")
+    shell = shape - inside
+    return shell.mirror((0, 0, 1)) if node.open == "bottom" else shell
 
 
 def manifold(solid: m.Solid):

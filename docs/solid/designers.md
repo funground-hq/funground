@@ -1,6 +1,6 @@
 # Forms, patterns and pictures: the solid library for designers
 
-> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. Names added since, such as `svg_shape`, `sketch_shape`, `text_shape`, `stamp`, `lay_flat`, `mirror`, `row` and `ring`, are still provisional.
 
 Code is a good tool for forms that follow a rule: a vase whose wall waves seven times and turns as it rises, a
 coaster whose holes swell where the noise is high, a box family with one lid rule. Change a number and the form
@@ -47,7 +47,33 @@ outline:
 | A list of points | `[(0, 0), (40, 0), (20, 30)]`: y counts upward, as on a graph |
 | Text | `f.text_path("Hello", 0, 0)`: holes in letters stay holes |
 | A drawn path | `p = f.path()`, then `p.circle(...)`, `p.rect(...)`, curves, booleans |
-| An SVG file | `f.svg_paths("logo.svg")`: a logo from your drawing program |
+| An SVG file | `solid.svg_shape("logo.svg")`: a logo from your drawing program, at its true size in mm |
+| A word at a true height | `solid.text_shape("Asha", 10)`: capitals exactly 10 mm tall, in any font and style |
+| What a sketch drew | `solid.sketch_shape()`: circles, rectangles, shapes and letters drawn with `f.` commands |
+
+### Along a path: `sweep`
+
+`sweep` carries a flat shape along a path in space, the way icing is piped from a bag: a handle, a hook, a spring,
+a rail, a bangle. The shape is its cross-section, any outline `extrude` takes, and its (0, 0) rides on the path. The
+path is a list of points in mm, `(x, y, z)`, or `(x, y)` for a path on the bed. At each point the shape is set
+square to the path, and it does not spin about the path as it goes, so a path drawn on the bed keeps the shape's
+up as up and the part prints lying down.
+
+```py
+bar = [(-3, -2), (3, -2), (3, 2), (-3, 2)]           # 6 mm wide, 4 mm thick
+hoop = [(30 * math.cos(math.radians(a)), 30 * math.sin(math.radians(a))) for a in range(0, 360, 5)]
+bangle = solid.sweep(bar, hoop, closed=True)          # closed: the end joins the start, no seam
+wire = [(1.5 * math.cos(math.radians(a)), 1.5 * math.sin(math.radians(a))) for a in range(0, 360, 20)]
+spring = solid.sweep(wire, [(10 * math.cos(math.radians(a)), 10 * math.sin(math.radians(a)), a / 45)
+                            for a in range(0, 1081, 10)])  # three turns, 8 mm apart
+```
+
+The path is straight between its points, so give a curve plenty of them: every 5 or 6 degrees is smooth. A bend
+tighter than the shape is wide would make the solid cross itself, and so would a path that comes back within the
+shape's width of itself (a spring whose turns touch). `sweep` says which, and at which point, instead of making a
+broken solid. `solid.mesh_resource(part).approximations` says how much thinner than the shape the solid is at its
+sharpest bend. [`bag_hook.py`](../../examples/make/solid/bag_hook.py) makes a hook with a hanging loop, both
+swept from one rounded bar.
 
 ### Between outlines: `blend`
 
@@ -85,10 +111,56 @@ the page: a white shape cuts a hole, a white background is ignored, and in an ou
 cutter) an outline inside another is a hole. It was tested on files in the habits of eleven programs
 (`solid/tests/svg/`).
 
+### From a sketch: `sketch_shape`
+
+Draw with funground's own commands, as every gallery sketch does, and `solid.sketch_shape()` takes what this
+frame has drawn so far as one shape:
+
+```py
+f.fill("black")
+f.circle(30, 30, 50)
+f.fill("white")
+f.circle(30, 30, 10)                        # white cuts: a hole
+coaster = solid.extrude(solid.sketch_shape(), 4)
+```
+
+The rule is the same as for an SVG file: what is dark adds, white cuts. `background()` is the paper, whatever its
+colour, so it is never part of the shape. As in every solid, a number is a millimetre: the circle above is 50 mm
+across, as `f.path().circle(30, 30, 50)` would be. A drawing made for a 640-wide window comes out 640 mm wide, so
+`width=` sets the size instead. A drawing sized with `f.mm()`, as for a PDF or a laser cutter, counts in points:
+`unit="pt"` reads it at its true size. (That a number is a millimetre here is the default until the maintainer
+answers Q-S1.) Give a picture, `solid.sketch_shape(picture)`, to take only what was drawn on a picture from
+`f.create_graphics()` or a layer. A shape made with `begin_shape()` is filled only when it ends with
+`end_shape(close=True)`. `examples/make/solid/sketch_to_solid.py` makes a flower button and a spinning top this way.
+
+### Repeat and mirror: `row`, `ring`, `mirror`
+
+Many forms are one part, repeated by a rule. `part.row(5, x=12)` makes five copies, each 12 mm further along; a row
+of rows is a grid. `part.ring(24)` turns 24 copies evenly round the up axis, for teeth, spokes and petals; place
+the part away from the axis first. `part.mirror("x")` reflects it, so `half + half.mirror("x")` is the same on both
+sides. Each gives one solid.
+
+```py
+tooth = solid.box(3, 5, 6).translate(-1.5, 21, 0)
+gear = solid.cylinder(6, 44) + tooth.ring(24) - solid.cylinder(8, 5).translate(0, 0, -1)
+plate = solid.box(70, 50, 3) - solid.cylinder(5, 4).translate(10, 10, -1).row(6, x=10).row(4, y=10)
+```
+
+`examples/make/solid/repeat_and_mirror.py` makes a gear blank, a peg plate and a bracket this way, each in under
+ten lines.
+
+### Hollow: `hollow`
+
+A pot, a lamp shade or a box need only their skin. `part.hollow(1.6, open="top")` takes the inside away and leaves
+walls at least 1.6 mm thick (at most about 2% more), with the top open and a floor of the same thickness. Leave
+`open` out for a closed shell. A solid pot 90 mm tall weighs about 300 g of PLA; hollow with 1.6 mm walls, about
+40 g. `examples/make/solid/pencil_pot.py` prints both. A wall of 1.2 mm or more (three lines of a 0.4 mm nozzle)
+prints well; `solid.check()` says when a wall is thinner than the nozzle can make.
+
 ### On a solid: `stamp`
 
 A drawing can also go *on* a solid, as a rubber stamp goes on paper: standing up from it, pressed into it, or cut
-right through it. The drawing is a path (`f.text_path()`, `f.path()`, `solid.svg_shape()`) or a list of points, in
+right through it. The drawing is a path (`solid.text_shape()`, `f.text_path()`, `f.path()`, `solid.svg_shape()`, `solid.sketch_shape()`) or a list of points, in
 mm.
 
 ```py
