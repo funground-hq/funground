@@ -26,12 +26,12 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource, _svg
+from . import _checks, _engine, _printers, _resource, _sketch, _svg
 from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "relief", "lithophane", "save", "Solid"]
+           "printer", "printers", "check", "svg_shape", "sketch_shape", "relief", "lithophane", "save", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -314,6 +314,40 @@ def svg_shape(file: str, width: float | None = None) -> PathBuilder:
     See also: extrude, revolve
     """
     return _svg.svg_shape(file, width)
+
+
+def sketch_shape(picture=None, width: float | None = None, unit: str = "mm") -> PathBuilder:
+    """Turn what your sketch has drawn into one shape in millimetres, ready for extrude() or revolve().
+
+    Draw with funground's own commands, as the gallery's examples do, then make the drawing solid. As everywhere in
+    the solid library, a number is a millimetre: f.circle(30, 30, 50) becomes a circle 50 mm across. A drawing made
+    for a 640-wide window comes out 640 mm wide, so give width to choose its size. A drawing sized with f.mm(), as
+    for a PDF or a laser cutter, counts in points: give unit="pt" and it comes out at its true size.
+
+    What would print is what is dark on the page: shapes are taken in the order drawn, a coloured or black one adds,
+    a white one takes away. background() is the paper, whatever its colour. Letters from f.text() count by their
+    shapes. Lines with no fill count only when they close: an outline inside another is a hole.
+
+    Parameters:
+        picture: a picture from f.create_graphics() or f.layer(). Leave it out for what this frame has drawn on
+            the canvas so far.
+        width: the shape's width in mm. The height follows, keeping its proportions.
+        unit: "mm" (the default): one unit is a millimetre. "pt": one unit is a point, 1/72 inch, as f.mm() counts.
+
+    Returns:
+        A path, as from f.path(), f.text_path() or solid.svg_shape(), in millimetres, where it was drawn.
+
+    Example:
+        f.fill("black")
+        f.circle(30, 30, 50)
+        f.fill("white")
+        f.circle(30, 30, 10)                  # white: a hole
+        coaster = solid.extrude(solid.sketch_shape(), 4)    # 50 mm across, 4 mm tall
+        coaster.save("coaster.3mf")
+
+    See also: svg_shape, extrude, revolve
+    """
+    return _sketch.sketch_shape(picture, width, unit)
 
 
 def save(s, path: str, color=None, names=None, printer=None, material: str = "PLA") -> None:
