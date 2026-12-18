@@ -25,7 +25,7 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "board_tray.py": ["board_tray.3mf", "board_tray.png"],     # example helpers (FS-S-025)
             "sketch_to_solid.py": ["flower_button.3mf", "spinning_top.3mf", "sketch_to_solid.png"],  # FS-S-028
             "servo_stand_in.py": ["servo_pockets.3mf", "servo_stand_in.3mf", "rocker_foot.3mf",
-                                  "sg90_stand_in.3mf", "servo_stand_in.png"],   # SOL-30
+                                  "sg90_stand_in.3mf", "imu_mount.3mf", "servo_stand_in.png"],   # SOL-30
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}
