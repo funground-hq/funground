@@ -29,7 +29,8 @@ Not under the MPL:
   sits beside it.
 - **The data files funground made for the examples** (`photo.jpg`, `take.gif`, `badge.svg`, `tune.wav`, `hero.png`,
   `friend.png`) are public domain (CC0): no conditions.
-- **The photograph** `gallery/models/data/kumar_sangakkara_640.jpg` is under CC BY-SA 3.0; see its `SOURCES.md`.
+- **The photograph** `gallery/models/data/kumar_sangakkara_640.jpg`, by Sampath s at the English Wikipedia, from
+  Wikimedia Commons, is under CC BY-SA 3.0; see its `SOURCES.md`.
 
 ## Where the examples come from
 

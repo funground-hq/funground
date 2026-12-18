@@ -16,13 +16,16 @@ The photograph is used by `02_follow_your_finger.py` when there is no camera. A 
 
 ## kumar_sangakkara_640.jpg
 
-- **What:** a full-length photograph of the Sri Lankan cricketer Kumar Sangakkara in a practice session, standing at the
-  crease with his bat, during the ICC World Twenty20 2009 (Sri Lanka v West Indies, second semi-final, 19 June 2009).
+- **What:** a full-length photograph of the Sri Lankan cricketer Kumar Sangakkara during a practice session at The
+  Oval, London, in the Twenty-20 World Cup 2009, 19 June 2009.
 - **Where from:** Wikimedia Commons, "File:Kumar Sangakkara.jpg"
   <https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg>.
-- **Author:** Sampath s (<https://en.wikipedia.org/wiki/User:Sampath_s>), own work.
-- **Licence:** Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0),
-  <https://creativecommons.org/licenses/by-sa/3.0/>. Unlike the other files here it is **not** CC0: anyone who shares
+- **Author:** Sampath s at the English Wikipedia (<https://en.wikipedia.org/wiki/User:Sampath_s>), own work. Credit
+  them as "Sampath s at the English Wikipedia", as the file page asks.
+- **Licence:** Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0 Unported),
+  <https://creativecommons.org/licenses/by-sa/3.0/> (also GFDL 1.2 or later; funground uses it under CC BY-SA 3.0), as
+  the Commons file page <https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg> gives it. The page has no
+  personality-rights template. Unlike the other files here it is **not** CC0: anyone who shares
   it, or a picture made from it, must credit the author as above and share that picture under the same licence. The
   gallery's pictures of `01_stick_figure.py` and `06_teach_by_example.py` show it, so they are under CC BY-SA 3.0 too.
 - **What was done to it:** Commons' original, 716 x 1219, scaled down to 376 x 640 and saved as a JPEG (quality 85, 52 KB).

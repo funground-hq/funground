@@ -72,15 +72,10 @@ def test_is_printable_says_false_for_empty_and_raises_when_the_engine_fails(monk
     assert empty.is_printable() is False
     from funground_solid import _engine
 
-    class Broken:
+    class Broken:                                       # what manifold3d gives back when it could not make a solid
         def status(self):
-            class Status:
-                name = "NotManifold"
-            return Status()
+            return _engine._manifold3d().Error.NotManifold
 
-        def is_empty(self):
-            return False
-
-    monkeypatch.setattr(_engine, "manifold", lambda s: Broken())
+    monkeypatch.setattr(_engine, "_build", lambda node: Broken())
     with pytest.raises(FungroundError, match="NotManifold"):
         solid.box(5, 5, 5).is_printable()

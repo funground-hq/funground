@@ -178,6 +178,9 @@ Tell them:
 - **The lines are 1 point thin.** Some machines cut only "hairline" lines. The shop can set the red lines to hairline
   in its program.
 
+The DXF is in millimetres, and says so. Opened in Inkscape, a 100 mm line measures 100 mm
+([how it was checked](../../qa/True_Size_In_Programs.md)).
+
 **Why don't the edges match?** If someone lines up two faces on the screen, edge to edge, the way the fingers will
 meet, each finger is a little wider than the gap it goes into: with `kerf=0.2`, about 0.4 mm. That is meant to be
 there. The laser burns half a kerf off each side of every line, so the finger shrinks and the gap grows, and they meet.
