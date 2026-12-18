@@ -286,6 +286,42 @@ class Solid:
         x0, y0, z0, x1, y1, z1 = _engine.bounds(self)
         return (x1 - x0, y1 - y0, z1 - z0)
 
+    def bounds(self) -> tuple[float, float, float, float, float, float] | None:
+        """Where the solid is: (x, y, z, width, depth, height) in millimetres, as a path's bounds() gives (x, y, w, h).
+
+        x, y and z are the lowest corner of the box around the solid: its left, front and bottom. width, depth and
+        height are its size, as size gives them. Use it to place one part against another.
+
+        Returns:
+            Six numbers, or None for an empty solid, which is nowhere.
+
+        Example:
+            base = solid.box(60, 40, 5)
+            x, y, z, width, depth, height = base.bounds()
+            post = solid.cylinder(20, 8).translate(x + width - 6, y + depth / 2, z + height)   # on its top, at the end
+        """
+        from . import _engine
+        if _engine.manifold(self).is_empty():
+            return None
+        x0, y0, z0, x1, y1, z1 = _engine.bounds(self)
+        return (x0, y0, z0, x1 - x0, y1 - y0, z1 - z0)
+
+    @property
+    def center(self) -> tuple[float, float, float] | None:
+        """The middle of the box around the solid, (x, y, z) in millimetres; None for an empty solid.
+
+        It is the box's middle, not where the solid balances: an L-shaped part's center can be outside it.
+
+        Example:
+            cup = solid.cylinder(40, 30).translate(10, 20, 0)
+            x, y, z = cup.center             # (10, 20, 20): its axis, half way up
+        """
+        found = self.bounds()
+        if found is None:
+            return None
+        x, y, z, width, depth, height = found
+        return (x + width / 2, y + depth / 2, z + height / 2)
+
     @property
     def volume(self) -> float:
         """How much material the solid holds, in cubic millimetres."""

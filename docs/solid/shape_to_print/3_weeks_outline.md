@@ -70,7 +70,7 @@ None of these are built. Each is a proposal for the lane that owns it, to be agr
 |---|---|---|---|
 | Bodies for the **Uno** and the **I2C LCD module** in `bodies.py`, with their mounting holes | circuits | The case is sized from the parts list; today it knows only the Nano | Extends FC-S-020's data. Hole positions are new: today a body has a size, not holes |
 | `case.plan()` for an **Uno**, a **display window**, and **standoffs** | circuits | FC-S-020's plan raises for anything but a Nano | Its frame and its "every hole says why" lines carry over |
-| A way to read where a solid **is**, not only how big (its lowest corner) | solid | Laying parts out on the bed meant building them at known places; the 3-day page did this by hand because `size` gives no position | A new public name: needs D-222 |
+| A way to read where a solid **is**, not only how big (its lowest corner) | solid | Laying parts out on the bed meant building them at known places; the 3-day page did this by hand because `size` gives no position | **Proposed** in FS-S-031 (SOL-29): `part.bounds()` and `part.center`; names provisional |
 | A **standoff** or **screw boss**: a post with a hole sized for a self-tapping screw | solid, or circuits' case | Every board case needs them; the hole is smaller than the screw on purpose | Could stay an example function first, as `bar()` did on the 3-day page |
 | Checking **every pair of parts** for overlap at once | solid | The 3-day page tests overlaps pair by pair with `&` | Could also stay an example helper first |
 | The display's **screen picture** inside the rendered case | circuits and solid | So week 2 can show the case with the reading in its window | `run.lcd()` gives the text; drawing it on the window is a picture task |
