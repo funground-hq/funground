@@ -1,6 +1,6 @@
 # Forms, patterns and pictures: the solid library for designers
 
-> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. Names added since, such as `svg_shape`, `sketch_shape`, `stamp` and `lay_flat`, are still provisional.
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. Names added since, such as `svg_shape`, `sketch_shape`, `text_shape`, `stamp` and `lay_flat`, are still provisional.
 
 Code is a good tool for forms that follow a rule: a vase whose wall waves seven times and turns as it rises, a
 coaster whose holes swell where the noise is high, a box family with one lid rule. Change a number and the form
@@ -48,6 +48,7 @@ outline:
 | Text | `f.text_path("Hello", 0, 0)`: holes in letters stay holes |
 | A drawn path | `p = f.path()`, then `p.circle(...)`, `p.rect(...)`, curves, booleans |
 | An SVG file | `solid.svg_shape("logo.svg")`: a logo from your drawing program, at its true size in mm |
+| A word at a true height | `solid.text_shape("Asha", 10)`: capitals exactly 10 mm tall, in any font and style |
 | What a sketch drew | `solid.sketch_shape()`: circles, rectangles, shapes and letters drawn with `f.` commands |
 
 ### From a drawing: `svg_shape`
@@ -92,7 +93,7 @@ answers Q-S1.) Give a picture, `solid.sketch_shape(picture)`, to take only what 
 ### On a solid: `stamp`
 
 A drawing can also go *on* a solid, as a rubber stamp goes on paper: standing up from it, pressed into it, or cut
-right through it. The drawing is a path (`f.text_path()`, `f.path()`, `solid.svg_shape()`) or a list of points, in
+right through it. The drawing is a path (`solid.text_shape()`, `f.text_path()`, `f.path()`, `solid.svg_shape()`, `solid.sketch_shape()`) or a list of points, in
 mm.
 
 ```py
