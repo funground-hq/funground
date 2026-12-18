@@ -133,7 +133,7 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
     if isinstance(node, (m.Move, m.Turn)):
         return _approximations(node.child, scale)
     if isinstance(node, m.Scale):
-        return _approximations(node.child, scale * max(node.x, node.y, node.z))
+        return _approximations(node.child, scale * max(abs(node.x), abs(node.y), abs(node.z)))   # a mirror is -1
     if isinstance(node, m.Heights):
         return list(node.lines)
     if isinstance(node, m.Stamp):
@@ -173,7 +173,7 @@ def mesh_resource(solid: m.Solid, tolerance: float = 0.0, refine: float = 0.0) -
         points, triangles = _engine.arrays(solid)
     vertices = (points * METRES_PER_MM).astype("float32")
     triangles = triangles.astype("int32")
-    notes = _approximations(solid._node)
+    notes = list(dict.fromkeys(_approximations(solid._node)))     # copies in a row or ring: each line once
     if tolerance > 0:
         tol_text, tol = _shown(tolerance, ".3g")
         notes.append(_line(f"simplified for the preview: details under {tol_text} mm merged away",
