@@ -44,7 +44,7 @@ f.show()
 | `extrude`: a drawing or points lifted up, with twist and taper | `solid.render()`: a finished picture with a sun, shadows and smooth curves | `.save("name.stl")`: the older format; `.save("name.glb")`: to look at in a 3D viewer |
 | `revolve`: a profile spun round an axis | three styles: `"shaded"`, `"clay"`, `"lines"` | `picture.save("name.png")`: the picture |
 | `+` or `.join()`, `-` or `.cut()`, `&` or `.common()` | any view: `turn`, `tilt`, `perspective`, `sun` | `solid.save([a, b], "set.3mf", color=[...])`: several parts, each apart |
-| `.translate`, `.rotate`, `.scale`, `.centered()`, `.on_bed()`, `.size`, `.volume`, `.is_printable()` | several solids, each in its colour | |
+| `.translate`, `.rotate`, `.scale`, `.mirror()`, `.row()`, `.ring()`, `.centered()`, `.on_bed()`, `.size`, `.bounds()`, `.center`, `.volume`, `.is_printable()` | several solids, each in its colour | |
 
 ## The words
 

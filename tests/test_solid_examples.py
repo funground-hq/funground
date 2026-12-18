@@ -23,8 +23,10 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "phone_stand.py": ["phone_stand.3mf", "phone_stand.png"],
             "fit_test.py": ["fit_test.3mf", "fit_test.png"],
             "board_tray.py": ["board_tray.3mf", "board_tray.png"],     # example helpers (FS-S-025)
+            "sketch_to_solid.py": ["flower_button.3mf", "spinning_top.3mf", "sketch_to_solid.png"],  # FS-S-028
+            "repeat_and_mirror.py": ["gear_blank.3mf", "peg_plate.3mf", "bracket.3mf", "repeat_and_mirror.png"],  # SOL-5
             "servo_stand_in.py": ["servo_pockets.3mf", "servo_stand_in.3mf", "rocker_foot.3mf",
-                                  "sg90_stand_in.3mf", "servo_stand_in.png"],   # SOL-30
+                                  "sg90_stand_in.3mf", "imu_mount.3mf", "servo_stand_in.png"],   # SOL-30
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}
@@ -64,3 +66,29 @@ def test_each_saved_object_has_walls_a_typical_printer_can_print(name, tmp_path,
     for part in made:
         (walls,) = [line for line in solid.check(part) if line.subject == "thin walls"]
         assert walls.kind == "result", (name, walls.text)
+
+
+def test_what_the_pages_say_about_letter_heights_is_true():
+    """FS-S-030: name_tag.py and the learner page said f.text_size(12) made letters 12 mm tall; capitals are 8.75.
+    They now say about 8.7 mm, and point to solid.text_shape(), whose capitals are the height asked for."""
+    import funground as f
+    from funground import solid
+    f.size(200, 200)
+    f.text_size(12)
+    assert f.text_path("H", 0, 0).bounds()[3] == pytest.approx(8.7, abs=0.1)
+    assert "capitals about 8.7 mm tall" in (FOLDER / "name_tag.py").read_text(encoding="utf-8")
+    learners = (ROOT / "docs" / "solid" / "learners.md").read_text(encoding="utf-8")
+    assert "letters 12 mm tall" not in learners and 'solid.text_shape("Asha", 12' in learners
+    assert solid.text_shape("HI", 12, style="bold").bounds()[1] == pytest.approx(-12, abs=0.01)   # capitals: 12 mm
+    assert solid.text_shape("Asha", 12).bounds()[1] < -12      # an h reaches above a capital
+
+
+def test_repeat_and_mirror_makes_each_part_in_under_ten_lines():
+    """SOL-5's criterion: a gear blank and a grid of holes in under ten lines each (the bracket too)."""
+    text = (FOLDER / "repeat_and_mirror.py").read_text(encoding="utf-8")
+    sections = text.split("# -- ")[1:]
+    assert len(sections) == 3
+    for section in sections:
+        code = [line for line in section.split("\n")[1:] if line.strip() and not line.strip().startswith("#")]
+        code = [line for line in code if not line.startswith(("print(", "      f\"", "f.")) and ".save(" not in line]
+        assert len(code) < 10, (section.split("\n")[0], code)

@@ -187,6 +187,57 @@ class Solid:
         sz = sx if z is None else positive(z, "z")
         return Solid(Scale(self._node, sx, sy, sz))
 
+    def mirror(self, axis: str) -> "Solid":
+        """A mirror image, reflected in a flat mirror through 0: mirror("x") turns every x into -x.
+
+        A left hand becomes a right hand. Join the two for a symmetrical part: half + half.mirror("x").
+
+        Parameters:
+            axis: "x", "y" or "z": the direction that is turned round.
+
+        Example:
+            half = solid.extrude([(0, 0), (30, 0), (10, 40), (0, 40)], 5)
+            whole = half + half.mirror("x")          # 60 mm wide, the same on both sides of x = 0
+        """
+        flips = {"x": (-1, 1, 1), "y": (1, -1, 1), "z": (1, 1, -1)}
+        if axis not in flips:
+            raise ValueError(f'mirror() takes "x", "y" or "z": the direction that is turned round (it is {axis!r})')
+        return Solid(Scale(self._node, *flips[axis]))
+
+    def row(self, count: int, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
+        """count copies in a row, each moved x, y and z mm further than the one before, joined as one solid.
+
+        The first copy is where this solid is. A row of rows is a grid.
+
+        Example:
+            hole = solid.cylinder(10, 3).translate(10, 10, -1)
+            holes = hole.row(5, x=12).row(3, y=12)           # 5 across and 3 deep, 12 mm apart
+            plate = solid.box(68, 44, 4) - holes
+        """
+        n = _count(count, "row()")
+        dx, dy, dz = (number(v, name) for v, name in ((x, "x"), (y, "y"), (z, "z")))
+        return Solid(Join("union", tuple(self._node if i == 0 else Move(self._node, i * dx, i * dy, i * dz)
+                                         for i in range(n))))
+
+    def ring(self, count: int, degrees: float = 360) -> "Solid":
+        """count copies turned round the up (z) axis, joined as one solid: spokes, teeth, petals.
+
+        Place the solid away from the axis first; each copy is turned round x = 0, y = 0. Round the whole circle
+        (degrees=360) the copies are spaced evenly; over a part of it, the first and last are at its two ends.
+
+        Example:
+            tooth = solid.box(4, 6, 5).translate(-2, 18, 0)
+            teeth = tooth.ring(20)                          # 20 teeth, 18 degrees apart
+            gear = solid.cylinder(5, 38) + teeth
+        """
+        n = _count(count, "ring()")
+        d = number(degrees, "degrees")
+        if not 0 < d <= 360:
+            raise ValueError(f"ring(): degrees must be more than 0 and at most 360 (it is {d:g})")
+        step = d / n if d == 360 else (d / (n - 1) if n > 1 else 0.0)
+        return Solid(Join("union", tuple(self._node if i == 0 else Turn(self._node, 0, 0, i * step)
+                                         for i in range(n))))
+
     def centered(self) -> "Solid":
         """A copy moved so the middle of its box is at x = 0, y = 0; its bottom stays where it is.
 
@@ -234,6 +285,42 @@ class Solid:
         from . import _engine
         x0, y0, z0, x1, y1, z1 = _engine.bounds(self)
         return (x1 - x0, y1 - y0, z1 - z0)
+
+    def bounds(self) -> tuple[float, float, float, float, float, float] | None:
+        """Where the solid is: (x, y, z, width, depth, height) in millimetres, as a path's bounds() gives (x, y, w, h).
+
+        x, y and z are the lowest corner of the box around the solid: its left, front and bottom. width, depth and
+        height are its size, as size gives them. Use it to place one part against another.
+
+        Returns:
+            Six numbers, or None for an empty solid, which is nowhere.
+
+        Example:
+            base = solid.box(60, 40, 5)
+            x, y, z, width, depth, height = base.bounds()
+            post = solid.cylinder(20, 8).translate(x + width - 6, y + depth / 2, z + height)   # on its top, at the end
+        """
+        from . import _engine
+        if _engine.manifold(self).is_empty():
+            return None
+        x0, y0, z0, x1, y1, z1 = _engine.bounds(self)
+        return (x0, y0, z0, x1 - x0, y1 - y0, z1 - z0)
+
+    @property
+    def center(self) -> tuple[float, float, float] | None:
+        """The middle of the box around the solid, (x, y, z) in millimetres; None for an empty solid.
+
+        It is the box's middle, not where the solid balances: an L-shaped part's center can be outside it.
+
+        Example:
+            cup = solid.cylinder(40, 30).translate(10, 20, 0)
+            x, y, z = cup.center             # (10, 20, 20): its axis, half way up
+        """
+        found = self.bounds()
+        if found is None:
+            return None
+        x, y, z, width, depth, height = found
+        return (x + width / 2, y + depth / 2, z + height / 2)
 
     @property
     def volume(self) -> float:
@@ -329,3 +416,9 @@ def orient(polygons) -> tuple[Polygon, ...]:
             poly = poly[::-1]
         out.append(tuple(poly))
     return tuple(out)
+
+
+def _count(count, who: str) -> int:
+    if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+        raise ValueError(f"{who}: count is how many copies, a whole number, 1 or more (it is {count!r})")
+    return count

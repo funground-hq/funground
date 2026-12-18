@@ -383,3 +383,37 @@ def test_physics_sg90_stand_in_prints_without_supports_and_lies_apart(tmp_path, 
     for part in laid[1:]:
         together = together + part
     assert together.volume == pytest.approx(sum(part.volume for part in laid))
+
+
+def test_servo_stand_ins_corner_helper_reads_the_librarys_bounds(tmp_path, monkeypatch, capsys):
+    """FS-S-031 (SOL-29): corner() now uses part.bounds(); it must agree with reading the triangles, as it once did."""
+    sketch, _out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    for part in list(sketch["figure"].values()) + [sketch["rocker"], sketch["bracket"].lay_flat()]:
+        points = solid.mesh_resource(part).vertices.tolist()
+        from_triangles = tuple(min(p[axis] for p in points) * 1000 for axis in range(3))
+        assert sketch["corner"](part) == pytest.approx(from_triangles, abs=0.01)
+        assert part.bounds()[3:] == pytest.approx(part.size)
+
+
+def test_imu_mount_sits_at_the_body_blocks_centre_with_the_chips_axes_on_the_bodys(tmp_path, monkeypatch, capsys):
+    """FS-S-029: the GY-521's middle at the body block's centre of mass, 95.3 mm above the ankle, its face parallel to
+    the body's outer face, its long edge along x; the trough stops above the shaft's hole."""
+    sketch, out = _load("servo_stand_in.py", tmp_path, monkeypatch, capsys)
+    body, mount = sketch["small"]["body"], sketch["mount"]
+    _ax, _ay, az = sketch["small"]["axis"]
+    assert sketch["bz"] - az == pytest.approx(95.3, abs=0.05)
+    assert sketch["bx"] == pytest.approx(60, abs=0.01)
+    x0, y0, z0 = sketch["corner"](mount)
+    w, d, h = mount.size
+    assert y0 + d == pytest.approx(sketch["corner"](body)[1], abs=1e-3)      # its back on the body's outer face
+    assert (mount & body).volume == pytest.approx(0, abs=1e-6)
+    assert x0 + w / 2 == pytest.approx(60, abs=0.01)                          # square to the body: centred in x
+    assert d == pytest.approx(sketch["PLATE"] + sketch["POST"])               # the board stands off level
+    assert z0 == pytest.approx(az + 8, abs=0.01)                              # the screw in the horn stays reachable
+    line = next(line for line in out.splitlines() if line.startswith("8. the sensor mount"))
+    assert "95.3 mm above the ankle" in line and "clashes: none" in line
+    grams = mount.volume / 1000 * 1.24
+    assert f"8. 100% infill: sensor mount: {grams:.2f} g" in out
+    assert f"8. FILL, 30%: sensor mount: {grams * 0.3:.2f} g" in out
+    assert "8. sensor mount, as it prints (on its back): ok" in out
+    assert (tmp_path / "imu_mount.3mf").exists()
