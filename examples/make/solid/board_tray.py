@@ -1,15 +1,14 @@
 """A tray for a circuit board, with standoffs to screw it to, and a check that no two parts clash by mistake.
 
-Two helpers, written here in the sketch, that a case for any board needs (FS-S-025; the 3-week outline,
-docs/solid/shape_to_print/3_weeks_outline.md):
+Two library calls that a case for any board needs (begun in this sketch, FS-S-025, and moved into the library,
+FS-S-037; the 3-week outline, docs/solid/shape_to_print/3_weeks_outline.md):
 
-    standoff(x, y, ...)   a post with a pilot hole, smaller than its screw on purpose, so the screw cuts a thread
-    clashes(parts)        every pair of parts that overlap, and by how much
+    solid.standoff(height)   a post with a pilot hole, smaller than its screw on purpose, so the screw cuts a thread
+    solid.clashes(parts)     every pair of parts that overlap, and by how much
 
 The board here is made up: 60 x 40 mm, a hole 3.5 mm in from each corner. Measure your own board with calipers and
 put its numbers in. It saves board_tray.3mf and board_tray.png.
 """
-import itertools
 import math
 
 import funground as f
@@ -24,23 +23,6 @@ WALL, FLOOR, GAP = 2, 2, 1     # mm: the tray's walls and floor, and the gap rou
 TALL = 5                       # mm: how high the standoffs hold the board above the floor
 
 
-def standoff(x, y, tall=TALL, across=6, pilot=PILOT, floor=FLOOR):
-    """A post standing on the floor at (x, y), with a pilot hole down its middle that stops at the floor."""
-    post = solid.cylinder(tall, across).translate(x, y, floor)
-    hole = solid.cylinder(tall + 1, pilot).translate(x, y, floor)
-    return post - hole
-
-
-def clashes(parts):
-    """Every pair of parts that overlap, as (name, name, mm³), largest first. Parts that only touch do not count."""
-    found = []
-    for (a, one), (b, other) in itertools.combinations(parts.items(), 2):
-        overlap = (one & other).volume
-        if overlap > 0.001:
-            found.append((a, b, overlap))
-    return sorted(found, key=lambda c: (-round(c[2], 1), c[0], c[1]))
-
-
 # The tray: a box with the board's size plus a gap all round, walls, and a floor.
 inside = (BOARD[0] + 2 * GAP, BOARD[1] + 2 * GAP)
 height = FLOOR + TALL + BOARD[2] + 6
@@ -50,7 +32,7 @@ corner = (WALL + GAP, WALL + GAP)                       # where the board's corn
 
 parts = {"tray": tray}
 for n, (hx, hy) in enumerate(HOLES):
-    parts[f"standoff {n + 1}"] = standoff(corner[0] + hx, corner[1] + hy)
+    parts[f"standoff {n + 1}"] = solid.standoff(TALL, 6, PILOT).translate(corner[0] + hx, corner[1] + hy, FLOOR)
 board = solid.box(*BOARD).translate(corner[0], corner[1], FLOOR + TALL)
 for hx, hy in HOLES:
     board = board - solid.cylinder(4, BOARD_HOLE).translate(corner[0] + hx, corner[1] + hy, FLOOR + TALL - 1)
@@ -63,7 +45,7 @@ print(f"1. the tray is {' x '.join(f'{n:.1f}' for n in tray.size)} mm outside")
 # Every pair, checked. A screw must bite into its standoff: that clash is meant. Any other is a mistake.
 bite = math.pi / 4 * (SCREW ** 2 - PILOT ** 2) * (6 - BOARD[2])
 print(f"2. a screw should bite {bite:.1f} mm³ into its standoff (the formula, for round holes)")
-for a, b, overlap in clashes(parts):
+for a, b, overlap in solid.clashes(parts):
     meant = a.startswith("standoff") and b.startswith("screw") and a[-1] == b[-1]
     print(f"2. {a} and {b}: {overlap:.1f} mm³{'' if meant else '  <- a mistake'}")
 

@@ -2,7 +2,7 @@
 
 > **Not yet released.** The `solid` names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026: round solids take a diameter,
 > `cylinder(height, diameter)`, and solids move with `translate` and `rotate`. Names added after D-222 are still
-> provisional: `printers`, `printer`, `check` and `save(printer=)`, which D-222 did not cover, and `lay_flat`, `stamp`, `lithophane`, `relief`, `svg_shape` and `solid.save([...])`.
+> provisional: `printers`, `printer`, `check` and `save(printer=)`, which D-222 did not cover, and `lay_flat`, `stamp`, `lithophane`, `relief`, `svg_shape`, `sketch_shape`, `text_shape` and `solid.save([...])`.
 
 Three paths from a flat drawing to a file a slicer opens. Each has its examples, and a test runs them and checks
 that they still print what the page says.
@@ -18,7 +18,8 @@ that they still print what the page says.
  draw a shape ──► lift it ──► check it ──► lay it flat ──► save a .3mf ──► slicer ──► printer
   f.path()        extrude      check        lay_flat        save            (outside funground)
   svg_shape       stamp
-                  lithophane
+  sketch_shape    lithophane
+  text_shape
 ```
 
 ## The words
