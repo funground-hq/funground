@@ -75,6 +75,25 @@ broken solid. `solid.mesh_resource(part).approximations` says how much thinner t
 sharpest bend. [`bag_hook.py`](../../examples/make/solid/bag_hook.py) makes a hook with a hanging loop, both
 swept from one rounded bar.
 
+### Between outlines: `blend`
+
+`blend` turns one outline into another as it rises: a square foot that becomes a round rim, a star that becomes a
+flower. Give it the outlines, any `extrude` takes but with no holes, and the height of each in mm:
+
+```py
+foot = [(-35, -35), (35, -35), (35, 35), (-35, 35)]
+rim = [(44 * math.cos(math.radians(a)), 44 * math.sin(math.radians(a))) for a in range(0, 360, 5)]
+pot = solid.blend([foot, rim], [0, 90])
+```
+
+Between two outlines the sides are straight; add an outline in between for a waist or a bulge. Points are matched
+going round each outline anticlockwise from its right-hand side: by angle round its middle when every outline goes
+once round its middle (a square, a star, a flower), else by the length round. So the square's corners meet the
+circle at 45 degrees, and petals stay square to a circle. Outlines that would cross on the way up (an outline and
+its mirror image) are an error that says between which two, and how high. For a hollow form, blend the inside too
+and take it away. [`square_to_round_planter.py`](../../examples/make/solid/square_to_round_planter.py) does, with a
+flower's waist on the way up and a drain hole.
+
 ### From a drawing: `svg_shape`
 
 Draw the outline in the program you know (Inkscape, Illustrator, Figma, Affinity, CorelDRAW), save it as SVG, and

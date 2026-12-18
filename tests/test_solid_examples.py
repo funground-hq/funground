@@ -20,6 +20,7 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "pebble_stamp.py": ["pebble_stamp.3mf", "pebble_stamp.png"],
             "moon_lithophane.py": ["moon_lithophane.3mf", "moon_lithophane.png"],
             "bag_hook.py": ["bag_hook.3mf", "bag_hook.png"],
+            "square_to_round_planter.py": ["square_to_round_planter.3mf", "square_to_round_planter.png"],
             "cloud_tag.py": ["cloud_tag.3mf", "cloud_tag.png"],      # shape to print (FS-S-022): test_solid_shape_to_print.py
             "leaf_set.py": ["leaf_set.3mf", "leaf_set.png"],
             "phone_stand.py": ["phone_stand.3mf", "phone_stand.png"],
@@ -105,3 +106,12 @@ def test_repeat_and_mirror_makes_each_part_in_under_ten_lines():
         code = [line for line in section.split("\n")[1:] if line.strip() and not line.strip().startswith("#")]
         code = [line for line in code if not line.startswith(("print(", "      f\"", "f.")) and ".save(" not in line]
         assert len(code) < 10, (section.split("\n")[0], code)
+
+
+def test_the_planter_blends_from_its_square_foot_to_its_round_rim(tmp_path, monkeypatch, capsys):
+    """blend() (FS-S-036): the foot is the square's 70 mm, the top is the rim's 88 mm across, 90 mm up."""
+    monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
+    monkeypatch.chdir(tmp_path)
+    run_sketch(FOLDER / "square_to_round_planter.py", frames=1)
+    out = capsys.readouterr().out
+    assert "[88.0, 88.0, 90.0] mm" in out and "printable: True" in out

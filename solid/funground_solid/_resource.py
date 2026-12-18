@@ -130,6 +130,8 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
                                Value("twist", twist, "°"), Value("steps", steps), Value("step", step, "°"),
                                _mm("gap", gap)))
         return lines
+    if isinstance(node, m.Blend):
+        return _flat_segments(node, scale)
     if isinstance(node, m.Sweep):
         from . import _sweep
         lines = _flat_segments(node, scale)

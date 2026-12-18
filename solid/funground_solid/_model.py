@@ -121,7 +121,15 @@ class Hollow:
     sides: int                     # of the ball the inside is shrunk by
 
 
-Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Sweep | Hollow
+@dataclass(frozen=True, slots=True)
+class Blend:
+    """One outline turning into another as it rises (FS-S-036, SOL-7 split 3)."""
+    outlines: tuple[Polygon, ...]                # one outline each, (x, y) in mm, anticlockwise
+    heights: tuple[float, ...]                   # mm, one for each outline, going up
+    flattened: float = 0.0
+
+
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Sweep | Hollow | Blend
 
 
 def number(value, name: str) -> float:
