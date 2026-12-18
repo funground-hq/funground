@@ -1,0 +1,4 @@
+# The solid environment: the core one plus funground-solid.
+-c ../tests/constraints.txt
+-e ..[dev]
+-e ../solid

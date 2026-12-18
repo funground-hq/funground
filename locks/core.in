@@ -1,0 +1,3 @@
+# The core environment: funground and its dev extra, at the versions CI tests with.
+-c ../tests/constraints.txt
+-e ..[dev]
