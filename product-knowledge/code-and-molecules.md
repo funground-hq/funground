@@ -201,19 +201,41 @@ A possible conceptual Python interface is:
 
 This is illustrative, not a commitment to this exact API.
 
+### API-only integration policy
+
+Remote capabilities must be invoked through documented APIs or protocols. Funground will not depend on browser-tab messaging, cross-origin iframe traversal, local WebSocket/localhost bridges, DOM automation or other techniques that make a notebook's browser tab a hidden runtime API. Those approaches are brittle, hard to secure and difficult to support consistently.
+
+A learner may optionally open a prepared notebook in its own browser environment as an explicit research-workspace handoff. However, that is a separate user experience, not a backend integration and not a prerequisite for remote capabilities. The normal Funground experience must use a supported API contract.
+
 Potential execution patterns:
 
-1. **Hosted model endpoint or Space.** A service exposes a narrow inference API. Funground submits structured inputs and receives structured results. Hugging Face Spaces with Gradio is a candidate for an early prototype.
-2. **Managed remote Python runtime.** A hosted notebook runtime provides a more general Python environment, potentially with GPU access and a stateful kernel. Funground may execute code or interact with a larger model without packaging it as a conventional inference endpoint.
-3. **Native research workspace handoff.** Funground opens a prepared notebook in Colab or Kaggle, carrying project inputs and experiment setup. The learner can inspect and modify the full research workflow there.
+1. **Hosted model endpoint or Space.** A service exposes a narrow inference API. Funground submits structured inputs and receives structured results. Hugging Face Spaces with Gradio is a candidate for an early prototype: Gradio Spaces expose API endpoints, including queue-based calls with job identifiers and status/result retrieval. <https://huggingface.co/docs/hub/spaces-api-endpoints>
+2. **Managed remote Python runtime.** A hosted notebook runtime provides a general Python environment, potentially with GPU access and a stateful kernel. Funground interacts with it through a documented runtime API and the runtime's documented execution protocol. This is useful when the learner's goal requires a general Python environment or inspection of a larger model's intermediate work, rather than a fixed inference request.
+3. **Batch notebook execution.** A cloud service accepts a notebook execution job and stores the resulting notebook or artefacts. This is appropriate for longer-running reproducible work, not necessarily an interactive request/response experience.
 
-Google Colab deserves specific investigation, not just a generic notebook-export option. Google's Colab API documents programmatic runtime management. A managed runtime is essentially a Jupyter server; clients receive connection information and can use standard Jupyter REST APIs or client libraries. This suggests a possible architecture in which Funground provisions or connects to a Colab runtime and sends code to its kernel, while keeping the main learner interface in Funground. The API is documented under a beta version, so availability, account eligibility, authentication, runtime specifications, GPU access, quotas, billing or subscription requirements, idle shutdown and maximum runtime lifetime must be tested. Do not assume every consumer Colab account or free GPU entitlement is programmatically available through the API.
+### Google Colab: distinguish consumer Colab from Colab Enterprise
 
-Colab also has a second, simpler role: open the same experiment in its native browser notebook interface. This is valuable when a learner wants to inspect cells, install packages, use notebook-specific visualisations, interact with model code or take control of a research workflow. The handoff should be optional; it should not be required for an ordinary Funground lesson.
+There are two distinct Google offerings and their APIs should not be conflated.
 
-Kaggle Notebooks are another possible research workspace or batch-execution environment. Their API and notebook workflows should be evaluated separately; do not assume they provide the same interactive runtime-management contract as Colab.
+**Consumer Colab Pro / Pay-As-You-Go runtime API.** The Colab v1beta API manages runtime assignments: it can create, list, get and delete runtimes, and list runtime specifications and eligibility. A returned managed runtime is essentially a Jupyter server. Its connection information includes a URL and short-lived runtime proxy token; clients are expected to use the standard Jupyter REST API and/or client libraries to interact with it. In other words, the API is not itself a "run this cell" REST endpoint. Funground would need to use the returned runtime connection information and a supported Jupyter protocol for code execution. <https://developers.google.com/colab/api/reference/rest>
 
-Hugging Face Spaces are a natural first candidate for a narrow remote capability proof of concept. They are more endpoint-oriented than Colab notebooks. A Space can hide model setup and expose a well-defined request/response interface. This may be simpler for a model that should behave like a service rather than a general Python workspace.
+The API's presence does not establish that every account or plan is eligible for every runtime. Runtime specs expose eligibility for the requesting user, and runtime creation is subject to API quotas. Google's documentation and the live account-specific eligibility response must be checked before a plan is selected.
+
+Google's Colab FAQ explicitly says that free managed runtimes may be terminated when users bypass the notebook UI and interact primarily through a web UI. Google says purchasing a paid plan and maintaining a positive compute-unit balance removes these specific restrictions. This makes the free tier unsuitable as a dependable Funground-controlled remote runtime. Paid consumer Colab is a plausible technical candidate, but still needs a proof of concept covering OAuth consent and scopes, runtime eligibility, GPU availability, connection-token refresh, Jupyter protocol support, idle shutdown, maximum runtime lifetime, quota and cost. Do not assume paid consumer Colab offers a production SLA or unrestricted persistent service. <https://research.google.com/colaboratory/faq.html>
+
+**Colab Enterprise (Google Cloud).** This is a separate Google Cloud product, managed through the Vertex AI / Agent Platform API. It exposes runtime templates, notebook runtimes and notebookExecutionJobs. Notebook execution jobs run a notebook using a configured runtime and manage the resulting execution artefacts. This is an API-first batch execution path, appropriate for longer jobs where Funground submits a notebook and later retrieves its output, rather than controlling an interactive Jupyter session for every learner action. It requires Google Cloud project configuration, IAM, and associated billing/compute decisions. <https://cloud.google.com/colab/docs/reference/rest>
+
+The distinction matters for product design:
+
+- **Colab Pro / Pay-As-You-Go:** potential interactive remote Python/Jupyter runtime, subject to a user's Colab entitlement and runtime lifecycle.
+- **Colab Enterprise:** managed notebook execution jobs and cloud runtime resources, suited to batch/reproducible runs and organisation-managed infrastructure.
+- **Colab free:** do not use as a Funground-managed web-UI backend. A learner can still use Colab in its normal notebook UI through an explicit handoff.
+
+Colab's native notebook UI remains a useful optional research-workspace handoff. Funground can prepare a notebook with experiment code, parameters and data references, then let the learner continue in Colab. This should be treated as an export/open workflow, not cross-tab RPC.
+
+Kaggle Notebooks are another possible research workspace or batch-execution environment. Evaluate their documented API and execution contract separately; do not assume they provide the same interactive runtime-management contract as Colab.
+
+Hugging Face Spaces are currently the cleanest first candidate for a narrow remote-capability proof of concept. A Space can hide model setup and expose a well-defined request/response API, including queued jobs. It is more endpoint-oriented than a notebook runtime and therefore simpler when a model should behave like a service rather than a general Python workspace.
 
 ### Provider-independent experiment records
 
@@ -455,9 +477,10 @@ These are intentionally unresolved:
 3. Build a pure-Python prototype using existing Funground functionality, with linked nucleotide, codon, amino-acid and property views.
 4. Test it with the original student and record observations.
 5. Use those observations to decide the scope and depth of the other lessons; keep Biology Data Lab as a complementary exercise.
-6. In parallel, run a small technical spike for remote capabilities: a simple Hugging Face Space endpoint and a Colab runtime/API feasibility test, including a prepared-notebook handoff.
-7. Decide whether Funground needs a small trusted backend for credentials, job management and provider adapters.
-8. Revisit ESM2, CellGemma and hardware only after the learning and remote-compute patterns have been validated.
+6. In parallel, run a small technical spike for remote capabilities using API calls only: first a simple Hugging Face Space endpoint, then assess paid consumer Colab runtime/Jupyter access and (separately) Colab Enterprise notebook-execution jobs. Include a prepared-notebook handoff as an optional workflow, not as RPC.
+7. Explicitly exclude browser-tab postMessage bridges, iframe traversal and localhost/WebSocket relays as runtime integration mechanisms.
+8. Decide whether Funground needs a trusted backend for OAuth/token handling, job management and provider adapters; never expose provider credentials in browser code.
+9. Revisit ESM2, CellGemma and hardware only after the learning and remote-compute patterns have been validated.
 
 ## 15. What this proposal is — and is not
 
@@ -465,6 +488,6 @@ This document captures a promising product direction and a tentative roadmap. It
 
 The immediate objective is modest: make one biological question genuinely interesting to investigate with Python, learn from the experience, and use that evidence to decide what Funground should build next.
 
-The remote-capability direction is also exploratory. The Colab API makes a Funground-managed remote Python runtime technically plausible, but its beta status and operational constraints remain to be tested. A hosted model endpoint and a native Colab notebook handoff are complementary alternatives, not decisions already made. The intended product principle is to keep Funground as the learner's home while allowing advanced learners to move into a full research workspace when they want greater control.
+The remote-capability direction is exploratory, with an API-only integration rule. The consumer Colab API manages runtimes rather than offering a direct cell-execution endpoint; interacting with its managed Jupyter server would require the documented connection information and Jupyter protocol. Free Colab is not an acceptable Funground-managed web-UI backend under Google's stated restrictions. Paid consumer Colab may be tested as a user-authorised remote runtime, while Colab Enterprise is a separate, cloud-billed notebook batch-execution option. Hugging Face Spaces remains the simpler first experiment for interactive model API calls. Browser-tab bridges and localhost/WebSocket workarounds are explicitly out of scope. Native Colab notebook handoff can remain an optional research workflow, separate from runtime integration.
 
 Future pathways in other domains—such as matter, motion or earth systems—are possibilities suggested by the same learning approach, not roadmap commitments.
