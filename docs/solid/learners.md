@@ -111,6 +111,8 @@ print(tag.is_printable())        # True: closed, with a clear inside and outside
 tag.save("tag.3mf")
 ```
 
+Saving prints two lines that start `tag.3mf, not checked:`. They say what nobody has checked yet: whether it fits your printer's bed, whether its walls are thick enough and whether it overhangs (give `save("tag.3mf", printer=...)` to check those), and what only the slicer can show. A file is never quietly treated as checked.
+
 Open `tag.3mf` in your slicer. It arrives at its real size, because 3MF files say they are in millimetres. Slice
 it, look at the layers, and print. Everything is in
 [`examples/make/solid/name_tag.py`](../../examples/make/solid/name_tag.py): press R in its window for a rendered

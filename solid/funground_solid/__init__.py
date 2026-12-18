@@ -26,12 +26,12 @@ import math
 from funground import api
 from funground.geometry import contours
 from funground.paths import PathBuilder
-from . import _checks, _engine, _printers, _resource, _sketch, _svg, _text
+from . import _checks, _engine, _fit, _printers, _resource, _sketch, _svg, _text
 from ._resource import MeshResource
 from ._model import Box, Cylinder, Extrude, Revolve, Solid, Sphere, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "sketch_shape", "text_shape", "relief", "lithophane", "save", "Solid"]
+           "printer", "printers", "check", "svg_shape", "sketch_shape", "text_shape", "relief", "lithophane", "save", "standoff", "clashes", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -71,6 +71,38 @@ def cylinder(height: float, diameter: float, top_diameter: float | None = None, 
     if top < 0:
         raise ValueError("top_diameter must be 0 or more")
     return Solid(Cylinder(positive(height, "height"), d / 2, top / 2, _sides(sides), bool(center)))
+
+
+def standoff(height: float, diameter: float = 6, pilot: float = 2.5) -> Solid:
+    """Make a standoff: a post to screw a circuit board to, height millimetres tall, standing on the bed.
+
+    Its middle is at (0, 0); translate() it under the board's hole. A pilot hole pilot mm across goes down its
+    middle, smaller than the screw on purpose, so a self-tapping screw cuts its own thread as it goes in. The
+    defaults suit an M3 screw: a post 6 mm across, a pilot 2.5 mm across (typical, not checked: measure your
+    screws). Stood on a floor, the floor closes the hole's bottom.
+
+    Example:
+        post = solid.standoff(5).translate(10, 10, 2)        # under a hole 10 mm in, on a 2 mm floor
+    """
+    h, d, p = positive(height, "height"), positive(diameter, "diameter"), positive(pilot, "pilot")
+    if p >= d:
+        raise ValueError(f"standoff(): the pilot hole ({p:g} mm) must be narrower than the post ({d:g} mm)")
+    return cylinder(h, d) - cylinder(h + 2, p).translate(0, 0, -1)
+
+
+def clashes(parts) -> list:
+    """Every pair of parts that overlap, and by how much, largest first: [(name, name, mm³), ...].
+
+    parts is a dict, {name: solid}, or a list of solids (named "part 1", "part 2", ...). Parts that only touch do
+    not count. Check a whole assembly before printing: a screw biting into its own standoff is meant, any other
+    overlap is a mistake, such as a hole a millimetre off. Round parts are many-sided, so an overlap is a little
+    under what the formula for true circles gives.
+
+    Example:
+        for a, b, overlap in solid.clashes({"board": board, "screw 1": screw, "standoff 1": post}):
+            print(a, "and", b, "overlap by", round(overlap, 1), "mm³")
+    """
+    return _fit.clashes(parts)
 
 
 def sphere(diameter: float, sides: int | None = None) -> Solid:
@@ -393,6 +425,9 @@ def save(s, path: str, color=None, names=None, printer=None, material: str = "PL
             The slicer shows it; which filament prints it is still set in the slicer.
         names: a list of names, one for each solid, that the slicer lists them by.
         printer, material: check each solid first, as solid.check() does, and warn about each problem.
+
+    It then prints what was not checked, once: without a printer, the bed, wall and overhang checks; and always,
+    what only the slicer shows (how it fills the part, bridges, whether the first layer sticks).
 
     Example:
         box = solid.box(40, 40, 20)

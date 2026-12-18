@@ -222,7 +222,7 @@ def test_the_tray_prints_only_the_bites_that_are_meant(tmp_path, monkeypatch, ca
 
 def test_each_bite_is_what_the_formula_says(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("board_tray.py", tmp_path, monkeypatch, capsys)
-    for _a, _b, overlap in sketch["clashes"](sketch["parts"]):
+    for _a, _b, overlap in solid.clashes(sketch["parts"]):
         assert overlap == pytest.approx(sketch["bite"], rel=0.01)       # 64 flat sides make a circle a little small
     assert "9.5 mm³" in _page("3_weeks_outline.md")
 
@@ -231,22 +231,30 @@ def test_a_board_hole_1_mm_off_is_found(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("board_tray.py", tmp_path, monkeypatch, capsys)
     parts = dict(sketch["parts"])
     parts["screw 2"] = parts["screw 2"].translate(1, 0, 0)          # where a hole 1 mm off would put it
-    found = {(a, b) for a, b, _v in sketch["clashes"](parts)}
+    found = {(a, b) for a, b, _v in solid.clashes(parts)}
     assert ("board", "screw 2") in found
     assert ("standoff 2", "screw 2") in found
 
 
 def test_parts_that_only_touch_do_not_clash(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("board_tray.py", tmp_path, monkeypatch, capsys)
-    found = {(a, b) for a, b, _v in sketch["clashes"](sketch["parts"])}
+    found = {(a, b) for a, b, _v in solid.clashes(sketch["parts"])}
     assert ("tray", "standoff 1") not in found and ("standoff 1", "board") not in found
 
 
 def test_a_standoff_hole_stops_at_the_floor(tmp_path, monkeypatch, capsys):
     sketch, _out = _load("board_tray.py", tmp_path, monkeypatch, capsys)
-    post = sketch["standoff"](0, 0, tall=5, across=6, pilot=2.5, floor=2)
+    post = sketch["parts"]["standoff 1"]
     assert post.size == pytest.approx((6, 6, 5), abs=0.01)
     assert post.volume == pytest.approx(math.pi / 4 * (6 ** 2 - 2.5 ** 2) * 5, rel=0.01)
+    assert (post & sketch["tray"]).volume == pytest.approx(0, abs=0.001)     # stands on the floor, not in it
+
+
+def test_the_tray_uses_the_library_s_standoff_and_clashes(tmp_path, monkeypatch, capsys):
+    """SOL-28 (FS-S-037): the two helpers moved from this sketch into the library; the sketch defines neither."""
+    sketch, _out = _load("board_tray.py", tmp_path, monkeypatch, capsys)
+    assert "standoff" not in sketch and "clashes" not in sketch
+    assert "solid.standoff(" in (FOLDER / "board_tray.py").read_text(encoding="utf-8")
 
 
 # -- SOL-30: servo pockets and a one-servo stand-in, with the numbers physics needs (FS-S-026) ------------------------

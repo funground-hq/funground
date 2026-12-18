@@ -187,6 +187,57 @@ class Solid:
         sz = sx if z is None else positive(z, "z")
         return Solid(Scale(self._node, sx, sy, sz))
 
+    def mirror(self, axis: str) -> "Solid":
+        """A mirror image, reflected in a flat mirror through 0: mirror("x") turns every x into -x.
+
+        A left hand becomes a right hand. Join the two for a symmetrical part: half + half.mirror("x").
+
+        Parameters:
+            axis: "x", "y" or "z": the direction that is turned round.
+
+        Example:
+            half = solid.extrude([(0, 0), (30, 0), (10, 40), (0, 40)], 5)
+            whole = half + half.mirror("x")          # 60 mm wide, the same on both sides of x = 0
+        """
+        flips = {"x": (-1, 1, 1), "y": (1, -1, 1), "z": (1, 1, -1)}
+        if axis not in flips:
+            raise ValueError(f'mirror() takes "x", "y" or "z": the direction that is turned round (it is {axis!r})')
+        return Solid(Scale(self._node, *flips[axis]))
+
+    def row(self, count: int, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
+        """count copies in a row, each moved x, y and z mm further than the one before, joined as one solid.
+
+        The first copy is where this solid is. A row of rows is a grid.
+
+        Example:
+            hole = solid.cylinder(10, 3).translate(10, 10, -1)
+            holes = hole.row(5, x=12).row(3, y=12)           # 5 across and 3 deep, 12 mm apart
+            plate = solid.box(68, 44, 4) - holes
+        """
+        n = _count(count, "row()")
+        dx, dy, dz = (number(v, name) for v, name in ((x, "x"), (y, "y"), (z, "z")))
+        return Solid(Join("union", tuple(self._node if i == 0 else Move(self._node, i * dx, i * dy, i * dz)
+                                         for i in range(n))))
+
+    def ring(self, count: int, degrees: float = 360) -> "Solid":
+        """count copies turned round the up (z) axis, joined as one solid: spokes, teeth, petals.
+
+        Place the solid away from the axis first; each copy is turned round x = 0, y = 0. Round the whole circle
+        (degrees=360) the copies are spaced evenly; over a part of it, the first and last are at its two ends.
+
+        Example:
+            tooth = solid.box(4, 6, 5).translate(-2, 18, 0)
+            teeth = tooth.ring(20)                          # 20 teeth, 18 degrees apart
+            gear = solid.cylinder(5, 38) + teeth
+        """
+        n = _count(count, "ring()")
+        d = number(degrees, "degrees")
+        if not 0 < d <= 360:
+            raise ValueError(f"ring(): degrees must be more than 0 and at most 360 (it is {d:g})")
+        step = d / n if d == 360 else (d / (n - 1) if n > 1 else 0.0)
+        return Solid(Join("union", tuple(self._node if i == 0 else Turn(self._node, 0, 0, i * step)
+                                         for i in range(n))))
+
     def centered(self) -> "Solid":
         """A copy moved so the middle of its box is at x = 0, y = 0; its bottom stays where it is.
 
@@ -293,7 +344,10 @@ class Solid:
 
         Give printer (a name from solid.printers()) to check the part first, as solid.check() does: each problem
         found is shown as a warning, and the file is still saved. A .3mf also keeps a color (any funground colour)
-        and a name, which the slicer shows; to save several solids in one file, use solid.save()."""
+        and a name, which the slicer shows; to save several solids in one file, use solid.save().
+
+        A .3mf or .stl then prints what was not checked, so the file never looks checked when it was not: without a
+        printer, the bed, wall and overhang checks; and always, what only the slicer shows."""
         from . import _files
         warn_before_printing([self], path, printer, material)
         _files.save_parts([(self, _name(name), rgb_or_none(color))], path)
@@ -303,17 +357,29 @@ class Solid:
 
 
 def warn_before_printing(solids, path, printer, material) -> None:
-    """save(printer=...): each problem solid.check() finds, as a warning; the file is saved all the same."""
-    if printer is None:
+    """Before a file for a printer is saved: each problem solid.check() finds, as a warning (the file is saved all
+    the same), then what was not checked, printed, so a saved file never looks checked when it was not (SOL-13).
+
+    A .glb is for looking at, not printing, so it says nothing."""
+    if Path(str(path)).suffix.lower() not in (".3mf", ".stl"):
         return
     import warnings
     from funground.capabilities import FungroundWarning
     from . import _checks
-    for k, one in enumerate(solids):
-        which = "" if len(solids) == 1 else f"solid {k + 1}: "
-        for line in _checks.check(one, printer, material).problems:
-            warnings.warn(f"before printing {Path(path).name}: {which}{line.subject}: {line.text}", FungroundWarning,
-                          stacklevel=3)
+    name = Path(str(path)).name
+    if printer is None:
+        unknowns = _checks.not_checked_without_printer()
+    else:
+        unknowns = []
+        for k, one in enumerate(solids):
+            which = "" if len(solids) == 1 else f"solid {k + 1}: "
+            report = _checks.check(one, printer, material)
+            for line in report.problems:
+                warnings.warn(f"before printing {name}: {which}{line.subject}: {line.text}", FungroundWarning,
+                              stacklevel=3)
+            unknowns += [line for line in report.unknowns if line not in unknowns]
+    for line in unknowns:
+        print(f"{name}, not checked: {line.text}")
 
 
 def rgb_or_none(color):
@@ -365,3 +431,9 @@ def orient(polygons) -> tuple[Polygon, ...]:
             poly = poly[::-1]
         out.append(tuple(poly))
     return tuple(out)
+
+
+def _count(count, who: str) -> int:
+    if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+        raise ValueError(f"{who}: count is how many copies, a whole number, 1 or more (it is {count!r})")
+    return count

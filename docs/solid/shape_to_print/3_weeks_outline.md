@@ -71,26 +71,25 @@ None of these are built. Each is a proposal for the lane that owns it, to be agr
 | Bodies for the **Uno** and the **I2C LCD module** in `bodies.py`, with their mounting holes | circuits | The case is sized from the parts list; today it knows only the Nano | Extends FC-S-020's data. Hole positions are new: today a body has a size, not holes |
 | `case.plan()` for an **Uno**, a **display window**, and **standoffs** | circuits | FC-S-020's plan raises for anything but a Nano | Its frame and its "every hole says why" lines carry over |
 | A way to read where a solid **is**, not only how big (its lowest corner) | solid | Laying parts out on the bed meant building them at known places; the 3-day page did this by hand because `size` gives no position | **Proposed** in FS-S-031 (SOL-29): `part.bounds()` and `part.center`; names provisional |
-| A **standoff** or **screw boss**: a post with a hole sized for a self-tapping screw | solid, or circuits' case | Every board case needs them; the hole is smaller than the screw on purpose | Could stay an example function first, as `bar()` did on the 3-day page |
-| Checking **every pair of parts** for overlap at once | solid | The 3-day page tests overlaps pair by pair with `&` | Could also stay an example helper first |
+| A **standoff** or **screw boss**: a post with a hole sized for a self-tapping screw | solid, or circuits' case | Every board case needs them; the hole is smaller than the screw on purpose | Done: `solid.standoff(height)` (FS-S-037) |
+| Checking **every pair of parts** for overlap at once | solid | The 3-day page tests overlaps pair by pair with `&` | Done: `solid.clashes(parts)` (FS-S-037) |
 | The display's **screen picture** inside the rendered case | circuits and solid | So week 2 can show the case with the reading in its window | `run.lcd()` gives the text; drawing it on the window is a picture task |
 
-### Started: two example helpers (FS-S-025)
+### Started: two example helpers (FS-S-025), now library calls (FS-S-037)
 
-The standoff and the check of every pair are begun as functions inside an example, not as library names:
+The standoff and the check of every pair began as functions inside an example and are now in the library, with
+provisional names until the maintainer approves them (ADR-007).
 [`examples/make/solid/board_tray.py`](../../../examples/make/solid/board_tray.py) makes a tray for a made-up
-60 × 40 mm board.
+60 × 40 mm board with them.
 
-- `standoff(x, y, tall, across, pilot)`: a post with a pilot hole 2.5 mm across for an M3 self-tapping screw
-  (typical, not yet checked), stopping at the floor.
-- `clashes(parts)`: every pair of named parts that overlap, and by how much. A screw biting into its standoff is
-  meant: 9.5 mm³ for each, as π/4 × (3² − 2.5²) × 4.4 mm predicts. Any other clash is a mistake, such as a board
-  hole 1 mm off.
+- `solid.standoff(height, diameter=6, pilot=2.5)`: a post standing on the bed, its middle at (0, 0), with a pilot
+  hole 2.5 mm across for an M3 self-tapping screw (typical, not yet checked). `translate()` it under the board's
+  hole; the floor it stands on closes the hole's bottom.
+- `solid.clashes(parts)`: every pair of named parts that overlap, and by how much, largest first. A screw biting
+  into its standoff is meant: 9.5 mm³ for each, as π/4 × (3² − 2.5²) × 4.4 mm predicts. Any other clash is a
+  mistake, such as a board hole 1 mm off.
 
 ![A green tray with four standoffs, and the same tray with a board screwed onto them](../images/board_tray.png)
-
-If the week-2 page uses them as they are, they can stay example code. Moving them into the library would need new
-names, and so the maintainer's approval, as D-222 gave for the others.
 
 ## Open questions
 
