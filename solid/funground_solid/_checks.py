@@ -94,7 +94,7 @@ def _fits_the_bed(size, printer) -> Explanation:
                            part + bed, subject="fits the bed")
     if d <= bw and w <= bd:
         return Explanation("result", f"fits the bed turned a quarter turn: {part_text} mm on a {bed_text} mm bed "
-                           "(the slicer can turn it, or use .turn(z=90))", part + bed + [Value("turn", 90, "°")],
+                           "(the slicer can turn it, or use .rotate(z=90))", part + bed + [Value("turn", 90, "°")],
                            subject="fits the bed")
     return Explanation("diagnostic", f"too big for the bed: {part_text} mm, and {printer.name}'s bed is {bed_text} mm "
                        f"({printer.said}). Make it smaller with .scale(), or print it in parts",

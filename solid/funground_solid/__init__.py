@@ -6,7 +6,7 @@ funground-solid`` brings it with manifold3d and numpy. Bring it in with one line
     import funground as f
     from funground import solid
 
-    tag = solid.box(50, 30, 3) - solid.cylinder(10, 4).move(-18, 0, -1)
+    tag = solid.box(50, 30, 3) - solid.cylinder(10, 8).translate(-18, 0, -1)
     tag.save("tag.3mf")
 
 Lengths are millimetres and z is up, as in a slicer. Angles are degrees. A drawn path or a list of points becomes a
@@ -55,29 +55,31 @@ def box(width: float, depth: float, height: float, center: bool = False) -> Soli
     return Solid(Box(positive(width, "width"), positive(depth, "depth"), positive(height, "height"), bool(center)))
 
 
-def cylinder(height: float, radius: float, top_radius: float | None = None, sides: int | None = None,
+def cylinder(height: float, diameter: float, top_diameter: float | None = None, sides: int | None = None,
              center: bool = False) -> Solid:
-    """Make a cylinder standing on the bed, height millimetres tall.
+    """Make a cylinder standing on the bed, height millimetres tall and diameter millimetres across.
 
-    Give top_radius to make a cone (0 for a point). sides is how many flat sides the round edge has; the default
+    Round things take a diameter, as f.circle() does and as calipers measure: cylinder(10, 3) is a rod 3 mm across.
+    Give top_diameter to make a cone (0 for a point). sides is how many flat sides the round edge has; the default
     is 64. With center=True it is centred on (0, 0, 0) up and down as well.
 
     Example:
-        hole = solid.cylinder(10, 3)
+        hole = solid.cylinder(10, 6)
     """
-    top = positive(radius, "radius") if top_radius is None else number(top_radius, "top_radius")
+    d = positive(diameter, "diameter")
+    top = d if top_diameter is None else number(top_diameter, "top_diameter")
     if top < 0:
-        raise ValueError("top_radius must be 0 or more")
-    return Solid(Cylinder(positive(height, "height"), positive(radius, "radius"), top, _sides(sides), bool(center)))
+        raise ValueError("top_diameter must be 0 or more")
+    return Solid(Cylinder(positive(height, "height"), d / 2, top / 2, _sides(sides), bool(center)))
 
 
-def sphere(radius: float, sides: int | None = None) -> Solid:
-    """Make a ball of this radius, centred on (0, 0, 0).
+def sphere(diameter: float, sides: int | None = None) -> Solid:
+    """Make a ball diameter millimetres across, centred on (0, 0, 0).
 
     Example:
-        bead = solid.sphere(8).move(0, 0, 8)
+        bead = solid.sphere(16).translate(0, 0, 8)
     """
-    return Solid(Sphere(positive(radius, "radius"), _sides(sides)))
+    return Solid(Sphere(positive(diameter, "diameter") / 2, _sides(sides)))
 
 
 _FLATNESS = 0.05      # mm: a drawn path's curves become flat segments no further than this from the curve
@@ -237,7 +239,7 @@ def draw(s, x: float, y: float, size: float = 200, turn: float = -30, tilt: floa
     it about its up axis and tilt is how far you look down on it, both in degrees: tilt=90 looks straight down,
     0 from the side. Turn it with the mouse by giving turn=f.mouse_x.
 
-    Give a list of solids to draw them together, placed where move() and turn() put them, and a list of colours
+    Give a list of solids to draw them together, placed where translate() and rotate() put them, and a list of colours
     to give each its own. The quick preview paints far to near, so solids that pass through each other can show
     the wrong one in front where they cross; render() always gets it right. It also leaves out details smaller
     than half a pixel, which the printed object keeps: solid.mesh_resource(s).approximations says what else is
@@ -334,7 +336,7 @@ def save(s, path: str, color=None, names=None, printer=None, material: str = "PL
 
     Example:
         box = solid.box(40, 40, 20)
-        lid = solid.box(40, 40, 3).move(50, 0, 0)
+        lid = solid.box(40, 40, 3).translate(50, 0, 0)
         solid.save([box, lid], "box_and_lid.3mf", color=["cornflowerblue", "gold"], names=["box", "lid"])
 
     See also: render, check
@@ -488,7 +490,7 @@ def mesh_resource(s: Solid) -> MeshResource:
     Example:
         from funground import solid
 
-        cup = solid.cylinder(40, 20) - solid.cylinder(40, 18).move(0, 0, 2)
+        cup = solid.cylinder(40, 40) - solid.cylinder(40, 36).translate(0, 0, 2)
         mesh = solid.mesh_resource(cup)
         print(mesh.key, len(mesh.triangles))
         for line in mesh.approximations:
@@ -538,7 +540,7 @@ def render(s, width: int = 400, height: int | None = None, turn: float = -30, ti
         from funground import solid
 
         f.size(400, 400)
-        vase = solid.cylinder(60, 20, top_radius=28) - solid.cylinder(60, 18, top_radius=26).move(0, 0, 2)
+        vase = solid.cylinder(60, 40, top_diameter=56) - solid.cylinder(60, 36, top_diameter=52).translate(0, 0, 2)
         f.fill("teal")
         picture = solid.render(vase, 400, 400)
         f.image(picture, 0, 0)

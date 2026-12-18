@@ -10,7 +10,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-size",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 258,
+   "rank": 264,
    "plain": "Set how big the drawing area is.",
    "also": [
     "canvas",
@@ -37,7 +37,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-fill",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 241,
+   "rank": 242,
    "also": [
     "color",
     "colour",
@@ -60,7 +60,7 @@
    "url": "reference/api/colour.md#fn-background",
    "star": true,
    "section": "Colour",
-   "rank": 240,
+   "rank": 241,
    "also": [
     "paper",
     "wipe",
@@ -83,7 +83,7 @@
    "url": "reference/api/fill_and_stroke.md#fn-no_stroke",
    "star": true,
    "section": "Fill and stroke",
-   "rank": 187,
+   "rank": 188,
    "plain": "Stop drawing outlines around shapes.",
    "also": [
     "no outline",
@@ -336,7 +336,7 @@
    "url": "reference/api/sketch_and_loop.md#fn-show",
    "star": true,
    "section": "Sketch and loop",
-   "rank": 79,
+   "rank": 85,
    "plain": "Open a window to see what you drew.",
    "also": [
     "open",
@@ -355,7 +355,7 @@
    "url": "reference/api/saving.md#fn-save",
    "star": true,
    "section": "Saving",
-   "rank": 62,
+   "rank": 68,
    "also": [
     "export",
     "download",
@@ -420,32 +420,6 @@
    ]
   },
   {
-   "name": "translate",
-   "kind": "function",
-   "signature": "translate(dx, dy)",
-   "detail": "(dx: float, dy: float) -> None",
-   "summary": "Move the origin.",
-   "url": "reference/api/transforms_and_the_state_stack.md#fn-translate",
-   "star": true,
-   "section": "Transforms and the state stack",
-   "rank": 43,
-   "also": [
-    "move",
-    "shift",
-    "slide",
-    "offset",
-    "origin"
-   ],
-   "kinds": {
-    "dx": {
-     "kind": "pixels"
-    },
-    "dy": {
-     "kind": "pixels"
-    }
-   }
-  },
-  {
    "name": "image",
    "kind": "function",
    "signature": "image(picture, x, y, width=None, height=None, sx=None, sy=None, sw=None, sh=None)",
@@ -454,7 +428,7 @@
    "url": "reference/api/images_and_svg.md#fn-image",
    "star": true,
    "section": "Images and SVG",
-   "rank": 41,
+   "rank": 47,
    "also": [
     "picture",
     "photo",
@@ -472,6 +446,32 @@
      "kind": "pixels"
     },
     "height": {
+     "kind": "pixels"
+    }
+   }
+  },
+  {
+   "name": "translate",
+   "kind": "function",
+   "signature": "translate(dx, dy)",
+   "detail": "(dx: float, dy: float) -> None",
+   "summary": "Move the origin.",
+   "url": "reference/api/transforms_and_the_state_stack.md#fn-translate",
+   "star": true,
+   "section": "Transforms and the state stack",
+   "rank": 44,
+   "also": [
+    "move",
+    "shift",
+    "slide",
+    "offset",
+    "origin"
+   ],
+   "kinds": {
+    "dx": {
+     "kind": "pixels"
+    },
+    "dy": {
      "kind": "pixels"
     }
    }
@@ -715,23 +715,6 @@
    }
   },
   {
-   "name": "random",
-   "kind": "function",
-   "signature": "random(low=1.0, high=None)",
-   "detail": "(low: float = 1.0, high: float | None = None) -> float",
-   "summary": "Return a random number.",
-   "url": "reference/api/randomness_and_noise.md#fn-random",
-   "star": false,
-   "section": "Randomness and noise",
-   "rank": 24,
-   "also": [
-    "dice",
-    "chance",
-    "roll",
-    "any number"
-   ]
-  },
-  {
    "name": "pop",
    "kind": "function",
    "signature": "pop()",
@@ -740,7 +723,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-pop",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 23,
+   "rank": 24,
    "plain": "Go back to the style and position you saved with push().",
    "also": [
     "restore",
@@ -758,13 +741,30 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-push",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 23,
+   "rank": 24,
    "plain": "Remember the style and position, so you can come back to them.",
    "also": [
     "remember",
     "store",
     "keep style",
     "checkpoint"
+   ]
+  },
+  {
+   "name": "random",
+   "kind": "function",
+   "signature": "random(low=1.0, high=None)",
+   "detail": "(low: float = 1.0, high: float | None = None) -> float",
+   "summary": "Return a random number.",
+   "url": "reference/api/randomness_and_noise.md#fn-random",
+   "star": false,
+   "section": "Randomness and noise",
+   "rank": 24,
+   "also": [
+    "dice",
+    "chance",
+    "roll",
+    "any number"
    ]
   },
   {
@@ -777,7 +777,7 @@
    "returns": "PathBuilder",
    "star": true,
    "section": "Paths and clipping",
-   "rank": 21,
+   "rank": 22,
    "plain": "Make an empty path, a shape you can build and draw again.",
    "also": [
     "shape",
@@ -851,7 +851,7 @@
    "returns": "Picture",
    "star": true,
    "section": "Pictures and layers",
-   "rank": 17,
+   "rank": 18,
    "plain": "Make a second picture to draw on, away from the screen.",
    "also": [
     "new canvas",
@@ -877,7 +877,7 @@
    "url": "reference/api/paths_and_clipping.md#fn-draw_path",
    "star": true,
    "section": "Paths and clipping",
-   "rank": 16,
+   "rank": 17,
    "also": [
     "show path",
     "paint path",
@@ -1103,7 +1103,7 @@
    "url": "reference/api/transforms_and_the_state_stack.md#fn-scale",
    "star": true,
    "section": "Transforms and the state stack",
-   "rank": 11,
+   "rank": 12,
    "plain": "Make everything you draw next bigger or smaller.",
    "also": [
     "grow",
@@ -1290,6 +1290,24 @@
    ]
   },
   {
+   "name": "millis",
+   "kind": "function",
+   "signature": "millis()",
+   "detail": "() -> int",
+   "summary": "Return the milliseconds since the sketch started running.",
+   "url": "reference/api/time.md#fn-millis",
+   "star": true,
+   "section": "Time",
+   "rank": 9,
+   "also": [
+    "time",
+    "clock",
+    "timer",
+    "milliseconds",
+    "how long"
+   ]
+  },
+  {
    "name": "vertex",
    "kind": "function",
    "signature": "vertex(x, y)",
@@ -1329,24 +1347,6 @@
     "click",
     "button",
     "held down"
-   ]
-  },
-  {
-   "name": "millis",
-   "kind": "function",
-   "signature": "millis()",
-   "detail": "() -> int",
-   "summary": "Return the milliseconds since the sketch started running.",
-   "url": "reference/api/time.md#fn-millis",
-   "star": true,
-   "section": "Time",
-   "rank": 8,
-   "also": [
-    "time",
-    "clock",
-    "timer",
-    "milliseconds",
-    "how long"
    ]
   },
   {
@@ -9948,7 +9948,7 @@
      "summary": "Write the sound to a 16-bit WAV file.",
      "url": "reference/api/class_Sound.md#cls-Sound-save",
      "section": "Sound",
-     "rank": 20
+     "rank": 26
     },
     {
      "name": "set_volume",
@@ -10248,7 +10248,7 @@
      "summary": "Save the latest frame as a photo.",
      "url": "reference/api/class_Camera.md#cls-Camera-save",
      "section": "Camera",
-     "rank": 20,
+     "rank": 26,
      "since": "0.2"
     },
     {
@@ -10307,7 +10307,7 @@
      "kind": "property",
      "signature": "fps",
      "detail": "int",
-     "summary": "How many frames a second the clip plays: the sketch's frame rate when it was recorded.",
+     "summary": "The clip's frame rate: the sketch's frame rate when it was recorded.",
      "url": "reference/api/class_Clip.md#cls-Clip-fps",
      "section": "Clip",
      "rank": 2,
@@ -10366,7 +10366,7 @@
      "summary": "Write the frames kept so far to a file.",
      "url": "reference/api/class_Clip.md#cls-Clip-save",
      "section": "Clip",
-     "rank": 20,
+     "rank": 26,
      "since": "0.2"
     },
     {
@@ -10489,7 +10489,7 @@
      "summary": "Write the picture to a file straight away.",
      "url": "reference/api/class_Picture.md#cls-Picture-save",
      "section": "Picture",
-     "rank": 20
+     "rank": 26
     }
    ]
   },
@@ -10674,7 +10674,7 @@
      "summary": "Turn the vector by an angle, in place.",
      "url": "reference/api/class_Vector.md#cls-Vector-rotate",
      "section": "Vector",
-     "rank": 4,
+     "rank": 9,
      "returns": "Vector"
     },
     {
@@ -10735,7 +10735,7 @@
      "summary": "Add a run of text to the end.",
      "url": "reference/api/class_FormattedString.md#cls-FormattedString-append",
      "section": "FormattedString",
-     "rank": 40,
+     "rank": 43,
      "returns": "FormattedString"
     },
     {
@@ -10810,7 +10810,7 @@
      "summary": "The box that exactly holds the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-bounds",
      "section": "PathBuilder",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "circle",
@@ -10820,7 +10820,7 @@
      "summary": "Add a circle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-circle",
      "section": "PathBuilder",
-     "rank": 26,
+     "rank": 27,
      "returns": "PathBuilder"
     },
     {
@@ -10874,7 +10874,7 @@
      "summary": "Make a new path of what this path covers, minus what another path covers.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-difference",
      "section": "PathBuilder",
-     "rank": 1,
+     "rank": 2,
      "returns": "PathBuilder"
     },
     {
@@ -11005,7 +11005,7 @@
      "summary": "Add a rectangle as a closed part of the path.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rect",
      "section": "PathBuilder",
-     "rank": 18,
+     "rank": 19,
      "returns": "PathBuilder"
     },
     {
@@ -11027,7 +11027,7 @@
      "summary": "Make a new path that is this path turned about a point.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-rotate",
      "section": "PathBuilder",
-     "rank": 4,
+     "rank": 9,
      "returns": "PathBuilder"
     },
     {
@@ -11038,7 +11038,7 @@
      "summary": "Make a new path that is this path scaled about the point (0, 0).",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-scale",
      "section": "PathBuilder",
-     "rank": 7,
+     "rank": 8,
      "returns": "PathBuilder"
     },
     {
@@ -11061,7 +11061,7 @@
      "summary": "Make a new path that is this path moved.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-translate",
      "section": "PathBuilder",
-     "rank": 6,
+     "rank": 19,
      "returns": "PathBuilder"
     },
     {
@@ -11084,7 +11084,7 @@
      "summary": "Make a new path of everything that either path covers.",
      "url": "reference/api/class_PathBuilder.md#cls-PathBuilder-union",
      "section": "PathBuilder",
-     "rank": 0,
+     "rank": 1,
      "returns": "PathBuilder"
     },
     {
@@ -11112,7 +11112,7 @@
      "summary": "Return the area the mark covers, in its own coordinates.",
      "url": "reference/api/class_Mark.md#cls-Mark-bounds",
      "section": "Mark",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "height",
@@ -11653,7 +11653,7 @@
      "summary": "The box that holds every point of the path, including curve control points.",
      "url": "reference/api/class_Path.md#cls-Path-bounds",
      "section": "Path",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "close",
@@ -11769,7 +11769,7 @@
      "summary": "Make a new path that is one closed rectangle.",
      "url": "reference/api/class_Path.md#cls-Path-rect",
      "section": "Path",
-     "rank": 18,
+     "rank": 19,
      "returns": "Path"
     },
     {
@@ -11951,7 +11951,7 @@
      "summary": "Read the slider's number, or set it.",
      "url": "reference/api/class_Slider.md#cls-Slider-value",
      "section": "Slider",
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "visible",

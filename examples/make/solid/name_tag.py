@@ -12,12 +12,12 @@ NAME = "Asha"
 f.text_size(12)                                     # letters 12 mm tall
 f.text_style("bold")
 f.text_align("center", "center")
-letters = solid.extrude(f.text_path(NAME, 0, 0), 2).move(0, 0, 3)     # 2 mm tall, standing on the plate
+letters = solid.extrude(f.text_path(NAME, 0, 0), 2).translate(0, 0, 3)     # 2 mm tall, standing on the plate
 
-plate = (solid.box(50, 22, 3).move(-25, -11, 0)    # a 3 mm plate ...
-         + solid.cylinder(3, 11).move(-25, 0, 0)    # ... with round ends
-         + solid.cylinder(3, 11).move(25, 0, 0))
-hole = solid.cylinder(5, 3).move(-28, 0, -1)       # taller than the plate, so it cuts right through
+plate = (solid.box(50, 22, 3).translate(-25, -11, 0)    # a 3 mm plate ...
+         + solid.cylinder(3, 22).translate(-25, 0, 0)    # ... with round ends
+         + solid.cylinder(3, 22).translate(25, 0, 0))
+hole = solid.cylinder(5, 6).translate(-28, 0, -1)       # taller than the plate, so it cuts right through
 tag = plate - hole + letters
 
 tag.save("name_tag.3mf")

@@ -25,7 +25,7 @@ def traceable(line) -> list[str]:
 
 def _all_lines():
     parts = [solid.box(20, 20, 20), solid.box(300, 20, 3), solid.box(200, 240, 30), solid.box(20, 20, 300),
-             solid.cylinder(10, 3.14159)]
+             solid.cylinder(10, 2 * 3.14159)]
     for part in parts:
         for name in solid.printers():
             for material in ("PLA", "PETG", "ABS", "ASA", "TPU"):
@@ -143,7 +143,7 @@ def test_printing_a_check_reads_as_a_list():
 
 def test_an_empty_solid_is_refused():
     with pytest.raises(ValueError, match="empty"):
-        solid.check(solid.box(10, 10, 10) - solid.box(20, 20, 20).move(-5, -5, -5), "Prusa MK4")
+        solid.check(solid.box(10, 10, 10) - solid.box(20, 20, 20).translate(-5, -5, -5), "Prusa MK4")
 
 
 # -- flagged before export -----------------------------------------------------------------------------------------

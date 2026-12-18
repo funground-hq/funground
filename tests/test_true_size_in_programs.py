@@ -57,7 +57,7 @@ def test_a_solid_opens_at_true_size_in_a_slicer(slicer, ending, tmp_path):
     if shutil.which(slicer) is None:
         pytest.skip(f"not installed: {slicer}")
     solid = pytest.importorskip("funground_solid")
-    part = solid.box(40, 20, 10) + solid.cylinder(15, 5).move(20, 10, 10)     # 40 x 20 x 25 mm
+    part = solid.box(40, 20, 10) + solid.cylinder(15, 10).translate(20, 10, 10)     # 40 x 20 x 25 mm
     part.save(tmp_path / f"part{ending}")
     info = _run([slicer, "--info", f"part{ending}"], cwd=tmp_path)
     size = tuple(float(re.search(rf"^{k} = ([\d.]+)", info, re.M).group(1)) for k in ("size_x", "size_y", "size_z"))
