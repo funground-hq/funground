@@ -25,7 +25,9 @@ def _picture(picture):
         return picture
     if isinstance(picture, str):
         from funground import api
-        return api.load_image(picture)
+        from funground.typography import _resolve_path
+        from ._svg import sketch_folder
+        return api.load_image(_resolve_path(picture, sketch_folder(), "f.load_image()", "image"))
     raise TypeError(f"the picture must be a picture (from f.load_image() or f.create_graphics()) or an image file "
                     f"name, not {type(picture).__name__}")
 

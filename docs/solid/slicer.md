@@ -1,6 +1,6 @@
 # Into the slicer: the three settings that matter
 
-> **A spike.** The names on this page may still change (D-222).
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026; still provisional: `printers`, `printer`, `check` and `save(printer=)`, which D-222 did not cover.
 
 A *slicer* is the program that cuts a solid into layers and writes the printer's instructions (G-code). funground
 saves a 3MF file, and the slicer does the rest. This page is what to do there.

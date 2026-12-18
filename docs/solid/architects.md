@@ -1,6 +1,6 @@
 # Models at scale: the solid library for architects
 
-> **A spike.** The names on this page may still change (D-222).
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026.
 
 A massing model, a sun study, a section through a house: each is a few boxes, a cut and a view. Written as code,
 the model comes from a table of numbers, so a change to the brief is a change to one row. The same model gives the
@@ -39,7 +39,7 @@ BLOCKS = [(10, 10, 40, 18, 4),
           (60, 12, 22, 22, 16),
           (36, 48, 36, 22, 8)]
 
-blocks = [solid.box(mm(w), mm(d), mm(n * FLOOR)).move(mm(x), mm(y), 0) for x, y, w, d, n in BLOCKS]
+blocks = [solid.box(mm(w), mm(d), mm(n * FLOOR)).translate(mm(x), mm(y), 0) for x, y, w, d, n in BLOCKS]
 area = sum(w * d * n for _x, _y, w, d, n in BLOCKS)       # floor area, in m2
 ```
 
@@ -65,7 +65,7 @@ big box, `building & cutter`, or take the box away, `building - cutter`. The cut
 their thickness:
 
 ```py
-cutter = solid.box(1000, mm(WIDTH) / 2, 1000).move(-500, 0, -500)    # everything south of the middle
+cutter = solid.box(1000, mm(WIDTH) / 2, 1000).translate(-500, 0, -500)    # everything south of the middle
 back_half = building - cutter
 picture = solid.render(back_half, 450, 380, turn=0, tilt=12, style="clay")
 ```
@@ -101,7 +101,7 @@ submission, check the shadows with a tool your authority accepts.
 - **Large sites:** a printer bed is often 200 to 250 mm square. Cut the site into tiles with `&` and a box per tile;
   print them flat and glue them.
 - **White or grey filament** reads like a card model. Print slowly with fine layers (0.12 mm) for crisp storeys.
-- **Sections:** save the two halves apart (`back.move(0, 20, 0)`), so both cut faces lie on the bed or face up.
+- **Sections:** save the two halves apart (`back.translate(0, 20, 0)`), so both cut faces lie on the bed or face up.
 
 ## What it is not
 

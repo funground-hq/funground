@@ -66,9 +66,9 @@ def slicer(request):
 
 
 def test_each_part_arrives_apart_at_true_size(slicer, tmp_path):
-    box = solid.box(40, 40, 20) - solid.box(36, 36, 20).move(2, 2, 2)
-    lid = solid.box(40, 40, 3).move(50, 0, 0)
-    cone = solid.cylinder(30, 15, top_radius=2).move(120, 20, 0)
+    box = solid.box(40, 40, 20) - solid.box(36, 36, 20).translate(2, 2, 2)
+    lid = solid.box(40, 40, 3).translate(50, 0, 0)
+    cone = solid.cylinder(30, 30, top_diameter=4).translate(120, 20, 0)
     solid.save([box, lid, cone], tmp_path / "set.3mf", color=["cornflowerblue", "gold", "tomato"],
                names=["box", "lid", "cone"])
     sizes = _sizes(_run([slicer[0], "--info", "set.3mf"], tmp_path))
@@ -76,7 +76,7 @@ def test_each_part_arrives_apart_at_true_size(slicer, tmp_path):
 
 
 def test_a_cone_arrives_the_right_way_up(slicer, tmp_path):
-    solid.cylinder(30, 15, top_radius=2).save(tmp_path / "cone.3mf", color="tomato", name="cone")
+    solid.cylinder(30, 30, top_diameter=4).save(tmp_path / "cone.3mf", color="tomato", name="cone")
     _run([*slicer, "-o", "cone.gcode", "cone.3mf"], tmp_path)
     layers = _layers((tmp_path / "cone.gcode").read_text())
     heights = sorted(layers)

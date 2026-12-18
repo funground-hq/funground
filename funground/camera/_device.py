@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import os
 import sys
+from time import perf_counter
 from typing import TYPE_CHECKING
 
 from .. import host_services
@@ -554,6 +555,21 @@ def _fps_of(delays: list[float]) -> int:
     return max(1, min(60, round(1000 / middle)))
 
 
+def _shown_for(times: list[float], step: float) -> list[float]:
+    """How many seconds each frame of a recording is shown, from the moments the frames were kept (D-231).
+
+    A frame is shown for *step*, the sketch's own frame time, while the sketch keeps up. When the recording has fallen
+    more than half a step behind the clock, the frame is shown for as long as it really was, so the total stays true.
+    Frames kept faster than the sketch's rate (a run with no window does not wait) are still shown for *step* each."""
+    shown = []
+    at = times[0] if times else 0.0                  # when the saved file shows the frame, on the recording's clock
+    for after in times[1:]:
+        late = after - (at + step)
+        shown.append(step + late if late > step / 2 else step)
+        at += shown[-1]
+    return shown + [step] * bool(times)              # nothing comes after the last frame
+
+
 class Clip:
     """A few seconds of camera frames, kept in memory.
 
@@ -586,12 +602,18 @@ class Clip:
         self._total = total
         self._canvas = canvas
         self._frames: list[bytes] = []
+        self._times: list[float] = []                # when each frame was kept, in seconds, with the pauses left out
+        self._paused_at = 0.0                        # the clock at the last pause()
+        self._paused_for = 0.0                       # seconds spent paused, in the pauses that have ended
         self._ended = False                          # clip.stop() or cam.stop() ended the recording before it was full
         self._paused = False                         # clip.pause(): frames are not kept until clip.resume()
 
     @property
     def fps(self) -> int:
-        """How many frames a second the clip plays: the sketch's frame rate when it was recorded.
+        """The clip's frame rate: the sketch's frame rate when it was recorded.
+
+        A slow computer or phone may have drawn fewer frames than that. save() still writes the clip at the speed it
+        was filmed.
 
         Example:
             from funground import camera
@@ -661,6 +683,8 @@ class Clip:
 
         See also: resume, is_paused, stop
         """
+        if not self._paused:
+            self._paused_at = perf_counter()
         self._paused = True
 
     def resume(self) -> None:
@@ -676,6 +700,8 @@ class Clip:
 
         See also: pause, is_paused
         """
+        if self._paused:
+            self._paused_for += perf_counter() - self._paused_at
         self._paused = False
 
     def is_paused(self) -> bool:
@@ -698,6 +724,7 @@ class Clip:
     def _keep(self, frame: bytes) -> None:
         if not self.done and not self._paused:
             self._frames.append(frame)
+            self._times.append(perf_counter() - self._paused_for)
 
     def frame(self, i: int) -> "Picture":
         """Make a picture from one frame of the clip.
@@ -740,7 +767,8 @@ class Clip:
 
         The file type comes from the name. A .gif is an endless animation and works everywhere. An .mp4 is a movie:
         it works on a computer with the video extra (pip install funground[video]), not in the browser. It writes a
-        new file.
+        new file. The clip plays at the speed it was filmed, also when the computer or phone was slow and kept fewer
+        frames.
 
         Arguments:
             path: the file name, such as "me.gif".
@@ -770,5 +798,13 @@ class Clip:
         motion.require_encoder(ending[1:])
         size = (self._width, self._height)
         frames = [motion.bgra_to_rgb(frame, *size) for frame in self._frames]
-        durations = [1.0 / self._fps] * len(frames)
-        (motion.write_gif if ending == ".gif" else motion.write_mp4)(path, frames, size, durations)
+        step = 1.0 / self._fps
+        shown = _shown_for(self._times, step) if self._times else [step] * len(frames)    # a loaded clip has no times
+        if ending == ".gif":
+            motion.write_gif(path, frames, size, shown)
+            return
+        film, end = [], 0.0                          # a movie keeps one frame rate: a frame shown for longer is repeated
+        for frame, seconds in zip(frames, shown):
+            end += seconds
+            film += [frame] * max(1, round(end / step) - len(film))
+        motion.write_mp4(path, film, size, [step] * len(film))

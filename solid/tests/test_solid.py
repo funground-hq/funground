@@ -52,7 +52,7 @@ def test_box_size_and_volume():
 
 def test_a_hole_cuts_material_away():
     plate = solid.box(40, 40, 4, center=True)
-    hole = solid.cylinder(10, 5, sides=256, center=True)
+    hole = solid.cylinder(10, 10, sides=256, center=True)
     cut = plate - hole
     assert math.isclose(cut.volume, 40 * 40 * 4 - math.pi * 25 * 4, rel_tol=0.002)
     assert close(cut.size, (40, 40, 4)) and cut.is_printable()
@@ -60,13 +60,13 @@ def test_a_hole_cuts_material_away():
 
 
 def test_union_and_intersection():
-    a, b = solid.box(10, 10, 10), solid.box(10, 10, 10).move(5, 0, 0)
+    a, b = solid.box(10, 10, 10), solid.box(10, 10, 10).translate(5, 0, 0)
     assert math.isclose((a + b).volume, 1500) and math.isclose((a & b).volume, 500)
 
 
 def test_moves_leave_the_original_alone():
     b = solid.box(10, 20, 30)
-    turned = b.turn(z=90)
+    turned = b.rotate(z=90)
     assert close(turned.size, (20, 10, 30)) and close(b.size, (10, 20, 30))
     assert close(b.scale(2).size, (20, 40, 60)) and close(b.scale(1, 2, 3).size, (10, 40, 90))
 
@@ -119,7 +119,7 @@ def test_typed_points_count_y_up_and_a_drawn_path_reads_as_on_the_canvas():
 
 @pytest.mark.parametrize("bad", [lambda: solid.box(0, 1, 1), lambda: solid.cylinder(5, -1),
                                  lambda: solid.extrude([(0, 0), (1, 1), (2, 2)], 1), lambda: solid.revolve([(0, 0)], 0),
-                                 lambda: solid.box(1, 1, 1).scale(0), lambda: solid.sphere(1, sides=2)])
+                                 lambda: solid.box(1, 1, 1).scale(0), lambda: solid.sphere(2, sides=2)])
 def test_bad_values_raise_value_error(bad):
     with pytest.raises(ValueError):
         bad()
@@ -131,14 +131,14 @@ def test_joining_a_non_solid_says_what_is_wrong():
 
 
 def test_stl_holds_the_same_object(tmp_path):
-    tag = solid.box(30, 20, 3) - solid.cylinder(5, 3).move(5, 10, -1)
+    tag = solid.box(30, 20, 3) - solid.cylinder(5, 6).translate(5, 10, -1)
     tag.save(tmp_path / "tag.stl")
     points, triangles = read_stl((tmp_path / "tag.stl").read_bytes())
     assert math.isclose(mesh_volume(points, triangles), tag.volume, rel_tol=1e-4)
 
 
 def test_3mf_says_millimetres_and_holds_the_same_object(tmp_path):
-    tag = solid.box(30, 20, 3) - solid.cylinder(5, 3).move(5, 10, -1)
+    tag = solid.box(30, 20, 3) - solid.cylinder(5, 6).translate(5, 10, -1)
     tag.save(str(tmp_path / "tag.3mf"))
     with zipfile.ZipFile(tmp_path / "tag.3mf") as z:
         assert {"[Content_Types].xml", "_rels/.rels", "3D/3dmodel.model"} <= set(z.namelist())
@@ -160,7 +160,7 @@ def test_saving_needs_a_known_ending_and_something_to_save(tmp_path):
     with pytest.raises(ValueError, match=r"\.3mf"):
         solid.box(1, 1, 1).save(tmp_path / "x.obj")
     with pytest.raises(ValueError, match="empty"):
-        (solid.box(1, 1, 1) - solid.box(3, 3, 3).move(-1, -1, -1)).save(tmp_path / "x.3mf")
+        (solid.box(1, 1, 1) - solid.box(3, 3, 3).translate(-1, -1, -1)).save(tmp_path / "x.3mf")
 
 
 def test_draw_puts_shaded_shapes_on_the_canvas(monkeypatch):
@@ -181,7 +181,7 @@ def test_draw_is_the_same_every_time(monkeypatch):
     monkeypatch.setenv("FUNGROUND_HEADLESS", "1")
     f.size(200, 200)
     sketch = api.canvas_sketch()
-    tag = solid.box(30, 20, 3) - solid.cylinder(5, 3).move(5, 10, -1)
+    tag = solid.box(30, 20, 3) - solid.cylinder(5, 6).translate(5, 10, -1)
     runs = []
     for _ in range(2):
         before = len(sketch.frame.ops)

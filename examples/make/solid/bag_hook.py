@@ -46,7 +46,7 @@ hook = solid.sweep(bar(BAR, THICK), path)
 # The loop: a closed hoop whose bottom sits on the top of the shaft.
 loop = solid.sweep(bar(BAR, THICK), arc(0, LOOP, LOOP, -90, 270)[:-1], closed=True)
 
-part = (hook + loop).move(0, 0, THICK / 2)             # the bar's middle was on the bed: lift it onto it
+part = (hook + loop).translate(0, 0, THICK / 2)        # the bar's middle was on the bed: lift it onto it
 part.save("bag_hook.3mf")
 print("Saved bag_hook.3mf:", [round(n, 1) for n in part.size], "mm,", round(part.volume / 1000, 1),
       "cm³, printable:", part.is_printable())

@@ -38,7 +38,7 @@ start = 1 + (TOP - 1) * BASE / HEIGHT                   # the outside's size at 
 rim = 1 + (TOP - 1) * (HEIGHT + 1) / HEIGHT             # ... and 1 mm above the rim, so the cut goes through
 inside = solid.extrude(outline(RADIUS - WALL, DEPTH), HEIGHT - BASE + 1,
                        twist=TWIST * (HEIGHT - BASE + 1) / HEIGHT, top_scale=rim / start)
-inside = inside.scale(start, start, 1).turn(z=TWIST * BASE / HEIGHT).move(0, 0, BASE)
+inside = inside.scale(start, start, 1).rotate(z=TWIST * BASE / HEIGHT).translate(0, 0, BASE)
 vase = outside - inside
 
 vase.save("twisted_vase.3mf")

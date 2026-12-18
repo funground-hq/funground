@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A leaf for funground's lane A path (docs/solid/shape_to_print/3_hours.md): 40 x 24 mm, drawn in mm.
+     The green leaf prints; the white vein down its middle is paper, so it is a slot in the shape. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="24mm" viewBox="0 0 40 24">
+  <path d="M 2 12 Q 20 -6 38 12 Q 20 30 2 12 Z" fill="#3a7d44"/>
+  <rect x="8" y="11.4" width="24" height="1.2" fill="#ffffff"/>
+</svg>

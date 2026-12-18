@@ -1,7 +1,7 @@
 """The solid model: a description of an object as plain data (S-447, ADR-009).
 
 A Solid holds a tree of small frozen records: shapes (box, cylinder, sphere, extrude, revolve), moves
-(move, turn, scale) and joins (union, difference, intersection). No backend is imported here: the tree is
+(translate, rotate, scale) and joins (union, difference, intersection). No backend is imported here: the tree is
 turned into a mesh by ``_engine.py``, the only file that imports manifold3d. Keeping the description as data
 means it can be compared in tests and, later, written out for other tools (Objects_3D_Note.md).
 
@@ -132,8 +132,9 @@ class Solid:
     """An object you can print: made in code, measured in millimetres.
 
     You get one from solid.box(), solid.cylinder(), solid.sphere(), solid.extrude() and solid.revolve(). Join
-    solids with + (stick together), - (cut away) and & (keep only the part they share). Move one with move(),
-    turn() and scale(): each gives a new solid and leaves the old one as it was. A solid cannot be changed.
+    solids with + (stick together), - (cut away) and & (keep only the part they share), or with the methods join(),
+    cut() and common(), which mean the same. Place one with translate(), rotate() and scale(), or with centered()
+    and on_bed(): each gives a new solid and leaves the old one as it was. A solid cannot be changed.
 
     Draw it on the canvas with solid.draw(), measure it with size and volume, and save it for a slicer with
     save("name.3mf") or save("name.stl").
@@ -162,13 +163,30 @@ class Solid:
     def __and__(self, other):
         return self._join(other, "intersection", "&")
 
+    def join(self, other: "Solid") -> "Solid":
+        """The two stuck together: the same as self + other."""
+        return self._join(other, "union", "join()")
+
+    def cut(self, other: "Solid") -> "Solid":
+        """This solid with other cut away: the same as self - other."""
+        return self._join(other, "difference", "cut()")
+
+    def common(self, other: "Solid") -> "Solid":
+        """Only the part the two share: the same as self & other."""
+        return self._join(other, "intersection", "common()")
+
     # -- moving ----------------------------------------------------------------------------------------------
-    def move(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
-        """A copy moved by x, y and z millimetres. z is up."""
+    def translate(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
+        """A copy moved by x, y and z millimetres. z is up.
+
+        Unlike f.translate() in 2D, which changes where everything after it is drawn, this changes nothing else:
+        it gives a new solid, moved."""
         return Solid(Move(self._node, number(x, "x"), number(y, "y"), number(z, "z")))
 
-    def turn(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
-        """A copy turned about the x, then y, then z axis, in degrees. turn(z=90) is a quarter turn seen from above."""
+    def rotate(self, x: float = 0, y: float = 0, z: float = 0) -> "Solid":
+        """A copy turned about the x, then y, then z axis, in degrees. rotate(z=90) is a quarter turn seen from above.
+
+        Unlike f.rotate() in 2D, it gives a new solid and changes nothing else."""
         return Solid(Turn(self._node, number(x, "x"), number(y, "y"), number(z, "z")))
 
     def scale(self, x: float = 1, y: float | None = None, z: float | None = None) -> "Solid":
@@ -177,6 +195,21 @@ class Solid:
         sy = sx if y is None else positive(y, "y")
         sz = sx if z is None else positive(z, "z")
         return Solid(Scale(self._node, sx, sy, sz))
+
+    def centered(self) -> "Solid":
+        """A copy moved so the middle of its box is at x = 0, y = 0; its bottom stays where it is.
+
+        Example:
+            f.text_size(10)
+            name = solid.extrude(f.text_path("Asha", 0, 0), 2).centered().translate(0, 0, 3)"""
+        from . import _engine
+        x0, y0, _z0, x1, y1, _z1 = _engine.bounds(self)
+        return self.translate(-(x0 + x1) / 2, -(y0 + y1) / 2, 0)
+
+    def on_bed(self) -> "Solid":
+        """A copy moved up or down so its lowest point is at z = 0, on the printer's bed."""
+        from . import _engine
+        return self.translate(0, 0, -_engine.bounds(self)[2])
 
     def lay_flat(self) -> "Solid":
         """A copy turned onto the side that prints best, its lowest point on the bed.

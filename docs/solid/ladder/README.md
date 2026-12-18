@@ -1,7 +1,7 @@
 # The learner ladder for solids: one cup, three rungs
 
-> **Not yet released.** The solid library is the separate package funground-solid, and its names may still change
-> (decision D-222). These pages run on a computer today; in the browser they wait for Play to carry the library.
+> **Not yet released.** The solid library is the separate package funground-solid, and its names follow
+> D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. These pages run on a computer today; in the browser they wait for Play to carry the library.
 
 Each rung ends with something you can show and explain. The same object runs through all three, a cup you design,
 so each rung builds on the one before.

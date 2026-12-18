@@ -1,6 +1,6 @@
 # 30 minutes: a cup that is yours
 
-> **Not yet released.** The names may still change (D-222). [All three rungs](README.md).
+> **Not yet released.** The names follow D-222, the maintainer's choice of the solid library's names, 17 Dec 2026. [All three rungs](README.md).
 
 You will run a sketch that makes a cup, change one number, and say what that number does.
 
