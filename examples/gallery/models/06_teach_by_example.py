@@ -3,8 +3,9 @@
 Teach the computer three things with your camera, then let it guess. Hold up a thumb inside the gold box and hold down the 1
 key: each moment you hold the key, what is in the box is kept as one example of "thumbs up". Do the same with 2 for "thumbs
 down" and 0 for "nothing" (the box with no hand in it). Then put a hand in the box and watch the guess on the right. With no
-camera it shows two photos in turn (the cricketer's photo is by Sampath s, CC BY-SA 3.0), and the keys teach the photo on
-the screen. It needs the models library, which is a separate install: funground-ml.
+camera it shows two photos in turn (the cricketer's photo is by Sampath s at the English Wikipedia, from Wikimedia Commons,
+CC BY-SA 3.0; see data/SOURCES.md), and the keys teach the photo on the screen. It needs the models library, which is a
+separate install: funground-ml.
 
 How it works:
 - The model looks at the whole picture it is given. A whole camera picture is mostly you and the room, so the sketch cuts out

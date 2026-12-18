@@ -15,9 +15,11 @@ work under any licence; a shared copy of one of these files keeps the MPL. The d
 CC0. The text and pictures of the documentation are under **CC BY 4.0** ([docs/LICENSE](docs/LICENSE)). They are
 original to funground; see [docs/qa/Example_Provenance.md](docs/qa/Example_Provenance.md).
 
-One file the examples use is under neither: the photograph `examples/gallery/models/data/kumar_sangakkara_640.jpg`, by Sampath s
-on Wikimedia Commons, is under **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>). Credit the author
-when you share it, and share a picture made from it under the same licence, as the gallery's pictures of
+One file the examples use is under neither: the photograph `examples/gallery/models/data/kumar_sangakkara_640.jpg`, by
+Sampath s at the English Wikipedia, from Wikimedia Commons (<https://commons.wikimedia.org/wiki/File:Kumar_Sangakkara.jpg>),
+scaled down by funground. It is under **CC BY-SA 3.0 Unported** (<https://creativecommons.org/licenses/by-sa/3.0/>); the
+author also offers it under the GFDL 1.2 or later. When you share it, credit "Sampath s at the English Wikipedia", link
+the licence, and share a picture made from it under the same licence, as the gallery's pictures of
 `models/01_stick_figure.py` and `models/06_teach_by_example.py` are. Where it comes from:
 `examples/gallery/models/data/SOURCES.md`.
 
