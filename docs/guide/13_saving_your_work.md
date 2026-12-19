@@ -415,6 +415,8 @@ window — useful for making many pictures at once. Combine it with `f.run(max_f
 5. Save the same poster as a PNG with `dpi=300`, and check how many pixels wide it is.
 
 
-**Look again — choose the output for its use.** Export one composition as PNG and PDF. If it contains type or vector shapes, zoom in and compare the edges. Then ask where the work will go: screen, print, a cutting machine or further editing. Keep an editable copy where appropriate, and make a separate hand-off copy when the recipient needs a dependable appearance.
+**Look again — choose the output for its use.** Export one composition as PNG and PDF. Zoom in and compare the edges. Where will the work go: on a screen, on paper or into another drawing program? Keep a copy you can still edit. If you share it, check that it looks right on another computer.
+
+For more visual practice, see [Creative Practice Lesson 7: Make a cover](../course/07_cover.md) and [Lesson 8: Poster systems and messages](../course/08_poster_systems.md).
 
 **Next:** [14. Coming from p5.js and Processing](14_coming_from_p5_processing.md)
