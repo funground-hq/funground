@@ -250,4 +250,6 @@ stays smooth at any zoom.
 
 **Look again — give colour a role.** Choose three colours for a small composition: one for the background, one for the main form and one accent. Make a second version by changing only the palette. Describe what became easier or harder to notice. Do not assume a colour has one fixed emotional meaning; judge it in relation to the other colours and the subject.
 
+For more visual practice, see [Creative Practice Lesson 3: Contrast and colour](../course/03_contrast_colour.md).
+
 **Next:** [5. Fill, stroke and lines](05_fill_stroke_lines.md)
