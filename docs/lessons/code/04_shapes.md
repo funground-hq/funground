@@ -1,6 +1,6 @@
 # Lesson 4: Shapes
 
-*Drawing · 10 minutes*
+*Drawing · 15 minutes*
 
 **You will make** a rectangle, a circle and an oval.
 
@@ -31,14 +31,7 @@ lesson 3. The others say how big the shape is.
 
 ## Look again: make one thing lead
 
-A picture is not only a collection of shapes. Their sizes and places affect which one you notice first.
-
-1. Keep the three shapes, but make the circle much bigger. Run the sketch.
-2. Make the circle small again. Move the rectangle closer to it.
-3. Try making one shape much bigger than the others. Which shape do you notice first now?
-
-Change one thing at a time: size first, then position. Compare the versions. You are beginning to create **emphasis**:
-one part of a picture becomes more noticeable than the others.
+Make the circle much bigger than the other shapes. Which shape do you notice first?
 
 ## Your turn
 
