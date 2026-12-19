@@ -248,7 +248,7 @@ stays smooth at any zoom.
 3. Make a sky: a background `f.linear_gradient()` from dark blue at the top to orange at the bottom.
 
 
-**Look again — give colour a role.** Choose three colours for a small composition: one for the background, one for the main form and one accent. Make a second version by changing only the palette. Describe what became easier or harder to notice. Do not assume a colour has one fixed emotional meaning; judge it in relation to the other colours and the subject.
+**Look again — colours work together.** Choose three colours: one for the background, one for the main shape and one bright accent. Make a second version by changing only the colours. What do you notice first in each version? Does one feel warmer, cooler, calmer or louder? There is no single right answer.
 
 For more visual practice, see [Creative Practice Lesson 3: Contrast and colour](../course/03_contrast_colour.md).
 
