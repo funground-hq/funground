@@ -35,7 +35,7 @@ Run the row with spacing `75`, then try `55` and `70`. Which row feels more crow
 Add a second row of circles at y 300, in another colour. Give it a different spacing. Compare the two rows:
 which feels calmer, and which feels busier?
 
-Then try leaving a wider pause in the middle. Use two loops, one for the first four circles and one for the last four:
+Then try leaving a wider pause in the middle. **Replace the original one-loop example** with these two loops. Do not add them below the original loop, or the first row will be drawn on top of itself:
 
 ```python
 for i in range(4):
@@ -46,7 +46,7 @@ for i in range(4, 8):
 ```
 
 The second group starts 25 pixels further along than it would with the same rule as the first group. That leaves a
-wider gap between the groups. The loop still repeats a rule, but the pause changes the rhythm.
+wider gap between the groups. Both loops draw on the same row, but the pause changes the rhythm.
 
 ## Next
 
