@@ -787,6 +787,8 @@ goes with your sketch. A PDF or SVG you save usually carries the letters it need
 6. Set your name round a circle with `f.text_on_path()`. Move it to the top with `offset`.
 
 
-**Look again — type is part of the composition.** Make a small title card with a heading and one supporting line. Create three versions: change size only, alignment only, then spacing only. Keep the words and colours fixed. Ask someone to glance at each version and tell you what they read first. Use the result to decide which arrangement serves your message.
+**Look again — type is part of the composition.** Make a small title card with a heading and one supporting line. Create two versions: change the size, then change the alignment. Keep the words and colours fixed. Which version makes the heading easiest to find?
+
+For more visual practice, see [Creative Practice Lesson 6: Type, words and hierarchy](../course/06_type_hierarchy.md).
 
 **Next:** [7. Animation and time](07_animation_and_time.md)
