@@ -21,6 +21,12 @@ Then work through this course, using the [guide](../guide/README.md) and
 [API reference](../reference/API.md) when you need help with a drawing function.
 The Studio exercises follow the course; related links are collected in the epilogue.
 
+This course is the **core creative-practice strand of FunGround's creative-coding path**. Learners begin developing visual judgement much earlier, while drawing shapes, changing colours and experimenting with repetition in the Learn-to-code lessons and User Guide. Those early activities introduce small acts of looking, comparing and choosing; this course develops the ideas more deliberately, gives learners language for them and asks them to apply them across a connected sequence.
+
+The [User Guide](../guide/README.md) remains the technical reference: use it when you need to understand a drawing function or capability. You do not need to study the whole Guide before taking this course. The course's lessons build on one another and are intended to be followed as a cumulative creative-practice experience.
+
+The course's own assignments, including the cover and poster-series work in Lessons 7–8, are part of that progression. The three-piece visual-world project in Lesson 11 remains the course's larger capstone. Separate projects elsewhere in FunGround can provide earlier opportunities to transfer selected ideas, but they do not replace these lessons or this capstone.
+
 You can begin with basic Python: variables, function calls and the ability to run a file.
 No art or design training is assumed. Early lessons use short scripts that draw once.
 Later lessons introduce loops, functions, motion and input as the visual task needs them.
