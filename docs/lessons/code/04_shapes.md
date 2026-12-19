@@ -1,6 +1,6 @@
 # Lesson 4: Shapes
 
-*Drawing · 10 minutes*
+*Drawing · 15 minutes*
 
 **You will make** a rectangle, a circle and an oval.
 
@@ -29,9 +29,14 @@ lesson 3. The others say how big the shape is.
 
 `f.fill("skyblue")` picks the colour for the shapes after it, until you pick another.
 
+## Look again: make one thing lead
+
+Make the circle much bigger than the other shapes. Which shape do you notice first?
+
 ## Your turn
 
-Draw a face: a big circle, two small circles for eyes, and a wide oval for a mouth.
+Draw a face: a big circle, two small circles for eyes, and a wide oval for a mouth. Try changing the size and spacing
+of the eyes. Which version gives the face the expression you want?
 
 ## Next
 

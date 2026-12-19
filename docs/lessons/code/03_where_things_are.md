@@ -1,6 +1,6 @@
 # Lesson 3: Where things are
 
-*Drawing · 10 minutes*
+*Drawing · 15 minutes*
 
 **You will make** dots at the corners and in the middle of the picture, and learn to put a dot anywhere.
 
@@ -32,9 +32,15 @@ lessons y often grows upwards; on a screen it grows down.
 
 This sketch runs from top to bottom, once. `f.show()` at the end shows the picture.
 
+## Look again: the same dot, a different place
+
+Find the blue dot in the sketch. Move it near the top-left at `80, 80`, then near the bottom-right at `560, 320`.
+Keep its size the same. How does the space around it change?
+
 ## Your turn
 
-Put a dot in each of the four corners, and one halfway along the top edge.
+Put a dot in each of the four corners, and one halfway along the top edge. Then choose one dot and move it.
+Keep its size the same. What changed because of its new position?
 
 ## Next
 
