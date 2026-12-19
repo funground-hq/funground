@@ -184,7 +184,7 @@ For any other outline, build it from points: see [9. Paths, clipping and picture
 3. Draw the same `f.rect()` four times, once with each `f.rect_mode()`. Where does each one land?
 
 
-**Look again — shape is a choice, not just a primitive.** Draw the same simple subject using a circle, a rectangle and a triangle. Keep the subject recognisable, but change its character. Then remove one shape. What is the smallest set of forms that still communicates the idea?
+**Look again — shapes can change how something feels.** Draw the same simple thing using a circle, a rectangle and a triangle. Can someone still tell what it is? Which version do you like best? Now remove one shape. Can you still recognise it?
 
 For more visual practice, see [Creative Practice Lesson 4: Shape, figure and ground](../course/04_shape_figure_ground.md).
 
