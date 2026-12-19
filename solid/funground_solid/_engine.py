@@ -216,7 +216,7 @@ def arrays(solid: m.Solid):
     """The solid's points (an n x 3 array of mm) and triangles (an m x 3 array of point indices), as numpy arrays,
     for the renderer. numpy comes with manifold3d; this module does not import it."""
     out = manifold(solid).to_mesh()
-    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
+    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("intp")
 
 
 def preview_arrays(solid: m.Solid, tolerance: float, refine: float):
@@ -232,7 +232,7 @@ def preview_arrays(solid: m.Solid, tolerance: float, refine: float):
         out = man.to_mesh()
     except _manifold3d().ManifoldError as error:
         raise _failure(error.code) from None
-    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
+    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("intp")
 
 
 def bounds(solid: m.Solid) -> tuple[float, float, float, float, float, float]:
@@ -326,7 +326,7 @@ def narrowest(solid: m.Solid, axis: str, h: float, width: float) -> float:
 def hull_arrays(solid: m.Solid):
     """The convex hull's mesh, as arrays: its biggest flat faces are the sides a part can lie on (FS-S-015)."""
     out = manifold(solid).hull().to_mesh()
-    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("int64")
+    return out.vert_properties[:, :3].astype("float64"), out.tri_verts.astype("intp")
 
 
 def shadow_area(solid: m.Solid) -> float:

@@ -26,3 +26,12 @@ def test_each_outside_library_is_imported_by_one_module():
     offenders = [(path.name, name) for path in PACKAGE.glob("*.py") for name in _imports(path)
                  if name in ALLOWED and path.name not in ALLOWED[name]]
     assert offenders == []
+
+
+def test_no_index_is_fixed_at_64_bits():
+    """In the browser Python is 32-bit, and numpy refuses a 64-bit array as an index there (solid.render() failed in
+    Play, S-451). np.intp is the size the machine indexes with: 64 bits on the desktop, 32 in the browser."""
+    from pathlib import Path
+    import funground_solid
+    for path in Path(funground_solid.__file__).parent.glob("*.py"):
+        assert "int64" not in path.read_text(encoding="utf-8"), f"{path.name}: use np.intp"

@@ -88,7 +88,7 @@ def rasterise(X, Y, Z, W, F, width, height, cull=True):
     Returns per pixel: the triangle drawn there (-1 for none), its depth, and the weights of its second and third
     corners (the first's is 1 minus both).
     """
-    face = np.full(width * height, -1, np.int64)
+    face = np.full(width * height, -1, np.intp)
     depth = np.full(width * height, np.inf)
     wb = np.zeros(width * height)
     wc = np.zeros(width * height)
@@ -100,8 +100,8 @@ def rasterise(X, Y, Z, W, F, width, height, cull=True):
     if cull:
         use &= area < 0                                      # counter-clockwise from outside, with y down
     ys = Y[F]
-    lo_y = np.clip(np.ceil(ys.min(1) - 0.5), 0, height).astype(np.int64)
-    hi_y = np.clip(np.floor(ys.max(1) - 0.5), -1, height - 1).astype(np.int64)
+    lo_y = np.clip(np.ceil(ys.min(1) - 0.5), 0, height).astype(np.intp)
+    hi_y = np.clip(np.floor(ys.max(1) - 0.5), -1, height - 1).astype(np.intp)
     bh = hi_y - lo_y + 1
     use &= bh > 0
     faces = np.flatnonzero(use)
@@ -122,8 +122,8 @@ def rasterise(X, Y, Z, W, F, width, height, cull=True):
         x_hi = np.where(flat, np.maximum(xa, xb), x)
         left = np.where(crosses, np.minimum(left, x_lo), left)
         right = np.where(crosses, np.maximum(right, x_hi), right)
-    lo_x = np.clip(np.ceil(left - 0.5), 0, width).astype(np.int64)
-    hi_x = np.clip(np.floor(right - 0.5), -1, width - 1).astype(np.int64)
+    lo_x = np.clip(np.ceil(left - 0.5), 0, width).astype(np.intp)
+    hi_x = np.clip(np.floor(right - 0.5), -1, width - 1).astype(np.intp)
     counts = np.where(np.isfinite(left), np.maximum(hi_x - lo_x + 1, 0), 0)
     keep = counts > 0
     row_face, row_y, lo_x, counts = row_face[keep], row_y[keep], lo_x[keep], counts[keep]
@@ -175,7 +175,7 @@ def preview(V, F, centre, scale, x, y, turn, tilt, part=None):
     first and hidden. render() uses a depth buffer and has no such limit.
     """
     if part is None:
-        part = np.zeros(len(F), dtype=np.int64)
+        part = np.zeros(len(F), dtype=np.intp)
     M = _basis(turn, tilt)
     view = (V - centre) @ M.T
     fn, _area = face_normals(V, F)
@@ -183,7 +183,7 @@ def preview(V, F, centre, scale, x, y, turn, tilt, part=None):
     front = nv[:, 2] < 0                                  # facing the camera
     F, nv, part = F[front], nv[front], np.asarray(part)[front]
     shade = 0.35 + 0.65 * np.clip(nv @ PREVIEW_LIGHT, 0.0, 1.0)
-    level = np.round(shade * PREVIEW_LEVELS).astype(np.int64)
+    level = np.round(shade * PREVIEW_LEVELS).astype(np.intp)
     depth = view[F, 2].sum(1)
     order = np.argsort(-depth, kind="stable")             # far first
     F, level, part = F[order], level[order], part[order]
@@ -202,8 +202,8 @@ def preview_parts(meshes, centre, scale, x, y, turn, tilt):
     """preview() for several meshes, (points, triangles) each, painted together far to near: part i is meshes[i]."""
     V = np.concatenate([v for v, _ in meshes])
     offsets = np.cumsum([0] + [len(v) for v, _ in meshes])
-    F = np.concatenate([np.asarray(f, dtype=np.int64) + o for (_, f), o in zip(meshes, offsets[:-1])])
-    part = np.concatenate([np.full(len(f), i, dtype=np.int64) for i, (_, f) in enumerate(meshes)])
+    F = np.concatenate([np.asarray(f, dtype=np.intp) + o for (_, f), o in zip(meshes, offsets[:-1])])
+    part = np.concatenate([np.full(len(f), i, dtype=np.intp) for i, (_, f) in enumerate(meshes)])
     return preview(V, F, np.asarray(centre, dtype=float), scale, x, y, turn, tilt, part)
 
 
@@ -316,8 +316,8 @@ def render(parts, width, height, turn=-30.0, tilt=30.0, style="shaded", sun=None
             total = np.zeros(len(q))
             taps = [(-1, -1), (0, -1), (1, -1), (-1, 0), (0, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
             for ox, oy in taps:                              # nine looks, averaged: a soft edge
-                ix = np.round(qx + ox).astype(np.int64)
-                iy = np.round(qy + oy).astype(np.int64)
+                ix = np.round(qx + ox).astype(np.intp)
+                iy = np.round(qy + oy).astype(np.intp)
                 inside = (ix >= 0) & (ix < size) & (iy >= 0) & (iy < size)
                 blocked = np.zeros(len(q), bool)
                 blocked[inside] = sdepth[iy[inside], ix[inside]] < ql[inside, 2] - bias
