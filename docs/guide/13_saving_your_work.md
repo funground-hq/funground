@@ -414,4 +414,9 @@ window — useful for making many pictures at once. Combine it with `f.run(max_f
 4. Save a poster as a PDF with `bleed=f.mm(3), marks=True`. Open it and look for the crop marks.
 5. Save the same poster as a PNG with `dpi=300`, and check how many pixels wide it is.
 
+
+**Look again — choose the output for its use.** Export one composition as PNG and PDF. Zoom in and compare the edges. Where will the work go: on a screen, on paper or into another drawing program? Keep a copy you can still edit. If you share it, check that it looks right on another computer.
+
+For more visual practice, see [Creative Practice Lesson 7: Make a cover](../course/07_cover.md) and [Lesson 8: Poster systems and messages](../course/08_poster_systems.md).
+
 **Next:** [14. Coming from p5.js and Processing](14_coming_from_p5_processing.md)

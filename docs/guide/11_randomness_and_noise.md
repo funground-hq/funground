@@ -65,4 +65,9 @@ sketch at 60 frames per second. For big textures, use fewer octaves or bigger ti
 2. Give each circle a random colour with `f.random_choice([...])` from a list of colour names.
 3. Draw a wavy line with `f.noise()`, then move it along by adding `f.frame_count` to the noise input.
 
+
+**Look again — variation needs a rule.** Generate a small field of marks with a fixed seed. First vary position only, then vary size only. Which version looks more planned? Try changing the seed to explore alternatives, then keep the seed for any version you want to reproduce.
+
+For more visual practice, see [Creative Practice Lesson 10: Rules, chance and generative work](../course/10_rules_chance.md).
+
 **Next:** [12. Useful maths](12_useful_maths.md)

@@ -247,4 +247,9 @@ stays smooth at any zoom.
 2. Draw 12 circles in a row, each one a different hue. Hint: `f.hsb(i * 30, 80, 90)`.
 3. Make a sky: a background `f.linear_gradient()` from dark blue at the top to orange at the bottom.
 
+
+**Look again — colours work together.** Choose three colours: one for the background, one for the main shape and one bright accent. Make a second version by changing only the colours. What do you notice first in each version? Does one feel warmer, cooler, calmer or louder? There is no single right answer.
+
+For more visual practice, see [Creative Practice Lesson 3: Contrast and colour](../course/03_contrast_colour.md).
+
 **Next:** [5. Fill, stroke and lines](05_fill_stroke_lines.md)

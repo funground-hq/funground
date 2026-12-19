@@ -189,4 +189,9 @@ the result depends on the program that opens the file. If it matters, erase on a
 2. Draw three overlapping circles with `f.blend_mode("multiply")`. Then try `"screen"` on a dark background.
 3. Give a circle a shadow with `f.shadow(6, 6, 8)`. Then use `f.no_shadow()` so the next shape has none.
 
+
+**Look again — an outline changes the character of a mark.** Draw the same shape three times: filled with no outline, outline only, and filled with a thick outline. Keep its size and position fixed. Compare which version feels heavier, clearer or more delicate. Then try a rounded and a square line cap on the same short line.
+
+For more visual practice, see [Creative Practice Lesson 4: Shape, figure and ground](../course/04_shape_figure_ground.md).
+
 **Next:** [6. Text](06_text.md)

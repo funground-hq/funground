@@ -183,4 +183,9 @@ For any other outline, build it from points: see [9. Paths, clipping and picture
 2. Draw a row of five squares with a `for` loop. Hint: add a number to `x` each time round.
 3. Draw the same `f.rect()` four times, once with each `f.rect_mode()`. Where does each one land?
 
+
+**Look again — shapes can change how something feels.** Draw the same simple thing using a circle, a rectangle and a triangle. Can someone still tell what it is? Which version do you like best? Now remove one shape. Can you still recognise it?
+
+For more visual practice, see [Creative Practice Lesson 4: Shape, figure and ground](../course/04_shape_figure_ground.md).
+
 **Next:** [4. Colour](04_colour.md)
