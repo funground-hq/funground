@@ -186,4 +186,6 @@ For any other outline, build it from points: see [9. Paths, clipping and picture
 
 **Look again — shape is a choice, not just a primitive.** Draw the same simple subject using a circle, a rectangle and a triangle. Keep the subject recognisable, but change its character. Then remove one shape. What is the smallest set of forms that still communicates the idea?
 
+For more visual practice, see [Creative Practice Lesson 4: Shape, figure and ground](../course/04_shape_figure_ground.md).
+
 **Next:** [4. Colour](04_colour.md)
