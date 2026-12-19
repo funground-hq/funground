@@ -1,6 +1,6 @@
 # Lesson 5: Mix your own colours
 
-*Drawing · 10 minutes*
+*Drawing · 15 minutes*
 
 **You will make** three circles that overlap. One has a colour name, one a colour you mix, and one you can see
 through.
@@ -21,7 +21,7 @@ Press Run after each change.
 ## Why it works
 
 You have used colour names since lesson 1. You can also mix any colour from three numbers: **red, green and
-blue**. Each goes from 0 to 255. `0, 120, 255` is no red, some green and all the blue there is. `0, 0, 0` is
+blue**. Each goes from 0 to 255. `0, 120, 255` is no red, some green and all of the blue there is. `0, 0, 0` is
 black and `255, 255, 255` is white.
 
 A **fourth number** says how solid the colour is. 255 is solid. Smaller numbers let you see through it.
@@ -30,19 +30,13 @@ A **fourth number** says how solid the colour is. 255 is solid. Smaller numbers 
 
 ## Look again: colour has a job
 
-The drawing stays the same when you change its colours. But the mood and the clarity can change.
-
-1. Try a dark background with light circles. Then try a light background with dark circles.
-2. Choose just three colours for the circles. Try a group that feels calm, then one that feels energetic.
-3. Keep the positions and sizes unchanged while you compare the palettes.
-
-Which version is easiest to see from a little distance? Which one best fits the feeling you wanted? A colour is not
-just decoration: it can help parts stand apart, or make them feel as if they belong together.
+Keep the drawing the same and try a dark background with light circles, then a light background with dark circles.
+Which version is easier to see?
 
 ## Your turn
 
 Make the three circles red, green and blue, each a little see-through. Look at the colours where they overlap.
-Then try a palette of your own. Keep the drawing the same and change only the colours. Save the version you prefer.
+Then try a palette of your own. Keep the drawing the same and change only the colours. Which palette do you prefer?
 
 ## Next
 
