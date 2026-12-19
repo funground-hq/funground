@@ -34,7 +34,7 @@ This sketch runs from top to bottom, once. `f.show()` at the end shows the pictu
 
 ## Look again: the same dot, a different place
 
-Find the blue dot in the sketch. Move it to the middle at `320, 200`, then near a corner at `80, 80`.
+Find the blue dot in the sketch. Move it near the top-left at `80, 80`, then near the bottom-right at `560, 320`.
 Keep its size the same. How does the space around it change?
 
 ## Your turn
