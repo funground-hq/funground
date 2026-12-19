@@ -1,6 +1,6 @@
 # Lesson 11: Repeat with for
 
-*Python · 10 minutes*
+*Python · 15 minutes*
 
 **You will make** a row of eight circles from one line that draws a circle.
 
@@ -28,14 +28,14 @@ Without a loop you would need eight `f.circle` lines. With a loop, changing one 
 
 ## Look again: repetition makes a rhythm
 
-A loop repeats a rule. Your eye sees that rule too: regular spacing can feel steady; closer spacing can feel busy.
-The gaps are part of the pattern.
+Run the row with spacing `75`, then try `55` and `70`. Which row feels more crowded?
 
-1. Run the row with `75` as the spacing. Notice the beat it makes.
-2. Change `75` to `55`. Do the circles feel more crowded?
-3. Change it to `90`. Does the row feel more open?
+## Your turn
 
-Now try making a pause in the middle. Use two loops, one for the first four circles and one for the last four:
+Add a second row of circles at y 300, in another colour. Give it a different spacing. Compare the two rows:
+which feels calmer, and which feels busier?
+
+Then try leaving a wider pause in the middle. Use two loops, one for the first four circles and one for the last four:
 
 ```python
 for i in range(4):
@@ -45,13 +45,8 @@ for i in range(4, 8):
     f.circle(85 + i * 75, 200, 50)
 ```
 
-The second group starts further along, leaving a wider gap between the groups. The rule is still repeated, but the
-pause changes the rhythm.
-
-## Your turn
-
-Add a second row of circles at y 300, in another colour. Give it a different spacing. Compare the two rows:
-which feels calmer, and which feels busier? Try leaving a wider gap in one row.
+The second group starts 25 pixels further along than it would with the same rule as the first group. That leaves a
+wider gap between the groups. The loop still repeats a rule, but the pause changes the rhythm.
 
 ## Next
 
