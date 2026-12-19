@@ -97,7 +97,4 @@ The early lessons use plain drawing calls so that the visual idea is easy to iso
 Functions and loops in the comparison sketches simply arrange several studies on one sheet;
 you can study those after making the single composition.
 
-
-The Creative Practice course also has a **course-specific Mark making utility** for its learning activities. It belongs to this course experience; it is not a general Funground drawing function or part of the public API. Use it where the course introduces it. For other projects, use the documented Funground drawing API and the general guide.
-
 **[Begin Lesson 1 →](01_look_frame_compose.md)**
