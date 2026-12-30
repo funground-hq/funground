@@ -198,8 +198,17 @@ Not in these numbers: the 2D drawing that turns the paths into pixels, which nat
 core spec, with one `<base displaycolor="#RRGGBBFF">` for each coloured object, which points at it with `pid` and
 `pindex`. That is the core spec's own colour, which any reader may use. Slicers keep filament choices in their own
 config files, which funground does not write. The file's stem is its `Title` metadata. Several solids are refused
-for STL (no objects, no colours) and GLB. `solid.save([...])` and `part.save(color=, name=)` both call
+for STL (no objects, no colours). `solid.save([...])` and `part.save(color=, name=)` both call
 `_files.save_parts`.
+
+**Parts to a 3D program and back** (`_glb.py`). A `.glb` with several parts, or with a name or a colour, has one node
+for each part. Its place is the part's outermost `translate`, `rotate` and `scale` calls (`placement()`), so the point
+that was (0, 0, 0) when the part was made is the point Blender turns it about. The mesh is turned to y-up here, so no
+odd rotation is left on the object. `solid.load()` reads a `.glb` from any program: it joins the points that exporters
+repeat for shading, turns y-up metres into z-up millimetres, and keeps each part's place as Scale, Turn and Move
+around a `Mesh` node. A surface that is not closed is an error that names the part. `same_shape()` tells a part that
+was only moved, whose place can be written back as code, from one that was reshaped. Only data crosses: a script that
+calls Blender's Python has to be under the GPL, so none is kept here.
 
 **Thin walls** (`_engine.thin_spots`, FS-S-012). The solid is sliced every `step` mm along z, and along x and y by
 turning it first. Each slice is opened, as image processing says: shrunk by half the limit with mitred corners,
@@ -288,6 +297,7 @@ wheel into funground-web's runtime.
 | `solid/tests/test_solid_slicers.py` | PrusaSlicer and Slic3r, where installed: `--info` sizes of three objects, and a cone sliced to G-code is the right way up (wide layers at the bottom, its tip on top, 30 mm tall). Skipped where they are not installed; CI does not install them |
 | `solid/tests/test_solid_resource.py` | The mesh resource: metres, dtypes, physics' key, kept on the solid, each approximation and its size; the contract (render reads the scene's resource, it crosses the wire unchanged, draw reads a labelled simplification); draw with several solids; drawing never changes what is saved |
 | `solid/tests/test_solid_engine_status.py` | Each engine status a solid can reach, through `save()`, `is_printable()` and every other way in; the message guesses no cause; an empty solid is not a failure |
+| `solid/tests/test_solid_round_trip.py` | Several parts in a `.glb`, `solid.load()`, and two files written by Blender 5.3.1 |
 | `solid/tests/test_solid_glb.py` | The GLB layout, the mesh bytes and key in it, z-up turned to y-up, the message for a wrong ending |
 | `solid/tests/test_solid_boundaries.py` | manifold3d only in `_engine.py`, numpy only in `_raster.py` |
 | `tests/test_boundaries.py`, `tests/test_play.py` (core) | The core never imports manifold3d, numpy or the library; without funground-solid, `from funground import solid` says it is a separate install |

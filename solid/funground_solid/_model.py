@@ -129,7 +129,16 @@ class Blend:
     flattened: float = 0.0
 
 
-Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Sweep | Hollow | Blend
+@dataclass(frozen=True, slots=True, eq=False)
+class Mesh:
+    """A closed surface read from a file (solid.load()): it has points and triangles, and no recipe."""
+    points: object                 # an n x 3 array of mm, z-up
+    triangles: object              # an m x 3 array of point numbers, anticlockwise seen from outside
+    name: str                      # the object's name in the file
+    source: str                    # the file's name
+
+
+Node = Box | Cylinder | Sphere | Extrude | Revolve | Move | Turn | Scale | Join | Stamp | Heights | Sweep | Hollow | Blend | Mesh
 
 
 def number(value, name: str) -> float:

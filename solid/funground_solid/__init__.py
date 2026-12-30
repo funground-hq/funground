@@ -31,7 +31,7 @@ from ._resource import MeshResource
 from ._model import Blend, Box, Cylinder, Extrude, Revolve, Solid, Sphere, Sweep, number, orient, positive
 
 __all__ = ["box", "cylinder", "sphere", "extrude", "revolve", "sweep", "blend", "draw", "render", "mesh_resource", "MeshResource",
-           "printer", "printers", "check", "svg_shape", "sketch_shape", "text_shape", "relief", "lithophane", "save", "standoff", "clashes", "Solid"]
+           "printer", "printers", "check", "svg_shape", "sketch_shape", "text_shape", "relief", "lithophane", "save", "load", "standoff", "clashes", "Solid"]
 
 _ROUND = 64            # sides of a round solid by default: smooth enough to print, light enough to preview
 
@@ -470,15 +470,17 @@ def sketch_shape(picture=None, width: float | None = None, unit: str = "mm") -> 
 
 
 def save(s, path: str, color=None, names=None, printer=None, material: str = "PLA") -> None:
-    """Save one solid, or several together, in one .3mf file for a slicer, each with its own name and colour.
+    """Save one solid, or several together, in one file, each with its own name and colour: a .3mf for a slicer, or a
+    .glb for a 3D program such as Blender.
 
     Each solid stays a separate object where it was built, so the slicer can print each in its own filament (on a
     printer with several) or move them apart. The file says its unit, millimetres, so each arrives at its true
-    size. One solid can also be saved as .stl or .glb, as part.save() does.
+    size. In a .glb each keeps its place too, and the point that was (0, 0, 0) when it was made is the point the 3D
+    program turns it about; solid.load() brings the file back. One solid can also be saved as .stl.
 
     Arguments:
         s: a solid, or a list of solids.
-        path: the file name, ending in .3mf.
+        path: the file name, ending in .3mf or .glb.
         color: one colour, or a list with one for each solid (any funground colour: "gold", "#336699", (r, g, b)).
             The slicer shows it; which filament prints it is still set in the slicer.
         names: a list of names, one for each solid, that the slicer lists them by.
@@ -492,7 +494,7 @@ def save(s, path: str, color=None, names=None, printer=None, material: str = "PL
         lid = solid.box(40, 40, 3).translate(50, 0, 0)
         solid.save([box, lid], "box_and_lid.3mf", color=["cornflowerblue", "gold"], names=["box", "lid"])
 
-    See also: render, check
+    See also: load, render, check
     """
     from . import _files
     from ._model import _name, rgb_or_none, warn_before_printing
@@ -509,6 +511,31 @@ def save(s, path: str, color=None, names=None, printer=None, material: str = "PL
     warn_before_printing(solids, path, printer, material)
     _files.save_parts([(one, _name(label), rgb_or_none(colour))
                        for one, label, colour in zip(solids, labels, colours)], path)
+
+
+def load(path: str) -> dict[str, Solid]:
+    """Load the objects in a .glb file as solids, each under its name: a part you reshaped in Blender, for example.
+
+    solid.save([...], "cup.glb", names=[...]) takes your parts to a 3D program; this brings them back. Each object is a
+    solid again, at its true size and where the file puts it, so you can cut it, join it, check it and print it. It
+    comes back as a mesh: its shape is kept, but not the calls that first made it.
+
+    Every object must be a closed surface, as a printer needs. One that is not is an error that names it.
+
+    Arguments:
+        path: the file name, ending in .glb (binary glTF 2.0; in Blender, File > Export > glTF 2.0).
+
+    Returns: a dictionary: each object's name, and its solid.
+
+    Example:
+        parts = solid.load("cup.glb")
+        cup = parts["cup"] - solid.cylinder(200, 6, center=True)      # drill through what came back
+        cup.save("cup.3mf")
+
+    See also: save, check
+    """
+    from . import _glb
+    return _glb.load(path)
 
 
 def relief(picture, width: float, depth: float = 2, base: float = 1) -> Solid:
