@@ -30,6 +30,7 @@ SKETCHES = {"name_tag.py": ["name_tag.3mf"],
             "repeat_and_mirror.py": ["gear_blank.3mf", "peg_plate.3mf", "bracket.3mf", "repeat_and_mirror.png"],  # SOL-5
             "servo_stand_in.py": ["servo_pockets.3mf", "servo_stand_in.3mf", "rocker_foot.3mf",
                                   "sg90_stand_in.3mf", "imu_mount.3mf", "servo_stand_in.png"],   # SOL-30
+            "tea_set.py": ["tea_set.glb", "tea_set.3mf", "tea_set.png"],     # parts to and from Blender
             "cup_spark.py": ["cup_spark.3mf"],             # the learner ladder (FS-S-007 to 009): tests/test_solid_ladder.py
             "cup_predict.py": [],
             "cup_profile.py": []}

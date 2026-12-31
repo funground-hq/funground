@@ -43,7 +43,7 @@ f.show()
 | `box`, `cylinder` (and cones), `sphere` | `solid.draw()`: quick, follows the mouse | `.save("name.3mf")`: millimetres, opens in every slicer; `color=` and `name=` go with it |
 | `extrude`: a drawing or points lifted up, with twist and taper | `solid.render()`: a finished picture with a sun, shadows and smooth curves | `.save("name.stl")`: the older format; `.save("name.glb")`: to look at in a 3D viewer |
 | `revolve`: a profile spun round an axis | three styles: `"shaded"`, `"clay"`, `"lines"` | `picture.save("name.png")`: the picture |
-| `+` or `.join()`, `-` or `.cut()`, `&` or `.common()` | any view: `turn`, `tilt`, `perspective`, `sun` | `solid.save([a, b], "set.3mf", color=[...])`: several parts, each apart |
+| `+` or `.join()`, `-` or `.cut()`, `&` or `.common()` | any view: `turn`, `tilt`, `perspective`, `sun` | `solid.save([a, b], "set.3mf", color=[...])`: several parts, each apart; `"set.glb"` takes them to Blender, and `solid.load("set.glb")` brings them back |
 | `.translate`, `.rotate`, `.scale`, `.mirror()`, `.row()`, `.ring()`, `.centered()`, `.on_bed()`, `.size`, `.bounds()`, `.center`, `.volume`, `.is_printable()` | several solids, each in its colour | |
 
 ## The words
@@ -53,7 +53,7 @@ f.show()
 | **solid** | A closed 3D shape with an inside and an outside, which is what a printer can make. |
 | **slicer** | The program (PrusaSlicer, Cura, Bambu Studio, OrcaSlicer) that cuts a 3D file into layers and tells the printer where to go. |
 | **3MF, STL** | 3D file formats. 3MF says its unit is the millimetre; STL has no unit, so a slicer guesses. Prefer 3MF. |
-| **GLB (glTF)** | The 3D format web pages, games and viewers read. It is for looking at, not for printing. |
+| **GLB (glTF)** | The 3D format web pages, games and viewers read. It is for looking at, not for printing, and it carries parts to a 3D program such as Blender and back. |
 | **mesh** | The surface of a solid as many small flat triangles: how every file and every picture of a solid is made. |
 | **render** | To make a picture of a 3D object, working out the light and shadow on each pixel. |
 | **watertight, printable** | A mesh with no gaps or loose faces, so its inside is clear. `is_printable()` checks it. |

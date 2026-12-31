@@ -148,6 +148,9 @@ def _approximations(node, scale: float = 1.0) -> list[Assumption]:
         return _approximations(node.child, scale)
     if isinstance(node, m.Scale):
         return _approximations(node.child, scale * max(abs(node.x), abs(node.y), abs(node.z)))   # a mirror is -1
+    if isinstance(node, m.Mesh):
+        return [_line(f"\"{node.name}\" is a mesh loaded from {node.source}: its flat faces are the file's own, and "
+                      "nothing here knows what curves they stand for")]
     if isinstance(node, m.Heights):
         return list(node.lines)
     if isinstance(node, m.Stamp):

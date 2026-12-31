@@ -89,6 +89,8 @@ def _build(node):
         return _swept(node)
     if isinstance(node, m.Hollow):
         return _hollow(_build(node.child), node)
+    if isinstance(node, m.Mesh):
+        return _loaded(node)
     if isinstance(node, m.Join):
         parts = [_build(c) for c in node.children]
         op = {"union": mf.OpType.Add, "difference": mf.OpType.Subtract, "intersection": mf.OpType.Intersect}[node.kind]
@@ -143,6 +145,39 @@ def _swept(node):
                          f"3D engine reports {_status(man)}). Its sharpest bend turns {bend:.0f} degrees: a bend "
                          "tighter than the shape is wide folds the tube into itself. Add points to round the bend, "
                          "or make the shape smaller")
+    return man
+
+
+def _loaded(node):
+    """A mesh from a file as a manifold, turned the right way out; a plain error if its surface is not closed."""
+    from . import _raster
+    mf = _manifold3d()
+
+    def made(points, triangles):
+        """The manifold, or None with manifold3d's reason: it raises for some bad meshes and marks others."""
+        nonlocal reason
+        verts, faces = _raster.mesh_arrays(points, triangles)
+        try:
+            man = mf.Manifold(mf.Mesh(vert_properties=verts, tri_verts=faces))
+            reason = _status(man)
+            return None if man.status() != mf.Error.NoError or man.is_empty() else man
+        except mf.ManifoldError as error:
+            reason = error.code.name
+            return None
+
+    reason = ""
+    man = made(node.points, node.triangles)
+    if man is None:                                           # hairline gaps, under 1/1000 mm: close them and try again
+        man = made(*_raster.rounded(node.points, node.triangles, 0.001))
+    if man is not None and man.volume() < 0:
+        man = made(node.points, node.triangles[:, ::-1])
+    if man is None:
+        edges = _raster.open_edges(node.triangles)
+        why = (f"{edges} of its edges do not join exactly two faces, so it has a hole, a loose face or a wall with no "
+               "thickness" if edges else f"the 3D engine reports {reason}")
+        raise ValueError(f"{node.source}: \"{node.name}\" is not a closed solid: {why}. A printer needs a closed "
+                         "surface. In Blender, in Edit Mode, try Mesh > Clean Up > Fill Holes, then Mesh > Normals > "
+                         "Recalculate Outside, and export it again")
     return man
 
 

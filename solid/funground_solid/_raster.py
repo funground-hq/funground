@@ -456,3 +456,83 @@ def height_map_mesh(thickness, cell: float):
     sides = np.concatenate([np.stack([a + n, b + n, b], -1), np.stack([a + n, b, a], -1)])
     triangles = np.concatenate([up, down, sides]).astype(np.uint32)
     return points, triangles
+
+
+# -- a mesh from a .glb file (_glb.py) ----------------------------------------------------------------------------
+
+_GLTF_NUMBERS = {5121: "<u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
+
+
+def _gltf_rows(gltf, binary, index: int, wide: int):
+    """One glTF accessor (a run of numbers in the file) as an array, *wide* numbers a row."""
+    acc = gltf["accessors"][index]
+    if "sparse" in acc or "bufferView" not in acc or acc["componentType"] not in _GLTF_NUMBERS:
+        raise ValueError("solid.load(): this .glb stores its mesh in a way that cannot be read here. Export it again "
+                         "with the exporter's usual settings")
+    view = gltf["bufferViews"][acc["bufferView"]]
+    kind = np.dtype(_GLTF_NUMBERS[acc["componentType"]])
+    at = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    step = view.get("byteStride") or kind.itemsize * wide
+    if at + step * (acc["count"] - 1) + kind.itemsize * wide > len(binary):
+        raise ValueError("solid.load(): the .glb file ends too early, so part of it is missing")
+    return np.ndarray((acc["count"], wide), kind, binary, at, (step, kind.itemsize))
+
+
+def gltf_mesh(gltf, binary, mesh):
+    """A glTF mesh's points (mm, z-up) and triangles. A file repeats a point for every face that shades it its own
+    way; here each point is kept once, so that the surface is closed again."""
+    points, triangles, count = [np.zeros((0, 3))], [np.zeros((0, 3), dtype=np.int64)], 0
+    for part in mesh["primitives"]:
+        if part.get("mode", 4) != 4:                          # loose points and lines have no surface
+            continue
+        p = _gltf_rows(gltf, binary, part["attributes"]["POSITION"], 3)
+        if "indices" in part:
+            t = _gltf_rows(gltf, binary, part["indices"], 1).reshape(-1, 3).astype(np.int64)
+        else:
+            t = np.arange(len(p)).reshape(-1, 3)
+        points.append(p)
+        triangles.append(t + count)
+        count += len(p)
+    p = np.concatenate(points)[:, [0, 2, 1]].astype(np.float64) * 1000.0
+    p[:, 1] *= -1
+    return weld(p, np.concatenate(triangles))
+
+
+def weld(points, triangles):
+    """The same mesh with each point once and no triangle that has shrunk to a line."""
+    p, back = np.unique(points + 0.0, axis=0, return_inverse=True)
+    t = back.reshape(-1)[triangles]
+    keep = (t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 2] != t[:, 0])
+    return p, t[keep]
+
+
+def bent(points, triangles, matrix):
+    """Points taken through a 3 x 3 matrix; a mirror also turns the triangles, so that they still face out."""
+    a = np.asarray(matrix, dtype=np.float64)
+    return points @ a.T, (triangles[:, ::-1] if np.linalg.det(a) < 0 else triangles)
+
+
+def rounded(points, triangles, step: float):
+    """The mesh with points nearer than about *step* mm made one: a last try at closing hairline gaps."""
+    return weld(np.round(points / step) * step, triangles)
+
+
+def open_edges(triangles) -> int:
+    """How many edges do not have exactly two triangles: 0 for a closed surface."""
+    e = np.sort(np.concatenate([triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]]]), axis=1)
+    return int((np.unique(e, axis=0, return_counts=True)[1] != 2).sum())
+
+
+def same_points(a, b, within: float) -> bool:
+    """True when two meshes have the same points, in any order, to *within* mm."""
+    if len(a) != len(b):
+        return False
+    a, b = (p[np.lexsort(np.round(p / (4 * within)).T)] for p in (np.asarray(a), np.asarray(b)))
+    if np.abs(a - b).max(initial=0.0) <= within:
+        return True
+    # the rounding can put near-equal points in another order: then ask for each point's nearest, in blocks
+    for k in range(0, len(a), 256):
+        gap = np.abs(a[k:k + 256, None] - b[None]).max(axis=2)
+        if gap.min(axis=1).max() > within:
+            return False
+    return True

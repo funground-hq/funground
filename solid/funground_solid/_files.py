@@ -133,7 +133,7 @@ def save(solid, path: str, name: str | None = None, color=None) -> None:
 
 
 def save_parts(parts, path: str) -> None:
-    """Save (solid, name or None, (r, g, b) or None) parts: several go only in a 3MF, each its own object."""
+    """Save (solid, name or None, (r, g, b) or None) parts: several go in a 3MF or a GLB, each its own object."""
     if not isinstance(path, (str, Path)):
         raise TypeError(f"the file name must be text, such as \"tag.3mf\", not {type(path).__name__}")
     target = Path(path)
@@ -146,10 +146,14 @@ def save_parts(parts, path: str) -> None:
             which = "this solid is" if len(parts) == 1 else f"solid {k + 1} of {len(parts)} is"
             raise ValueError(f"{which} empty, so there is nothing to save. Check that a cut (-) did not remove "
                              "everything")
-    if len(parts) > 1 and kind != ".3mf":
-        raise ValueError(f"several solids are saved together only as .3mf, which keeps each one apart with its own "
-                         f"name and colour: try \"{target.stem}.3mf\"")
+    if len(parts) > 1 and kind == ".stl":
+        raise ValueError(f"several solids are saved together only as .3mf or .glb, which keep each one apart with its "
+                         f"own name and colour: try \"{target.stem}.3mf\"")
     solid = parts[0][0]
+    if kind == ".glb" and (len(parts) > 1 or parts[0][1] or parts[0][2]):
+        from . import _glb
+        target.write_bytes(_glb.parts_bytes(parts))
+        return
     if kind == ".glb":
         from ._resource import mesh_resource
         target.write_bytes(glb_bytes(mesh_resource(solid), target.stem))

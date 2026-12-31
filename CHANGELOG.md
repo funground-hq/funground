@@ -6,6 +6,11 @@ maintainer's decision log.
 
 ## Unreleased
 
+### New
+- **Solids go to Blender and come back** (funground-solid, not yet released; names provisional). `solid.save()` writes
+  several parts to one `.glb`, each with its name, colour, true size and place, and `solid.load("set.glb")` reads a
+  `.glb` back as solids you can cut, check and print. Only data crosses. The `tea_set.py` example shows it.
+
 ### Fixed
 - **A camera clip from a slow computer or phone played too fast.** `clip.save()` gave every frame the sketch's frame
   time, so a phone that drew 7 of 15 frames a second made a GIF about twice as fast as life. The file now plays at the
